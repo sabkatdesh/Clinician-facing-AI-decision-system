@@ -1,0 +1,17 @@
+# Decisions (ADRs)
+
+Each file records **one** decision: what we chose, why, and what we rejected. Decisions are the "why" a new session can't recover from the code.
+
+- **New decision:** copy [`0000-template.md`](0000-template.md) to the next number and add a row below. Status starts at `proposed`, and becomes `accepted` once the owner agrees.
+- **Changing a decision:** don't edit the old ADR's content. Write a new ADR, then set the old one's status to `superseded by NNNN`.
+- **Rule for Claude:** a decision with status `accepted` is not reopened inside a coding task. If the code fights it, stop and raise it with the owner.
+
+| # | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-pediatrics-bangladesh-niche.md) | Start with pediatrics in Bangladesh, one anchor hospital | accepted |
+| [0002](0002-two-versions.md) | Split the product: V1 = Stage 1+2, V2 = Stage 3+4 | accepted |
+| [0003](0003-disease-cards-not-raw-chunks.md) | Knowledge = pediatrician-approved disease cards, not raw textbook chunks | accepted |
+| [0004](0004-deterministic-safety-engines.md) | Dosing, interactions, red flags and vitals are rule engines, never the LLM | accepted |
+| [0005](0005-system-is-the-ehr-fhir.md) | The system is the EHR, stored as FHIR R4; interop shown via a SMART/CDS Hooks demo | accepted |
+| [0006](0006-case-lifecycle.md) | Cases close only by a doctor; a no-show becomes "lost to follow-up", never auto-resolved | accepted |
+| [0007](0007-calibrated-confidence.md) | Replace the self-reported 0.90 confidence with calibrated confidence | accepted |

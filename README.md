@@ -78,7 +78,7 @@ uvicorn app.api.server:app --reload
 ### Celery Worker
 
 ```bash
-celery -A app.worker.celery_app worker --loglevel=info
+celery -A app.worker.celery_app worker -P solo --loglevel=info   # -P solo required on Windows
 ```
 
 ### Frontend

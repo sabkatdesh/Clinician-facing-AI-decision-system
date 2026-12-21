@@ -1,0 +1,92 @@
+# Clinician-facing diagnosis support system
+
+A decision-support tool for doctors. It goes from intake to systemic exam recommendation, provisional diagnosis, and investigation + supportive management, with doctor approval (HITL) at every step.
+
+- **Target:** pediatrics, district and upazila hospitals in Bangladesh.
+- **Partner hospital:** paper-based.
+
+The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Bangla or Banglish. Reply in Bangla, keep technical terms in English, and keep replies short and conversational. All repo docs are in English.
+
+## Read first (in this order)
+
+1. `docs/README.md`: map of all docs.
+2. `docs/plan/README.md`: the product plan and the key decisions. V1 = Stage 1+2 (build now). V2 = Stage 3+4 (research, later).
+3. The milestone file you are working on, in `docs/milestones/`. Its progress log is where the last session stopped.
+4. `docs/status/known-issues.md`: known bugs and gaps. Don't rediscover them.
+5. `docs/architecture/overview.md`: how the code works **today**.
+
+**Where truth lives:**
+- The plan (`docs/plan/`) is the target.
+- The architecture docs are the current state.
+- Accepted ADRs (`docs/decisions/`) are fixed. Don't reopen them inside a coding task.
+- `docs/archive/` is history only. Never follow instructions from it.
+
+## Stack
+
+- **Backend:** FastAPI (`app/api/server.py`), then Celery (`app/worker/celery_app.py`, broker Upstash Redis), then the LangGraph pipeline (`app/pipeline/graph.py`, checkpointed in Supabase Postgres).
+- **LLM:** one Azure AI Foundry client (`app/llm/clients.py`). Every model name is an alias of it.
+- **Retrieval:** Weaviate hybrid search plus Cohere rerank (`app/retrieval/`). Indexing is in `app/indexing/build_index.py`.
+- **Data:** Supabase (auth + tables). The DDL is in `docs/architecture/schema.sql`.
+- **Frontend:** React + TypeScript + Vite + Tailwind + Zustand + TanStack Query (`frontend/`).
+
+## Commands (Windows, PowerShell; use the venv)
+
+```powershell
+.venv\Scripts\python.exe -m uvicorn app.api.server:app --reload --port 8000
+.venv\Scripts\python.exe -m celery -A app.worker.celery_app worker -P solo -l info   # -P solo is required on Windows
+cd frontend; npm run dev        # http://localhost:5173 (proxies to :8000)
+cd frontend; npm run build      # outDir is frontend/ itself; restore-dev-index.cjs restores index.html afterwards
+```
+
+Tests: there is no test suite yet (see known-issues E1). When one is added, the command goes here.
+
+## Hard rules
+
+**Patient safety**
+- The LLM never computes doses, interactions, red flags or vitals limits. These come from deterministic engines (ADR 0004).
+- Every AI output is a draft until a doctor signs it. Never auto-approve a HITL step, and never auto-close or auto-"resolve" a case (ADR 0006).
+- Every recommendation must carry its source (card, book, chapter, page).
+
+**Data and secrets**
+- Never open, print or copy values from `.env`. Use variable names only (`docs/architecture/env.md`).
+- Never put real patient data in tests, fixtures, logs, docs or prompts. Use synthetic cases.
+- Don't send identifiable patient data to new external services.
+
+**Copyright**
+- Don't paste textbook text into the repo or into prompts meant to ship. Book PDFs stay out of git (`*.pdf` is ignored).
+
+**Code**
+- Keep these stable unless the milestone says otherwise:
+  - API routes and Celery task names (`tasks.run_pipeline_task`, `tasks.resume_pipeline_task`);
+  - LangGraph node names;
+  - Supabase table and column names.
+- To change one, write it in the milestone design first.
+- Fix bugs inside the milestone scope only. Log other bugs in `docs/status/known-issues.md`.
+
+**Git**
+- Work on the milestone branch.
+- Commit, push or open a PR only when the owner asks.
+
+## How we work
+
+The full process is in `docs/workflow.md`. Short version:
+
+1. One milestone per session (or a few).
+2. Plan mode: fill in the milestone's Design and Low-level checklist. Ask about anything open; don't guess.
+3. Write the tests or eval cases first, then implement in small steps.
+4. Verify every checklist item with evidence.
+5. Update the docs: known-issues, architecture, ADRs.
+6. Append a progress-log entry to the milestone file before ending.
+
+Slash commands in `.claude/commands/`: `/milestone-start`, `/milestone-verify`, `/session-end`.
+
+## Where to put things
+
+| What | Where |
+| --- | --- |
+| A new decision (why we chose X) | `docs/decisions/NNNN-*.md` (from `0000-template.md`) |
+| A new bug or gap found | `docs/status/known-issues.md` |
+| Milestone spec, checklist, log | `docs/milestones/MNN-*.md` (from `_template.md`) |
+| Research notes | `docs/research/` |
+| Throwaway scripts | `scripts/` (one-off) or the session scratchpad, not `app/` |
+| Tests | `tests/` (mirrors `app/` paths) |

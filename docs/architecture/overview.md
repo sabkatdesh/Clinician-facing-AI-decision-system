@@ -1,0 +1,49 @@
+# Architecture: as built today
+
+> This describes the code as it is **now**. The target design is in [`../plan/`](../plan/). Known bugs and gaps are in [`../status/known-issues.md`](../status/known-issues.md).
+
+## Runtime
+Browser → FastAPI (`app.api.server`, Supabase JWT auth) → Celery task (broker/result: Upstash Redis)
+→ LangGraph pipeline (`app.pipeline.graph`) → state checkpointed in **Supabase Postgres** (PostgresSaver).
+HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a resume task calls
+`update_state` then `stream(None)`. Redis is NOT the checkpointer (old comments saying so are stale).
+
+## Pipeline (in-scope part)
+| Stage | Node | Model today | Output |
+|---|---|---|---|
+| 1A | stage_1a | GPT_OSS_20B | PatientInfo (also updates patient row) |
+| 1B | stage_1b | GPT_OSS_120B | AIIntegration1Output (6-step CoT, 3 ranked exam recs) |
+| HITL1 | hitl_approval_node | — | approve / modify recommendation |
+| HITL2 | hitl_exam_input_node | — | doctor types exam findings |
+| 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (via normalize_exam_output) |
+| 1C-ii | stage_1c_ii | LLAMA_4_SCOUT | SystemicExaminationCoT (primary + 2 alt diagnoses) |
+| HITL3 | hitl_diagnosis_node | — | approve provisional diagnosis / note |
+| RAG | rag_node | — | per diagnosis: chapter match → build_query → hybrid search → rerank (top 15) |
+After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_node → hitl_crag_node → final report.
+
+## Retrieval (app.retrieval)
+1. `get_chapter_matches(primary, alt1, alt2)` (LLM + hardcoded chapter list) → chapter numbers per disease.
+2. `build_query(disease, "diagnosis")`.
+3. `search.main(query, chapters, disease)`: Weaviate hybrid (K=250, alpha=0.5) filtered by chapter OR disease-like →
+   drop empty → dedup → sort by preference_score tuple → disease-priority pass → Cohere rerank-english-v3.0
+   (2×TOP_N) → dedup → TOP_N=15.
+
+## Data stores
+- Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports
+  (DDL in [`schema.sql`](schema.sql)), LangGraph checkpoint tables.
+- Weaviate: one collection (`COLLECTION_NAME`), textbook chunks with chapter/section metadata; self-provided
+  vectors via Azure OpenAI embeddings (`langchain_openai.OpenAIEmbeddings`, custom `base_url`).
+- Upstash Redis: Celery broker/backend only.
+
+## Run commands
+
+```
+uvicorn app.api.server:app --reload
+celery -A app.worker.celery_app worker -P solo -l info
+```
+
+## Models
+All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM) are aliases of **one** Azure AI Foundry client in `app/llm/clients.py`. The "Model today" column above shows the alias each node uses. CRAG uses the same client (no Gemini any more).
+
+## Known issues
+Moved to [`../status/known-issues.md`](../status/known-issues.md).

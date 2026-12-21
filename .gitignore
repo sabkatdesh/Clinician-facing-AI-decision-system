@@ -13,6 +13,8 @@ backups/
 .idea/
 .vscode/
 node_modules/
-.claude/
-docs/
+.claude/*
+!.claude/commands/
+# docs/ is tracked (plan, ADRs, milestones). Only local-only material is ignored:
+docs/original-plan/
 memory/
