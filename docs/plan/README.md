@@ -6,7 +6,8 @@ This folder holds the agreed product plan (Dec 2026). **Read the English files f
 | --- | --- |
 | [version-1-diagnosis-and-management.md](version-1-diagnosis-and-management.md) | **V1 = Stage 1 + 2.** Intake → exam → provisional diagnosis → investigation + supportive management, HITL, case lifecycle, disease cards, safety engines, FHIR/RBAC, paper-hospital workflow, launch gates. Build this first. |
 | [version-2-follow-up-and-final-management.md](version-2-follow-up-and-final-management.md) | **V2 = Stage 3 + 4.** Follow-up prediction loop, final diagnosis/management, research papers, regulatory risks. Research track; not built until V1 is live. |
-| [bn/](bn/) | Bangla originals of the two docs above (exported from Claude Docs). |
+| [bn/](bn/) | Bangla originals of the two docs above (exported from Claude Docs), plus [`bn/v1-roadmap.bn.md`](bn/v1-roadmap.bn.md), a Bangla summary of the milestone roadmap. |
+| [../milestones/README.md](../milestones/README.md) | **The V1 roadmap:** milestones M00–M08, up to diagnosis confirmation. |
 
 ## Related folders in `docs/`
 

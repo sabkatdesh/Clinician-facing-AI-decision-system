@@ -11,9 +11,10 @@ The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Ban
 
 1. `docs/README.md`: map of all docs.
 2. `docs/plan/README.md`: the product plan and the key decisions. V1 = Stage 1+2 (build now). V2 = Stage 3+4 (research, later).
-3. The milestone file you are working on, in `docs/milestones/`. Its progress log is where the last session stopped.
+3. `docs/milestones/README.md` (the roadmap, M00–M08), then the milestone file you are working on. Its progress log is where the last session stopped. **Next milestone: M00.**
 4. `docs/status/known-issues.md`: known bugs and gaps. Don't rediscover them.
-5. `docs/architecture/overview.md`: how the code works **today**.
+5. `docs/architecture/overview.md`: how the code works **today**. The design we are building toward is in `docs/architecture/target-architecture.md`, and the services are in `docs/architecture/infrastructure.md`.
+6. When testing or evaluating: `docs/testing.md` and `docs/evaluation/framework.md`.
 
 **Where truth lives:**
 - The plan (`docs/plan/`) is the target.
@@ -25,7 +26,7 @@ The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Ban
 
 - **Backend:** FastAPI (`app/api/server.py`), then Celery (`app/worker/celery_app.py`, broker Upstash Redis), then the LangGraph pipeline (`app/pipeline/graph.py`, checkpointed in Supabase Postgres).
 - **LLM:** one Azure AI Foundry client (`app/llm/clients.py`). Every model name is an alias of it.
-- **Retrieval:** Weaviate hybrid search plus Cohere rerank (`app/retrieval/`). Indexing is in `app/indexing/build_index.py`.
+- **Retrieval (today):** Weaviate hybrid search plus Cohere rerank (`app/retrieval/`). Indexing is in `app/indexing/build_index.py`. The Weaviate cluster is dead. It is being replaced by Supabase pgvector in M02 (ADR 0009).
 - **Data:** Supabase (auth + tables). The DDL is in `docs/architecture/schema.sql`.
 - **Frontend:** React + TypeScript + Vite + Tailwind + Zustand + TanStack Query (`frontend/`).
 
@@ -38,7 +39,13 @@ cd frontend; npm run dev        # http://localhost:5173 (proxies to :8000)
 cd frontend; npm run build      # outDir is frontend/ itself; restore-dev-index.cjs restores index.html afterwards
 ```
 
-Tests: there is no test suite yet (see known-issues E1). When one is added, the command goes here.
+Tests and evals: added in M00 and M05. Until then these are the planned commands (see `docs/testing.md`):
+
+```powershell
+.venv\Scripts\python.exe -m pytest -m "not live and not eval"   # offline default (M00)
+.venv\Scripts\python.exe scripts\doctor.py                       # service health (M00)
+.venv\Scripts\python.exe -m eval.run retrieval                  # eval harness (M05)
+```
 
 ## Hard rules
 
@@ -54,6 +61,10 @@ Tests: there is no test suite yet (see known-issues E1). When one is added, the 
 
 **Copyright**
 - Don't paste textbook text into the repo or into prompts meant to ship. Book PDFs stay out of git (`*.pdf` is ignored).
+- Users see only our own disease cards, with citations. Verbatim book text (the section store) is internal only (ADR 0008).
+
+**Quality claims**
+- "Retrieval works" or "the diagnosis is good" is only claimed with an eval run behind it (`docs/evaluation/framework.md`). Hard-zero items (missed must-not-miss diagnoses, wrong doses, uncited claims) are never traded for better averages.
 
 **Code**
 - Keep these stable unless the milestone says otherwise:

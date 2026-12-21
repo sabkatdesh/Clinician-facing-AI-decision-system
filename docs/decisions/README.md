@@ -15,3 +15,7 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0005](0005-system-is-the-ehr-fhir.md) | The system is the EHR, stored as FHIR R4; interop shown via a SMART/CDS Hooks demo | accepted |
 | [0006](0006-case-lifecycle.md) | Cases close only by a doctor; a no-show becomes "lost to follow-up", never auto-resolved | accepted |
 | [0007](0007-calibrated-confidence.md) | Replace the self-reported 0.90 confidence with calibrated confidence | accepted |
+| [0008](0008-copyright-content-rule.md) | Product shows only our own cited cards; verbatim book text stays internal | accepted |
+| [0009](0009-supabase-pgvector.md) | Supabase Postgres + pgvector replaces Weaviate for all knowledge layers | accepted |
+| [0010](0010-rag-architecture-and-flow.md) | Three knowledge layers; retrieval before diagnosis; no GraphRAG | accepted (direction) |
+| [0011](0011-evaluation-and-clinical-grade-tiers.md) | Evaluation datasets, metrics (incl. RAGAS) and clinical-grade tiers T0–T4 | proposed |
