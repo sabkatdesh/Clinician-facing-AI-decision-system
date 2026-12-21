@@ -45,5 +45,11 @@ celery -A app.worker.celery_app worker -P solo -l info
 ## Models
 All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM) are aliases of **one** Azure AI Foundry client in `app/llm/clients.py`. The "Model today" column above shows the alias each node uses. CRAG uses the same client (no Gemini any more).
 
+## Observability and CI (M00)
+- **Tracing:** every `app.stream(...)` call in `app/pipeline/graph.py` gets its config from `_traced_config(thread_id)`, which returns the thread id plus a Langfuse `CallbackHandler` when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`app/observability/tracing.py`). Callbacks reach the LLM calls inside the nodes through LangChain's context, so no node was edited. Metadata-only by default; error text is reduced to the exception type; any tracing failure is logged and the pipeline runs untraced. See ADR 0012. `update_state` and `get_pipeline_state` are not traced.
+- **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Azure LLM, Azure embeddings (the search endpoint and the index endpoint separately) and Cohere.
+- **Tests and CI:** `tests/` mirrors `app/`; the offline harness is described in `docs/testing.md`. `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: ruff, `pytest -m "not live and not eval"`, and a frontend `tsc` typecheck.
+- **Frontend build output** (`frontend/assets/`, `*.tsbuildinfo`) is git-ignored. After a fresh clone, run `cd frontend; npm run build` before serving the built UI from FastAPI.
+
 ## Known issues
 Moved to [`../status/known-issues.md`](../status/known-issues.md).

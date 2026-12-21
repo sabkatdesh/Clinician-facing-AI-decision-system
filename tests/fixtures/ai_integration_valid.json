@@ -1,0 +1,87 @@
+{
+  "step_1": {
+    "step_number": 1,
+    "step_name": "Step 1",
+    "reasoning": "Synthetic reasoning for step 1.",
+    "conclusion": "conclusion 1",
+    "confidence": 0.8
+  },
+  "step_2": {
+    "step_number": 2,
+    "step_name": "Step 2",
+    "reasoning": "Synthetic reasoning for step 2.",
+    "conclusion": "conclusion 2",
+    "confidence": 0.8
+  },
+  "step_3": {
+    "step_number": 3,
+    "step_name": "Step 3",
+    "reasoning": "Synthetic reasoning for step 3.",
+    "conclusion": "conclusion 3",
+    "confidence": 0.8
+  },
+  "step_4": {
+    "step_number": 4,
+    "step_name": "Step 4",
+    "reasoning": "Synthetic reasoning for step 4.",
+    "conclusion": "conclusion 4",
+    "confidence": 0.8
+  },
+  "step_5": {
+    "step_number": 5,
+    "step_name": "Step 5",
+    "reasoning": "Synthetic reasoning for step 5.",
+    "conclusion": "conclusion 5",
+    "confidence": 0.8
+  },
+  "step_6": {
+    "step_number": 6,
+    "step_name": "Step 6",
+    "reasoning": "Synthetic reasoning for step 6.",
+    "conclusion": "conclusion 6",
+    "confidence": 0.8
+  },
+  "primary_recommendation": {
+    "rank": 1,
+    "exam_types": [
+      "RS"
+    ],
+    "confidence_score": 0.8,
+    "why_recommended": "Synthetic: fever and cough for 2 days in a fictional 3-year-old.",
+    "supporting_findings": [
+      "fever",
+      "cough"
+    ]
+  },
+  "alternative_1": {
+    "rank": 2,
+    "exam_types": [
+      "CVS"
+    ],
+    "confidence_score": 0.8,
+    "why_recommended": "Synthetic: fever and cough for 2 days in a fictional 3-year-old.",
+    "supporting_findings": [
+      "fever",
+      "cough"
+    ]
+  },
+  "alternative_2": {
+    "rank": 3,
+    "exam_types": [
+      "GIT"
+    ],
+    "confidence_score": 0.8,
+    "why_recommended": "Synthetic: fever and cough for 2 days in a fictional 3-year-old.",
+    "supporting_findings": [
+      "fever",
+      "cough"
+    ]
+  },
+  "overall_confidence": 0.82,
+  "clinical_summary": "Synthetic summary: febrile child with cough.",
+  "knowledge_gaps": [
+    "immunization history"
+  ],
+  "requires_hitl": false,
+  "hitl_reason": null
+}

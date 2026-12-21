@@ -25,7 +25,9 @@
 
 ## Gotchas
 
-- Five modules do work at import time: graph, crag, supabase_db, server, celery_app. Importing them needs env vars and network access. In offline tests, don't import them; check their structure (e.g. with `ast`) instead.
+- Eight modules do work at import time or import one that does: graph, crag, supabase_db, server, celery_app (S8), plus `llm/clients`, `llm/prompts` and `retrieval/chapters` (they raise or build the Azure client on import). Importing them needs env vars and network access. In offline tests, don't import them; check their structure (e.g. with `ast`) instead. `tests/conftest.py` fails any test that imports one.
+- `app/config.py` calls `load_dotenv(override=True)`: importing it in a test would load the real `.env`. The test harness turns `load_dotenv` into a no-op.
+- Tracing: `graph.py` passes `_traced_config(thread_id)` to every `app.stream` call (`app/observability/tracing.py`). Traces are metadata-only by default (ADR 0012). Never log or trace patient text or exception messages from LLM output.
 - `graph.py` opens one long-lived Postgres connection at import (known issue S1).
 - Celery on Windows must run with `-P solo`.
 - Pydantic parse failures from the LLM are a known class of errors (S5, Q4). Handle them explicitly; don't let a retry hide them.

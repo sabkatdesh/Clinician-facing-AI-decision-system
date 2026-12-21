@@ -39,13 +39,20 @@ cd frontend; npm run dev        # http://localhost:5173 (proxies to :8000)
 cd frontend; npm run build      # outDir is frontend/ itself; restore-dev-index.cjs restores index.html afterwards
 ```
 
-Tests and evals: added in M00 and M05. Until then these are the planned commands (see `docs/testing.md`):
+Tests, lint and health check (M00; details in `docs/testing.md`):
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -m "not live and not eval"   # offline default (M00)
-.venv\Scripts\python.exe scripts\doctor.py                       # service health (M00)
-.venv\Scripts\python.exe -m eval.run retrieval                  # eval harness (M05)
+.venv\Scripts\python.exe -m pytest -m "not live and not eval"   # offline tests (also what plain `pytest` runs)
+.venv\Scripts\ruff.exe check .                                    # lint
+.venv\Scripts\ruff.exe format --check tests app\observability scripts   # format check on new code
+.venv\Scripts\python.exe scripts\doctor.py                       # PASS/FAIL per external service (real calls)
+.venv\Scripts\python.exe scripts\trace_smoke.py --toy            # live: fake-LLM graph -> Langfuse trace (needs only LANGFUSE_* keys)
+.venv\Scripts\python.exe scripts\trace_smoke.py                  # live: the real graph (needs Supabase + an LLM)
+.venv\Scripts\python.exe scripts\trace_check.py --session <id> --marker <m>   # live: audit that trace (secrets, unmasked content, marker)
+cd frontend; npx tsc -p tsconfig.json                              # frontend typecheck (also in CI)
 ```
+
+Planned (M05): `.venv\Scripts\python.exe -m eval.run retrieval` (eval harness).
 
 ## Hard rules
 

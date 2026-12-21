@@ -19,3 +19,4 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0009](0009-supabase-pgvector.md) | Supabase Postgres + pgvector replaces Weaviate for all knowledge layers | accepted |
 | [0010](0010-rag-architecture-and-flow.md) | Three knowledge layers; retrieval before diagnosis; no GraphRAG | accepted (direction) |
 | [0011](0011-evaluation-and-clinical-grade-tiers.md) | Evaluation datasets, metrics (incl. RAGAS) and clinical-grade tiers T0–T4 | proposed |
+| [0012](0012-observability-langfuse.md) | Langfuse tracing, metadata-only by default; no patient text or error text leaves the process | accepted |

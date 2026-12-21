@@ -42,6 +42,7 @@ from app.retrieval.query_builder import build_query
 from app.retrieval.chapters import get_chapter_matches
 from app.retrieval.search import main as rag_search
 import app.db.supabase_db as db
+from app.observability.tracing import run_config
 
 load_dotenv()
 
@@ -113,6 +114,11 @@ class PipelineState(TypedDict):
 # ─────────────────────────────────────────────
 # HELPERS
 # ─────────────────────────────────────────────
+
+def _traced_config(thread_id: str) -> dict:
+    """LangGraph config for `app.stream`: the thread id plus the Langfuse callback when tracing is on (M00)."""
+    return run_config(thread_id)
+
 
 def _format_rag_results(results: list) -> str:
     if not results:
@@ -907,7 +913,7 @@ def run_pipeline(
         "doctor_final_note":               None,
     }
 
-    for event in app.stream(initial_state, config):
+    for event in app.stream(initial_state, _traced_config(thread_id)):
         pass
 
     return get_pipeline_state(thread_id)
@@ -944,14 +950,14 @@ def resume_after_approval(thread_id: str, approved: bool, modified_recommendatio
         "doctor_approved_recommendation": approved,
         "doctor_modified_recommendation": modified_recommendation if not approved else "",
     })
-    for event in app.stream(None, config): pass
+    for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
 def resume_after_exam_input(thread_id: str, exam_text: str) -> dict:
     config = {"configurable": {"thread_id": thread_id}}
     app.update_state(config, {"systemic_examination_text": exam_text})
-    for event in app.stream(None, config): pass
+    for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
@@ -961,14 +967,14 @@ def resume_after_diagnosis_approval(thread_id: str, approved: bool, doctor_note:
         "doctor_approved_diagnosis": approved,
         "doctor_diagnosis_note":     doctor_note,
     })
-    for event in app.stream(None, config): pass
+    for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
 def resume_after_crag_missing_data(thread_id: str, additional_data: str) -> dict:
     config = {"configurable": {"thread_id": thread_id}}
     app.update_state(config, {"doctor_additional_data": additional_data})
-    for event in app.stream(None, config): pass
+    for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
@@ -978,7 +984,7 @@ def resume_after_crag_confirmation(thread_id: str, confirmed: bool, doctor_final
         "doctor_final_confirmed": confirmed,
         "doctor_final_note":      doctor_final_note,
     })
-    for event in app.stream(None, config): pass
+    for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 

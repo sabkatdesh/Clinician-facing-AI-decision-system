@@ -1,0 +1,40 @@
+# Tool configuration only (pytest, ruff). This project is not packaged.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Default run is the safe offline one. Use `-m live` or `-m eval` explicitly to override.
+addopts = "--strict-markers -ra --import-mode=importlib -m 'not live and not eval'"
+markers = [
+    "unit: pure functions, no network, no services (default for unmarked tests)",
+    "integration: graph with a mocked LLM, API with TestClient, dev database",
+    "live: real Azure / Supabase / Redis / Langfuse calls; never on every push",
+    "eval: dataset runs under eval/, compared with the stored baseline",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["frontend", "docs", "books", "backups"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# BASELINE of the code that existed before M00 (known-issue E2). Each entry lists exactly the rules that file
+# violates today. New code is strict: do not add entries for new files. When you touch a legacy file, fix its
+# violations and shrink its entry. Nothing here may grow.
+"app/api/server.py" = ["I001", "F401", "E402", "B904", "B008"]
+"app/config.py" = ["I001"]
+"app/db/supabase_db.py" = ["I001", "F401"]
+"app/indexing/build_index.py" = ["I001", "E402", "B905"]
+"app/llm/clients.py" = ["I001"]
+"app/llm/prompts.py" = ["I001", "F401"]
+"app/pipeline/crag.py" = ["I001"]
+"app/pipeline/graph.py" = ["I001", "E402", "F541", "F841", "B007", "E701"]
+"app/retrieval/chapters.py" = ["I001", "F401"]
+"app/retrieval/search.py" = ["I001", "E402"]
+"app/schemas/clinical.py" = ["I001"]
+"app/validation/validators.py" = ["I001"]
+"app/worker/celery_app.py" = ["I001", "F401", "E402", "B904"]
+"scripts/test_embed.py" = ["I001", "E401"]

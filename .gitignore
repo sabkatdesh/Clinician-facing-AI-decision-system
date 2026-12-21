@@ -18,3 +18,7 @@ node_modules/
 # docs/ is tracked (plan, ADRs, milestones). Only local-only material is ignored:
 docs/original-plan/
 memory/
+
+# Built frontend output (vite outDir is frontend/ itself) and TypeScript build cache - known-issue E7
+frontend/assets/
+*.tsbuildinfo
