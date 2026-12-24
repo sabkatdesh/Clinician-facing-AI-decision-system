@@ -1,10 +1,12 @@
+import json
 from typing import List, Optional, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from datetime import datetime
 
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 from app.llm.clients import GPT_OSS_120B as CRAG_LLM
+from app.llm.structured import structured_chain
 
 # ─────────────────────────────────────────────
 # CONFIG
@@ -24,6 +26,16 @@ class CRAGCoTStep(BaseModel):
     reasoning:   str   = Field(..., description="Detailed reasoning at this step")
     conclusion:  str   = Field(..., description="Conclusion from this step")
     confidence:  float = Field(..., ge=0.0, le=1.0, description="Confidence 0.0-1.0")
+
+    @field_validator("conclusion", mode="before")
+    @classmethod
+    def _conclusion_as_text(cls, value):
+        """S12: the model sometimes returns a list or an object here (the Q4 problem)."""
+        if isinstance(value, list):
+            return "; ".join(str(item) for item in value)
+        if isinstance(value, dict):
+            return json.dumps(value)
+        return value
 
 
 class RequiredTest(BaseModel):
@@ -306,4 +318,50 @@ OUTPUT REQUIREMENTS
 # CHAIN
 # ─────────────────────────────────────────────
 
-crag_chain = crag_prompt | CRAG_LLM | crag_parser
+def normalize_crag_output(raw_output: dict) -> dict:
+    """
+    Extract missing top-level fields from step_6 if they're nested inside it.
+    This handles cases where the LLM places verdict, confidence, etc. inside step_6_final_decision.
+    """
+    # If top-level fields are missing but step_6 exists, extract from there
+    if 'verdict' not in raw_output and 'step_6_final_decision' in raw_output:
+        step_6 = raw_output['step_6_final_decision']
+
+        # Map fields from step_6 to root level
+        raw_output['verdict'] = step_6.get('conclusion', 'uncertain')
+        raw_output['confidence_score'] = step_6.get('confidence', 0.0)
+        raw_output['retry_recommended'] = step_6.get('retry_recommended', False)
+        raw_output['validated_primary_diagnosis'] = step_6.get('validated_primary_diagnosis', '')
+        raw_output['final_diagnosis'] = step_6.get('final_diagnosis', '')
+        raw_output['final_diagnosis_confidence'] = step_6.get('final_diagnosis_confidence', 0.0)
+        raw_output['clinical_reasoning_summary'] = step_6.get('clinical_reasoning_summary', '')
+        raw_output['requires_hitl'] = step_6.get('requires_hitl', True)
+        raw_output['missing_data'] = step_6.get('missing_data', [])
+        raw_output['required_tests'] = step_6.get('required_tests', [])
+        raw_output['red_flags'] = step_6.get('red_flags', [])
+        raw_output['hitl_reason'] = step_6.get('hitl_reason', '')
+        raw_output['corrected_diagnosis'] = step_6.get('corrected_diagnosis')
+        raw_output['correction_reasoning'] = step_6.get('correction_reasoning')
+
+    # Also handle case where these fields are missing entirely
+    # Set sensible defaults
+    raw_output.setdefault('verdict', 'uncertain')
+    raw_output.setdefault('confidence_score', 0.0)
+    raw_output.setdefault('retry_recommended', False)
+    raw_output.setdefault('validated_primary_diagnosis', raw_output.get('final_diagnosis', ''))
+    raw_output.setdefault('requires_hitl', True)
+
+    return raw_output
+
+
+def _normalize(data: dict, inputs: dict) -> dict:
+    data = normalize_crag_output(data)
+    data["attempt_number"] = inputs["attempt_number"]
+    return data
+
+
+def build_crag_chain(llm):
+    return structured_chain(crag_prompt, llm, CRAGOutput, stage="crag_node", normalize=_normalize)
+
+
+crag_chain = build_crag_chain(CRAG_LLM)

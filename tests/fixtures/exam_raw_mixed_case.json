@@ -1,0 +1,9 @@
+{
+  "rs_examination": {
+    "wheeze_type": "Polyphonic",
+    "breath_sounds_character": "BRONCHIAL"
+  },
+  "cns_examination": {
+    "consciousness_level": "ALERT"
+  }
+}

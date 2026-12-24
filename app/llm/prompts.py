@@ -1,5 +1,3 @@
-import os
-from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
@@ -9,15 +7,14 @@ from app.schemas.clinical import (
     SystemicExaminationResults,
     SystemicExaminationCoT,
 )
-from app.validation.validators import normalize_exam_output
 from app.llm.clients import (
     GPT_OSS_120B,
     GPT_OSS_20B,
     LLAMA_3_70B,
     LLAMA_4_SCOUT,
 )
-
-load_dotenv()
+from app.llm.stage_rules import COT_RULES, EXAM_RULES, RECOMMENDATION_RULES
+from app.llm.structured import structured_chain
 
 # ─────────────────────────────────────────────
 # PARSERS
@@ -271,13 +268,19 @@ Do NOT leave any step as None. Do NOT skip diagnoses. Complete everything.
 # ─────────────────────────────────────────────
 
 # Step 1: Clinical notes → structured PatientInfo
-structured_chief_complaints = template_structured_step_1 | GPT_OSS_20B | structured_parser_step_1
+structured_chief_complaints = structured_chain(template_structured_step_1, GPT_OSS_20B, PatientInfo, stage="stage_1a")
 
 # Step 2: PatientInfo → examination recommendation (6-step CoT)
-systemic_examination_recommendation = template_structured_step_2 | GPT_OSS_120B | structured_parser_step_2
+systemic_examination_recommendation = structured_chain(
+    template_structured_step_2, GPT_OSS_120B, AIIntegration1Output, stage="stage_1b", **RECOMMENDATION_RULES
+)
 
 # Step 3a: Raw systemic exam text → structured SystemicExaminationResults
-systemic_examination_structured = template_structured_step_3 | GPT_OSS_20B | structured_parser_step_3
+systemic_examination_structured = structured_chain(
+    template_structured_step_3, LLAMA_3_70B, SystemicExaminationResults, stage="stage_1c_i", **EXAM_RULES
+)
 
 # Step 3b: All inputs → provisional diagnosis (6-step CoT)
-systemic_exam_cot_recommendation = template_structured_step_2_cot | LLAMA_4_SCOUT | structured_parser_step_2_cot
+systemic_exam_cot_recommendation = structured_chain(
+    template_structured_step_2_cot, LLAMA_4_SCOUT, SystemicExaminationCoT, stage="stage_1c_ii", **COT_RULES
+)

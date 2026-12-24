@@ -6,6 +6,7 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
 from app.llm.clients import LLAMA_4_SCOUT
+from app.llm.structured import structured_chain
 
 load_dotenv()
 
@@ -501,7 +502,9 @@ RULES:
 )
 
 
-result_chain = template_to_find_the_chapters | LLAMA_4_SCOUT | parser
+result_chain = structured_chain(
+    template_to_find_the_chapters, LLAMA_4_SCOUT, AllDiseaseChapterMatches, stage="rag_node"
+)
 
 def get_chapter_matches(primary_disease, alternative_disease_1, alternative_disease_2):
     result = result_chain.invoke({

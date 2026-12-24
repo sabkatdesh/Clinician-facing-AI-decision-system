@@ -1,0 +1,61 @@
+{
+  "integration_id": "synthetic-integration-1",
+  "session_id": "synthetic-session-1",
+  "ai_model": "synthetic-model",
+  "created_at": "2026-01-01T00:00:00",
+  "step_1_organize_findings": {
+    "step_number": 1,
+    "step_name": "Organize",
+    "reasoning": "Synthetic reasoning for step 1.",
+    "conclusion": "organized",
+    "confidence": 0.8
+  },
+  "step_2_identify_abnormalities": {
+    "step_number": 2,
+    "step_name": "Abnormalities",
+    "reasoning": "Synthetic reasoning for step 2.",
+    "conclusion": "crackles right base",
+    "confidence": 0.8
+  },
+  "step_3_correlate_with_complaints": {
+    "step_number": 3,
+    "step_name": "Correlate",
+    "reasoning": "Synthetic reasoning for step 3.",
+    "conclusion": "fits cough and fever",
+    "confidence": 0.8
+  },
+  "step_4_system_analysis": null,
+  "step_5_differential_narrowing": {
+    "step_number": 5,
+    "step_name": "Narrowing",
+    "reasoning": "Synthetic reasoning for step 5.",
+    "conclusion": "pneumonia vs bronchiolitis",
+    "confidence": 0.8
+  },
+  "step_6_generate_provisional_diagnosis": {
+    "step_number": 6,
+    "step_name": "Provisional",
+    "reasoning": "Synthetic reasoning for step 6.",
+    "conclusion": "pneumonia",
+    "confidence": 0.8
+  },
+  "primary_diagnosis": "Community-acquired pneumonia",
+  "primary_diagnosis_confidence": 0.8,
+  "primary_diagnosis_reasoning": "Synthetic reasoning.",
+  "alternative_diagnosis_1": "Bronchiolitis",
+  "alternative_diagnosis_1_confidence": 0.1,
+  "alternative_diagnosis_2": "Asthma exacerbation",
+  "alternative_diagnosis_2_confidence": 0.05,
+  "overall_confidence": 0.8,
+  "clinical_summary": "Synthetic summary.",
+  "knowledge_gaps": [
+    "chest x-ray"
+  ],
+  "further_investigations_needed": [],
+  "supportive_management_plan": [
+    "Oral fluids"
+  ],
+  "safety_concerns": [],
+  "requires_hitl": null,
+  "hitl_reason": null
+}

@@ -12,16 +12,18 @@ which has already validated the JWT and extracted auth.uid().
 import os
 import json
 import time
+import uuid
 from typing import Optional, Any
 from datetime import datetime, timezone
 
-from supabase import create_client, Client
+from supabase import create_client, Client, ClientOptions
 from dotenv import load_dotenv
+
+from app.errors import ConfigError
 
 load_dotenv()
 
-SUPABASE_URL         = os.environ["SUPABASE_URL"]
-SUPABASE_SERVICE_KEY = os.environ["SUPABASE_SERVICE_KEY"]   # service role key — bypasses RLS
+HTTP_TIMEOUT_SECONDS = 15
 
 # Single client reused across all calls
 _client: Optional[Client] = None
@@ -30,13 +32,21 @@ _client: Optional[Client] = None
 def get_client() -> Client:
     global _client
     if _client is None:
-        _client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
+        url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")  # service role
+        if not url or not key:
+            raise ConfigError("SUPABASE_URL and SUPABASE_SERVICE_KEY must be set")
+        _client = create_client(url, key, options=ClientOptions(postgrest_client_timeout=HTTP_TIMEOUT_SECONDS))
     return _client
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
+
+def _row_id(session_id: str, *key: Any) -> str:
+    """The same write of the same session always gets the same id, so a retried task overwrites its own rows (S2)."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, ":".join(["cdss", session_id, *map(str, key)])))
+
 
 def _safe_json(obj: Any) -> Any:
     """
@@ -62,13 +72,21 @@ def _safe_json(obj: Any) -> Any:
 # AUTH — Doctor signup helper
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _auth_client() -> Client:
+    """A throwaway anon client. Signing in changes the client's auth header, so never use the service client (S11)."""
+    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_ANON_KEY")
+    if not url or not key:
+        raise ConfigError("SUPABASE_URL and SUPABASE_ANON_KEY must be set")
+    return create_client(url, key, options=ClientOptions(postgrest_client_timeout=HTTP_TIMEOUT_SECONDS))
+
+
 def signup_doctor(email: str, password: str, full_name: str, hospital: str) -> dict:
     """
     Create a new doctor account via Supabase Auth.
     full_name and hospital are stored in raw_user_meta_data,
     which the DB trigger (handle_new_doctor) copies into doctor_profiles.
     """
-    sb = get_client()
+    sb = _auth_client()
     response = sb.auth.sign_up({
         "email":    email,
         "password": password,
@@ -84,7 +102,7 @@ def signup_doctor(email: str, password: str, full_name: str, hospital: str) -> d
 
 def login_doctor(email: str, password: str) -> dict:
     """Authenticate a doctor and return session + JWT."""
-    sb = get_client()
+    sb = _auth_client()
     response = sb.auth.sign_in_with_password({
         "email":    email,
         "password": password,
@@ -235,6 +253,25 @@ def fail_session(session_id: str, error: str) -> None:
     }).eq("id", session_id).execute()
 
 
+def claim_session(session_id: str, from_status: str, paused_at: Optional[str] = None) -> bool:
+    """Move a session to running only if it is still in `from_status`. One atomic update, so one caller wins (S7)."""
+    query = (
+        get_client()
+        .table("sessions")
+        .update({"status": "running", "paused_at": None})
+        .eq("id", session_id)
+        .eq("status", from_status)
+    )
+    if paused_at:
+        query = query.eq("paused_at", paused_at)
+    return bool(query.execute().data)
+
+
+def release_claim(session_id: str, status: str, paused_at: Optional[str] = None) -> None:
+    """Undo `claim_session` when the task could not be queued."""
+    get_client().table("sessions").update({"status": status, "paused_at": paused_at}).eq("id", session_id).execute()
+
+
 def get_session_by_thread(thread_id: str) -> Optional[dict]:
     """Fetch a session by its LangGraph thread_id."""
     sb  = get_client()
@@ -320,7 +357,8 @@ def log_stage(
     now      = datetime.now(timezone.utc)
     duration = int((time.time() - started_at) * 1000)
 
-    sb.table("stage_logs").insert({
+    sb.table("stage_logs").upsert({
+        "id":            _row_id(session_id, "stage", stage_name),
         "session_id":    session_id,
         "doctor_id":     doctor_id,
         "stage_name":    stage_name,
@@ -344,13 +382,16 @@ def log_hitl_pause(
     hitl_number:    str,
     hitl_type:      str,
     displayed_data: Any,
+    key:            Optional[str] = None,
 ) -> str:
     """
     Log when a HITL pause fires.
     Returns the hitl_log row ID so we can update it on resume.
+    `key` names the pause being answered; with it, logging the same pause again rewrites one row.
     """
     sb  = get_client()
-    res = sb.table("hitl_logs").insert({
+    res = sb.table("hitl_logs").upsert({
+        "id":             _row_id(session_id, "hitl", hitl_type, key or uuid.uuid4()),
         "session_id":     session_id,
         "doctor_id":      doctor_id,
         "hitl_number":    hitl_number,
@@ -394,7 +435,8 @@ def log_crag_attempt(
     against_evidence    = _safe_json(getattr(crag_output, "against_evidence",    []))
     missing_data        = _safe_json(getattr(crag_output, "missing_data",        None))
 
-    res = sb.table("crag_attempts").insert({
+    res = sb.table("crag_attempts").upsert({
+        "id":                   _row_id(session_id, "crag", attempt_number),
         "session_id":           session_id,
         "doctor_id":            doctor_id,
         "attempt_number":       attempt_number,
@@ -432,7 +474,8 @@ def save_final_report(
     """
     sb = get_client()
 
-    res = sb.table("final_reports").insert({
+    res = sb.table("final_reports").upsert({
+        "id":                           _row_id(session_id, "final_report"),
         "session_id":                   session_id,
         "patient_id":                   patient_id,
         "doctor_id":                    doctor_id,

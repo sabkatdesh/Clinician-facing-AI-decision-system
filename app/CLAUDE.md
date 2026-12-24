@@ -9,7 +9,10 @@
 | `worker/celery_app.py` | Celery tasks: start and resume the pipeline. |
 | `pipeline/graph.py` | LangGraph `PipelineState`, all nodes, routing, `run_pipeline`, `resume_after_*`. |
 | `pipeline/crag.py` | the CRAG prompt and chain, `CONFIDENCE_THRESHOLD`, `MAX_CRAG_ATTEMPTS`. |
-| `llm/clients.py` | the one Azure client. Every model alias points to it. |
+| `llm/clients.py` | the one Bedrock client (ADR 0013), built on first call. Every model alias points to it. |
+| `llm/structured.py`, `llm/stage_rules.py` | parse, check and repair LLM JSON. |
+| `errors.py`, `deadline.py` | typed errors, the retry rule, safe messages; the per-task time limit. |
+| `pipeline/checkpoint.py` | the Postgres connection pool for the checkpointer. |
 | `llm/prompts.py` | prompts, parsers, chains. |
 | `retrieval/` | `chapters.py` (chapter matching), `query_builder.py`, `search.py` (hybrid search + rerank). |
 | `indexing/build_index.py` | PDF → chunks → Weaviate. |
@@ -19,16 +22,19 @@
 
 ## How HITL works
 
-- A HITL node calls `interrupt()`. The Celery task ends, and the graph waits in the Postgres checkpoint.
-- A resume task calls `app.update_state(...)`, then `app.stream(None, config)`.
+- A HITL node calls `interrupt()`. The Celery task ends, marks the session paused, and the graph waits in the Postgres checkpoint.
+- The resume route checks the graph's pause and claims the session with one update; only the task writes "paused".
+- A resume task applies the answer only if the checkpoint is still the one the doctor saw, then `app.stream(None, config)`.
 - A node that has already received its input returns `{}` and moves on.
 
 ## Gotchas
 
-- Five modules do work at import time: graph, crag, supabase_db, server, celery_app. Importing them needs env vars and network access. In offline tests, don't import them; check their structure (e.g. with `ast`) instead.
-- `graph.py` opens one long-lived Postgres connection at import (known issue S1).
+- No module does work at import time. Read env and build clients on first use.
+- `app/config.py` calls `load_dotenv(override=True)`: importing it in a test would load the real `.env`. The test harness turns `load_dotenv` into a no-op.
+- Tracing: `graph.py` passes `_traced_config(thread_id)` to every `app.stream` call (`app/observability/tracing.py`). Traces are metadata-only by default (ADR 0012). Never log or trace patient text or exception messages from LLM output.
+- On Windows, `-P solo` has no Celery time limits and no event loop: `deadline.py` bounds tasks, and a thread in `celery_app.py` redelivers lost ones.
 - Celery on Windows must run with `-P solo`.
-- Pydantic parse failures from the LLM are a known class of errors (S5, Q4). Handle them explicitly; don't let a retry hide them.
+- Use `structured_chain` for every LLM call that must return JSON. Never put reply text in an exception.
 
 ## Conventions
 

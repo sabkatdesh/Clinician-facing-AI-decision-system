@@ -22,3 +22,48 @@ SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY")
 SUPABASE_DB_URL = os.environ.get("SUPABASE_DB_URL")
 UPSTASH_REDIS_URL = os.environ.get("UPSTASH_REDIS_URL")
+
+
+def _flag(name: str, default: bool) -> bool:
+    value = os.environ.get(name)
+    if value is None or not value.strip():
+        return default
+    return value.strip().lower() in ("1", "true", "yes", "on")
+
+
+def langfuse_settings() -> dict:
+    """Tracing settings, read at call time so tests can change the environment.
+
+    `capture_content` only has an effect when `app_env` is a dev environment (see app.observability.tracing).
+    """
+    return {
+        "public_key": os.environ.get("LANGFUSE_PUBLIC_KEY") or None,
+        "secret_key": os.environ.get("LANGFUSE_SECRET_KEY") or None,
+        "host": os.environ.get("LANGFUSE_HOST") or os.environ.get("LANGFUSE_BASE_URL") or None,
+        "tracing_enabled": _flag("LANGFUSE_TRACING_ENABLED", True),
+        "capture_content": _flag("LANGFUSE_CAPTURE_CONTENT", False),
+        "app_env": (os.environ.get("APP_ENV") or "production").strip().lower(),
+    }
+
+
+def llm_settings() -> dict:
+    """Bedrock settings (ADR 0013), read at call time. Credentials come from the AWS profile, never from here."""
+    return {
+        "profile": os.environ.get("AWS_PROFILE") or None,
+        "region": os.environ.get("AWS_REGION") or "us-east-1",
+        "model_id": os.environ.get("BEDROCK_MODEL_ID") or "us.anthropic.claude-sonnet-4-6",
+        "connect_timeout": 10,
+        "read_timeout": 180,
+        "max_attempts": 2,
+        "max_tokens": 16000,
+        "usage_log": os.environ.get("LLM_USAGE_LOG") or None,
+    }
+
+
+DEFAULT_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000"
+
+
+def allowed_origins() -> list[str]:
+    """Browser origins that may call the API (E3)."""
+    raw = os.getenv("ALLOWED_ORIGINS") or DEFAULT_ALLOWED_ORIGINS
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]

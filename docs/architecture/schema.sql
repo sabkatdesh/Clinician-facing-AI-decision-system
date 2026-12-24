@@ -308,6 +308,32 @@ CREATE POLICY "final_reports_own_doctor"
 -- Anon role has NO access (RLS blocks everything without auth.uid()).
 
 
+-- ─────────────────────────────────────────────────────────────────────────────
+-- LANGGRAPH CHECKPOINT TABLES
+-- The backend creates these itself (PostgresSaver.setup, app/pipeline/checkpoint.py)
+-- and they hold the whole case. Only the direct `postgres` connection may use them:
+-- RLS on with no policies, and no grants to anon or authenticated.
+-- On a new project, run this file, start the backend once, then run the DO block again.
+-- ─────────────────────────────────────────────────────────────────────────────
+
+-- Tables created by postgres from here on start closed to anon and authenticated.
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
+    REVOKE ALL ON TABLES FROM anon, authenticated;
+
+DO $$
+DECLARE
+    t TEXT;
+BEGIN
+    FOREACH t IN ARRAY ARRAY['checkpoints', 'checkpoint_blobs', 'checkpoint_writes', 'checkpoint_migrations']
+    LOOP
+        IF to_regclass('public.' || t) IS NOT NULL THEN
+            EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
+            EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', t);
+        END IF;
+    END LOOP;
+END $$;
+
+
 -- ─────────────────────────────────────────────
 -- AUTO-CREATE DOCTOR PROFILE ON SIGNUP
 -- Trigger fires when a new user signs up via Supabase Auth.

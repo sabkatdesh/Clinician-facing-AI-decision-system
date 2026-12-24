@@ -22,6 +22,7 @@ Endpoints:
     GET  /patients/{patient_id}/reports — all final reports for a patient
 """
 
+import logging
 import os
 import uuid
 from typing import Optional
@@ -35,6 +36,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from supabase import create_client, Client
+from supabase_auth.errors import AuthRetryableError
 from app.db.supabase_db import (
     signup_doctor,
     login_doctor,
@@ -51,10 +53,17 @@ from app.db.supabase_db import (
     get_final_report,
     get_patient_reports,
     delete_session,
+    claim_session,
+    release_claim,
 )
 from app.worker.celery_app import run_pipeline_task, resume_pipeline_task
 from app.pipeline.graph import get_pipeline_state
-from app.config import SUPABASE_URL, SUPABASE_ANON_KEY
+from app.config import SUPABASE_URL, SUPABASE_ANON_KEY, allowed_origins
+from app.errors import is_transient, user_message
+
+logger = logging.getLogger(__name__)
+
+RETRY_FAILED = "retry_failed"
 
 app = FastAPI(
     title       = "Clinical AI Platform",
@@ -72,8 +81,8 @@ async def serve_frontend():
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allowed_origins(),
+    allow_credentials=False,  # the frontend sends a Bearer token, not cookies
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -110,7 +119,14 @@ async def get_current_doctor(authorization: str = Header(...)) -> dict:
         if not user or not user.user:
             raise HTTPException(status_code=401, detail="Invalid or expired token.")
         return {"id": user.user.id, "email": user.user.email}
-    except Exception:
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.warning("token check failed: %s", type(exc).__name__)
+        # A 401 signs the doctor out, so it is only for a token that was refused.
+        code = getattr(exc, "status", None)
+        if isinstance(exc, AuthRetryableError) or is_transient(exc) or code == 429 or (code or 0) >= 500:
+            raise HTTPException(status_code=503, detail="Sign-in could not be checked. Please try again.")
         raise HTTPException(status_code=401, detail="Token validation failed.")
 
 
@@ -267,6 +283,9 @@ async def resume_pipeline(
         hitl_3 note: {"approved": false, "doctor_note": "..."}
         hitl_3b: {"additional_data": "..."}
         hitl_4: {"confirmed": true, "doctor_final_note": "..."}
+        retry_failed: {}  — run a failed session again from where it stopped
+
+    409 when the session is not waiting for this answer; 503 when the task could not be queued.
     """
     doctor_id = doctor["id"]
 
@@ -284,35 +303,97 @@ async def resume_pipeline(
         "hitl_3b_crag_missing_data":      "hitl_3b",
         "hitl_4_crag_confirmation":       "hitl_4",
     }
+    if req.resume_type == RETRY_FAILED:
+        return _retry_failed(session, doctor_id)
+
     hitl_label = hitl_label_map.get(req.resume_type)
     if not hitl_label:
         raise HTTPException(status_code=400, detail=f"Unknown resume_type: {req.resume_type}")
 
-    # Log the HITL pause → will be updated with response by the Celery task
-    hitl_log_id = log_hitl_pause(
-        session_id     = session["id"],
-        doctor_id      = doctor_id,
-        hitl_number    = hitl_label,
-        hitl_type      = req.resume_type,
-        displayed_data = req.payload,
-    )
+    graph_state = get_pipeline_state(thread_id)
+    not_waiting = HTTPException(status_code=409, detail="This case is not waiting for that answer. Please refresh.")
+    if graph_state.get("paused_at") != req.resume_type:
+        raise not_waiting
+    if not claim_session(session["id"], "paused_hitl", req.resume_type):
+        raise not_waiting
+    checkpoint_id = graph_state.get("checkpoint_id")
 
-    # Enqueue resume task
-    task = resume_pipeline_task.delay(
-        thread_id   = thread_id,
-        resume_type = req.resume_type,
-        payload     = req.payload,
-        doctor_id   = doctor_id,
-        session_id  = session["id"],
-        patient_id  = session["patient_id"],
-        hitl_log_id = hitl_log_id,
-    )
+    try:
+        # Log what the doctor was shown; the Celery task adds the answer.
+        hitl_log_id = log_hitl_pause(
+            session_id     = session["id"],
+            doctor_id      = doctor_id,
+            hitl_number    = hitl_label,
+            hitl_type      = req.resume_type,
+            displayed_data = graph_state.get("interrupt"),
+            key            = checkpoint_id,
+        )
+        task = resume_pipeline_task.delay(
+            thread_id              = thread_id,
+            resume_type            = req.resume_type,
+            payload                = req.payload,
+            doctor_id              = doctor_id,
+            session_id             = session["id"],
+            patient_id             = session["patient_id"],
+            hitl_log_id            = hitl_log_id,
+            expected_checkpoint_id = checkpoint_id,
+        )
+    except Exception as exc:
+        _undo_claim(session["id"], "paused_hitl", req.resume_type, exc)
 
     return {
         "thread_id": thread_id,
         "task_id":   task.id,
         "message":   f"Resuming from {req.resume_type} in background.",
     }
+
+
+def _retry_failed(session: dict, doctor_id: str) -> dict:
+    if not claim_session(session["id"], "failed"):
+        raise HTTPException(status_code=409, detail="This case has not failed. Please refresh.")
+    try:
+        task = resume_pipeline_task.delay(
+            thread_id   = session["thread_id"],
+            resume_type = RETRY_FAILED,
+            payload     = {},
+            doctor_id   = doctor_id,
+            session_id  = session["id"],
+            patient_id  = session["patient_id"],
+            hitl_log_id = "",
+        )
+    except Exception as exc:
+        _undo_claim(session["id"], "failed", None, exc)
+
+    return {"thread_id": session["thread_id"], "task_id": task.id, "message": "Retrying in background."}
+
+
+def _undo_claim(session_id: str, status_before: str, paused_at: Optional[str], exc: Exception):
+    logger.error("could not queue the resume task (%s)", type(exc).__name__)
+    release_claim(session_id, status_before, paused_at)
+    raise HTTPException(status_code=503, detail="Could not queue the case. Please try again.") from None
+
+
+def _state_for_api(session: dict) -> dict:
+    """The graph's state with the status taken from the session row (S9).
+
+    The graph alone reports a queued run as complete, and still shows the old pause just after an answer.
+    """
+    graph_state = get_pipeline_state(session["thread_id"])
+    graph_state.pop("checkpoint_id", None)
+    graph_state.pop("interrupt", None)
+    graph_state.setdefault("values", {})
+
+    stored = session.get("status")
+    if stored == "paused_hitl":
+        graph_state.update(status="paused", paused_at=session.get("paused_at"))
+    elif stored == "completed":
+        graph_state.update(status="complete", paused_at=None, next=[])
+    elif stored == "failed":
+        code = str(session.get("current_stage") or "").removeprefix("error:")
+        graph_state.update(status="failed", paused_at=None, error=user_message(code))
+    else:
+        graph_state.update(status="running", paused_at=None)
+    return graph_state
 
 
 @app.get("/pipeline/state/{thread_id}")
@@ -325,7 +406,7 @@ async def pipeline_state(
 
     Response includes:
       - paused_at: which HITL the graph is waiting at (or None)
-      - status: "paused" | "complete" | "not_found"
+      - status: "running" | "paused" | "complete" | "failed" (with "error", a message safe to show)
       - values: full pipeline state dict
       - session: Supabase session metadata
     """
@@ -337,12 +418,10 @@ async def pipeline_state(
     if session["doctor_id"] != doctor_id:
         raise HTTPException(status_code=403, detail="Not your session.")
 
-    graph_state = get_pipeline_state(thread_id)
-
     return {
         "thread_id": thread_id,
         "session":   session,
-        **graph_state,
+        **_state_for_api(session),
     }
 
 
@@ -365,11 +444,9 @@ async def get_session(thread_id: str, doctor: dict = Depends(get_current_doctor)
     if session["doctor_id"] != doctor["id"]:
         raise HTTPException(status_code=403, detail="Not your session.")
 
-    graph_state = get_pipeline_state(thread_id)
-
     return {
-        "session":    session,
-        "graph_state": graph_state,
+        "session":     session,
+        "graph_state": _state_for_api(session),
     }
 
 
