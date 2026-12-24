@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO_ROOT)
@@ -39,20 +40,68 @@ def count_marker(trace: dict, marker: str) -> int:
     return json.dumps(trace, default=str).count(marker) if marker else 0
 
 
-def _fetch(client, base: str, path: str, **params):
-    response = client.get(f"{base}/api/public/{path}", params=params, timeout=30)
-    response.raise_for_status()
-    return response.json()
+def _without_platform_fields(obs: dict) -> dict:
+    """Drop what Langfuse and the OpenTelemetry SDK add themselves. Nothing here comes from the pipeline's data.
+
+    `projectId` and `metadata.scope` carry the Langfuse *public* key, which identifies the project and is not a secret.
+    """
+    cleaned = {key: value for key, value in obs.items() if key != "projectId"}
+    metadata = cleaned.get("metadata")
+    if isinstance(metadata, str):
+        try:
+            metadata = json.loads(metadata)
+        except ValueError:
+            return cleaned
+    if isinstance(metadata, dict):
+        cleaned["metadata"] = {
+            key: value
+            for key, value in metadata.items()
+            if key != "thread_id" and key.split(".")[0] not in ("scope", "resourceAttributes")
+        }
+    return cleaned
+
+
+def _milliseconds(obs: dict) -> str:
+    try:
+        start, end = (datetime.fromisoformat(obs[key].replace("Z", "+00:00")) for key in ("startTime", "endTime"))
+    except (KeyError, AttributeError, ValueError):
+        return "-"
+    return f"{(end - start).total_seconds() * 1000:.0f}"
+
+
+def _observations(client, base: str, session: str) -> list[dict]:
+    """Every span of one session, from the v2 observations API (the v1 trace API was removed on 2026-11-16)."""
+    now = datetime.now(timezone.utc)
+    params = {
+        "filter": json.dumps([{"type": "string", "column": "sessionId", "operator": "=", "value": session}]),
+        "fields": "core,basic,time,io,metadata,trace_context",
+        "fromStartTime": (now - timedelta(days=1)).isoformat(),
+        "toStartTime": (now + timedelta(minutes=5)).isoformat(),
+        "limit": 100,
+    }
+    rows: list[dict] = []
+    while True:
+        response = client.get(f"{base}/api/public/v2/observations", params=params, timeout=30)
+        response.raise_for_status()
+        body = response.json()
+        rows += body.get("data", [])
+        cursor = (body.get("meta") or {}).get("cursor")
+        if not cursor:
+            return rows
+        params = {**params, "cursor": cursor}
 
 
 def _find_trace(client, base: str, session: str, wait: int):
     deadline = time.time() + wait
     while True:
-        traces = _fetch(client, base, "traces", sessionId=session, limit=50).get("data", [])
+        traces: dict[str, list[dict]] = {}
+        for row in _observations(client, base, session):
+            traces.setdefault(row.get("traceId"), []).append(row)
         if traces:
-            full = [_fetch(client, base, f"traces/{t['id']}") for t in traces]
-            if any(t.get("observations") for t in full):
-                return full
+            return [
+                {"id": trace_id, "observations": [_without_platform_fields(r) for r in rows]}
+                for trace_id, rows in traces.items()
+            ]
         if time.time() > deadline:
             return []
         time.sleep(5)
@@ -70,10 +119,11 @@ def main(argv=None) -> int:
     load_dotenv()
     import httpx
 
+    from app.config import langfuse_settings
     from app.observability.redact import count_secret_hits
 
     public, secret = os.environ.get("LANGFUSE_PUBLIC_KEY"), os.environ.get("LANGFUSE_SECRET_KEY")
-    base = (os.environ.get("LANGFUSE_HOST") or "https://cloud.langfuse.com").rstrip("/")
+    base = (langfuse_settings()["host"] or "https://cloud.langfuse.com").rstrip("/")
     if not public or not secret:
         print("FAIL  missing: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY")
         return 1
@@ -96,8 +146,7 @@ def main(argv=None) -> int:
         observations = sorted(trace.get("observations", []), key=lambda o: o.get("startTime") or "")
         for obs in observations:
             span_count += 1
-            latency = obs.get("latency")
-            ms = f"{latency:.0f}" if isinstance(latency, (int, float)) else "-"
+            ms = _milliseconds(obs)
             print(
                 f"{(obs.get('name') or '?')[:33]:<34}{(obs.get('type') or '?'):<12}{(obs.get('level') or '-'):<9}{ms:>8}"
             )

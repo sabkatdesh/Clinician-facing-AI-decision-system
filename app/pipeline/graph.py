@@ -12,13 +12,10 @@ Changes from the original:
   - Terminal runner (__main__) kept for local testing
 """
 
-import json
-import os
-import re
+import functools
 import time
 from typing import Optional, List, TypedDict
 
-from dotenv import load_dotenv
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt
 
@@ -26,39 +23,22 @@ from app.llm.prompts import (
     structured_chief_complaints,
     systemic_examination_recommendation,
     systemic_exam_cot_recommendation,
-    template_structured_step_3,
-    LLAMA_3_70B,
+    systemic_examination_structured,
 )
-from app.schemas.clinical import SystemicExaminationResults
 from app.validation.validators import (
     validate_ai_integration_output,
     handle_incomplete_output,
     validate_systemic_examination_cot,
     handle_incomplete_systemic_exam_output,
-    normalize_exam_output,
 )
-from app.pipeline.crag import crag_chain, CONFIDENCE_THRESHOLD, MAX_CRAG_ATTEMPTS, CRAGOutput
+from app.pipeline.checkpoint import get_checkpointer
+from app.pipeline.crag import crag_chain, CONFIDENCE_THRESHOLD, MAX_CRAG_ATTEMPTS
 from app.retrieval.query_builder import build_query
 from app.retrieval.chapters import get_chapter_matches
 from app.retrieval.search import main as rag_search
 import app.db.supabase_db as db
+from app import deadline
 from app.observability.tracing import run_config
-
-load_dotenv()
-
-SUPABASE_DB_URL = os.environ.get("SUPABASE_DB_URL")
-
-from langgraph.checkpoint.postgres import PostgresSaver
-from contextlib import ExitStack
-import atexit
-
-_pg_stack = ExitStack()
-checkpointer = _pg_stack.enter_context(
-    PostgresSaver.from_conn_string(SUPABASE_DB_URL)
-)
-checkpointer.setup()
-atexit.register(_pg_stack.close)
-
 
 # ─────────────────────────────────────────────
 # STATE
@@ -158,41 +138,6 @@ def _ids(state: PipelineState) -> tuple:
 
 
 
-
-def normalize_crag_output(raw_output: dict) -> dict:
-    """
-    Extract missing top-level fields from step_6 if they're nested inside it.
-    This handles cases where the LLM places verdict, confidence, etc. inside step_6_final_decision.
-    """
-    # If top-level fields are missing but step_6 exists, extract from there
-    if 'verdict' not in raw_output and 'step_6_final_decision' in raw_output:
-        step_6 = raw_output['step_6_final_decision']
-
-        # Map fields from step_6 to root level
-        raw_output['verdict'] = step_6.get('conclusion', 'uncertain')
-        raw_output['confidence_score'] = step_6.get('confidence', 0.0)
-        raw_output['retry_recommended'] = step_6.get('retry_recommended', False)
-        raw_output['validated_primary_diagnosis'] = step_6.get('validated_primary_diagnosis', '')
-        raw_output['final_diagnosis'] = step_6.get('final_diagnosis', '')
-        raw_output['final_diagnosis_confidence'] = step_6.get('final_diagnosis_confidence', 0.0)
-        raw_output['clinical_reasoning_summary'] = step_6.get('clinical_reasoning_summary', '')
-        raw_output['requires_hitl'] = step_6.get('requires_hitl', True)
-        raw_output['missing_data'] = step_6.get('missing_data', [])
-        raw_output['required_tests'] = step_6.get('required_tests', [])
-        raw_output['red_flags'] = step_6.get('red_flags', [])
-        raw_output['hitl_reason'] = step_6.get('hitl_reason', '')
-        raw_output['corrected_diagnosis'] = step_6.get('corrected_diagnosis')
-        raw_output['correction_reasoning'] = step_6.get('correction_reasoning')
-
-    # Also handle case where these fields are missing entirely
-    # Set sensible defaults
-    raw_output.setdefault('verdict', 'uncertain')
-    raw_output.setdefault('confidence_score', 0.0)
-    raw_output.setdefault('retry_recommended', False)
-    raw_output.setdefault('validated_primary_diagnosis', raw_output.get('final_diagnosis', ''))
-    raw_output.setdefault('requires_hitl', True)
-
-    return raw_output
 
 # ─────────────────────────────────────────────
 # NODES
@@ -299,9 +244,6 @@ def hitl_approval_node(state: PipelineState) -> dict:
     }
 
     # Log the HITL pause
-    if session_id:
-        db.update_session_stage(session_id, "hitl_1_recommendation_approval", "hitl_1_recommendation_approval")
-
     interrupt(interrupt_payload)
     return {}
 
@@ -335,9 +277,6 @@ def hitl_exam_input_node(state: PipelineState) -> dict:
     )
     print(display)
 
-    if session_id:
-        db.update_session_stage(session_id, "hitl_2_exam_input", "hitl_2_exam_input")
-
     interrupt({
         "type":                "exam_input",
         "recommended_systems": exam_types,
@@ -354,23 +293,9 @@ def stage_1c_i(state: PipelineState) -> dict:
     session_id, doctor_id, _ = _ids(state)
     t0 = time.time()
 
-    raw_output = (template_structured_step_3 | LLAMA_3_70B).invoke({
+    structured = systemic_examination_structured.invoke({
         "systemic_examination": state["systemic_examination_text"],
     })
-
-    raw_text = raw_output.content.strip()
-    print("RAW OUTPUT:", repr(raw_text[:200]))
-
-    match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw_text, flags=re.DOTALL)
-    if match:
-        raw_text = match.group(1).strip()
-    else:
-        match = re.search(r"\{.*\}", raw_text, flags=re.DOTALL)
-        raw_text = match.group(0).strip() if match else raw_text
-
-    parsed_json = json.loads(raw_text)
-    normalized  = normalize_exam_output(parsed_json)
-    structured  = SystemicExaminationResults.model_validate(normalized)
     print(structured)
 
     if session_id:
@@ -462,9 +387,6 @@ def hitl_diagnosis_node(state: PipelineState) -> dict:
         + "=" * 70 + "\n"
     )
     print(display)
-
-    if session_id:
-        db.update_session_stage(session_id, "hitl_3_diagnosis_approval", "hitl_3_diagnosis_approval")
 
     interrupt({
         "type":              "diagnosis_approval",
@@ -558,8 +480,7 @@ def crag_node(state: PipelineState) -> dict:
     if session_id:
         db.update_session_stage(session_id, f"crag_node_attempt_{attempt}")
 
-    # ── Get raw output from LLM ──
-    raw_crag_output = crag_chain.invoke({
+    crag_output = crag_chain.invoke({
         "attempt_number":           attempt,
         "max_attempts":             MAX_CRAG_ATTEMPTS,
         "confidence_threshold":     CONFIDENCE_THRESHOLD,
@@ -580,42 +501,6 @@ def crag_node(state: PipelineState) -> dict:
         "alt2_rag_results":         _format_rag_results(rag.get("alt2_results",    [])),
         "attempt_history":          _format_attempt_history(history),
     })
-
-    # ── Normalize: extract nested fields from step_6 if needed ──
-    raw_output = raw_crag_output.dict() if hasattr(raw_crag_output, 'dict') else raw_crag_output
-    normalized_output = normalize_crag_output(raw_output)
-
-    # ── Parse into CRAGOutput with fallback ──
-    try:
-        crag_output = CRAGOutput.model_validate(normalized_output)
-    except Exception as e:
-        print(f"CRAG parsing failed even after normalization: {e}")
-        # Fallback: create a minimal valid CRAGOutput
-        crag_output = CRAGOutput(
-            attempt_number=attempt,
-            step_1_summarize_rag=normalized_output.get('step_1_summarize_rag', {}),
-            step_2_match_primary=normalized_output.get('step_2_match_primary', {}),
-            step_3_match_alternatives=normalized_output.get('step_3_match_alternatives', {}),
-            step_4_gap_analysis=normalized_output.get('step_4_gap_analysis', {}),
-            step_5_weigh_evidence=normalized_output.get('step_5_weigh_evidence', {}),
-            step_6_final_decision=normalized_output.get('step_6_final_decision', {}),
-            verdict=normalized_output.get('verdict', 'uncertain'),
-            confidence_score=normalized_output.get('confidence_score', 0.0),
-            retry_recommended=normalized_output.get('retry_recommended', False),
-            validated_primary_diagnosis=normalized_output.get('validated_primary_diagnosis', ''),
-            final_diagnosis=normalized_output.get('final_diagnosis', ''),
-            final_diagnosis_confidence=normalized_output.get('final_diagnosis_confidence', 0.0),
-            clinical_reasoning_summary=normalized_output.get('clinical_reasoning_summary', ''),
-            requires_hitl=normalized_output.get('requires_hitl', True),
-            missing_data=normalized_output.get('missing_data', []),
-            required_tests=normalized_output.get('required_tests', []),
-            red_flags=normalized_output.get('red_flags', []),
-            hitl_reason=normalized_output.get('hitl_reason', ''),
-            corrected_diagnosis=normalized_output.get('corrected_diagnosis'),
-            correction_reasoning=normalized_output.get('correction_reasoning'),
-            supporting_evidence=normalized_output.get('supporting_evidence', []),
-            against_evidence=normalized_output.get('against_evidence', []),
-        )
 
     print(f"\n  Verdict          : {crag_output.verdict}")
     print(f"  Confidence       : {crag_output.confidence_score:.0%}")
@@ -721,9 +606,6 @@ def hitl_crag_missing_node(state: PipelineState) -> dict:
         "message":           "Doctor: please provide the missing clinical data",
     }
 
-    if session_id:
-        db.update_session_stage(session_id, "hitl_3b_crag_missing_data", "hitl_3b_crag_missing_data")
-
     interrupt(interrupt_payload)
     return {}
 
@@ -796,9 +678,6 @@ def hitl_crag_node(state: PipelineState) -> dict:
     )
     print(display)
 
-    if session_id:
-        db.update_session_stage(session_id, "hitl_4_crag_confirmation", "hitl_4_crag_confirmation")
-
     interrupt({
         "type":            "crag_confirmation",
         "crag_summary":    display,
@@ -835,20 +714,31 @@ def increment_crag_attempt(state: PipelineState) -> dict:
 # GRAPH
 # ─────────────────────────────────────────────
 
+def _guarded(node):
+    """Stop before the next node once the task's deadline has passed (S4)."""
+
+    @functools.wraps(node)
+    def run(state: PipelineState) -> dict:
+        deadline.check()
+        return node(state)
+
+    return run
+
+
 workflow = StateGraph(PipelineState)
 
-workflow.add_node("stage_1a",               stage_1a)
-workflow.add_node("stage_1b",               stage_1b)
-workflow.add_node("hitl_approval_node",     hitl_approval_node)
-workflow.add_node("hitl_exam_input_node",   hitl_exam_input_node)
-workflow.add_node("stage_1c_i",             stage_1c_i)
-workflow.add_node("stage_1c_ii",            stage_1c_ii)
-workflow.add_node("hitl_diagnosis_node",    hitl_diagnosis_node)
-workflow.add_node("rag_node",               rag_node)
-workflow.add_node("crag_node",              crag_node)
-workflow.add_node("hitl_crag_missing_node", hitl_crag_missing_node)
-workflow.add_node("increment_crag_attempt", increment_crag_attempt)
-workflow.add_node("hitl_crag_node",         hitl_crag_node)
+workflow.add_node("stage_1a",               _guarded(stage_1a))
+workflow.add_node("stage_1b",               _guarded(stage_1b))
+workflow.add_node("hitl_approval_node",     _guarded(hitl_approval_node))
+workflow.add_node("hitl_exam_input_node",   _guarded(hitl_exam_input_node))
+workflow.add_node("stage_1c_i",             _guarded(stage_1c_i))
+workflow.add_node("stage_1c_ii",            _guarded(stage_1c_ii))
+workflow.add_node("hitl_diagnosis_node",    _guarded(hitl_diagnosis_node))
+workflow.add_node("rag_node",               _guarded(rag_node))
+workflow.add_node("crag_node",              _guarded(crag_node))
+workflow.add_node("hitl_crag_missing_node", _guarded(hitl_crag_missing_node))
+workflow.add_node("increment_crag_attempt", _guarded(increment_crag_attempt))
+workflow.add_node("hitl_crag_node",         _guarded(hitl_crag_node))
 
 workflow.add_edge(START,                    "stage_1a")
 workflow.add_edge("stage_1a",               "stage_1b")
@@ -872,7 +762,11 @@ workflow.add_edge("hitl_crag_missing_node", "increment_crag_attempt")
 workflow.add_edge("increment_crag_attempt", "crag_node")
 workflow.add_edge("hitl_crag_node",         END)
 
-app = workflow.compile(checkpointer=checkpointer)
+
+@functools.lru_cache(maxsize=1)
+def get_app():
+    """The compiled graph. Built on first use, so importing this module opens no connection (S8)."""
+    return workflow.compile(checkpointer=get_checkpointer())
 
 
 # ─────────────────────────────────────────────
@@ -886,7 +780,11 @@ def run_pipeline(
     doctor_id:      str = "",
     patient_id:     str = "",
 ) -> dict:
-    """Start the pipeline. Runs until the first HITL pause."""
+    """Start the pipeline. Runs until the first HITL pause.
+
+    Called again for the same thread (a retry or a redelivered task) it continues from the checkpoint.
+    """
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
 
     initial_state: PipelineState = {
@@ -913,14 +811,20 @@ def run_pipeline(
         "doctor_final_note":               None,
     }
 
-    for event in app.stream(initial_state, _traced_config(thread_id)):
-        pass
+    snapshot = app.get_state(config)
+    if snapshot.values:
+        initial_state = None  # continue; finished nodes are not run again
+
+    if initial_state is not None or snapshot.next:
+        for event in app.stream(initial_state, _traced_config(thread_id)):
+            pass
 
     return get_pipeline_state(thread_id)
 
 
 def get_pipeline_state(thread_id: str) -> dict:
     """Returns current LangGraph state + which HITL node it's paused at."""
+    app = get_app()
     config     = {"configurable": {"thread_id": thread_id}}
     state      = app.get_state(config)
 
@@ -938,52 +842,74 @@ def get_pipeline_state(thread_id: str) -> dict:
 
     return {
         "values":    state.values,
+        "checkpoint_id": state.config.get("configurable", {}).get("checkpoint_id"),
+        "interrupt":     next((i.value for t in state.tasks for i in t.interrupts), None),
         "paused_at": paused_at,
         "next":      next_nodes,
         "status":    "complete" if not next_nodes else "paused",
     }
 
 
-def resume_after_approval(thread_id: str, approved: bool, modified_recommendation: str = "") -> dict:
+def _apply_answer(app, config: dict, values: dict, expected_checkpoint_id: Optional[str]) -> None:
+    """Write the doctor's answer, unless the graph has moved past the pause it was given for (S10)."""
+    current = app.get_state(config).config.get("configurable", {}).get("checkpoint_id")
+    if expected_checkpoint_id is None or current == expected_checkpoint_id:
+        app.update_state(config, values)
+
+
+def resume_after_approval(
+    thread_id: str, approved: bool, modified_recommendation: str = "", expected_checkpoint_id: Optional[str] = None
+) -> dict:
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    app.update_state(config, {
+    _apply_answer(app, config, {
         "doctor_approved_recommendation": approved,
         "doctor_modified_recommendation": modified_recommendation if not approved else "",
-    })
+    }, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
-def resume_after_exam_input(thread_id: str, exam_text: str) -> dict:
+def resume_after_exam_input(thread_id: str, exam_text: str, expected_checkpoint_id: Optional[str] = None) -> dict:
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    app.update_state(config, {"systemic_examination_text": exam_text})
+    _apply_answer(app, config, {"systemic_examination_text": exam_text}, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
-def resume_after_diagnosis_approval(thread_id: str, approved: bool, doctor_note: str = "") -> dict:
+def resume_after_diagnosis_approval(
+    thread_id: str, approved: bool, doctor_note: str = "", expected_checkpoint_id: Optional[str] = None
+) -> dict:
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    app.update_state(config, {
+    _apply_answer(app, config, {
         "doctor_approved_diagnosis": approved,
         "doctor_diagnosis_note":     doctor_note,
-    })
+    }, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
-def resume_after_crag_missing_data(thread_id: str, additional_data: str) -> dict:
+def resume_after_crag_missing_data(
+    thread_id: str, additional_data: str, expected_checkpoint_id: Optional[str] = None
+) -> dict:
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    app.update_state(config, {"doctor_additional_data": additional_data})
+    _apply_answer(app, config, {"doctor_additional_data": additional_data}, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
-def resume_after_crag_confirmation(thread_id: str, confirmed: bool, doctor_final_note: str = "") -> dict:
+def resume_after_crag_confirmation(
+    thread_id: str, confirmed: bool, doctor_final_note: str = "", expected_checkpoint_id: Optional[str] = None
+) -> dict:
+    app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    app.update_state(config, {
+    _apply_answer(app, config, {
         "doctor_final_confirmed": confirmed,
         "doctor_final_note":      doctor_final_note,
-    })
+    }, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 

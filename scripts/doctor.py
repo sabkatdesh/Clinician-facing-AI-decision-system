@@ -24,6 +24,7 @@ if REPO_ROOT not in sys.path:  # allow `python scripts/doctor.py` from anywhere
 from app.observability.redact import known_secret_values, scrub_text  # noqa: E402
 
 TIMEOUT_SECONDS = 20
+DEFAULT_BEDROCK_MODEL_ID = "us.anthropic.claude-sonnet-4-6"
 COHERE_RERANK_URL = "https://api.cohere.com/v1/rerank"
 
 
@@ -40,6 +41,7 @@ class Context:
     http: object  # needs .get(url, **kw) and .post(url, **kw) returning .status_code and .text
     pg_connect: Callable[[str], object]
     redis_from_url: Callable[[str], object]
+    bedrock_converse: Callable[[str, str | None, str], object]  # (region, profile, model id)
 
 
 class _Missing(Exception):
@@ -109,14 +111,12 @@ def check_upstash_redis(ctx: Context) -> str:
     return f"PING ok on {_host(redis_url)}"
 
 
-def check_azure_llm(ctx: Context) -> str:
-    key, endpoint, deployment = _require(
-        ctx.env, "AZURE_OPENAI_API_KEY", "AZURE_FOUNDRY_ENDPOINT", "AZURE_FOUNDRY_DEPLOYMENT"
-    )
-    url = endpoint.rstrip("/") + "/chat/completions"
-    body = {"model": deployment, "messages": [{"role": "user", "content": "ping"}], "max_completion_tokens": 16}
-    response = ctx.http.post(url, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=TIMEOUT_SECONDS)
-    return _expect_ok(response, url, ctx)
+def check_bedrock_llm(ctx: Context) -> str:
+    (region,) = _require(ctx.env, "AWS_REGION")
+    profile = (ctx.env.get("AWS_PROFILE") or "").strip() or None
+    model = (ctx.env.get("BEDROCK_MODEL_ID") or "").strip() or DEFAULT_BEDROCK_MODEL_ID
+    ctx.bedrock_converse(region, profile, model)
+    return f"converse ok: {model} in {region}"
 
 
 def _embeddings(ctx: Context, endpoint_var: str) -> str:
@@ -154,7 +154,7 @@ CHECKS: dict[str, Callable[[Context], str]] = {
     "supabase_rest": check_supabase_rest,
     "supabase_postgres": check_supabase_postgres,
     "upstash_redis": check_upstash_redis,
-    "azure_llm": check_azure_llm,
+    "bedrock_llm": check_bedrock_llm,
     "azure_embeddings[search]": check_azure_embeddings_search,
     "azure_embeddings[index]": check_azure_embeddings_index,
     "cohere": check_cohere,
@@ -187,11 +187,24 @@ def build_default_context(env: Mapping[str, str]) -> Context:
     import psycopg
     import redis
 
+    def bedrock_converse(region: str, profile: str | None, model_id: str):
+        import boto3
+        from botocore.config import Config
+
+        config = Config(connect_timeout=10, read_timeout=TIMEOUT_SECONDS, retries={"total_max_attempts": 1})
+        client = boto3.Session(profile_name=profile, region_name=region).client("bedrock-runtime", config=config)
+        return client.converse(
+            modelId=model_id,
+            messages=[{"role": "user", "content": [{"text": "ping"}]}],
+            inferenceConfig={"maxTokens": 16},
+        )
+
     return Context(
         env=env,
         http=httpx.Client(follow_redirects=False),
         pg_connect=lambda url: psycopg.connect(url, connect_timeout=TIMEOUT_SECONDS),
         redis_from_url=lambda url: redis.Redis.from_url(url, socket_connect_timeout=TIMEOUT_SECONDS),
+        bedrock_converse=bedrock_converse,
     )
 
 

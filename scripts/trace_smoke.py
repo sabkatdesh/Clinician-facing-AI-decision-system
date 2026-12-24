@@ -153,7 +153,7 @@ def main_real() -> int:
     finally:
         tracing.flush()
         try:
-            graph.checkpointer.delete_thread(thread_id)
+            graph.get_checkpointer().delete_thread(thread_id)
             print("checkpoint rows for this thread deleted")
         except Exception as exc:  # noqa: BLE001
             print(f"could not delete checkpoint rows ({type(exc).__name__}); thread id: {thread_id}")

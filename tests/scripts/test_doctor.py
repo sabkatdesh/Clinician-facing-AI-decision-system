@@ -21,9 +21,9 @@ FULL_ENV = {
     "SUPABASE_SERVICE_KEY": SECRET,
     "SUPABASE_DB_URL": f"postgresql://postgres.synthproj12345:{SECRET}@db.example.test:5432/postgres",
     "UPSTASH_REDIS_URL": f"rediss://default:{SECRET}@redis.example.test:6379",
+    "AWS_REGION": "us-east-1",
     "AZURE_OPENAI_API_KEY": SECRET,
     "AZURE_FOUNDRY_ENDPOINT": "https://llm.example.test/openai/v1",
-    "AZURE_FOUNDRY_DEPLOYMENT": "synthetic-chat",
     "AZURE_EMBEDDING_ENDPOINT": "https://embed.example.test/openai/v1",
     "AZURE_EMBEDDING_DEPLOYMENT": "synthetic-embed",
     "COHERE_API_KEY": SECRET,
@@ -83,12 +83,13 @@ class FakeRedis:
         return True
 
 
-def _ctx(env=None, http=None, pg=None, redis=None):
+def _ctx(env=None, http=None, pg=None, redis=None, bedrock=None):
     return doctor.Context(
         env=FULL_ENV if env is None else env,
         http=http or FakeHTTP(),
         pg_connect=pg or (lambda url: FakePgConnection()),
         redis_from_url=redis or (lambda url: FakeRedis()),
+        bedrock_converse=bedrock or (lambda region, profile, model_id: "ok"),
     )
 
 
@@ -103,7 +104,7 @@ def test_all_services_pass_when_everything_answers():
         "supabase_rest",
         "supabase_postgres",
         "upstash_redis",
-        "azure_llm",
+        "bedrock_llm",
         "azure_embeddings[search]",
         "azure_embeddings[index]",
         "cohere",
@@ -189,3 +190,16 @@ def test_database_user_from_the_url_is_not_printed():
     result = _by_name(doctor.run_checks(_ctx(pg=bad_pg)))["supabase_postgres"]
     assert result.status == "FAIL"
     assert "synthproj12345" not in result.detail
+
+
+def test_bedrock_check_names_model_and_region_and_hides_secrets():
+    seen = []
+    ok = doctor.run_checks(_ctx(bedrock=lambda *args: seen.append(args)), only=["bedrock_llm"])[0]
+    assert ok.status == "PASS" and "us-east-1" in ok.detail
+    assert seen == [("us-east-1", None, "us.anthropic.claude-sonnet-4-6")]
+
+    def boom(*args):
+        raise RuntimeError(f"AccessDeniedException {SECRET}")
+
+    bad = doctor.run_checks(_ctx(bedrock=boom), only=["bedrock_llm"])[0]
+    assert bad.status == "FAIL" and SECRET not in bad.detail

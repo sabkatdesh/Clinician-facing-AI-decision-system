@@ -189,3 +189,13 @@ def test_interrupts_stay_visible_but_do_not_leak_the_hitl_payload():
     level, message = handler._get_error_level_and_status_message(_Interrupt(f"summary: {PHI}"))
     assert level == "DEFAULT"
     assert message == "_Interrupt"
+
+
+def test_langfuse_base_url_is_accepted_as_the_host(monkeypatch):
+    """Langfuse's own setup page names the variable LANGFUSE_BASE_URL; ignoring it sends keys to the wrong region."""
+    from app.config import langfuse_settings
+
+    monkeypatch.setenv("LANGFUSE_BASE_URL", "https://us.example.test")
+    assert langfuse_settings()["host"] == "https://us.example.test"
+    monkeypatch.setenv("LANGFUSE_HOST", "https://eu.example.test")
+    assert langfuse_settings()["host"] == "https://eu.example.test"

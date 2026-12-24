@@ -1,12 +1,12 @@
 """Offline test harness (M00). See docs/testing.md.
 
 This file runs before any test module imports `app`, so it can neutralize the import-time side
-effects of known-issue S8 without touching app code:
+effects of app/config.py:
 
 1. `dotenv.load_dotenv` becomes a no-op, so the real `.env` is never read.
 2. Every service / secret env var is removed.
 3. Outbound sockets are blocked (loopback only) unless the test is marked `live`.
-4. The modules that do work at import time are never allowed into `sys.modules`.
+4. Every module must import without env or network (S8); tests/test_import_hygiene.py proves it.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ import ipaddress
 import json
 import os
 import socket
-import sys
 from pathlib import Path
 
 import pytest
@@ -36,20 +35,11 @@ SERVICE_ENV_PREFIXES = (
     "GROQ_",
     "HF_",
     "OPENAI_",
+    "AWS_",
+    "BEDROCK_",
+    "LLM_",
 )
 SERVICE_ENV_NAMES = ("COLLECTION_NAME", "DOC_PATH", "ALLOWED_ORIGINS", "APP_ENV")
-
-# Modules with import-time side effects (S8 + their transitive importers). Never import offline.
-FORBIDDEN_MODULES = (
-    "app.pipeline.graph",
-    "app.pipeline.crag",
-    "app.db.supabase_db",
-    "app.api.server",
-    "app.worker.celery_app",
-    "app.llm.clients",
-    "app.llm.prompts",
-    "app.retrieval.chapters",
-)
 
 TEST_LAYER_MARKERS = ("unit", "integration", "live", "eval")
 
@@ -130,29 +120,10 @@ def _network_guard(request, monkeypatch):
     yield
 
 
-@pytest.fixture(autouse=True)
-def _no_side_effect_imports(request):
-    """Fail a test that pulled an S8 module into the process."""
-    yield
-    if request.node.get_closest_marker("live") or request.node.get_closest_marker("integration"):
-        return
-    loaded = [m for m in FORBIDDEN_MODULES if m in sys.modules]
-    if loaded:
-        for module in loaded:
-            sys.modules.pop(module, None)
-        pytest.fail(f"offline test imported modules with import-time side effects (S8): {loaded}")
-
-
 def pytest_collection_modifyitems(items):
     for item in items:
         if not any(item.get_closest_marker(m) for m in TEST_LAYER_MARKERS):
             item.add_marker(pytest.mark.unit)
-
-
-def pytest_collection_finish(session):
-    loaded = [m for m in FORBIDDEN_MODULES if m in sys.modules]
-    if loaded:
-        raise pytest.UsageError(f"test collection imported S8 modules (import-time side effects): {loaded}")
 
 
 @pytest.fixture

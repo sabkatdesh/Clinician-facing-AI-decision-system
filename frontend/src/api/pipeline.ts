@@ -1,4 +1,7 @@
 import { api } from './client'
+import { useNoticeStore } from '@/stores/noticeStore'
+
+const MOVED_ON = 'This case was already answered or has moved on. Showing the latest state.'
 
 export type ExamSystem = 'CVS' | 'RS' | 'CNS' | 'GIT' | 'GUS' | 'MSK'
 
@@ -95,7 +98,8 @@ export interface StartPipelineResponse {
 
 export interface PipelineStateResponse {
   thread_id: string
-  status: 'running' | 'paused' | 'complete' | 'not_found'
+  status: 'running' | 'paused' | 'complete' | 'failed' | 'not_found'
+  error?: string
   paused_at: string | null
   session: {
     id: string
@@ -115,7 +119,15 @@ export const pipelineApi = {
     api.post<StartPipelineResponse>('/pipeline/start', { chief_complain: chiefComplain }).then(r => r.data),
 
   resume: (threadId: string, resumeType: string, payload: Record<string, unknown>) =>
-    api.post(`/pipeline/resume/${threadId}`, { resume_type: resumeType, payload }).then(r => r.data),
+    api.post(`/pipeline/resume/${threadId}`, { resume_type: resumeType, payload })
+      .then(r => {
+        useNoticeStore.getState().setNotice(null)
+        return r.data
+      })
+      .catch(err => {
+        if (err.response?.status === 409) useNoticeStore.getState().setNotice(MOVED_ON)
+        throw err
+      }),
 
   getState: (threadId: string) =>
     api.get<PipelineStateResponse>(`/pipeline/state/${threadId}`).then(r => r.data),

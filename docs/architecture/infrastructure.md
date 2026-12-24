@@ -1,6 +1,6 @@
 # Infrastructure: what exists, what is broken, what is needed
 
-Checked on 2026-12-22. Update this file whenever a service is added, removed or fixed.
+Checked on 2026-12-24 (`doctor.py`: Supabase and Cohere pass; Upstash, Bedrock and Azure embeddings fail). Older notes below are from 2026-12-22. Update this file whenever a service is added, removed or fixed.
 
 **Claude never creates accounts or handles credentials.** The owner creates every account and puts the values in `.env`, or in GitHub secrets for `live` jobs only. Variable names are listed in [`env.md`](env.md).
 
@@ -10,9 +10,9 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 
 | Service | Used for | Notes |
 | --- | --- | --- |
-| Supabase project `ClinicianDiagnosis` | auth, clinical tables, LangGraph checkpoints | **paused (`INACTIVE`)**: REST host does not resolve, the pooler answers `tenant not found`. Restorable from the dashboard. Will also host the knowledge store (ADR 0009) |
-| Upstash Redis | Celery broker/backend | **host no longer resolves (NXDOMAIN): the database appears deleted**. Needs a new database. TLS certificate verification is off (E4) |
-| Azure AI Foundry | all LLM calls (one client) | **host no longer resolves (NXDOMAIN): the resource appears deleted**. Needs a new deployment. Add `timeout`/`max_retries` in M01 |
+| Supabase project `ClinicianDiagnosis` | auth, clinical tables, LangGraph checkpoints | working again (2026-12-24). Checkpoint tables have no row-level security (P11). Will also host the knowledge store (ADR 0009) |
+| Upstash Redis | Celery broker/backend | **host no longer resolves (NXDOMAIN): the database appears deleted**. Needs a new database. The certificate is verified since M01 |
+| Amazon Bedrock (`us-east-1`) | all LLM calls (ADR 0013) | not set up yet: `.env` needs `AWS_PROFILE` and `AWS_REGION`, the account needs model access |
 | Cohere | rerank | **PASS** in `scripts/doctor.py`. Optional; may be replaced in M05 |
 | `books/Nelson-essentials-of-pediatrics.pdf` | first pediatric source | 840 pages, good text layer, full outline; git-ignored |
 | `books/Cecil …pdf` | adult medicine | not used for pediatrics |
@@ -23,7 +23,7 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 | --- | --- | --- | --- |
 | Weaviate Cloud | **dead**: Meta endpoint returns 301; the sandbox has probably expired | retire; move to pgvector | M02 |
 | Azure embeddings | Q3: it was a 401 earlier. Now **both** embedding endpoints (`AZURE_FOUNDRY_ENDPOINT`, `AZURE_EMBEDDING_ENDPOINT`) fail DNS: the resource is gone, so the 401 is moot | owner creates a new Azure deployment (chat + embeddings), then re-run `scripts/doctor.py` | M02 |
-| Supabase `ClinicianDiagnosis` | paused | owner restores it (or creates a new project), then re-run `scripts/doctor.py` | now |
+| Bedrock | not configured | owner adds the profile and region, submits the Anthropic use-case form, checks the credit covers Claude | now |
 | Upstash Redis | database gone | owner creates a new one and updates `UPSTASH_REDIS_URL` | before running Celery |
 | GitHub push | 403: signed-in account has no access to the repo | owner fixes the account/permission | now |
 | Git remote URL | contains a GitHub token in plaintext | owner revokes the token and uses Credential Manager | now |

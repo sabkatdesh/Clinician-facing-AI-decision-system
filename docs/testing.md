@@ -25,7 +25,7 @@ ruff check .
 - Tests live in `tests/` and mirror `app/`, e.g. `tests/retrieval/test_fusion.py`.
 - **Synthetic data only.** Fixtures go in `tests/fixtures/`. Never commit real patient data.
 - **Mock the LLM** with recorded responses, including recorded **bad** outputs (malformed JSON, the Q4 sample), so the failure paths are tested.
-- Modules with import-time side effects (S8) are not imported in offline tests until M01 makes them lazy. The harness fails any test that does. Check their structure with `ast` instead (see `tests/pipeline/test_graph_structure.py`).
+- Every `app` module imports without env or network (`tests/test_import_hygiene.py`). Keep it that way: read env and build clients on first use.
 - An unmarked test is `unit`. Tests that call real services are `@pytest.mark.live`; they are the only tests allowed to open sockets.
 - Each milestone's low-level checklist names the exact test that proves each item.
 
@@ -36,9 +36,21 @@ It runs before any test imports `app`, so it neutralizes the S8 side effects wit
 1. `dotenv.load_dotenv` is a no-op, so the real `.env` is never read (`app/config.py` calls it with `override=True`).
 2. Every service and secret env var is removed before each test. A test sets what it needs with `monkeypatch.setenv`.
 3. Sockets to anything but loopback raise `NetworkBlocked`, unless the test is `live`.
-4. These 8 modules must never be imported: `app.pipeline.graph`, `app.pipeline.crag`, `app.db.supabase_db`, `app.api.server`, `app.worker.celery_app`, `app.llm.clients`, `app.llm.prompts`, `app.retrieval.chapters`. Checked statically (`tests/test_import_hygiene.py`) and at runtime (conftest).
+4. Modules are imported freely; a new import-time side effect fails `tests/test_import_hygiene.py`.
 
 `tests/test_offline_guard.py` tests the harness itself. Fixtures in `tests/fixtures/` are synthetic JSON; load one with the `load_fixture` fixture.
+
+## Live tests (M01)
+
+`tests/live/` runs the real API and Celery worker against the real Supabase with a **fake model and fake retrieval** (`fake_worker.py`), so it costs nothing. It creates one synthetic doctor account and removes it afterwards.
+
+```powershell
+.venv\Scripts\python.exe -m pytest -s -m live tests/live
+```
+
+It needs the `SUPABASE_*` names and a Redis: `UPSTASH_REDIS_URL` in `.env`, or `LIVE_REDIS_URL` in the shell for a local one. `SOAK_SESSIONS` sets the soak length (default 20). A local Redis must be version 6 or newer (the Windows 3.0 port rejects `HELLO`); Redis in WSL works.
+
+The frontend rules are tested with `cd frontend; npm test`.
 
 ## Tracing checks
 

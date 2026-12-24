@@ -8,6 +8,15 @@ Browser → FastAPI (`app.api.server`, Supabase JWT auth) → Celery task (broke
 HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a resume task calls
 `update_state` then `stream(None)`. Redis is NOT the checkpointer (old comments saying so are stale).
 
+## Reliability (M01)
+- **Database:** the checkpointer uses a pool (`app/pipeline/checkpoint.py`) that checks each connection before use.
+- **Retry:** only transient errors (`app/errors.is_transient`), continuing from the checkpoint. Log rows have deterministic ids and are upserted. A session is marked failed once, with a code, never exception text.
+- **Time limits:** Bedrock connect/read 10 s/180 s with 2 attempts; 900 s per task, checked before each node and model call (`app/deadline.py`); Celery 1300/1360 s on Linux; Redis visibility 1800 s; Supabase 15 s; the frontend stops polling after 8 minutes without change.
+- **Lost tasks:** Linux redelivers through Celery's event loop; on Windows a thread in `celery_app.py` does the same check.
+- **Resume:** 409 unless the graph is paused at `resume_type` and one atomic update claims the session; 503 if the task cannot be queued. The task carries the checkpoint id it answers. `resume_type: retry_failed` continues a failed session.
+- **Status:** the API takes `running | paused | complete | failed` from the session row, not from the graph.
+- **LLM output:** `app/llm/structured.py` extracts, checks and repairs once; then the session fails with `llm_output_invalid`.
+
 ## Pipeline (in-scope part)
 | Stage | Node | Model today | Output |
 |---|---|---|---|
@@ -15,7 +24,7 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 | 1B | stage_1b | GPT_OSS_120B | AIIntegration1Output (6-step CoT, 3 ranked exam recs) |
 | HITL1 | hitl_approval_node | — | approve / modify recommendation |
 | HITL2 | hitl_exam_input_node | — | doctor types exam findings |
-| 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (via normalize_exam_output) |
+| 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (normalized in `llm/stage_rules.py`) |
 | 1C-ii | stage_1c_ii | LLAMA_4_SCOUT | SystemicExaminationCoT (primary + 2 alt diagnoses) |
 | HITL3 | hitl_diagnosis_node | — | approve provisional diagnosis / note |
 | RAG | rag_node | — | per diagnosis: chapter match → build_query → hybrid search → rerank (top 15) |
@@ -33,7 +42,7 @@ After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_no
   (DDL in [`schema.sql`](schema.sql)), LangGraph checkpoint tables.
 - Weaviate: one collection (`COLLECTION_NAME`), textbook chunks with chapter/section metadata; self-provided
   vectors via Azure OpenAI embeddings (`langchain_openai.OpenAIEmbeddings`, custom `base_url`).
-- Upstash Redis: Celery broker/backend only.
+- Upstash Redis: Celery broker/backend only (certificate verified on `rediss://`).
 
 ## Run commands
 
@@ -43,11 +52,11 @@ celery -A app.worker.celery_app worker -P solo -l info
 ```
 
 ## Models
-All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM) are aliases of **one** Azure AI Foundry client in `app/llm/clients.py`. The "Model today" column above shows the alias each node uses. CRAG uses the same client (no Gemini any more).
+All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM) are aliases of **one** Claude Sonnet 4.6 client on Amazon Bedrock in `app/llm/clients.py` (ADR 0013), built on the first call. The "Model today" column above shows the alias each node uses.
 
 ## Observability and CI (M00)
 - **Tracing:** every `app.stream(...)` call in `app/pipeline/graph.py` gets its config from `_traced_config(thread_id)`, which returns the thread id plus a Langfuse `CallbackHandler` when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`app/observability/tracing.py`). Callbacks reach the LLM calls inside the nodes through LangChain's context, so no node was edited. Metadata-only by default; error text is reduced to the exception type; any tracing failure is logged and the pipeline runs untraced. See ADR 0012. `update_state` and `get_pipeline_state` are not traced.
-- **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Azure LLM, Azure embeddings (the search endpoint and the index endpoint separately) and Cohere.
+- **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Bedrock, Azure embeddings (the search endpoint and the index endpoint separately) and Cohere.
 - **Tests and CI:** `tests/` mirrors `app/`; the offline harness is described in `docs/testing.md`. `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: ruff, `pytest -m "not live and not eval"`, and a frontend `tsc` typecheck.
 - **Frontend build output** (`frontend/assets/`, `*.tsbuildinfo`) is git-ignored. After a fresh clone, run `cd frontend; npm run build` before serving the built UI from FastAPI.
 
