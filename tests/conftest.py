@@ -43,6 +43,15 @@ SERVICE_ENV_NAMES = ("COLLECTION_NAME", "DOC_PATH", "ALLOWED_ORIGINS", "APP_ENV"
 
 TEST_LAYER_MARKERS = ("unit", "integration", "live", "eval")
 
+# boto3 builds a client only with some credentials; offline tests get these, never the developer's own.
+PLACEHOLDER_AWS = {
+    "AWS_ACCESS_KEY_ID": "testing",
+    "AWS_SECRET_ACCESS_KEY": "testing",
+    "AWS_SHARED_CREDENTIALS_FILE": os.devnull,
+    "AWS_CONFIG_FILE": os.devnull,
+    "AWS_EC2_METADATA_DISABLED": "true",
+}
+
 
 class NetworkBlocked(RuntimeError):
     """Raised when an offline test tries to open a non-loopback connection."""
@@ -89,10 +98,13 @@ def _is_loopback(address) -> bool:
 
 
 @pytest.fixture(autouse=True)
-def _offline_env(monkeypatch):
-    """Start every test with no service or secret env vars."""
+def _offline_env(request, monkeypatch):
+    """Start every test with no service or secret env vars, and no real AWS login unless it is `live`."""
     for name in [n for n in os.environ if _is_service_env(n)]:
         monkeypatch.delenv(name)
+    if not request.node.get_closest_marker("live"):
+        for name, value in PLACEHOLDER_AWS.items():
+            monkeypatch.setenv(name, value)
 
 
 @pytest.fixture(autouse=True)
