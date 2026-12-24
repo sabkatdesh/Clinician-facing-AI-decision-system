@@ -109,7 +109,12 @@ class Stack:
             }
         )
         self.doctor_id = user.user.id
-        response = self.http.post("/auth/login", json={"email": email, "password": password})
+        self._credentials = {"email": email, "password": password}
+        self.sign_in_again()
+
+    def sign_in_again(self) -> None:
+        """Tokens expire after an hour, so a long soak signs in again before each case."""
+        response = self.http.post("/auth/login", json=self._credentials)
         assert response.status_code == 200, f"login failed with {response.status_code}"
         self.http.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
 
@@ -133,7 +138,12 @@ class Stack:
         raise AssertionError(f"timed out waiting for {what}")
 
     def state(self, thread_id: str) -> dict:
-        response = self.http.get(f"/pipeline/state/{thread_id}")
+        for _ in range(10):  # the frontend also keeps polling through a 503
+            response = self.http.get(f"/pipeline/state/{thread_id}")
+            if response.status_code != 503:
+                break
+            print("state: 503, asking again", flush=True)
+            time.sleep(3)
         response.raise_for_status()
         return response.json()
 

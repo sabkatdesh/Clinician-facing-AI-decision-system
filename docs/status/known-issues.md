@@ -15,6 +15,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | --- | --- | --- | --- | --- |
 | S13 | If `/pipeline/start` cannot queue the task, the patient and session rows stay with status `starting`. | `app/api/server.py` `start_pipeline` | The screen shows "running", then "taking longer than expected"; there is no Retry. | later |
 | S14 | A task lost with its worker is only redelivered after the 30-minute visibility timeout. | `app/worker/celery_app.py` | The case looks stuck for up to 30 minutes, then continues. | later |
+| S15 | The diagnosis step (1C-ii) writes 13.5k to 14k output tokens, close to the 16,000 limit, and takes about 2 minutes. | `app/llm/prompts.py`, `app/config.py` | A longer case is cut off and fails with `llm_output_invalid`. It is also the largest part of the cost. | M06 |
 
 ## R: RAG and knowledge base
 
@@ -48,7 +49,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 
 | ID | Issue | Effect | Milestone |
 | --- | --- | --- | --- |
-| P11 | **The LangGraph checkpoint tables are in `public` with row-level security off, and the `anon` role may read and delete them** (checked 2026-12-24). The checkpoints hold the whole case. | Anyone with the project URL and the anon key can read or delete every case through the Supabase REST API. Must be closed before any real patient data. | owner decision, before pilot |
+| P12 | The RLS policies on the 7 clinical tables are `FOR ALL` to the signed-in doctor. With their own token and the anon key, a doctor can insert, change or delete their rows through the Supabase REST API, including `hitl_logs` and `final_reports` (read from the policies and grants on 2026-12-24, not exercised). | The API and its HITL checks can be bypassed, and the decision trail is not tamper-proof. | before pilot (with P4) |
 
 ## E: engineering hygiene
 
@@ -62,7 +63,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | E14 | Pipeline nodes `print()` patient text and raw LLM output to the worker log. | later |
 | E15 | The processing screen gets no stage updates for 1A–1C (`sessions.current_stage` is written only from `rag_node` on). | later |
 | E12 | The embedding endpoint is inconsistent: `app/retrieval/search.py` embeds queries with `AZURE_FOUNDRY_ENDPOINT`, while `app/indexing/build_index.py` embeds chunks with `AZURE_EMBEDDING_ENDPOINT`. If they are different resources, query and chunk vectors could come from different models. `scripts/doctor.py` checks both. | M02 |
-| E13 | Services the pipeline needs that are still missing (2026-12-24): the Upstash database is gone, Bedrock is not set up for the app (no `AWS_PROFILE`/`AWS_REGION`), and the Azure embedding resource is gone (M02). Supabase works again. Free-tier projects pause or expire when idle; `scripts/doctor.py` is how we notice. | owner, now |
+| E13 | Still missing (2026-12-24): the Upstash database is gone, `AWS_PROFILE`/`AWS_REGION` are not in `.env` (Bedrock works with the `default` profile when they are set in the shell), and the Azure embedding resource is gone (M02). Supabase works. | owner, now |
 | E9 | `docs/` used to be git-ignored, so worktree sessions could not see the docs. Fixed in `.gitignore` on 2026-12-22 (commit 5726c59); remove this row once pushed. | done, pending push |
 
 ## Q: open questions carried over from the 2026 refactor

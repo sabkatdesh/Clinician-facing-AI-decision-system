@@ -1,5 +1,7 @@
 """A real Celery worker with the paid and dead services replaced: the model and textbook retrieval (M01 #12, #20).
 
+With REAL_MODEL set, only retrieval is replaced (M01 #21).
+
 Run by the live tests as a subprocess. Nothing test-specific lives in app/. Synthetic answers only.
 FAKE_CRAG_SLEEP makes the CRAG step slow (so it can be killed); FAKE_VISIBILITY_TIMEOUT shortens redelivery.
 """
@@ -90,8 +92,9 @@ def install() -> None:
     import app.llm.clients as clients
     import app.pipeline.graph as graph
 
-    model = FakeModel()
-    clients.get_llm = lambda: model
+    if not os.getenv("REAL_MODEL"):  # the live soak pays for the real model and fakes retrieval only
+        model = FakeModel()
+        clients.get_llm = lambda: model
     graph.rag_search = lambda **kwargs: [{"content": "synthetic passage", "chapter_title": "synthetic"}]
 
 

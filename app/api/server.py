@@ -36,6 +36,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from supabase import create_client, Client
+from supabase_auth.errors import AuthRetryableError
 from app.db.supabase_db import (
     signup_doctor,
     login_doctor,
@@ -58,7 +59,7 @@ from app.db.supabase_db import (
 from app.worker.celery_app import run_pipeline_task, resume_pipeline_task
 from app.pipeline.graph import get_pipeline_state
 from app.config import SUPABASE_URL, SUPABASE_ANON_KEY, allowed_origins
-from app.errors import user_message
+from app.errors import is_transient, user_message
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +119,14 @@ async def get_current_doctor(authorization: str = Header(...)) -> dict:
         if not user or not user.user:
             raise HTTPException(status_code=401, detail="Invalid or expired token.")
         return {"id": user.user.id, "email": user.user.email}
-    except Exception:
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.warning("token check failed: %s", type(exc).__name__)
+        # A 401 signs the doctor out, so it is only for a token that was refused.
+        code = getattr(exc, "status", None)
+        if isinstance(exc, AuthRetryableError) or is_transient(exc) or code == 429 or (code or 0) >= 500:
+            raise HTTPException(status_code=503, detail="Sign-in could not be checked. Please try again.")
         raise HTTPException(status_code=401, detail="Token validation failed.")
 
 

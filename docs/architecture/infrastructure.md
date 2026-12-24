@@ -10,7 +10,7 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 
 | Service | Used for | Notes |
 | --- | --- | --- |
-| Supabase project `ClinicianDiagnosis` | auth, clinical tables, LangGraph checkpoints | working again (2026-12-24). Checkpoint tables have no row-level security (P11). Will also host the knowledge store (ADR 0009) |
+| Supabase project `ClinicianDiagnosis` | auth, clinical tables, LangGraph checkpoints | working again (2026-12-24). Checkpoint tables are closed to the `anon` and `authenticated` roles (see `schema.sql`). Will also host the knowledge store (ADR 0009) |
 | Upstash Redis | Celery broker/backend | **host no longer resolves (NXDOMAIN): the database appears deleted**. Needs a new database. The certificate is verified since M01 |
 | Amazon Bedrock (`us-east-1`) | all LLM calls (ADR 0013) | not set up yet: `.env` needs `AWS_PROFILE` and `AWS_REGION`, the account needs model access |
 | Cohere | rerank | **PASS** in `scripts/doctor.py`. Optional; may be replaced in M05 |

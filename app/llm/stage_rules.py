@@ -38,7 +38,10 @@ def _require_exam_findings(output) -> list[str]:
 
 
 def _normalize_exam(data: dict, inputs: dict) -> dict:
-    return normalize_exam_output(data)
+    data = normalize_exam_output(data)
+    data["examination_datetime"] = datetime.now().isoformat()  # ours to record, never the model's (E6)
+    data["examining_physician_id"] = None
+    return data
 
 
 def _normalize_cot(data: dict, inputs: dict) -> dict:
