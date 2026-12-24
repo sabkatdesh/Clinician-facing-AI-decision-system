@@ -11,7 +11,7 @@ The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Ban
 
 1. `docs/README.md`: map of all docs.
 2. `docs/plan/README.md`: the product plan and the key decisions. V1 = Stage 1+2 (build now). V2 = Stage 3+4 (research, later).
-3. `docs/milestones/README.md` (the roadmap, M00–M08), then the milestone file you are working on. Its progress log is where the last session stopped. **Current milestone: M01** (M00 has open items; see its log).
+3. `docs/milestones/README.md` (the roadmap, M00–M08), then the milestone file you are working on. Its progress log is where the last session stopped. **Current milestone: M02** (M01 is done; M00 has open items, see its log).
 4. `docs/status/known-issues.md`: known bugs and gaps. Don't rediscover them.
 5. `docs/architecture/overview.md`: how the code works **today**. The design we are building toward is in `docs/architecture/target-architecture.md`, and the services are in `docs/architecture/infrastructure.md`.
 6. When testing or evaluating: `docs/testing.md` and `docs/evaluation/framework.md`.

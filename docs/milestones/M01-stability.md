@@ -1,6 +1,6 @@
 # M01: Stability
 
-- **Status:** in progress
+- **Status:** done (owner approved, 2026-12-25)
 - **Version / stage:** V1 · cross-cutting
 - **Branch:** `m01-stability`
 - **Depends on:** M00
@@ -184,9 +184,9 @@ These are estimates from prompt sizes, not measurements, and $12 is tight. So:
 - [x] Every low-level check has evidence (test output, screenshot, log)
 - [x] Tests added and passing: `python -m pytest`
 - [x] No new item left undocumented: known-issues, architecture and ADRs updated
-- [ ] S1–S5, S7–S12, E3–E5, E11, Q4 removed from `known-issues.md`, each with its test named in the commit
+- [x] S1–S5, S7–S12, E3–E5, E11, Q4 removed from `known-issues.md`, each with its test named in the commit
 - [x] `docs/architecture/overview.md` matches the code
-- [ ] Owner reviewed
+- [x] Owner reviewed
 
 ## Progress log
 - 2026-12-22: milestone defined (high-level plan).
@@ -198,4 +198,4 @@ These are estimates from prompt sizes, not measurements, and $12 is tight. So:
 - 2026-12-24 (soak of 19, owner approved a $16 cap): 2 cases completed with 0 duplicate rows, then case 3 failed: `GET /pipeline/state` answered 401 although the token was minutes old. Cause: `get_current_doctor` turned every error into 401, which also signs the doctor out. The original error was swallowed, so a network fault to Supabase is the likely but unproven trigger. Fixed: 503 when the token cannot be checked, 401 only when it is refused (`tests/api/test_auth_errors.py`). The run cost $1.49; M01 total about $2.70. The soak has not been rerun. #21 so far: 3 of 20 completed, 1 failed.
 - 2026-12-24 (cheaper model): the owner found Sonnet too costly (about $0.67 a case). `gpt-oss-120b` costs about $0.016 a case (third-party price of $0.15/$0.60 per million tokens, not confirmed from AWS). Its first case failed because the model sent an invalid `examination_datetime`; the server now sets that field itself (`tests/llm/test_exam_metadata.py`). Then 3/3 and 20/20 passed, closing #21. The default model is still Sonnet (ADR 0013); changing it is a separate decision. A completed case says nothing about diagnostic quality: no eval has been run (M05). All 21 checks have evidence; M01 stays `in progress` until the owner reviews and the changes are committed.
 - 2026-12-25 (CI): the first run of `m01-stability` on GitHub failed its offline tests (2 in `tests/llm/test_clients.py`). Cause: they built a Bedrock client with the developer's own AWS login, which CI does not have. Fixed in `tests/conftest.py`: offline tests now get placeholder credentials and read no AWS files (`tests/test_offline_aws.py`). Reproduced and verified on Linux with Python 3.12: 176 passed, ruff clean; also 176 on Windows. Not yet run on GitHub.
-
+- 2026-12-25 (done): CI passed on 322b53e; 176 offline tests, ruff, `npm test` 4/4 and `tsc` passed locally. The owner approved marking M01 `done`. Accepted with it: the 20/20 live soak ran on `gpt-oss-120b`, not the default Sonnet 4.6, and on local Redis, not Upstash.
