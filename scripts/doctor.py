@@ -1,9 +1,9 @@
 """Service health check: one PASS/FAIL line per external service (M00).
 
     .venv\\Scripts\\python.exe scripts\\doctor.py
-    .venv\\Scripts\\python.exe scripts\\doctor.py --only azure_embeddings --only cohere
+    .venv\\Scripts\\python.exe scripts\\doctor.py --only titan_embeddings --only knowledge_db
 
-Makes tiny real requests (one chat token, one embedding, one rerank of two words). Reads credentials from
+Makes tiny real requests (one chat token, one embedding, one rerank of two words, one row count). Reads credentials from
 .env only inside main(). Prints variable *names* and hostnames, never values or URLs with credentials.
 Exit code 0 = everything passed, 1 = at least one FAIL.
 """
@@ -25,6 +25,7 @@ from app.observability.redact import known_secret_values, scrub_text  # noqa: E4
 
 TIMEOUT_SECONDS = 20
 DEFAULT_BEDROCK_MODEL_ID = "us.anthropic.claude-sonnet-4-6"
+DEFAULT_EMBEDDING_MODEL_ID = "amazon.titan-embed-text-v2:0"
 COHERE_RERANK_URL = "https://api.cohere.com/v1/rerank"
 
 
@@ -42,6 +43,7 @@ class Context:
     pg_connect: Callable[[str], object]
     redis_from_url: Callable[[str], object]
     bedrock_converse: Callable[[str, str | None, str], object]  # (region, profile, model id)
+    bedrock_embed: Callable[[str, str | None, str], int] | None = None  # returns the vector length
 
 
 class _Missing(Exception):
@@ -119,26 +121,22 @@ def check_bedrock_llm(ctx: Context) -> str:
     return f"converse ok: {model} in {region}"
 
 
-def _embeddings(ctx: Context, endpoint_var: str) -> str:
-    key, endpoint, deployment = _require(ctx.env, "AZURE_OPENAI_API_KEY", endpoint_var, "AZURE_EMBEDDING_DEPLOYMENT")
-    url = endpoint.rstrip("/") + "/embeddings"
-    response = ctx.http.post(
-        url,
-        headers={"Authorization": f"Bearer {key}"},
-        json={"model": deployment, "input": "ping"},
-        timeout=TIMEOUT_SECONDS,
-    )
-    return _expect_ok(response, url, ctx)
+def check_titan_embeddings(ctx: Context) -> str:
+    (region,) = _require(ctx.env, "AWS_REGION")
+    profile = (ctx.env.get("AWS_PROFILE") or "").strip() or None
+    model = (ctx.env.get("EMBEDDING_MODEL_ID") or "").strip() or DEFAULT_EMBEDDING_MODEL_ID
+    dimension = ctx.bedrock_embed(region, profile, model)
+    if dimension != 1024:
+        raise RuntimeError(f"{model} returned {dimension} dimensions, the chunks column needs 1024")
+    return f"embed ok: {model}, {dimension} dimensions"
 
 
-def check_azure_embeddings_search(ctx: Context) -> str:
-    """The endpoint app/retrieval/search.py uses (AZURE_FOUNDRY_ENDPOINT)."""
-    return _embeddings(ctx, "AZURE_FOUNDRY_ENDPOINT")
-
-
-def check_azure_embeddings_index(ctx: Context) -> str:
-    """The endpoint app/indexing/build_index.py uses (AZURE_EMBEDDING_ENDPOINT)."""
-    return _embeddings(ctx, "AZURE_EMBEDDING_ENDPOINT")
+def check_knowledge_db(ctx: Context) -> str:
+    name = "KNOWLEDGE_DB_URL" if (ctx.env.get("KNOWLEDGE_DB_URL") or "").strip() else "SUPABASE_DB_URL"
+    (db_url,) = _require(ctx.env, name)
+    with ctx.pg_connect(db_url) as conn:
+        (chunks,) = conn.execute("select count(*) from knowledge.chunks").fetchone()
+    return f"knowledge schema ok on {_host(db_url)}, {chunks} chunks"
 
 
 def check_cohere(ctx: Context) -> str:
@@ -155,8 +153,8 @@ CHECKS: dict[str, Callable[[Context], str]] = {
     "supabase_postgres": check_supabase_postgres,
     "upstash_redis": check_upstash_redis,
     "bedrock_llm": check_bedrock_llm,
-    "azure_embeddings[search]": check_azure_embeddings_search,
-    "azure_embeddings[index]": check_azure_embeddings_index,
+    "titan_embeddings": check_titan_embeddings,
+    "knowledge_db": check_knowledge_db,
     "cohere": check_cohere,
 }
 
@@ -199,18 +197,30 @@ def build_default_context(env: Mapping[str, str]) -> Context:
             inferenceConfig={"maxTokens": 16},
         )
 
+    def bedrock_embed(region: str, profile: str | None, model_id: str) -> int:
+        import json
+
+        import boto3
+        from botocore.config import Config
+
+        config = Config(connect_timeout=10, read_timeout=TIMEOUT_SECONDS, retries={"total_max_attempts": 1})
+        client = boto3.Session(profile_name=profile, region_name=region).client("bedrock-runtime", config=config)
+        response = client.invoke_model(modelId=model_id, body=json.dumps({"inputText": "ping"}))
+        return len(json.loads(response["body"].read())["embedding"])
+
     return Context(
         env=env,
         http=httpx.Client(follow_redirects=False),
         pg_connect=lambda url: psycopg.connect(url, connect_timeout=TIMEOUT_SECONDS),
         redis_from_url=lambda url: redis.Redis.from_url(url, socket_connect_timeout=TIMEOUT_SECONDS),
         bedrock_converse=bedrock_converse,
+        bedrock_embed=bedrock_embed,
     )
 
 
 def main(argv: Sequence[str] | None = None, ctx: Context | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check every external service the pipeline depends on.")
-    parser.add_argument("--only", action="append", help="check name or group (e.g. azure_embeddings); repeatable")
+    parser.add_argument("--only", action="append", help="check name (e.g. knowledge_db); repeatable")
     args = parser.parse_args(argv)
 
     if ctx is None:

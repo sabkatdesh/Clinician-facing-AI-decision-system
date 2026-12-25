@@ -365,3 +365,21 @@ def build_crag_chain(llm):
 
 
 crag_chain = build_crag_chain(CRAG_LLM)
+
+
+NO_SOURCE_WARNING = "No knowledge-base source was found. This result is not source-verified."
+
+
+def apply_evidence_rule(output: CRAGOutput, rag_results: dict | None) -> CRAGOutput:
+    """Code, not the model, says when nothing was retrieved for the primary diagnosis (M02).
+
+    A `confirmed` verdict becomes `uncertain` and the summary carries the warning. Routing is unchanged.
+    """
+    if (rag_results or {}).get("primary_results"):
+        return output
+    update = {}
+    if output.verdict == "confirmed":
+        update["verdict"] = "uncertain"
+    if not output.clinical_reasoning_summary.startswith(NO_SOURCE_WARNING):
+        update["clinical_reasoning_summary"] = f"{NO_SOURCE_WARNING} {output.clinical_reasoning_summary}"
+    return output.model_copy(update=update)

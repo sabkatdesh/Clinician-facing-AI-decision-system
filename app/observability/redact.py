@@ -20,7 +20,6 @@ SECRET_ENV_NAMES = (
     "SUPABASE_DB_URL",
     "UPSTASH_REDIS_URL",
     "COHERE_API_KEY",
-    "WEAVIATE_API_KEY",
     "LANGFUSE_SECRET_KEY",
     "LANGFUSE_PUBLIC_KEY",
     "GOOGLE_API_KEY",
@@ -28,6 +27,8 @@ SECRET_ENV_NAMES = (
     "HF_API_KEY",
 )
 _MIN_SECRET_LENGTH = 8
+# Also scrubbed: any variable named like a key, so one left in .env for a removed service never leaks.
+_SECRET_ENV_SUFFIXES = ("_API_KEY", "_SECRET_KEY", "_SERVICE_KEY", "_SECRET_ACCESS_KEY", "_TOKEN")
 
 _URL_CREDENTIALS = re.compile(r"(?P<scheme>[A-Za-z][A-Za-z0-9+.\-]*://)[^\s/@:]+:[^\s/@]+@")
 _JWT = re.compile(r"eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+")
@@ -46,7 +47,8 @@ _MAX_DEPTH = 20
 def known_secret_values(environ: Mapping[str, str] | None = None) -> list[str]:
     """Values of the secret env vars that are set, longest first (so a long value wins over a prefix)."""
     environ = os.environ if environ is None else environ
-    values = {environ.get(name, "").strip() for name in SECRET_ENV_NAMES}
+    names = set(SECRET_ENV_NAMES) | {name for name in environ if name.endswith(_SECRET_ENV_SUFFIXES)}
+    values = {environ.get(name, "").strip() for name in names}
     return sorted((v for v in values if len(v) >= _MIN_SECRET_LENGTH), key=len, reverse=True)
 
 

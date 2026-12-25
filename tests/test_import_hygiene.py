@@ -12,6 +12,8 @@ APP_MODULES = (
     "app.api.server",
     "app.config",
     "app.db.supabase_db",
+    "app.knowledge.embeddings",
+    "app.knowledge.store",
     "app.llm.clients",
     "app.llm.prompts",
     "app.pipeline.crag",

@@ -27,21 +27,21 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 | 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (normalized in `llm/stage_rules.py`) |
 | 1C-ii | stage_1c_ii | LLAMA_4_SCOUT | SystemicExaminationCoT (primary + 2 alt diagnoses) |
 | HITL3 | hitl_diagnosis_node | — | approve provisional diagnosis / note |
-| RAG | rag_node | — | per diagnosis: chapter match → build_query → hybrid search → rerank (top 15) |
+| RAG | rag_node | — | per diagnosis: build_query → embed → hybrid search in `knowledge` (top 15) |
 After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_node → hitl_crag_node → final report.
 
-## Retrieval (app.retrieval)
-1. `get_chapter_matches(primary, alt1, alt2)` (LLM + hardcoded chapter list) → chapter numbers per disease.
-2. `build_query(disease, "diagnosis")`.
-3. `search.main(query, chapters, disease)`: Weaviate hybrid (K=250, alpha=0.5) filtered by chapter OR disease-like →
-   drop empty → dedup → sort by preference_score tuple → disease-priority pass → Cohere rerank-english-v3.0
-   (2×TOP_N) → dedup → TOP_N=15.
+## Retrieval (app.retrieval, app.knowledge)
+1. `build_query(disease, "diagnosis")`.
+2. `retrieval.search.search(query)`: Titan embedding (`knowledge.embeddings`), then `KnowledgeStore.hybrid_search`:
+   pgvector cosine (HNSW) and Postgres full-text, joined by reciprocal rank fusion. No rerank and no chapter filter
+   until M05 (`chapters.py` is unused).
+3. If nothing is found for the primary diagnosis, `crag.apply_evidence_rule` marks the result unverified and turns a
+   `confirmed` verdict into `uncertain`. The knowledge tables are empty until M03 loads a book, so today every case gets this.
 
 ## Data stores
 - Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports
   (DDL in [`schema.sql`](schema.sql)), LangGraph checkpoint tables.
-- Weaviate: one collection (`COLLECTION_NAME`), textbook chunks with chapter/section metadata; self-provided
-  vectors via Azure OpenAI embeddings (`langchain_openai.OpenAIEmbeddings`, custom `base_url`).
+- `knowledge` schema (same Postgres, `db/migrations/`): sources, documents, diseases, sections, chunks, tables, figures, cards and reviews. RLS on with no policies and no grants: only the backend's direct connection reads it.
 - Upstash Redis: Celery broker/backend only (certificate verified on `rediss://`).
 
 ## Run commands
@@ -56,7 +56,7 @@ All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM
 
 ## Observability and CI (M00)
 - **Tracing:** every `app.stream(...)` call in `app/pipeline/graph.py` gets its config from `_traced_config(thread_id)`, which returns the thread id plus a Langfuse `CallbackHandler` when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`app/observability/tracing.py`). Callbacks reach the LLM calls inside the nodes through LangChain's context, so no node was edited. Metadata-only by default; error text is reduced to the exception type; any tracing failure is logged and the pipeline runs untraced. See ADR 0012. `update_state` and `get_pipeline_state` are not traced.
-- **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Bedrock, Azure embeddings (the search endpoint and the index endpoint separately) and Cohere.
+- **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Bedrock (chat and Titan embeddings), the `knowledge` schema and Cohere.
 - **Tests and CI:** `tests/` mirrors `app/`; the offline harness is described in `docs/testing.md`. `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: ruff, `pytest -m "not live and not eval"`, and a frontend `tsc` typecheck.
 - **Frontend build output** (`frontend/assets/`, `*.tsbuildinfo`) is git-ignored. After a fresh clone, run `cd frontend; npm run build` before serving the built UI from FastAPI.
 

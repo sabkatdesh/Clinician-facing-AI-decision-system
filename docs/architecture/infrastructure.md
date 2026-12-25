@@ -1,6 +1,6 @@
 # Infrastructure: what exists, what is broken, what is needed
 
-Checked on 2026-12-24 (`doctor.py`: Supabase and Cohere pass; Upstash, Bedrock and Azure embeddings fail). Older notes below are from 2026-12-22. Update this file whenever a service is added, removed or fixed.
+Checked on 2026-12-25. Bedrock and Titan work (AWS budget 22 USD); Upstash is gone; Supabase works. Older notes below are from 2026-12-22. Update this file whenever a service is added, removed or fixed.
 
 **Claude never creates accounts or handles credentials.** The owner creates every account and puts the values in `.env`, or in GitHub secrets for `live` jobs only. Variable names are listed in [`env.md`](env.md).
 
@@ -21,9 +21,7 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 
 | Item | State | Action | Milestone |
 | --- | --- | --- | --- |
-| Weaviate Cloud | **dead**: Meta endpoint returns 301; the sandbox has probably expired | retire; move to pgvector | M02 |
-| Azure embeddings | Q3: it was a 401 earlier. Now **both** embedding endpoints (`AZURE_FOUNDRY_ENDPOINT`, `AZURE_EMBEDDING_ENDPOINT`) fail DNS: the resource is gone, so the 401 is moot | owner creates a new Azure deployment (chat + embeddings), then re-run `scripts/doctor.py` | M02 |
-| Bedrock | not configured | owner adds the profile and region, submits the Anthropic use-case form, checks the credit covers Claude | now |
+| Bedrock | works (2026-12-25). The budget `monthly-15-usd-cap` is 22 USD; passing it again attaches `BudgetCapDenyNewSpend` and denies every model call | watch spend | — |
 | Upstash Redis | database gone | owner creates a new one and updates `UPSTASH_REDIS_URL` | before running Celery |
 | GitHub push | 403: signed-in account has no access to the repo | owner fixes the account/permission | now |
 | Git remote URL | contains a GitHub token in plaintext | owner revokes the token and uses Credential Manager | now |
@@ -32,11 +30,9 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 
 | Need | Why | Before |
 | --- | --- | --- |
-| Enable the `vector` extension on Supabase | knowledge store | M02 |
-| A **separate Supabase dev project** | tests never touch prod data | M02 (ideally M00) |
+| `DEV_SUPABASE_DB_URL` for `ClinicianDiagnosis-dev` (created 2026-12-25) | integration tests | M02 |
 | Langfuse Cloud project (free tier). Put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` in `.env` | tracing and debugging (ADR 0012) | M00 |
-| A working Azure **embedding** deployment | chunk and card embeddings | M02 |
-| An Azure **vision-capable** model deployment | figure descriptions, lab-report photos | M03 (M07) |
+| A **vision-capable** model (Bedrock) | figure descriptions, lab-report photos | M03 (M07) |
 | GitHub Actions enabled | CI for lint + offline tests (no secrets) | M00 |
 | Optional: a Mistral OCR API key, and/or a GPU notebook (Colab/RunPod) | parser bake-off (PaddleOCR-VL needs a GPU; no local big models) | M03 |
 | Lawfully obtained WHO Pocket Book of Hospital Care for Children + BD national IMCI guideline, with their licenses recorded | card sources (ADR 0008) | M04 |

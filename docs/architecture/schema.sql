@@ -357,3 +357,9 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 CREATE TRIGGER on_auth_user_created
     AFTER INSERT ON auth.users
     FOR EACH ROW EXECUTE FUNCTION public.handle_new_doctor();
+
+
+-- ─────────────────────────────────────────────
+-- KNOWLEDGE SCHEMA (M02)
+-- Not in this file: it is versioned in db/migrations/ and applied with scripts/migrate.py.
+-- ─────────────────────────────────────────────

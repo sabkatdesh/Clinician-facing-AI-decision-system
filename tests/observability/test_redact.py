@@ -74,3 +74,9 @@ def test_count_secret_hits_reports_each_kind(monkeypatch):
     hits = count_secret_hits(text)
     assert hits == {"known_secret_values": 1, "jwt": 1, "url_credentials": 1, "bearer_tokens": 1}
     assert sum(count_secret_hits("3-year-old with fever").values()) == 0
+
+
+def test_any_api_key_variable_is_a_known_secret():
+    """A key left in .env for a removed service is still scrubbed (M02)."""
+    values = known_secret_values({"OLD_SERVICE_API_KEY": "synthetic-old-key-123456", "APP_ENV": "development"})
+    assert values == ["synthetic-old-key-123456"]

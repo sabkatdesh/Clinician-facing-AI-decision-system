@@ -32,10 +32,9 @@ from app.validation.validators import (
     handle_incomplete_systemic_exam_output,
 )
 from app.pipeline.checkpoint import get_checkpointer
-from app.pipeline.crag import crag_chain, CONFIDENCE_THRESHOLD, MAX_CRAG_ATTEMPTS
+from app.pipeline.crag import apply_evidence_rule, crag_chain, CONFIDENCE_THRESHOLD, MAX_CRAG_ATTEMPTS
 from app.retrieval.query_builder import build_query
-from app.retrieval.chapters import get_chapter_matches
-from app.retrieval.search import main as rag_search
+from app.retrieval.search import search as rag_search
 import app.db.supabase_db as db
 from app import deadline
 from app.observability.tracing import run_config
@@ -415,27 +414,17 @@ def rag_node(state: PipelineState) -> dict:
     print(f"  Alt 1   : {alt1}")
     print(f"  Alt 2   : {alt2}")
 
-    chapter_matches  = get_chapter_matches(primary, alt1, alt2)
-
-    primary_chapters = [str(x["chapter_number"]) for x in chapter_matches["primary_disease"]       if x["chapter_number"] is not None]
-    alt1_chapters    = [str(x["chapter_number"]) for x in chapter_matches["alternative_disease_1"]  if x["chapter_number"] is not None]
-    alt2_chapters    = [str(x["chapter_number"]) for x in chapter_matches["alternative_disease_2"]  if x["chapter_number"] is not None]
-
-    print(f"\n  Primary chapters : {primary_chapters}")
-    print(f"  Alt1 chapters    : {alt1_chapters}")
-    print(f"  Alt2 chapters    : {alt2_chapters}")
-
     if session_id:
         db.update_session_stage(session_id, "rag_node")
 
     print("\n[RAG] Searching primary...")
-    primary_results = rag_search(query=build_query(primary, "diagnosis"), target_chapter_numbers=primary_chapters, disease_term=primary)
+    primary_results = rag_search(query=build_query(primary, "diagnosis"))
 
     print("[RAG] Searching alt 1...")
-    alt1_results    = rag_search(query=build_query(alt1, "diagnosis"),    target_chapter_numbers=alt1_chapters,    disease_term=alt1)
+    alt1_results = rag_search(query=build_query(alt1, "diagnosis"))
 
     print("[RAG] Searching alt 2...")
-    alt2_results    = rag_search(query=build_query(alt2, "diagnosis"),    target_chapter_numbers=alt2_chapters,    disease_term=alt2)
+    alt2_results = rag_search(query=build_query(alt2, "diagnosis"))
 
     rag_results = {
         "primary_results": primary_results,
@@ -501,6 +490,8 @@ def crag_node(state: PipelineState) -> dict:
         "alt2_rag_results":         _format_rag_results(rag.get("alt2_results",    [])),
         "attempt_history":          _format_attempt_history(history),
     })
+
+    crag_output = apply_evidence_rule(crag_output, rag)
 
     print(f"\n  Verdict          : {crag_output.verdict}")
     print(f"  Confidence       : {crag_output.confidence_score:.0%}")

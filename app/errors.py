@@ -25,6 +25,12 @@ class LLMOutputError(PipelineError):
         self.reason = reason
 
 
+class EmbeddingError(PipelineError):
+    """An embedding could not be made or used. The message never contains the input text."""
+
+    code = "embedding_failed"
+
+
 class PipelineTimeout(PipelineError):
     code = "pipeline_timeout"
 
@@ -34,6 +40,7 @@ _AWS_TRANSIENT_CODES = {"ThrottlingException", "ServiceUnavailableException", "I
 _USER_MESSAGES = {
     "config_error": "The system is not configured correctly. Please tell the administrator.",
     "llm_output_invalid": "The AI reply could not be read. Please retry.",
+    "embedding_failed": "The knowledge search could not be run. Please retry.",
     "llm_timeout": "The AI model did not answer in time. Please retry.",
     "pipeline_timeout": "This step took too long and was stopped. Please retry.",
     "service_unavailable": "A service the system depends on is unavailable. Please retry in a few minutes.",
