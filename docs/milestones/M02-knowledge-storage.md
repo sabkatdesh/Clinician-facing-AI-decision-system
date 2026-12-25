@@ -1,6 +1,6 @@
 # M02: Knowledge storage on Supabase pgvector
 
-- **Status:** in progress
+- **Status:** done
 - **Version / stage:** V1 · knowledge
 - **Branch:** `m02-knowledge-storage`
 - **Depends on:** M00 (M01 recommended)
@@ -15,8 +15,8 @@ One schema in Supabase Postgres (pgvector + full-text) holds every knowledge lay
 - Retrieval logic beyond a basic hybrid query (M05).
 
 ## High-level checklist (what must be true)
-- [ ] Owner has enabled `vector` on Supabase and created a separate **dev** Supabase project for tests.
-- [ ] Versioned SQL migrations create these tables:
+- [x] Owner has enabled `vector` on Supabase and created a separate **dev** Supabase project for tests.
+- [x] Versioned SQL migrations create these tables:
   - `sources` (title, edition, license, commercial_use, priority)
   - `documents`
   - `sections` (parent_id, path, page_start/end, section_type, disease_id)
@@ -24,10 +24,10 @@ One schema in Supabase Postgres (pgvector + full-text) holds every knowledge lay
   - `kb_tables`, `figures`
   - `diseases` (ICD-11 code, names, synonyms)
   - `cards`, `card_fields`, `card_citations`, `card_reviews`
-- [ ] Repository layer `app/knowledge/store.py`. No raw SQL elsewhere.
-- [ ] One embedding interface; model and dimension come from config.
-- [ ] Weaviate code paths and env vars are removed; `env.md` updated.
-- [ ] Clinical data tables and knowledge tables stay separate: knowledge holds no patient data.
+- [x] Repository layer `app/knowledge/store.py`. No raw SQL elsewhere.
+- [x] One embedding interface; model and dimension come from config.
+- [x] Weaviate code paths and env vars are removed; `env.md` updated.
+- [x] Clinical data tables and knowledge tables stay separate: knowledge holds no patient data.
 
 ## Design (approved 2026-12-25)
 
@@ -227,11 +227,11 @@ Behavior changes: `rag_node` makes no LLM call; `crag_node` may downgrade a verd
 | 18 | Main project (only after your yes) | `migrate.py up --target main --yes-main`, `doctor.py` | pass 2026-12-25 (owner said yes): 0001 applied to main; 11 tables, 11 with RLS, 0 policies, no schema usage for anon or authenticated |
 
 ## Definition of done
-- [ ] Every low-level check has evidence (test output, screenshot, log)
-- [ ] Tests added and passing: `python -m pytest`
-- [ ] No new item left undocumented: known-issues, architecture and ADRs updated
-- [ ] `docs/architecture/schema.sql` and `env.md` updated; ADR 0009 confirmed
-- [ ] Owner reviewed
+- [x] Every low-level check has evidence (test output, screenshot, log)
+- [x] Tests added and passing: `python -m pytest`
+- [x] No new item left undocumented: known-issues, architecture and ADRs updated
+- [x] `docs/architecture/schema.sql` and `env.md` updated; ADR 0009 confirmed
+- [x] Owner reviewed
 
 ## Progress log
 - 2026-12-22: milestone defined (high-level plan).
@@ -240,3 +240,4 @@ Behavior changes: `rag_node` makes no LLM call; `crag_node` may downgrade a verd
 - 2026-12-25 (session 1): on the owner's instruction, Claude raised the AWS budget `monthly-15-usd-cap` to 22 USD and reversed and re-armed its action (now STANDBY, cut-off at 22 USD). Bedrock works again. Real Titan call passed; `doctor.py` 5/7. This replaces the earlier note that the owner lifts the block.
 - 2026-12-25 (session 1, verify): dev database tests 46 passed; one end-to-end run on gpt-oss-120b. Cost from the token log, the failed first run included: gpt-oss 38,562 in / 15,826 out = about 0.015 USD (0.15 / 0.60 USD per 1M, AWS price list); Titan 174 tokens, under 0.00001 USD. Left: main project (check 18, needs the owner's yes), then commit.
 - 2026-12-25 (session 1): owner approved; migration 0001 applied to the main project. Left: commit (on the owner's word), Sonnet comparison (deferred), a new Upstash database for a full run from the web app.
+- 2026-12-25 (session 1, close): PR #2 merged to `main` (`0691fd6`), 4 CI checks green. Owner marked M02 done. Carried over, not blocking: the Claude Sonnet comparison run (deferred by the owner) and a full run from the web app (needs a new Upstash database, E13). Current milestone: M03.
