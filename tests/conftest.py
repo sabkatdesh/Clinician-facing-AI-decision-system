@@ -38,6 +38,9 @@ SERVICE_ENV_PREFIXES = (
     "AWS_",
     "BEDROCK_",
     "LLM_",
+    "DEV_",
+    "KNOWLEDGE_",
+    "EMBEDDING_",
 )
 SERVICE_ENV_NAMES = ("COLLECTION_NAME", "DOC_PATH", "ALLOWED_ORIGINS", "APP_ENV")
 
@@ -109,8 +112,8 @@ def _offline_env(request, monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _network_guard(request, monkeypatch):
-    """Block non-loopback sockets, unless the test is marked `live`."""
-    if request.node.get_closest_marker("live"):
+    """Block non-loopback sockets, unless the test is marked `live` or `integration` (dev database)."""
+    if request.node.get_closest_marker("live") or request.node.get_closest_marker("integration"):
         yield
         return
 

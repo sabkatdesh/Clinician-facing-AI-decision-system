@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `unit` | pure functions: validators, parsers, chunking, card schema, citation verifier, confidence math, (later) dosing engines | nothing | every push (CI) |
 | `integration` | the graph with a **mocked LLM**, the API with TestClient, the repository against the **dev** Supabase or a local Postgres | dev DB | locally; in CI where possible |
-| `live` | real Azure, Supabase and Redis calls; soak tests | `.env` | manually or nightly; never on every push |
+| `live` | real Bedrock, Supabase and Redis calls; soak tests | `.env` | manually or nightly; never on every push |
 | `eval` | dataset runs (`eval/`), compared with the stored baseline | `.env` + datasets | when a milestone touches retrieval or diagnosis |
 
 Commands (also in `CLAUDE.md`). Plain `pytest` already means the offline run; `-m live` and `-m eval` must be asked for:
@@ -18,6 +18,12 @@ Commands (also in `CLAUDE.md`). Plain `pytest` already means the offline run; `-
 .venv\Scripts\python.exe -m pytest -m live                      # real services
 .venv\Scripts\python.exe -m eval.run retrieval                  # see docs/evaluation/framework.md
 ruff check .
+```
+
+Dev-database tests (they read `DEV_SUPABASE_*` from `.env` and roll back what they write):
+
+```powershell
+.venv\Scripts\python.exe -m pytest -m integration tests/knowledge
 ```
 
 ## Conventions
@@ -35,7 +41,7 @@ It runs before any test imports `app`, so it neutralizes the S8 side effects wit
 
 1. `dotenv.load_dotenv` is a no-op, so the real `.env` is never read (`app/config.py` calls it with `override=True`).
 2. Every service and secret env var is removed before each test. A test sets what it needs with `monkeypatch.setenv`.
-3. Sockets to anything but loopback raise `NetworkBlocked`, unless the test is `live`.
+3. Sockets to anything but loopback raise `NetworkBlocked`, unless the test is `live` or `integration`.
 4. Modules are imported freely; a new import-time side effect fails `tests/test_import_hygiene.py`.
 
 `tests/test_offline_guard.py` tests the harness itself. Fixtures in `tests/fixtures/` are synthetic JSON; load one with the `load_fixture` fixture.

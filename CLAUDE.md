@@ -26,7 +26,7 @@ The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Ban
 
 - **Backend:** FastAPI (`app/api/server.py`), then Celery (`app/worker/celery_app.py`, broker Upstash Redis), then the LangGraph pipeline (`app/pipeline/graph.py`, checkpointed in Supabase Postgres).
 - **LLM:** one Claude Sonnet 4.6 client on Amazon Bedrock (`app/llm/clients.py`, ADR 0013). Every model name is an alias of it.
-- **Retrieval (today):** Weaviate hybrid search plus Cohere rerank (`app/retrieval/`). Indexing is in `app/indexing/build_index.py`. The Weaviate cluster is dead. It is being replaced by Supabase pgvector in M02 (ADR 0009).
+- **Retrieval (today):** hybrid search (pgvector + full-text) on the `knowledge` schema in Supabase (`app/knowledge/`, `app/retrieval/`), Titan embeddings (ADR 0009, 0014). Migrations: `db/migrations/`, run with `scripts/migrate.py`. No book is loaded until M03.
 - **Data:** Supabase (auth + tables). The DDL is in `docs/architecture/schema.sql`.
 - **Frontend:** React + TypeScript + Vite + Tailwind + Zustand + TanStack Query (`frontend/`).
 

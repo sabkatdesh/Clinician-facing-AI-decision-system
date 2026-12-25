@@ -8,7 +8,7 @@ The system combines a LangGraph-orchestrated AI pipeline with a React frontend t
 
 - Capturing structured patient demographics, chief complaints, vitals, and history
 - Recommending systemic examinations based on clinical presentation
-- Retrieving relevant clinical knowledge from indexed medical textbooks (Weaviate vector DB)
+- Retrieving relevant clinical knowledge from a knowledge base in Postgres (pgvector + full-text search)
 - Generating differential diagnoses with confidence-graded CRAG (Corrective RAG) validation
 - Producing a final clinical report after 4 human-in-the-loop approval checkpoints
 
@@ -19,13 +19,14 @@ frontend/          React + TypeScript + Tailwind (Vite)
 app/
   api/             FastAPI REST server (auth, pipeline, sessions, patients)
   pipeline/        LangGraph state machine (graph.py) + CRAG chain (crag.py)
-  llm/             Azure OpenAI client + prompt templates
-  retrieval/       Weaviate vector search + chapter/query builders
-  indexing/        PDF ingestion → Weaviate index builder
+  llm/             Amazon Bedrock client + prompt templates
+  retrieval/       query builder + knowledge search
+  knowledge/       knowledge store (pgvector), embeddings, rank fusion
   db/              Supabase Postgres (patients, sessions, HITL logs, reports)
   schemas/         Pydantic clinical data models
   validation/      AI output validators and normalizers
   worker/          Celery task queue (async pipeline execution)
+db/migrations/     SQL migrations for the knowledge schema
 scripts/           Dev/utility scripts
 ```
 
@@ -48,9 +49,9 @@ The LangGraph pipeline runs these stages, pausing at each HITL checkpoint for cl
 |-------|-----------|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, Radix UI, Zustand, TanStack Query |
 | Backend | FastAPI, LangGraph, Celery |
-| LLM | Azure AI Foundry (GPT deployment) |
-| Vector DB | Weaviate (cloud sandbox) + Cohere reranking |
-| Embeddings | Hugging Face Inference API |
+| LLM | Amazon Bedrock |
+| Vector DB | Supabase Postgres + pgvector |
+| Embeddings | Amazon Titan Text Embeddings V2 |
 | Database | Supabase (Postgres + Auth) |
 | Cache/Queue | Upstash Redis (Celery broker) |
 
@@ -60,7 +61,7 @@ The LangGraph pipeline runs these stages, pausing at each HITL checkpoint for cl
 
 - Python 3.11+
 - Node.js 18+
-- Accounts: Supabase, Weaviate, Azure AI Foundry, Upstash Redis, Cohere, Hugging Face
+- Accounts: Supabase, AWS (Bedrock), Upstash Redis
 
 ### Backend
 
@@ -91,24 +92,18 @@ npm run dev
 
 The frontend dev server proxies API requests to `http://localhost:8000`.
 
-### Index Medical Textbooks
-
-Place PDF textbook files outside the repo (they are copyrighted), then set `DOC_PATH` in `.env` and run:
+### Knowledge schema
 
 ```bash
-python -m app.indexing.build_index
+python scripts/migrate.py up                              # dev project
+python scripts/migrate.py up --target main --yes-main     # main project
 ```
+
+Book ingestion is not built yet (milestone M03).
 
 ## Environment Variables
 
-See [`.env.example`](.env.example) for all required variables:
-
-- `AZURE_OPENAI_API_KEY` / `AZURE_FOUNDRY_ENDPOINT` / `AZURE_FOUNDRY_DEPLOYMENT` — LLM
-- `WEAVIATE_CLUSTER` / `WEAVIATE_API_KEY` / `COLLECTION_NAME` — vector store
-- `HF_API_KEY` — embeddings
-- `COHERE_API_KEY` — reranking
-- `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_KEY` / `SUPABASE_DB_URL` — database
-- `UPSTASH_REDIS_URL` — Celery broker
+See [`.env.example`](.env.example) and [`docs/architecture/env.md`](docs/architecture/env.md).
 
 ## API Endpoints
 

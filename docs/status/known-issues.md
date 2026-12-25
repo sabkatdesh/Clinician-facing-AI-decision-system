@@ -25,9 +25,10 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | R2 | The query is just the disease name + `"diagnosis"`. Patient findings are not used, and there is no management intent. | Retrieval ignores the patient; management content is never fetched. | M05 |
 | R3 | The PDF is loaded as plain text (PyMuPDF/PyPDF loader). Tables and figures are lost. | Dosing tables and algorithms are missing or garbled. | M03 |
 | R4 | Small chunks with top-15 after rerank. | "Half retrieval": a section arrives cut off. | M03, M05 |
-| R5 | The chapter/disease filter is an OR, which widens the scope. The chapter list is hard-coded. | Noisy results; doesn't scale to more books. | M05 |
+| R5 | Search has no disease or section filter and no rerank since M02 (the store supports filters; nothing maps a diagnosis to a disease id yet). | Noisy results once books are loaded. | M05 |
 | R6 | The confidence loop trusts the LLM's self-reported score (0.90) and its `retry_recommended`. Nothing in code enforces `MAX_CRAG_ATTEMPTS`. | The loop is driven by an uncalibrated number. | M06 |
-| R7 | The Cohere client is rebuilt on every call. | Slower; possible rate-limit problems. | M05 |
+| R9 | The no-source warning only fires when the search returns nothing. Once books are loaded it always returns something, relevant or not. | An irrelevant passage counts as evidence. | M05, M06 |
+| R10 | The knowledge schema is empty until ingestion exists. | Every case is marked as not source-verified. | M03 |
 | R8 | Book text is copyrighted (Elsevier). | It cannot ship verbatim in a commercial product (rule: ADR 0008). | M04 |
 
 ## P: product and safety gaps vs. the V1 plan
@@ -61,9 +62,9 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | E10 | The code from before M00 has 78 ruff violations (unsorted imports, unused imports, module-level imports not at top, bare `raise` in `except`, `B008` in FastAPI defaults, one-line `if`/`for` bodies). They are listed per file in `pyproject.toml` (`per-file-ignores`). New code is strict. When you touch a legacy file, fix its violations and shrink its entry; nothing there may grow. | as files are touched |
 | E16 | `app/config.py` calls `load_dotenv(override=True)`, so a `.env` file overrides real environment variables. | A variable set by a platform or a test runner is silently replaced. | later |
 | E14 | Pipeline nodes `print()` patient text and raw LLM output to the worker log. | later |
+| E17 | The nodes' `print()` of model text raises `UnicodeEncodeError` when the output is redirected on Windows (cp1252), which fails the run. Seen 2026-12-25 with gpt-oss. Workaround: `PYTHONUTF8=1`. Fix with E14 (use logging). | before pilot |
 | E15 | The processing screen gets no stage updates for 1A–1C (`sessions.current_stage` is written only from `rag_node` on). | later |
-| E12 | The embedding endpoint is inconsistent: `app/retrieval/search.py` embeds queries with `AZURE_FOUNDRY_ENDPOINT`, while `app/indexing/build_index.py` embeds chunks with `AZURE_EMBEDDING_ENDPOINT`. If they are different resources, query and chunk vectors could come from different models. `scripts/doctor.py` checks both. | M02 |
-| E13 | Still missing (2026-12-24): the Upstash database is gone, `AWS_PROFILE`/`AWS_REGION` are not in `.env` (Bedrock works with the `default` profile when they are set in the shell), and the Azure embedding resource is gone (M02). Supabase works. | owner, now |
+| E13 | Still missing (2026-12-25): the Upstash database is gone. | owner, now |
 | E9 | `docs/` used to be git-ignored, so worktree sessions could not see the docs. Fixed in `.gitignore` on 2026-12-22 (commit 5726c59); remove this row once pushed. | done, pending push |
 
 ## Q: open questions carried over from the 2026 refactor
@@ -73,4 +74,3 @@ The full text is in [`../archive/2026-refactor-questions.md`](../archive/2026-re
 | ID | Question | Likely status | Milestone |
 | --- | --- | --- | --- |
 | Q2 | `cohere` pip backtracking | Probably resolved by the `requirements.txt` freeze (commit ee44f96) | M00 |
-| Q3 | Azure embedding 401 | Re-verified 2026-12-22 with `scripts/doctor.py`: no longer a 401. Both embedding hosts fail DNS (NXDOMAIN on 1.1.1.1 and 8.8.8.8), so the Azure resource was deleted or expired. Kept open until a new deployment exists | M02 |

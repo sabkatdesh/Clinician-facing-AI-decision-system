@@ -14,8 +14,8 @@
 | `errors.py`, `deadline.py` | typed errors, the retry rule, safe messages; the per-task time limit. |
 | `pipeline/checkpoint.py` | the Postgres connection pool for the checkpointer. |
 | `llm/prompts.py` | prompts, parsers, chains. |
-| `retrieval/` | `chapters.py` (chapter matching), `query_builder.py`, `search.py` (hybrid search + rerank). |
-| `indexing/build_index.py` | PDF → chunks → Weaviate. |
+| `retrieval/` | `query_builder.py`, `search.py` (embed + hybrid search); `chapters.py` is unused until M05 removes it. |
+| `knowledge/` | `store.py` (the only knowledge SQL, with `db/migrations/`), `embeddings.py`, `fusion.py`. |
 | `schemas/clinical.py` | Pydantic models for LLM outputs. |
 | `validation/validators.py` | pure validation functions. |
 | `db/supabase_db.py` | Supabase reads and writes. |

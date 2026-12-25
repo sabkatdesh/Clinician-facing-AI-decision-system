@@ -22,10 +22,6 @@ FULL_ENV = {
     "SUPABASE_DB_URL": f"postgresql://postgres.synthproj12345:{SECRET}@db.example.test:5432/postgres",
     "UPSTASH_REDIS_URL": f"rediss://default:{SECRET}@redis.example.test:6379",
     "AWS_REGION": "us-east-1",
-    "AZURE_OPENAI_API_KEY": SECRET,
-    "AZURE_FOUNDRY_ENDPOINT": "https://llm.example.test/openai/v1",
-    "AZURE_EMBEDDING_ENDPOINT": "https://embed.example.test/openai/v1",
-    "AZURE_EMBEDDING_DEPLOYMENT": "synthetic-embed",
     "COHERE_API_KEY": SECRET,
 }
 
@@ -83,13 +79,14 @@ class FakeRedis:
         return True
 
 
-def _ctx(env=None, http=None, pg=None, redis=None, bedrock=None):
+def _ctx(env=None, http=None, pg=None, redis=None, bedrock=None, embed=None):
     return doctor.Context(
         env=FULL_ENV if env is None else env,
         http=http or FakeHTTP(),
         pg_connect=pg or (lambda url: FakePgConnection()),
         redis_from_url=redis or (lambda url: FakeRedis()),
         bedrock_converse=bedrock or (lambda region, profile, model_id: "ok"),
+        bedrock_embed=embed or (lambda region, profile, model_id: 1024),
     )
 
 
@@ -105,8 +102,8 @@ def test_all_services_pass_when_everything_answers():
         "supabase_postgres",
         "upstash_redis",
         "bedrock_llm",
-        "azure_embeddings[search]",
-        "azure_embeddings[index]",
+        "titan_embeddings",
+        "knowledge_db",
         "cohere",
     }
 
@@ -119,19 +116,30 @@ def test_missing_env_is_reported_by_variable_name_only():
 
 
 def test_http_failure_shows_status_and_host_not_the_url_or_key():
-    http = FakeHTTP(responses={"embed.example.test": FakeResponse(401, f"Access denied for key {SECRET}")})
-    result = _by_name(doctor.run_checks(_ctx(http=http)))["azure_embeddings[index]"]
+    http = FakeHTTP(responses={"api.cohere.com": FakeResponse(401, f"Access denied for key {SECRET}")})
+    result = _by_name(doctor.run_checks(_ctx(http=http)))["cohere"]
     assert result.status == "FAIL"
-    assert "401" in result.detail and "embed.example.test" in result.detail
+    assert "401" in result.detail and "api.cohere.com" in result.detail
     assert SECRET not in result.detail
 
 
-def test_search_and_index_embedding_checks_use_different_endpoints():
-    http = FakeHTTP()
-    doctor.run_checks(_ctx(http=http))
-    urls = [url for _, url, _ in http.calls]
-    assert any("llm.example.test" in u and u.endswith("/embeddings") for u in urls)
-    assert any("embed.example.test" in u and u.endswith("/embeddings") for u in urls)
+def test_titan_check_fails_on_the_wrong_dimension():
+    ctx = _ctx(embed=lambda region, profile, model_id: 512)
+    result = doctor.run_checks(ctx, only=["titan_embeddings"])[0]
+    assert result.status == "FAIL" and "512" in result.detail
+
+
+def test_knowledge_db_check_prefers_its_own_url():
+    seen = []
+
+    def pg(url):
+        seen.append(url)
+        return FakePgConnection()
+
+    env = FULL_ENV | {"KNOWLEDGE_DB_URL": "postgresql://kb.example.test:5432/postgres"}
+    result = doctor.run_checks(_ctx(env=env, pg=pg), only=["knowledge_db"])[0]
+    assert result.status == "PASS" and "kb.example.test" in result.detail
+    assert seen == [env["KNOWLEDGE_DB_URL"]]
 
 
 def test_exceptions_become_fail_without_leaking_secrets():
@@ -152,9 +160,9 @@ def test_redis_and_postgres_failures_do_not_leak_secrets():
         assert SECRET not in results[name].detail
 
 
-def test_only_filter_accepts_a_group_name():
-    results = doctor.run_checks(_ctx(), only=["azure_embeddings"])
-    assert [r.name for r in results] == ["azure_embeddings[search]", "azure_embeddings[index]"]
+def test_only_filter_picks_the_named_checks():
+    results = doctor.run_checks(_ctx(), only=["titan_embeddings", "knowledge_db"])
+    assert [r.name for r in results] == ["titan_embeddings", "knowledge_db"]
 
 
 def test_main_exit_code_and_output(capsys):

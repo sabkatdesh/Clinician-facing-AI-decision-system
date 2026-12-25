@@ -6,11 +6,11 @@
 --toy runs a small LangGraph with a fake LLM through the real `app.observability.tracing` and the real
 Langfuse backend: nodes, two LLM calls, an interrupt, a resume, and a final node that fails on purpose. A
 synthetic marker string sits in its input and in the error text, so trace_check.py can prove neither reaches
-Langfuse. It calls no Azure/AWS/Supabase service.
+Langfuse. It calls no AWS/Supabase service.
 
 The real mode drives app/pipeline/graph.py with empty session/patient IDs, so no Supabase *table* row is written
 (every db.* call there is guarded by `if session_id:`); LangGraph checkpoint rows are deleted at the end. It makes
-about 5 real LLM calls, and rag_node is expected to fail while Weaviate is dead (M02).
+about 5 real LLM calls, then rag_node embeds 3 queries and searches the knowledge schema (M02).
 
 Then run: scripts/trace_check.py --session <thread id> [--marker <marker>]
 """
@@ -158,12 +158,8 @@ def main_real() -> int:
         except Exception as exc:  # noqa: BLE001
             print(f"could not delete checkpoint rows ({type(exc).__name__}); thread id: {thread_id}")
 
-    expected_failure = reached == 3
-    print(
-        f"\n{reached}/4 steps completed."
-        + (" The 4th (rag_node) is expected to fail while Weaviate is dead." if expected_failure else "")
-    )
-    return 0 if reached >= 3 else 1
+    print(f"\n{reached}/4 steps completed.")
+    return 0 if reached == 4 else 1
 
 
 def main(argv=None, load_env: bool = True) -> int:

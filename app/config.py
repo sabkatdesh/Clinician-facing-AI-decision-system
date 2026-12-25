@@ -1,4 +1,5 @@
 import os
+
 import certifi
 from dotenv import load_dotenv
 
@@ -7,16 +8,7 @@ load_dotenv(override=True)
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 os.environ.setdefault("REQUESTS_CA_BUNDLE", certifi.where())
 
-AZURE_OPENAI_API_KEY = os.environ.get("AZURE_OPENAI_API_KEY")
-AZURE_FOUNDRY_ENDPOINT = os.environ.get("AZURE_FOUNDRY_ENDPOINT")
-AZURE_FOUNDRY_DEPLOYMENT = os.environ.get("AZURE_FOUNDRY_DEPLOYMENT")
-AZURE_EMBEDDING_ENDPOINT = os.environ.get("AZURE_EMBEDDING_ENDPOINT")
-AZURE_EMBEDDING_DEPLOYMENT = os.environ.get("AZURE_EMBEDDING_DEPLOYMENT")
-WEAVIATE_CLUSTER = os.environ.get("WEAVIATE_CLUSTER")
-WEAVIATE_API_KEY = os.environ.get("WEAVIATE_API_KEY")
-COLLECTION_NAME = os.environ.get("COLLECTION_NAME", "ClinicalRAG")
 COHERE_API_KEY = os.environ.get("COHERE_API_KEY")
-DOC_PATH = os.environ.get("DOC_PATH")
 SUPABASE_URL = os.environ.get("SUPABASE_URL")
 SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY")
@@ -58,6 +50,25 @@ def llm_settings() -> dict:
         "max_tokens": 16000,
         "usage_log": os.environ.get("LLM_USAGE_LOG") or None,
     }
+
+
+def embedding_settings() -> dict:
+    """Embedding settings (ADR 0014), read at call time. The dimension must match knowledge.chunks.embedding."""
+    return {
+        "profile": os.environ.get("AWS_PROFILE") or None,
+        "region": os.environ.get("AWS_REGION") or "us-east-1",
+        "model_id": os.environ.get("EMBEDDING_MODEL_ID") or "amazon.titan-embed-text-v2:0",
+        "dimension": int(os.environ.get("EMBEDDING_DIMENSION") or 1024),
+        "connect_timeout": 10,
+        "read_timeout": 30,
+        "max_attempts": 2,
+        "usage_log": os.environ.get("LLM_USAGE_LOG") or None,
+    }
+
+
+def knowledge_db_url() -> str | None:
+    """Where the knowledge schema lives; the main database unless KNOWLEDGE_DB_URL says otherwise."""
+    return os.environ.get("KNOWLEDGE_DB_URL") or os.environ.get("SUPABASE_DB_URL")
 
 
 DEFAULT_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000"

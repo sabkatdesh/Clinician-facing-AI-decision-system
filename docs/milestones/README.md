@@ -14,7 +14,7 @@ Version 1 is built as a sequence of milestones. **One milestone per session, or 
 | --- | --- | --- | --- |
 | [M00](M00-foundation.md) | Engineering foundation: tests, CI, tracing, service health check | — | verifying |
 | [M01](M01-stability.md) | Stability: crashes, retries, timeouts, parsing, resume guard | M00 | done |
-| [M02](M02-knowledge-storage.md) | Knowledge storage on Supabase pgvector; retire Weaviate | M00 | planned |
+| [M02](M02-knowledge-storage.md) | Knowledge storage on Supabase pgvector; retire Weaviate | M00 | in progress |
 | [M03](M03-ingestion.md) | Ingestion pipeline: Nelson Essentials, tables, figures, parser bake-off | M02 | planned |
 | [M04](M04-disease-cards.md) | Disease registry + card pipeline: first 10 pediatrician-approved cards | M03 | planned |
 | [M05](M05-retrieval-eval.md) | Retrieval v2 + evaluation harness: reach Tier T1 | M04 | planned |
