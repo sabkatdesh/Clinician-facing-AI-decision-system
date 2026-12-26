@@ -12,6 +12,8 @@ APP_MODULES = (
     "app.api.server",
     "app.config",
     "app.db.supabase_db",
+    "app.ingestion.parsers.docling_parser",
+    "app.ingestion.run",
     "app.knowledge.embeddings",
     "app.knowledge.store",
     "app.llm.clients",

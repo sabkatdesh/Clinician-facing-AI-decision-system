@@ -1,0 +1,171 @@
+source: nelson-essentials
+seed: 20261227
+pages:
+  spans_pages:
+  - 39
+  - 40
+  - 226
+  - 228
+  - 395
+  - 396
+  dosing:
+  - 67
+  - 70
+  - 71
+  - 142
+  - 316
+  - 369
+  - 416
+  wide:
+  - 152
+  - 313
+  - 492
+  - 621
+  - 680
+  rotated:
+  - 426
+  - 587
+  - 676
+  - 699
+  mixed_columns:
+  - 345
+  - 477
+  - 625
+  - 662
+  figure_only:
+  - 148
+  - 238
+  - 437
+  - 618
+  added:
+  - 117
+  - 180
+  - 181
+  - 411
+  - 560
+tables:
+- number: '9.5'
+  pages:
+  - 39
+  - 40
+  split: test
+- number: '14.2'
+  pages:
+  - 67
+  split: test
+- number: '15.1'
+  pages:
+  - 70
+  - 71
+  split: tune
+- number: '27.1'
+  pages:
+  - 117
+  split: tune
+- number: '32.1'
+  pages:
+  - 142
+  split: test
+- number: '33.1'
+  pages:
+  - 142
+  split: test
+- number: '36.2'
+  pages:
+  - 152
+  split: test
+- number: '45.5'
+  pages:
+  - 180
+  split: test
+- number: '45.6'
+  pages:
+  - 180
+  - 181
+  split: test
+- number: '56.1'
+  pages:
+  - 226
+  - 228
+  split: test
+- number: '73.2'
+  pages:
+  - 313
+  split: test
+- number: '73.4'
+  pages:
+  - 316
+  split: test
+- number: '81.1'
+  pages:
+  - 345
+  split: test
+- number: '81.2'
+  pages:
+  - 345
+  split: tune
+- number: '81.3'
+  pages:
+  - 345
+  split: tune
+- number: '90.1'
+  pages:
+  - 369
+  split: test
+- number: '97.1'
+  pages:
+  - 395
+  - 396
+  split: tune
+- number: '101.1'
+  pages:
+  - 411
+  split: tune
+- number: '103.2'
+  pages:
+  - 416
+  split: test
+- number: '110.1'
+  pages:
+  - 426
+  split: test
+- number: '124.2'
+  pages:
+  - 477
+  split: test
+- number: '126.3'
+  pages:
+  - 492
+  split: tune
+- number: '139.5'
+  pages:
+  - 560
+  split: tune
+- number: '149.2'
+  pages:
+  - 587
+  split: tune
+- number: '153.3'
+  pages:
+  - 621
+  split: test
+- number: '154.3'
+  pages:
+  - 625
+  split: test
+- number: '171.1'
+  pages:
+  - 662
+  split: test
+- number: '173.3'
+  pages:
+  - 676
+  split: tune
+- number: '174.2'
+  pages:
+  - 680
+  split: test
+- number: '178.2'
+  pages:
+  - 699
+  split: test

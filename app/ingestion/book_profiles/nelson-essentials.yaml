@@ -1,0 +1,54 @@
+# Nelson Essentials of Pediatrics. Page numbers here are PDF pages, from 1.
+source:
+  slug: nelson-essentials
+  title: Nelson Essentials of Pediatrics
+  edition: "8th (2019)"
+  publisher: Elsevier
+  license: all-rights-reserved # internal use only, never shown to users (ADR 0008)
+  commercial_use: false
+  priority: 50 # guidelines rank higher (1 = highest)
+
+file: books/Nelson-essentials-of-pediatrics.pdf
+parser: rules # see ADR 0015
+
+pages:
+  skip: [[1, 16], [791, 840]] # front matter, index
+  labels: pdf # the offset is 16, then 19, then 22, and six pages are like 364.e1
+
+outline:
+  levels: { 1: part, 2: chapter, 3: section }
+  optional_prefix: '^\d+\s+' # outline "16 Infectious Diseases"; the page prints the number in its corner
+
+headings:
+  styles:
+    - { font: Avenir-Heavy, size: 11 }
+    - { font: Avenir-HeavyOblique, size: 11 } # species names inside a heading
+    - { font: Avenir-Medium*, size: 10.5 }
+    - { font: Avenir-Light, size: 11 } # CHAPTER 97
+    - { font: Avenir-Black, size: 11 } # Suggested Readings
+    - { font: Avenir-*, size: 12 }
+    - { font: Avenir-*, size: 16 }
+    - { font: Avenir-Light, size: 26 } # section titles
+
+layout:
+  columns: 2
+  margin_top: 33
+  margin_bottom: 750
+  body_fonts: [MinionPro-*]
+  drop_boxes: ["^Decision-Making Algorithm"] # links to a website
+
+tables:
+  caption_regex: '^TABLE\s*(\d+\.\d+)\s*(.*)$'
+  caption_style: { font: Avenir-Light, size: 8 }
+  continued_regex: "(?i)cont(?:inued|['\u2019]d)"
+  reference_regex: '\bTables?\s+(\d+\.\d+(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+to\s+)\d+\.\d+)*)'
+  note_max_size: 7.2
+  dosing_patterns:
+    - '(?i)(?:mg|mcg|[µμ]g|g|units?|U|IU|mL|mEq|mmol)\s*/\s*kg'
+    - '(?i)\d\s*(?:mg|mcg|[µμ]g|units?|IU)\b(?!\s*/\s*(?:d|m)?L)' # an amount, but not a lab value like mg/dL
+    - '(?i)\bregimens\b' # how often and how long, without an amount
+
+figures:
+  caption_regex: '^(?i:fig(?:ure|\.)?)\s*(\d+\.\d+)\s*(.*)$'
+  caption_style: { font: Avenir-Heavy, size: 9 }
+  reference_regex: '\b(?:Figures?|Figs?\.)\s+(\d+\.\d+(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+to\s+)\d+\.\d+)*)'

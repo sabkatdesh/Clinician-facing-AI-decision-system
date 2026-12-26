@@ -1,0 +1,19 @@
+source: { slug: synthetic-book, title: Synthetic Book, license: own, priority: 90 }
+file: synthetic.pdf
+parser: rules
+pages: { skip: [[1, 1], [6, 6]], labels: pdf }
+outline: { levels: { 1: part, 2: chapter }, optional_prefix: '^\d+\s+' }
+headings:
+  styles: [{ font: Helvetica-Bold, size: 11 }, { font: Helvetica-Bold, size: 12 }, { font: Helvetica-Bold, size: 16 }]
+layout: { columns: 2, margin_top: 33, margin_bottom: 750, body_fonts: [Times-Roman], drop_boxes: ["^Buy Our Website"] }
+tables:
+  caption_regex: '^TABLE\s*(\d+\.\d+)\s*(.*)$'
+  caption_style: { font: Helvetica, size: 8 }
+  continued_regex: "(?i)cont(?:inued|['\u2019]d)"
+  reference_regex: '\bTables?\s+(\d+\.\d+)'
+  note_max_size: 7.2
+  dosing_patterns: ['(?i)mg\s*/\s*kg']
+figures:
+  caption_regex: '^Figure\s*(\d+\.\d+)\s*(.*)$'
+  caption_style: { font: Helvetica-Bold, size: 9 }
+  reference_regex: '\bFigs?\.\s+(\d+\.\d+)'

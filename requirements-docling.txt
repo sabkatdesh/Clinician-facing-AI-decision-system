@@ -1,0 +1,2 @@
+# Only for .venv-docling (parser bake-off, M03a). Never install this in the app venv: it brings torch.
+docling==2.159.2

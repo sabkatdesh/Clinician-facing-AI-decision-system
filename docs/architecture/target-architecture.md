@@ -89,10 +89,10 @@ The final DDL is set in M02.
 
 | Task | Model type | Notes |
 | --- | --- | --- |
-| Clinical reasoning (differential) | strong hosted frontier LLM (Azure) | picked by eval; open-weight medical models (e.g. MedGemma) are eval candidates, mainly for future in-country hosting (PDPO) |
+| Clinical reasoning (differential) | strong hosted frontier LLM (Amazon Bedrock, ADR 0013) | picked by eval; open-weight medical models (e.g. MedGemma) are eval candidates, mainly for future in-country hosting (PDPO) |
 | Extraction, small structuring | small, cheap hosted LLM | |
 | Doses, interactions, red flags, vitals | **deterministic engines** (ADR 0004) | after M08 (Stage 2) |
-| PDF parsing (offline) | layout parser / OCR-VLM | chosen by the M03 bake-off |
+| PDF parsing (offline) | own layout rules on PyMuPDF; Docling as the alternative | M03a bake-off, [ADR 0015](../decisions/0015-pdf-parser-rules.md) |
 | Figure description, lab-report photos | vision-capable hosted model | lab values always confirmed by a doctor |
 | X-ray image interpretation | **not in V1** | regulated device risk; use the radiologist's report |
 | Embeddings | hosted embedding model | chosen by the M05 benchmark; dimension fixed in config |

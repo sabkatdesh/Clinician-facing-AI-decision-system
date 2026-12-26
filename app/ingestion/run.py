@@ -1,0 +1,145 @@
+"""Parse a book and check the result.
+
+    .venv\\Scripts\\python.exe -m app.ingestion.run parse --profile nelson-essentials --pages 377-400
+    .venv\\Scripts\\python.exe -m app.ingestion.run qa --profile nelson-essentials
+
+Every parsed page is saved at once under data/ingestion/ (git-ignored), so the same command continues after a crash.
+"""
+
+from __future__ import annotations
+
+import argparse
+import time
+from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import asdict
+from pathlib import Path
+
+from app.ingestion.artifacts import DATA_ROOT, ArtifactStore, file_hash
+from app.ingestion.assemble import Book, assemble
+from app.ingestion.models import ParsedPage, from_json
+from app.ingestion.outline import read_outline
+from app.ingestion.parsers import get_parser
+from app.ingestion.profile import BookProfile, load_profile, page_role
+from app.ingestion.qa import failures, report, to_markdown
+from app.ingestion.text import vocabulary
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def page_range(text: str | None, count: int) -> list[int]:
+    first, _, last = (text or f"1-{count}").partition("-")
+    pages = range(int(first), int(last or first) + 1)
+    if pages.start < 1 or pages.stop - 1 > count or not pages:
+        raise ValueError(f"pages must be inside 1-{count}")
+    return list(pages)
+
+
+def _stage(profile: BookProfile, parser: str) -> str:
+    return f"pages/{get_parser(parser).version}-{profile.parse_hash()}"
+
+
+def _parse_and_save(pdf: Path, numbers: list[int], profile: BookProfile, parser: str, root: Path) -> int:
+    store, tool = ArtifactStore(root), get_parser(parser)
+    for number in numbers:
+        page = tool.parse_page(pdf, number, profile)
+        store.put(_stage(profile, parser), f"{number:04d}", asdict(page))
+    return len(numbers)
+
+
+class Ingestion:
+    def __init__(self, profile: BookProfile, pdf: Path, data_root: Path = DATA_ROOT, parser: str | None = None):
+        self.profile, self.pdf, self.parser = profile, pdf, parser or profile.parser
+        self.store = ArtifactStore(data_root / profile.source.slug / file_hash(pdf)[:16])
+
+    def body_pages(self, pages: str | None) -> list[int]:
+        import pymupdf
+
+        with pymupdf.open(self.pdf) as document:
+            count = document.page_count
+        return [n for n in page_range(pages, count) if page_role(self.profile, n) == "body"]
+
+    def parse(self, pages: str | None = None, workers: int = 4, progress: Callable[[str], None] = print) -> int:
+        return self.parse_pages(self.body_pages(pages), workers, progress)
+
+    def parse_pages(self, numbers: list[int], workers: int = 4, progress: Callable[[str], None] = print) -> int:
+        """Parse the pages that are not saved yet. Returns how many were parsed."""
+        stage = _stage(self.profile, self.parser)
+        todo = [n for n in numbers if not self.store.path(stage, f"{n:04d}").exists()]
+        if workers <= 1 or len(todo) < 16:
+            return _parse_and_save(self.pdf, todo, self.profile, self.parser, self.store.root)
+        size = max(4, len(todo) // (workers * 6))
+        groups = [todo[i : i + size] for i in range(0, len(todo), size)]
+        done = 0
+        with ProcessPoolExecutor(workers) as pool:
+            jobs = [
+                pool.submit(_parse_and_save, self.pdf, group, self.profile, self.parser, self.store.root)
+                for group in groups
+            ]
+            for job in as_completed(jobs):
+                done += job.result()
+                progress(f"parsed {done}/{len(todo)} pages")
+        return done
+
+    def load_page(self, number: int) -> ParsedPage:
+        value = self.store.get(_stage(self.profile, self.parser), f"{number:04d}")
+        if value is None:
+            raise FileNotFoundError(f"page {number} is not parsed yet; run `parse` first")
+        return from_json(ParsedPage, value)
+
+    def load_pages(self, pages: str | None = None) -> list[ParsedPage]:
+        return [self.load_page(number) for number in self.body_pages(pages)]
+
+    def vocabulary(self) -> Counter[str]:
+        """Word counts of the whole book, read once and saved."""
+        saved = self.store.get("vocabulary", "all")
+        if saved is None:
+            saved = vocabulary(x for page in self.raw_lines(self.body_pages(None)).values() for x in page)
+            self.store.put("vocabulary", "all", saved)
+        return Counter(saved)
+
+    def build(self, pages: str | None = None) -> tuple[Book, list[ParsedPage]]:
+        parsed = self.load_pages(pages)
+        book = assemble(parsed, read_outline(self.pdf, self.profile), self.profile)
+        self.store.put("book", f"{self.parser}-{pages or 'all'}", asdict(book))
+        return book, parsed
+
+    def raw_lines(self, numbers: list[int]) -> dict[int, list[str]]:
+        """The text layer read without our parser, for the independent check."""
+        import pymupdf
+
+        flags = pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_PRESERVE_LIGATURES
+        with pymupdf.open(self.pdf) as document:
+            return {n: document[n - 1].get_text("text", flags=flags).splitlines() for n in numbers}
+
+    def qa(self, pages: str | None = None) -> dict:
+        book, parsed = self.build(pages)
+        nodes = read_outline(self.pdf, self.profile)
+        result = report(book, parsed, nodes, self.raw_lines([p.number for p in parsed]))
+        self.store.put("qa", f"{self.parser}-{pages or 'all'}", result)
+        return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("parse", "qa"))
+    parser.add_argument("--profile", required=True, help="name in book_profiles/, or a path to a YAML file")
+    parser.add_argument("--pages", help="PDF pages, e.g. 377-400; default: the whole book")
+    parser.add_argument("--parser", help="overrides the profile: rules, pymupdf or docling")
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args(argv)
+    profile = load_profile(args.profile)
+    run = Ingestion(profile, ROOT / profile.file, parser=args.parser)
+    started = time.monotonic()
+    if args.command == "parse":
+        count = run.parse(args.pages, args.workers)
+        print(f"{count} pages parsed in {time.monotonic() - started:.0f} s; saved under {run.store.root}")
+        return 0
+    result = run.qa(args.pages)
+    print(to_markdown(result))
+    return 1 if failures(result) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,64 @@
+"""Evaluation runs. `python -m eval.run ingestion-tables [--parser rules] [--split all]` (M03a)."""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from app.ingestion.profile import load_profile
+from app.ingestion.run import Ingestion
+from app.ingestion.tables import build_tables
+from app.ingestion.text import vocabulary
+from eval.ingestion_tables import evaluate, load_gold, to_markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(__file__).with_name("results")
+
+
+def _commit() -> str:
+    done = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return done.stdout.strip() or "none"
+
+
+def predicted_tables(run: Ingestion, pages: set[int]) -> dict[str, list[list[str]]]:
+    run.parse_pages(sorted(pages))
+    parsed = [run.load_page(n) for n in sorted(pages)]
+    vocab = vocabulary(x.text for p in parsed for x in p.lines) if len(pages) > 100 else run.vocabulary()
+    tables, _ = build_tables(parsed, run.profile, vocab, lambda *_: "")
+    return {t.number: t.rows for t in tables}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("suite", choices=("ingestion-tables",))
+    parser.add_argument("--profile", default="nelson-essentials")
+    parser.add_argument("--parser", help="default: the parser in the profile")
+    parser.add_argument("--split", choices=("tune", "test", "all"), default="all")
+    parser.add_argument("--unchecked", action="store_true", help="also score drafts nobody checked; never a gate")
+    args = parser.parse_args(argv)
+    profile = load_profile(args.profile)
+    run = Ingestion(profile, ROOT / profile.file, parser=args.parser)
+    gold = load_gold(split=args.split, checked_only=not args.unchecked)
+    found = predicted_tables(run, {page for table in gold for page in table["pages"]}) if gold else {}
+    result = evaluate(gold, found)
+    if args.unchecked:
+        result["failures"].append("unchecked drafts were included")
+    result |= {"parser": run.parser, "commit": _commit(), "gold": dict(Counter(t["split"] for t in gold))}
+    name = f"{datetime.date.today()}-{result['commit']}-ingestion-tables-{run.parser}"
+    if args.unchecked:
+        name += "-draft"
+    RESULTS.mkdir(exist_ok=True)
+    text = to_markdown(result, f"ingestion-tables, parser {run.parser}, commit {result['commit']}")
+    if gold:
+        (RESULTS / f"{name}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+        (RESULTS / f"{name}.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 1 if result["failures"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

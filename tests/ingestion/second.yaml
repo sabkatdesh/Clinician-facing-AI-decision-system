@@ -1,0 +1,18 @@
+source: { slug: second-book, title: Second Book, license: own, priority: 90 }
+file: second.pdf
+parser: rules
+pages: { labels: { offset: -100 } }
+outline: { levels: { 1: chapter } }
+headings: { styles: [{ font: Times-Bold, size: 14 }, { font: Times-Bold, size: 12 }] }
+layout: { columns: 1, margin_top: 20, margin_bottom: 580, body_fonts: [Times-Roman] }
+tables:
+  caption_regex: '^Tab\.\s*(\d+)\s*(.*)$'
+  caption_style: { font: Courier-Bold, size: 9 }
+  continued_regex: '(?i)continued'
+  reference_regex: '\bTab\.\s+(\d+)'
+  note_max_size: 7
+  dosing_patterns: ['mg/kg']
+figures:
+  caption_regex: '^Picture\s*(\d+)\s*(.*)$'
+  caption_style: { font: Courier-Bold, size: 9 }
+  reference_regex: '\bPicture\s+(\d+)'
