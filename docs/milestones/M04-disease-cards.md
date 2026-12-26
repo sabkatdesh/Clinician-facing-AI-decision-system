@@ -3,7 +3,7 @@
 - **Status:** planned
 - **Version / stage:** V1 · knowledge
 - **Branch:** `m04-disease-cards`
-- **Depends on:** M03
+- **Depends on:** M03b
 - **Plan reference:** ADR 0003, 0008; plan V1 § Knowledge base; `docs/architecture/target-architecture.md` § Cards
 
 ## Goal

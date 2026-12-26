@@ -101,8 +101,6 @@ pydantic-settings==2.16.1
 pydantic_core==2.50.1
 PyJWT==2.15.1
 pymupdf==1.28.2
-pymupdf4llm==2.0
-pymupdf_layout==2.0
 python-dateutil==3.0.0
 python-dotenv==1.2.4
 python-ulid==4.0.1

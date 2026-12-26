@@ -1,0 +1,294 @@
+{
+ "summary": {
+  "tables": 30,
+  "cells": 1642,
+  "accuracy": 0.99939,
+  "accuracy_held_out": 0.99905,
+  "held_out_tables": 20,
+  "wrong_numbers": 0,
+  "dosing_tables": 5,
+  "dosing_errors": 0,
+  "missing_tables": 0
+ },
+ "tables": [
+  {
+   "number": "101.1",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 26,
+   "equal": 26,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "103.2",
+   "split": "test",
+   "dosing": true,
+   "missing": false,
+   "cells": 7,
+   "equal": 7,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "110.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 41,
+   "equal": 41,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "124.2",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 12,
+   "equal": 12,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "126.3",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 83,
+   "equal": 83,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "139.5",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 18,
+   "equal": 18,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "14.2",
+   "split": "test",
+   "dosing": true,
+   "missing": false,
+   "cells": 39,
+   "equal": 39,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "149.2",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 105,
+   "equal": 105,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "15.1",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 74,
+   "equal": 74,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "153.3",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 117,
+   "equal": 117,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "154.3",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 30,
+   "equal": 30,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "171.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 21,
+   "equal": 21,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "173.3",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 104,
+   "equal": 104,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "174.2",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 74,
+   "equal": 74,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "178.2",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 133,
+   "equal": 133,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "27.1",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 20,
+   "equal": 20,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "32.1",
+   "split": "test",
+   "dosing": true,
+   "missing": false,
+   "cells": 12,
+   "equal": 12,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "33.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 6,
+   "equal": 6,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "36.2",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 55,
+   "equal": 55,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "45.5",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 16,
+   "equal": 16,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "45.6",
+   "split": "test",
+   "dosing": true,
+   "missing": false,
+   "cells": 51,
+   "equal": 51,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "56.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 241,
+   "equal": 241,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "73.2",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 54,
+   "equal": 53,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "73.4",
+   "split": "test",
+   "dosing": true,
+   "missing": false,
+   "cells": 10,
+   "equal": 10,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "81.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 12,
+   "equal": 12,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "81.2",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 27,
+   "equal": 27,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "81.3",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 12,
+   "equal": 12,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "9.5",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 98,
+   "equal": 98,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "90.1",
+   "split": "test",
+   "dosing": false,
+   "missing": false,
+   "cells": 25,
+   "equal": 25,
+   "wrong_numbers": 0
+  },
+  {
+   "number": "97.1",
+   "split": "tune",
+   "dosing": false,
+   "missing": false,
+   "cells": 119,
+   "equal": 119,
+   "wrong_numbers": 0
+  }
+ ],
+ "failures": [
+  "unchecked drafts were included"
+ ],
+ "parser": "rules",
+ "commit": "e188f36",
+ "gold": {
+  "tune": 10,
+  "test": 20
+ }
+}

@@ -32,7 +32,7 @@ jobs:
       - name: Lint
         run: |
           ruff check .
-          ruff format --check tests app/observability app/knowledge scripts/doctor.py scripts/trace_smoke.py scripts/trace_check.py scripts/migrate.py
+          ruff format --check tests app/observability app/knowledge app/ingestion eval scripts/bakeoff.py scripts/gold_review.py scripts/docling_worker.py scripts/doctor.py scripts/trace_smoke.py scripts/trace_check.py scripts/migrate.py
       - name: Offline tests
         run: pytest -m "not live and not eval"
 

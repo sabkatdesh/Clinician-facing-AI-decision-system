@@ -22,3 +22,10 @@ memory/
 # Built frontend output (vite outDir is frontend/ itself) and TypeScript build cache - known-issue E7
 frontend/assets/
 *.tsbuildinfo
+
+# M03 ingestion: parsed book content and gold tables never enter git (ADR 0008)
+/data/
+.venv-docling/
+eval/datasets/tables/*
+!eval/datasets/tables/README.md
+!eval/datasets/tables/manifest.yaml

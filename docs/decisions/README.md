@@ -22,3 +22,4 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0012](0012-observability-langfuse.md) | Langfuse tracing, metadata-only by default; no patient text or error text leaves the process | accepted |
 | [0013](0013-llm-on-bedrock.md) | LLM is Claude on Amazon Bedrock, one client | accepted |
 | [0014](0014-embeddings-titan-v2.md) | Embeddings: Titan Text V2 on Bedrock, 1024 dimensions | accepted |
+| [0015](0015-pdf-parser-rules.md) | Books are parsed by our own layout rules on PyMuPDF | proposed |

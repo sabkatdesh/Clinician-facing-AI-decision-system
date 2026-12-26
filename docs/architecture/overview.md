@@ -36,7 +36,15 @@ After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_no
    pgvector cosine (HNSW) and Postgres full-text, joined by reciprocal rank fusion. No rerank and no chapter filter
    until M05 (`chapters.py` is unused).
 3. If nothing is found for the primary diagnosis, `crag.apply_evidence_rule` marks the result unverified and turns a
-   `confirmed` verdict into `uncertain`. The knowledge tables are empty until M03 loads a book, so today every case gets this.
+   `confirmed` verdict into `uncertain`. The knowledge tables are empty until M03b loads a book, so today every case gets this.
+
+## Ingestion (app.ingestion, offline; nothing in the pipeline uses it yet)
+`python -m app.ingestion.run parse|qa --profile nelson-essentials [--pages 377-400]` turns a book PDF into local files under
+`data/ingestion/` (git-ignored). The database load comes with M03b.
+1. `profile.py` reads `book_profiles/<book>.yaml`: skipped pages, heading styles, caption patterns, dosing patterns, parser. A second book needs only a new YAML file.
+2. `parsers/`: one page to lines, fills, rules, images and tables. `rules` (used, ADR 0015), `pymupdf`, `docling` (in its own `.venv-docling`).
+3. `outline.py` ties each PDF outline entry to its printed heading; `assemble.py` puts lines in reading order and into sections; `tables.py` joins continued tables, checks numbers and flags `is_dosing` and `needs_review`.
+4. `qa.py` reports coverage, orphans, duplicates and a fingerprint, in numbers only. `artifacts.py` saves each page, so a stopped run continues.
 
 ## Data stores
 - Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports

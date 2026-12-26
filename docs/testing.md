@@ -69,7 +69,8 @@ The frontend rules are tested with `cd frontend; npm test`.
 
 - **Fault injection (M01):** a dropped DB connection, an LLM timeout, malformed JSON, a double resume, a killed worker.
 - **Soak (M01):** 20 sequential synthetic sessions, zero failures.
-- **Ingestion QA (M03):** outline coverage, text coverage, table cell accuracy, idempotency.
+- **Ingestion QA (M03a):** `python -m app.ingestion.run qa --profile nelson-essentials` (outline and text coverage, orphans, duplicates, fingerprint; exit 1 on a failed gate). Needs the book PDF.
+- **Table gate (M03a):** `scripts/gold_review.py` opens the local page where the owner checks the gold tables; `python -m eval.run ingestion-tables` scores checked tables only. `--unchecked` scores drafts too and never passes. Results hold table numbers and scores, no cell text.
 - **Retrieval and diagnosis evals (M05, M06, M08):** see the [framework](evaluation/framework.md).
 - **Browser e2e (M06, M07):** the full case through HITL 3 in the preview browser.
 
