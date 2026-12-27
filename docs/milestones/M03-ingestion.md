@@ -1,6 +1,6 @@
 # M03: Ingestion pipeline (Nelson Essentials first)
 
-- **Status:** in progress
+- **Status:** done (2026-12-27)
 - **Version / stage:** V1 · knowledge
 - **Split (owner, 2026-12-27):** [M03a](M03a-parsing.md) parsing, section tree, tables, QA · [M03b](M03b-knowledge-load.md) figures, typing, chunks, load
 
