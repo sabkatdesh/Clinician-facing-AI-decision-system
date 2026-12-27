@@ -161,3 +161,5 @@ figures ~6 min, embeddings ~2-3 min, load 1-2 min with batched inserts.
   - **Open before M03 is done:** the owner checks `label-sample.csv` (at least 95 of 100). Flowchart check by the pediatrician is R14, M04.
   - **Bug, CI:** `tiktoken` was used by the chunker but was only on the owner's PC as a leftover of a removed package, so 3 tests failed in
     CI. Reproduced by hiding the package, then pinned in `requirements.txt`.
+    CI then failed on the same 3 tests: `tiktoken` downloads its table on first use and offline tests have no network. The owner's PC had
+    the table cached. The tests now use a word tokenizer; checked with an empty `TIKTOKEN_CACHE_DIR`.

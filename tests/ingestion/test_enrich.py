@@ -15,8 +15,14 @@ class Titan(FakeEmbedder):
     model_id = "amazon.titan-embed-text-v2:0"
 
 
+class WordTokenizer:
+    def encode(self, text, **_):
+        return text.split()
+
+
 @pytest.fixture
-def enricher(pdf, profile, tmp_path):
+def enricher(pdf, profile, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.ingestion.chunker._encoding", WordTokenizer)  # tiktoken downloads its table on first use
     run = Ingestion(profile, pdf, tmp_path)
     run.parse(workers=1)
     run.qa()
