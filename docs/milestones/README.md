@@ -16,7 +16,7 @@ Version 1 is built as a sequence of milestones. **One milestone per session, or 
 | [M01](M01-stability.md) | Stability: crashes, retries, timeouts, parsing, resume guard | M00 | done |
 | [M02](M02-knowledge-storage.md) | Knowledge storage on Supabase pgvector; retire Weaviate | M00 | done |
 | [M03a](M03a-parsing.md) | Ingestion 1: parser bake-off, section tree, tables, QA ([shared facts](M03-ingestion.md)) | M02 | done |
-| [M03b](M03b-knowledge-load.md) | Ingestion 2: figures, section types, chunks, embeddings, load | M03a | in progress |
+| [M03b](M03b-knowledge-load.md) | Ingestion 2: figures, section types, chunks, embeddings, load | M03a | done |
 | [M04](M04-disease-cards.md) | Disease registry + card pipeline: first 10 pediatrician-approved cards | M03b | planned |
 | [M05](M05-retrieval-eval.md) | Retrieval v2 + evaluation harness: reach Tier T1 | M04 | planned |
 | [M06](M06-diagnosis-flow.md) | Diagnosis flow redesign: retrieval before diagnosis, calibrated confidence | M05, M01 | planned |

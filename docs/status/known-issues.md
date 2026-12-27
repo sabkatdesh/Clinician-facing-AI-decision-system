@@ -24,6 +24,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | R1 | Only one source is loaded: Nelson Essentials (pediatric), in dev and main since M03b. No disease cards yet. | Knowledge covers one book; nothing is approved for doctors yet. | M04 |
 | R2 | The query is just the disease name + `"diagnosis"`. Patient findings are not used, and there is no management intent. | Retrieval ignores the patient; management content is never fetched. | M05 |
 | R14 | Flowchart steps are written by Claude in the session (M03b) and no doctor has checked them: 26 figures. Vision models on Bedrock misread arrows in 4 of 7 trial flowcharts. | The steps are stored with `needs_review` and are kept out of the search chunks, so search finds the figure but not its steps. | M04 (pediatrician checks) |
+| R15 | About 4 in 100 section labels may be wrong (Claude's count on 100 random sections, M03b). | A card could take text from the wrong kind of section. Check the heading as well as `section_type`. | M04 |
 | R4 | Small chunks with top-15 after rerank. | "Half retrieval": a section arrives cut off. | M03b, M05 |
 | R5 | Search has no disease or section filter and no rerank since M02 (the store supports filters; nothing maps a diagnosis to a disease id yet). | Noisy results once books are loaded. | M05 |
 | R6 | The confidence loop trusts the LLM's self-reported score (0.90) and its `retry_recommended`. Nothing in code enforces `MAX_CRAG_ATTEMPTS`. | The loop is driven by an uncalibrated number. | M06 |

@@ -1,6 +1,6 @@
 # M03b: Figures, typing, chunks, load
 
-- **Status:** in progress (built and loaded; only the owner's label check, low-level check 8, is open)
+- **Status:** done (2026-12-27)
 - **Version / stage:** V1 · knowledge
 - **Branch:** `m03b-knowledge-load`
 - **Depends on:** M03a
@@ -98,7 +98,7 @@ figures ~6 min, embeddings ~2-3 min, load 1-2 min with batched inserts.
 | 5 | Chunks | `test_chunker.py::test_max_size`, `::test_never_crosses_section`, `::test_table_header_repeated`, `::test_rebuilds_section` | pass | pass; whole book: 3,741 chunks, max 511 tokens, all sections rebuilt, no table number lost |
 | 6 | Embedding cache | `test_embed.py::test_order_kept`, `::test_resume_uses_cache` | pass | pass |
 | 7 | Load | `tests/knowledge/test_load.py::test_twice_same_ids_and_hashes`, `::test_crash_rolls_back`, `::test_stale_removed`, `::test_cited_section_blocks` | pass on dev | pass on dev, plus `::test_lost_client_frees_the_lock` and `::test_second_load_does_not_wait_for_ever` |
-| 8 | Label quality | 100 random sections, I draft, owner checks | >= 95% correct, error list shown | Claude's draft: 96 of 100 (second, fresh sample). Owner has not checked |
+| 8 | Label quality | 100 random sections, I draft, owner checks | >= 95% correct, error list shown | pass, on the owner's word: reported in chat on 2026-12-27 that all are okay; the answer column of the file is empty. Claude's own count is 96 of 100 |
 | 9 | Figure quality | Claude writes notes from the page; every word and number of the 26 flowcharts compared with the PDF text; a doctor checks each flowchart before its steps are used (M04) | 0 wrong decision steps among steps in use | 185 of 185 rendered figures have a note, 19 caption only. No changed word or number. **0 of 26 flowcharts checked by a doctor**, so 0 steps are in use |
 | 10 | Dev load, then QA from the database | `run load --target dev`, `run qa --from-db dev` | same totals as local QA; second load changes 0 rows | pass: 2,817 sections, 438 tables, 204 figures, 3,741 chunks; all 12 totals equal; second load 0 inserted, changed or deleted (15 s) |
 | 11 | Search smoke | 10 synthetic queries on dev | each returns a cited section; no quality claim (M05) | pass: 10 of 10 returned 15 hits, all with source, section and page |
@@ -106,11 +106,11 @@ figures ~6 min, embeddings ~2-3 min, load 1-2 min with batched inserts.
 | 13 | End to end | `scripts/trace_smoke.py` (synthetic case, `PYTHONUTF8=1`), then `trace_check.py` | sources returned; 0 secrets and 0 unmasked content | pass: synthetic case 4/4 steps, 38 spans, 0 secrets, 0 unmasked; `search()` with the same kind of query gives 15 hits with source and page |
 
 ## Definition of done
-- [ ] Every low-level check has evidence (test output, report, log)
+- [x] Every low-level check has evidence (test output, report, log)
 - [x] Tests added and passing: `python -m pytest`
 - [x] No new item left undocumented: known-issues, architecture and ADRs updated
 - [x] `docs/architecture/overview.md` matches the code
-- [ ] Owner reviewed
+- [x] Owner reviewed
 
 ## Progress log
 - 2026-12-27: design approved together with M03a. Not started.
@@ -163,3 +163,8 @@ figures ~6 min, embeddings ~2-3 min, load 1-2 min with batched inserts.
     CI. Reproduced by hiding the package, then pinned in `requirements.txt`.
     CI then failed on the same 3 tests: `tiktoken` downloads its table on first use and offline tests have no network. The owner's PC had
     the table cached. The tests now use a word tokenizer; checked with an empty `TIKTOKEN_CACHE_DIR`.
+- 2026-12-27 (6): **M03b done, and with it M03.** PR #4 is merged into `main` (`5afd860`), CI green.
+  - Label check: the owner reported that the labels are all okay. No row-by-row answers were written in `label-sample.csv`; Claude's count
+    of the same 100 was 96 correct, so about 4 in 100 labels may still be wrong. M04 must not trust `section_type` alone.
+  - Carried over: flowchart check by the pediatrician (R14, M04), Upstash database (E13).
+  - **Next:** M04. It needs the pediatrician's list of 10 diseases.
