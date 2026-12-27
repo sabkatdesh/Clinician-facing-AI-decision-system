@@ -62,6 +62,35 @@ def test_checksum_ignores_line_endings(tmp_path):
     )
 
 
+def test_the_applied_migration_did_not_change():
+    """0001 is already in both databases: editing it would stop every later migration."""
+    first = migrate.load_migrations()[0]
+    assert first.checksum == "ba23bce2f29e39e2ada9b46d4234b4d8aab85b4aab628c2abae94afa8191ee08"
+
+
+def test_down_drops_every_added_column():
+    import re
+
+    second = migrate.load_migrations()[1]
+    assert second.version == "0002"
+    added = re.findall(r"add column (\w+)", second.up_sql)
+    assert len(added) == 21
+    assert sorted(added) == sorted(re.findall(r"drop column (\w+)", second.down_sql))
+    assert sorted(re.findall(r"create index (\w+)", second.up_sql)) == sorted(
+        re.findall(r"drop index knowledge\.(\w+)", second.down_sql)
+    )
+
+
+def test_store_may_write_every_added_column():
+    import re
+
+    from app.knowledge.store import TABLES as WRITABLE
+
+    for statement in migrate.load_migrations()[1].up_sql.split(";"):
+        if table := re.search(r"alter table knowledge\.(\w+)", statement):
+            assert set(re.findall(r"add column (\w+)", statement)) <= WRITABLE[table[1]]
+
+
 @pytest.mark.integration
 def test_up_down_up(dev_env):
     import psycopg
@@ -70,12 +99,24 @@ def test_up_down_up(dev_env):
         rows = conn.execute("select tablename from pg_tables where schemaname = 'knowledge'").fetchall()
         return {row[0] for row in rows}
 
+    def columns(conn):
+        rows = conn.execute(
+            "select table_name, column_name from information_schema.columns where table_schema = 'knowledge'"
+        ).fetchall()
+        return set(rows)
+
     with psycopg.connect(dev_env["DEV_SUPABASE_DB_URL"], autocommit=True) as conn:
         migrate.up(conn)
         for table in tables(conn):  # never drop a dev database that holds ingested content
-            assert conn.execute(f"select count(*) from knowledge.{table}").fetchone()[0] == 0, f"{table} has rows"
+            if conn.execute(f"select count(*) from knowledge.{table}").fetchone()[0]:
+                pytest.skip(f"knowledge.{table} has rows: this test drops every table")
         assert tables(conn) == TABLES
+        full = columns(conn)
+        migrate.down(conn, 1)
+        assert tables(conn) == TABLES
+        assert len(full - columns(conn)) == 21
         migrate.down(conn, 1)
         assert tables(conn) == set()
         migrate.up(conn)
         assert tables(conn) == TABLES
+        assert columns(conn) == full

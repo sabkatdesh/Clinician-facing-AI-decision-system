@@ -21,17 +21,15 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 
 | ID | Issue | Effect | Milestone |
 | --- | --- | --- | --- |
-| R1 | No source is loaded into the knowledge store. Nelson Essentials (pediatric) is parsed locally since M03a. | No book knowledge for the target niche yet. | M03b, M04 |
+| R1 | Only one source is loaded: Nelson Essentials (pediatric), in dev and main since M03b. No disease cards yet. | Knowledge covers one book; nothing is approved for doctors yet. | M04 |
 | R2 | The query is just the disease name + `"diagnosis"`. Patient findings are not used, and there is no management intent. | Retrieval ignores the patient; management content is never fetched. | M05 |
-| R3 | Tables are parsed whole since M03a, but only into local files. Figures are found, not described; their label text is counted but not stored. | Dosing tables and algorithms are not searchable yet. | M03b |
+| R14 | Flowchart steps are written by Claude in the session (M03b) and no doctor has checked them: 26 figures. Vision models on Bedrock misread arrows in 4 of 7 trial flowcharts. | The steps are stored with `needs_review` and are kept out of the search chunks, so search finds the figure but not its steps. | M04 (pediatrician checks) |
 | R4 | Small chunks with top-15 after rerank. | "Half retrieval": a section arrives cut off. | M03b, M05 |
 | R5 | Search has no disease or section filter and no rerank since M02 (the store supports filters; nothing maps a diagnosis to a disease id yet). | Noisy results once books are loaded. | M05 |
 | R6 | The confidence loop trusts the LLM's self-reported score (0.90) and its `retry_recommended`. Nothing in code enforces `MAX_CRAG_ATTEMPTS`. | The loop is driven by an uncalibrated number. | M06 |
 | R9 | The no-source warning only fires when the search returns nothing. Once books are loaded it always returns something, relevant or not. | An irrelevant passage counts as evidence. | M05, M06 |
 | R11 | 12 of 438 tables have rows whose start the layout does not prove (30.1, 38.4, 42.1, 51.5, 61.2, 116.1, 126.10, 150.2, 152.1, 170.2, 174.5, 200.1). They carry `needs_review`. 38.4 and 152.1 hold doses. | A value may sit in the wrong row. | M04 (look at the page) |
 | R12 | A hyphen at a line break is dropped when the book also knows the joined word, or knows neither half. Table 73.2 has one compound joined this way. | A few compound words lose their hyphen; no number is affected. | later |
-| R13 | The gold tables are unchecked drafts, so the table gate has not passed. | Table accuracy is not proven. | M03a, owner |
-| R10 | The knowledge schema is empty until ingestion exists. | Every case is marked as not source-verified. | M03b |
 | R8 | Book text is copyrighted (Elsevier). | It cannot ship verbatim in a commercial product (rule: ADR 0008). | M04 |
 
 ## P: product and safety gaps vs. the V1 plan
@@ -67,7 +65,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | E14 | Pipeline nodes `print()` patient text and raw LLM output to the worker log. | later |
 | E17 | The nodes' `print()` of model text raises `UnicodeEncodeError` when the output is redirected on Windows (cp1252), which fails the run. Seen 2026-12-25 with gpt-oss. Workaround: `PYTHONUTF8=1`. Fix with E14 (use logging). | before pilot |
 | E15 | The processing screen gets no stage updates for 1A–1C (`sessions.current_stage` is written only from `rag_node` on). | later |
-| E18 | The dev Supabase project is paused (seen 2026-12-27), so `-m integration tests/knowledge` cannot connect. | owner, before M03b |
+| E18 | The free Supabase plan allows 2 active projects, so the dev project is normally paused and `-m integration tests/knowledge` cannot connect. To use it, `cv-optimizer-dev` must be paused first. | owner |
 | E13 | Still missing (2026-12-25): the Upstash database is gone. | owner, now |
 | E9 | `docs/` used to be git-ignored, so worktree sessions could not see the docs. Fixed in `.gitignore` on 2026-12-22 (commit 5726c59); remove this row once pushed. | done, pending push |
 

@@ -1,6 +1,6 @@
 # M03a: Parsing, section tree, tables, QA
 
-- **Status:** in progress (code finished; waits for the owner's gold table check)
+- **Status:** done (2026-12-27)
 - **Version / stage:** V1 · knowledge
 - **Branch:** `m03-ingestion`
 - **Depends on:** M02
@@ -16,7 +16,7 @@ The whole book becomes a faithful section tree with whole tables, saved locally,
 ## High-level checklist (what must be true)
 - [x] `app/ingestion/` holds a parser interface, outline-driven sectioning, table extraction and QA.
 - [x] `nelson-essentials.yaml` defines skip ranges, page labels, heading styles, table and figure rules, and the source.
-- [ ] Bake-off on 30 hard pages; the winner is in ADR 0015. (Run and written; the gold tables still need the owner's check.)
+- [x] Bake-off on 30 hard pages; the winner is in ADR 0015.
 - [x] Ingestion is idempotent and resumable.
 - [x] `chapters.py` is not used by the new path.
 
@@ -152,17 +152,17 @@ Output: `data/ingestion/<slug>/qa.json` (local) and a numbers-only markdown bloc
 | 9 | Scoring | `tests/eval/test_ingestion_tables.py::test_shifted_row`, `::test_missing_table`, `::test_dose_error_fails_gate`, `::test_unchecked_gold_ignored` | hand-computed values | pass |
 | 10 | Second profile with only a YAML | `test_second_profile.py::test_yaml_only` (different fonts, one column, offset labels) | sections and table correct | pass |
 | 11 | No book content in git | `tests/test_no_book_content.py` (`git ls-files`: no PDFs, `data/`, gold tables or page images) | pass | pass |
-| 12 | Bake-off | `scripts/bakeoff.py` | score table shown, owner chose, ADR 0015 | rules 99.94% / 0 dosing errors, Docling 87.96% / 32, PyMuPDF 36.51% / 153. ADR 0015 (proposed). Claude chose; the owner had asked not to be consulted |
-| 13 | Table gate | `python -m eval.run ingestion-tables` | >= 98% on all 30 and on the 20 held out; 0 dosing errors | **OPEN: waits for the owner's gold check.** On unchecked drafts: 99.94% all, 99.91% held out, 0 wrong numbers, 0 dosing errors. The command exits 1 until tables are checked, on purpose |
+| 12 | Bake-off | `scripts/bakeoff.py` | score table shown, owner chose, ADR 0015 | rules 99.94% / 0 dosing errors, Docling 87.96% / 32, PyMuPDF 36.51% / 153. ADR 0015. Claude chose; the owner had asked not to be consulted |
+| 13 | Table gate | `python -m eval.run ingestion-tables` | >= 98% on all 30 and on the 20 held out; 0 dosing errors | pass at commit `9b5ecc9`: 99.94% on all 30, 99.91% on the 20 held out, 0 wrong numbers, 0 dosing errors (`eval/results/2026-12-27-9b5ecc9-ingestion-tables-rules.md`) |
 | 14 | Small range, then full book | `run parse --pages 377-400`, `run qa`; then all pages | QA table passes; owner saw the small report first | pages 377-400: all gates pass (24 pages, 60/60 nodes). Full book: all gates pass (table below). The owner was away, so both ran without a stop between them |
 | 15 | Contracts, suite, lint, types | existing contract tests, offline pytest, ruff, `tsc` | green | see the log |
 
 ## Definition of done
-- [ ] Every low-level check has evidence (test output, report, log)
-- [ ] Tests added and passing: `python -m pytest`
+- [x] Every low-level check has evidence (test output, report, log)
+- [x] Tests added and passing: `python -m pytest`
 - [x] No new item left undocumented: known-issues, architecture and ADRs updated
 - [x] `docs/architecture/overview.md` matches the code
-- [ ] Owner reviewed
+- [x] Owner reviewed
 
 ## Progress log
 - 2026-12-27 (session 1, plan): plan approved, M03 split into M03a and M03b. Branch `m03-ingestion` cut from `main` (`e188f36`). `doctor.py` 6/7 (Upstash gone, E13).
@@ -189,3 +189,4 @@ Output: `data/ingestion/<slug>/qa.json` (local) and a numbers-only markdown bloc
   - **Cost:** 0 USD on AWS beyond the tiny `doctor.py` calls.
   - **Next, owner:** run `scripts\gold_review.py`, check the 30 tables (dosing first: 14.2, 32.1, 45.6, 73.4, 103.2), then `python -m eval.run ingestion-tables`. If it passes: ADR 0015 to accepted, M03a to done. Back up `eval/datasets/tables/`; it is not in git.
   - **Next, M03b:** resume the dev Supabase project first.
+- 2026-12-27 (session 1, close): PR #3 merged. The owner confirmed the gold tables in chat ("looks right to me") and asked Claude to compare them once more. Claude re-read all 30 against fresh page crops: no difference. `checked_by` in the local gold files says exactly this; the owner did not save the tables one by one. Gate: pass. Not covered: the dev-database tests, still blocked by the paused dev project (E18).
