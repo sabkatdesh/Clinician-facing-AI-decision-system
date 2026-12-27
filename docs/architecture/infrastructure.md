@@ -32,7 +32,7 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 | --- | --- | --- |
 | `DEV_SUPABASE_DB_URL` for `ClinicianDiagnosis-dev` (created 2026-12-25) | integration tests | M02 |
 | Langfuse Cloud project (free tier). Put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` in `.env` | tracing and debugging (ADR 0012) | M00 |
-| A **vision-capable** model (Bedrock) | figure descriptions, lab-report photos | M03 (M07) |
+| A **vision-capable** model (Bedrock) | lab-report photos | M07 |
 | GitHub Actions enabled | CI for lint + offline tests (no secrets) | M00 |
 | Lawfully obtained WHO Pocket Book of Hospital Care for Children + BD national IMCI guideline, with their licenses recorded | card sources (ADR 0008) | M04 |
 | Pediatrician time: 10-disease list, must-have facts, 50 gold cases, card reviews | evaluation and sign-off | M04, M05, M08 |

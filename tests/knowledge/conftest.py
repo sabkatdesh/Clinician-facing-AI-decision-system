@@ -33,8 +33,19 @@ def dev_env(request) -> dict:
     return values
 
 
+@pytest.fixture(scope="session")
+def migrated(dev_env) -> None:
+    """Every migration is applied, whichever test runs first."""
+    import psycopg
+
+    from scripts.migrate import up
+
+    with psycopg.connect(dev_env["DEV_SUPABASE_DB_URL"], autocommit=True, prepare_threshold=None) as conn:
+        up(conn)
+
+
 @pytest.fixture
-def dev_conn(dev_env):
+def dev_conn(dev_env, migrated):
     """One connection inside a transaction that is always rolled back."""
     import psycopg
     from psycopg.rows import dict_row

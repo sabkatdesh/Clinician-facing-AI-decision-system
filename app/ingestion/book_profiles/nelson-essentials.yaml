@@ -52,3 +52,31 @@ figures:
   caption_regex: '^(?i:fig(?:ure|\.)?)\s*(\d+\.\d+)\s*(.*)$'
   caption_style: { font: Avenir-Heavy, size: 9 }
   reference_regex: '\b(?:Figures?|Figs?\.)\s+(\d+\.\d+(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+to\s+)\d+\.\d+)*)'
+
+describe:
+  # Pictures of unclothed children: the caption already names the finding, so the picture is not sent to a model.
+  caption_only:
+    ["22.2", "67.3", "67.5", "70.2", "80.2", "89.1", "177.1", "186.1", "191.1", "193.1", "193.2", "193.3", "193.4",
+     "194.1", "199.2", "199.3", "200.1", "202.1", "202.4"]
+
+section_types: # a heading is typed only when each of its parts ("Etiology and Epidemiology") is one of these terms
+  - { type: definition, match: "definitions?" }
+  - { type: epidemiology, match: "epidemiology|incidence|prevalence|risk factors" }
+  - { type: etiology, match: "etiology|etiologies|causes" }
+  - { type: pathophysiology, match: "pathophysiology|pathogenesis|physiology" }
+  - { type: clinical_features, match: "(?:clinical|common) (?:manifestations|presentation|features)|(?:signs|symptoms)|distinguishing features|history" }
+  - { type: physical_examination, match: "physical (?:examination|exam)" }
+  - { type: differential, match: "differential diagnosis" }
+  - { type: diagnosis, match: "diagnosis|clinical diagnosis" }
+  - { type: investigation, match: "laboratory|(?:laboratory|imaging|diagnostic|radiologic(?:al)?|initial diagnostic|screening)(?: (?:laboratory|imaging|diagnostic))? ?(?:studies|tests?|testing|evaluation|imaging|diagnosis)|imaging|diagnostic" }
+  - { type: treatment, match: "(?:initial |supportive |emergency |long-term )?(?:treatment|therapy|management)" }
+  - { type: complications, match: "complications" }
+  - { type: prognosis, match: "prognosis|outcomes?" }
+  - { type: prevention, match: "prevention" }
+
+disease:
+  strip: '^(?:Chapter|Section)\s+\d+\s*'
+  generic_titles:
+    - '(?i).*\b(?:assessment|evaluation|overview|principles|approach|care|screening|issues)\b.*'
+
+chunking: { target: 350, max: 512 }

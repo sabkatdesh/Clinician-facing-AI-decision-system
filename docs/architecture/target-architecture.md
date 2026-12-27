@@ -93,7 +93,8 @@ The final DDL is set in M02.
 | Extraction, small structuring | small, cheap hosted LLM | |
 | Doses, interactions, red flags, vitals | **deterministic engines** (ADR 0004) | after M08 (Stage 2) |
 | PDF parsing (offline) | own layout rules on PyMuPDF; Docling as the alternative | M03a bake-off, [ADR 0015](../decisions/0015-pdf-parser-rules.md) |
-| Figure description, lab-report photos | vision-capable hosted model | lab values always confirmed by a doctor |
+| Lab-report photos | vision-capable hosted model | lab values always confirmed by a doctor |
+| Book figures | written notes, no model call in the pipeline (M03b) | a doctor checks every flowchart before its steps are used |
 | X-ray image interpretation | **not in V1** | regulated device risk; use the radiologist's report |
 | Embeddings | hosted embedding model | chosen by the M05 benchmark; dimension fixed in config |
 | Eval judge | pinned LLM + prompt version | trusted only after calibration (framework) |

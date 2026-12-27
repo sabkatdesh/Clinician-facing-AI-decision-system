@@ -23,6 +23,13 @@ def _compiles(pattern: str) -> str:
 Regex = Annotated[str, AfterValidator(_compiles)]
 
 
+SECTION_TYPES = (
+    "definition", "epidemiology", "etiology", "pathophysiology", "clinical_features", "physical_examination",
+    "diagnosis", "differential", "investigation", "treatment", "complications", "prognosis", "prevention", "other",
+)  # fmt: skip
+SectionType = Literal[SECTION_TYPES]
+
+
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -92,6 +99,32 @@ class Figures(_Strict):
     reference_regex: Regex
 
 
+class Describe(_Strict):
+    caption_only: list[str] = []  # figures whose picture is never sent to a model
+
+
+class TypeRule(_Strict):
+    type: SectionType
+    match: Regex  # one whole term of a heading, e.g. "imaging studies"
+
+
+class Disease(_Strict):
+    generic_titles: list[Regex] = []  # headings that are never a disease
+    strip: Regex | None = None  # removed from the title: "Chapter 97 "
+    min_typed_children: int = 2
+
+
+class Chunking(_Strict):
+    target: int = 350  # tokens
+    max: int = 512
+
+    @model_validator(mode="after")
+    def _ordered(self):
+        if not 0 < self.target <= self.max:
+            raise ValueError("chunking needs 0 < target <= max")
+        return self
+
+
 class BookProfile(_Strict):
     source: Source
     file: str
@@ -102,6 +135,10 @@ class BookProfile(_Strict):
     layout: Layout
     tables: Tables
     figures: Figures
+    describe: Describe = Describe()
+    section_types: list[TypeRule] = []
+    disease: Disease = Disease()
+    chunking: Chunking = Chunking()
 
     def parse_hash(self) -> str:
         """Changes when a key that affects parsing changes, and only then."""

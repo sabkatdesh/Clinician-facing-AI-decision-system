@@ -1,8 +1,8 @@
 # 0015: Books are parsed by our own layout rules on PyMuPDF
 
-- **Status:** proposed (the choice is in use; it becomes accepted when the owner has checked the gold tables and the gate passes)
+- **Status:** accepted (2026-12-27: the owner confirmed the gold tables and the gate passed)
 - **Date:** 2026-12-27
-- **Deciders:** Claude, on the owner's instruction to finish M03a without asking; owner review pending
+- **Deciders:** Claude, on the owner's instruction to finish M03a without asking; confirmed by the owner in chat
 
 ## Context
 Dosing tables must survive ingestion without a wrong number (ADR 0004, 0008). The M03a bake-off compared local parsers on 30 tables (31 pages) of Nelson Essentials. The plan had two candidates, PyMuPDF and Docling. PyMuPDF's own table finder did badly, so a third was added: our rules, which read the book's printed lines, fills and column positions through PyMuPDF.
@@ -14,7 +14,7 @@ Dosing tables must survive ingestion without a wrong number (ADR 0004, 0008). Th
 | PyMuPDF `find_tables` | 36.51% | 35.22% | 544 | 153 | 0 | 0.19 |
 
 **Limits of these numbers**
-- The gold tables are Claude's drafts from page images. **Nobody has checked them yet**, so this is not a passed gate.
+- The gold tables are Claude's drafts from page images. The owner looked at them and confirmed in chat that they look right; Claude then compared all 30 with the page images again and found no difference. The owner did not save each table in the review page, so there is no per-table human record.
 - `rules` was written for this book and tuned while looking at it; Docling and PyMuPDF ran as they are. The comparison answers "which one do we use for this book", not "which parser is better".
 - Two held-out tables (45.6, 171.1) are not blind: their page images showed the unruled-row problem and the code was fixed for it.
 - All 5 gold dosing tables are in the held-out split.

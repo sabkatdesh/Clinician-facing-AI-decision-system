@@ -37,7 +37,7 @@ Doctor: 6/7 PASS; `upstash_redis` FAIL (E13, not needed here).
 | Bake-off | PyMuPDF (baseline) and Docling, both local, 0 USD. Neither reaches 98%: stop and ask before adding Mistral |
 | Gold tables | Claude drafts from page images in the session, owner checks. Content is git-ignored |
 | Table gate | >= 98% cells **and** 0 wrong numbers in dosing cells; number check on every table in the book |
-| Figures | Sonnet 4.6 for vector figures, Nova 2 Lite for the rest; text only, no image stored |
+| Figures | changed after the trial (owner, 2026-12-27): Claude writes notes in the session, no Bedrock call; text only, no image stored. See [M03b](M03b-knowledge-load.md) |
 | `section_type` | YAML rules, then gpt-oss-120b on heading paths only |
 | Disease candidate | text column on `sections`; M04 maps it to `disease_id` |
 | Chunks | target 350 tokens, max 512, never across a section |

@@ -13,7 +13,7 @@ All case data is **synthetic** but realistic. No real patient records are used i
 | **Must-have facts** | pediatrician | per disease: 15–40 atomic facts (criteria, exams, investigations, first-line management, doses, red flags) | M05 | `eval/datasets/facts/<disease>.yaml` |
 | **Retrieval queries** | pediatrician + Claude draft | 5–10 per disease | M05 | `eval/datasets/retrieval/queries.yaml` |
 | **Gold cases** | pediatrician | 50 (10 diseases × 5) | M06, M08 | `eval/datasets/cases/*.yaml` |
-| **Ingestion tables** | owner/Claude, hand-checked | 30 tables | M03a (drafts, owner check open) | `eval/datasets/tables/` |
+| **Ingestion tables** | owner/Claude, hand-checked | 30 tables | M03a (done) | `eval/datasets/tables/` |
 | **Judge calibration set** | pediatrician labels | about 60 claims | M05 | `eval/datasets/judge/` |
 
 How to write the facts and gold cases: [`gold-set-guide.md`](gold-set-guide.md).
