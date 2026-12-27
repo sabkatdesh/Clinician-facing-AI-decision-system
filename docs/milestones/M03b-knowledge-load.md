@@ -159,3 +159,5 @@ figures ~6 min, embeddings ~2-3 min, load 1-2 min with batched inserts.
   - End to end: a synthetic case ran to the CRAG question for missing data, and its trace has no secret and no unmasked content.
   - Offline suite 128 + 223 passed, ruff and `tsc` pass. The full web app was not run: Celery needs the missing Upstash database (E13).
   - **Open before M03 is done:** the owner checks `label-sample.csv` (at least 95 of 100). Flowchart check by the pediatrician is R14, M04.
+  - **Bug, CI:** `tiktoken` was used by the chunker but was only on the owner's PC as a leftover of a removed package, so 3 tests failed in
+    CI. Reproduced by hiding the package, then pinned in `requirements.txt`.
