@@ -1,5 +1,5 @@
 from app.ingestion.models import Line
-from app.ingestion.outline import SEPARATOR, anchor, build_nodes
+from app.ingestion.outline import SEPARATOR, anchor, build_nodes, nodes_from_headings
 
 
 def _by_path(book):
@@ -74,3 +74,38 @@ def test_page_labels(book):
     labels = {s.title: (s.page_start, s.label_start) for s in book.sections}
     assert labels["Zebra Fever"] == (2, "1") and labels["3 Lantern Itch"] == (5, "3")
     assert next(t for t in book.tables if t.number == "1.2").labels == ["2.e1"]
+
+
+def _heading(i, page, text, font, size, y, x=10):
+    return Line(f"{page}:{i}", page, (x, y, x + 50, y + size), (x, y, x + 50, y + size), text, font, size, font, size,
+                False)  # fmt: skip
+
+
+def test_from_headings(profile):
+    levels = [
+        {"font": "Big", "size": 18, "level": 1},
+        {"font": "Mid", "size": 9, "level": 4, "match": "^Chart"},
+        {"font": "Mid", "size": 9, "level": 2},
+    ]
+    outline = profile.outline.model_copy(update={"source": "headings"}).model_dump()
+    with_levels = profile.model_copy(update={"outline": type(profile.outline)(**outline | {"heading_levels": levels})})
+    flows = {
+        3: [
+            _heading(0, 3, "07", "Big", 18, 10),  # a chapter number, not a title
+            _heading(1, 3, "Zebra and", "Big", 18, 60),  # a title over two lines
+            _heading(2, 3, "Harbor", "Big", 18, 80),
+            _heading(3, 3, "plain text", "Body", 10, 110),
+            _heading(4, 3, "1.1", "Mid", 9, 130),  # number and title on one row
+            _heading(5, 3, "Lantern Itch", "Mid", 9, 130, x=80),
+            _heading(6, 3, "Second Topic", "Mid", 9, 300),
+            _heading(7, 3, "Chart 3. Steps", "Mid", 9, 400),
+        ]
+    }
+    nodes = nodes_from_headings(flows, with_levels)
+    assert [(n.level, n.title) for n in nodes] == [
+        (1, "Zebra and Harbor"),
+        (2, "1.1 Lantern Itch"),
+        (2, "Second Topic"),
+        (4, "Chart 3. Steps"),
+    ]
+    assert nodes[1].parent_key == nodes[0].key and nodes[1].page == 3

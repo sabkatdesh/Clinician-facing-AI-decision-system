@@ -22,6 +22,14 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | ID | Issue | Effect | Milestone |
 | --- | --- | --- | --- |
 | R1 | Only one source is loaded: Nelson Essentials (pediatric), in dev and main since M03b. No disease cards yet. | Knowledge covers one book; nothing is approved for doctors yet. | M04 |
+| R16 | `ai_checked` does not mean complete. A fresh validator found omissions in a card that had passed three checks (M04a). | A card can miss advice the sources give. Doctor sign-off stays required before real patients. | M04b |
+| R17 | IMCI English pages 3-27 and 29-43 are typed in condensed form. All 40 were compared by eye with their images once and their numbers with the Bangla pages (M04a, by Claude, no second reader). Differences were numbers written as words and list numbering. | A typing slip without a number can still pass into a card. | Owner: compare dose pages with a printed booklet |
+| R18 | No source in the pneumonia pack says what to do for penicillin allergy. | The card is silent on it. | M04b |
+| R19 | BD IMCI page 17 gives IM gentamicin for children referred urgently; the typed section heading says "severe pneumonia" and misled two drafts. Its diazepam 0.5 mg/kg line and volume table (1 mg/kg at 5 kg) disagree. | Wrong scope on a card; a dose question for a doctor. | M04b |
+| R20 | WHO Pocket Book parsing splits large first letters ("S evere") and cuts some sentences (printed p175). Pack matching now rejoins headings; the text itself is unchanged. | A pack or a claim can miss a sentence. | M04b |
+| R21 | The source pack often misses pages (dose tables, referral charts) that do not name the disease; they are added by hand with `extra_pages`. | Omissions and extra review rounds. Check coverage before drafting. | M04b |
+| R22 | The four M04a sources were loaded with rule-only heading labels, so most of their sections are `other`. | Retrieval that filters on `section_type` misses them. | M05 |
+| R23 | WHO, Mollah, Dengue and IMCI have no parsed tables or figures, and the code check does not verify a citation's `table` or `figure` number against them. Such a citation is stored by page only. | A wrong table number on a card would not be caught. | Doctor sign-off |
 | R2 | The query is just the disease name + `"diagnosis"`. Patient findings are not used, and there is no management intent. | Retrieval ignores the patient; management content is never fetched. | M05 |
 | R14 | Flowchart steps are written by Claude in the session (M03b) and no doctor has checked them: 26 figures. Vision models on Bedrock misread arrows in 4 of 7 trial flowcharts. | The steps are stored with `needs_review` and are kept out of the search chunks, so search finds the figure but not its steps. | M04 (pediatrician checks) |
 | R15 | About 4 in 100 section labels may be wrong (Claude's count on 100 random sections, M03b). | A card could take text from the wrong kind of section. Check the heading as well as `section_type`. | M04 |
@@ -29,7 +37,7 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | R5 | Search has no disease or section filter and no rerank since M02 (the store supports filters; nothing maps a diagnosis to a disease id yet). | Noisy results once books are loaded. | M05 |
 | R6 | The confidence loop trusts the LLM's self-reported score (0.90) and its `retry_recommended`. Nothing in code enforces `MAX_CRAG_ATTEMPTS`. | The loop is driven by an uncalibrated number. | M06 |
 | R9 | The no-source warning only fires when the search returns nothing. Once books are loaded it always returns something, relevant or not. | An irrelevant passage counts as evidence. | M05, M06 |
-| R11 | 12 of 438 tables have rows whose start the layout does not prove (30.1, 38.4, 42.1, 51.5, 61.2, 116.1, 126.10, 150.2, 152.1, 170.2, 174.5, 200.1). They carry `needs_review`. 38.4 and 152.1 hold doses. | A value may sit in the wrong row. | M04 (look at the page) |
+| R11 | 12 of 438 tables have rows whose start the layout does not prove (30.1, 38.4, 42.1, 51.5, 61.2, 116.1, 126.10, 150.2, 152.1, 170.2, 174.5, 200.1). They carry `needs_review`. 38.4 and 152.1 hold doses; both match their pages (M04a). | A value may sit in the wrong row. | M04 (look at the page) |
 | R12 | A hyphen at a line break is dropped when the book also knows the joined word, or knows neither half. Table 73.2 has one compound joined this way. | A few compound words lose their hyphen; no number is affected. | later |
 | R8 | Book text is copyrighted (Elsevier). | It cannot ship verbatim in a commercial product (rule: ADR 0008). | M04 |
 

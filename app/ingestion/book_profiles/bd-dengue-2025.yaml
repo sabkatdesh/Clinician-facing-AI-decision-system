@@ -1,0 +1,63 @@
+# National Guideline for Clinical Management of Dengue (DGHS). Page numbers here are PDF pages, from 1.
+source:
+  slug: bd-dengue-2025
+  title: "National Guideline for Clinical Management of Dengue"
+  edition: "5th (2025)"
+  publisher: "DGHS, Bangladesh"
+  license: all-rights-reserved # internal use only (ADR 0008)
+  commercial_use: false
+  priority: 10
+file: books/BD-National-Guideline-Dengue-5th-2025-DGHS.pdf
+parser: rules
+
+pages:
+  skip: [[1, 13]] # front matter
+  labels: { offset: 0 }
+
+outline:
+  levels: { 1: chapter, 2: section, 3: subsection }
+
+headings:
+  styles:
+    - { font: Calibri-Bold, size: 11 }
+    - { font: Calibri-Bold, size: 12 }
+    - { font: Calibri-Bold, size: 14 }
+    - { font: Calibri-Bold, size: 16 }
+
+layout:
+  columns: 1
+  margin_top: 30
+  margin_bottom: 800
+  body_fonts: [Calibri*]
+
+tables: # no captions that can be read reliably: rows stay in the section text, doses are checked on the page
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  continued_regex: '(?!)'
+  reference_regex: '(?!)(x)'
+  note_max_size: 1
+  dosing_patterns: ['(?i)mg\s*/\s*kg']
+figures:
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  reference_regex: '(?!)(x)'
+
+section_types: # a heading is typed only when each of its parts ("Etiology and Epidemiology") is one of these terms
+  - { type: definition, match: "definitions?" }
+  - { type: epidemiology, match: "epidemiology|incidence|prevalence|risk factors" }
+  - { type: etiology, match: "etiology|etiologies|causes" }
+  - { type: pathophysiology, match: "pathophysiology|pathogenesis|physiology" }
+  - { type: clinical_features, match: "(?:clinical|common) (?:manifestations|presentation|features)|(?:signs|symptoms)|distinguishing features|history" }
+  - { type: physical_examination, match: "physical (?:examination|exam)" }
+  - { type: differential, match: "differential diagnosis" }
+  - { type: diagnosis, match: "diagnosis|clinical diagnosis" }
+  - { type: investigation, match: "laboratory|(?:laboratory|imaging|diagnostic|radiologic(?:al)?|initial diagnostic|screening)(?: (?:laboratory|imaging|diagnostic))? ?(?:studies|tests?|testing|evaluation|imaging|diagnosis)|imaging|diagnostic" }
+  - { type: treatment, match: "(?:initial |supportive |emergency |long-term )?(?:treatment|therapy|management)" }
+  - { type: complications, match: "complications" }
+  - { type: prognosis, match: "prognosis|outcomes?" }
+  - { type: prevention, match: "prevention" }
+
+disease:
+  strip: '^Chapter-?\s*\d+\s*'
+
+chunking: { target: 350, max: 512 }

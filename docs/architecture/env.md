@@ -7,6 +7,7 @@
 | LLM_USAGE_LOG | llm.clients | optional path; token counts per call are appended as JSON lines |
 | EMBEDDING_MODEL_ID, EMBEDDING_DIMENSION | app.config `embedding_settings` → knowledge.embeddings, doctor | optional; default `amazon.titan-embed-text-v2:0`, 1024 (ADR 0014). The dimension must match the column |
 | KNOWLEDGE_DB_URL | app.config `knowledge_db_url` → knowledge.store, doctor | optional; where the `knowledge` schema lives. Defaults to `SUPABASE_DB_URL` |
+| CARDS_BETA | app.config `cards_beta()` → callers of knowledge.store `served_card` | optional, default off. `true` lets AI-checked cards be served, always labelled (ADR 0016). No route uses cards yet (M06) |
 | DEV_SUPABASE_URL, DEV_SUPABASE_ANON_KEY, DEV_SUPABASE_DB_URL | tests (`-m integration`), scripts/migrate.py, `app.ingestion.run load` | the dev project. Tests refuse it if it points at the main project |
 | COHERE_API_KEY | scripts/doctor.py | rerank returns in M05 |
 | SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY | db, api | auth + data (service key bypasses RLS) |

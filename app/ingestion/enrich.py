@@ -14,6 +14,7 @@ from app.ingestion.embed import embed_all
 from app.ingestion.figures import FigureText, describe_all, figure_region, load_notes, render
 from app.ingestion.loader import Enriched, make_bundle
 from app.ingestion.models import from_json
+from app.ingestion.transcript import read_transcript
 from app.ingestion.typing import SectionLabel, label_sections
 from app.knowledge.store import DocumentBundle
 
@@ -24,16 +25,30 @@ VERSION = "m03b-1"
 
 
 class Enricher:
-    def __init__(self, run: Any, meter: CostMeter | None = None, converse: Callable[..., str] | None = None):
-        """`run` is an `Ingestion` whose book is built. `converse` is replaced in tests."""
+    def __init__(
+        self,
+        run: Any,
+        meter: CostMeter | None = None,
+        converse: Callable[..., str] | None = None,
+        model_labels: bool = True,
+    ):
+        """`run` is an `Ingestion` whose book is built. `converse` is replaced in tests.
+
+        Without `model_labels`, headings the rules do not know stay "other" and no model sees them.
+        """
+        self.model_labels = model_labels
         self.run, self.profile, self.store = run, run.profile, run.store
         self.meter = meter or CostMeter(run.store.root.parents[1] / "cost-ledger.jsonl", CAP_USD)
         self.notes_dir = run.store.root.parent / "notes"
         self._converse = converse
+        if self.profile.parser == "transcript":
+            self.book: Book = read_transcript(self.store.root.parent / "transcript", self.profile)
+            self.store.root.mkdir(parents=True, exist_ok=True)
+            return
         saved = self.store.get("book", f"{run.parser}-all")
         if saved is None:
             raise FileNotFoundError("the whole book is not built yet; run `parse` and `qa` first")
-        self.book: Book = from_json(Book, saved)
+        self.book = from_json(Book, saved)
 
     def converse(self, *args, **kwargs) -> str:
         if self._converse is None:
@@ -58,6 +73,8 @@ class Enricher:
         return len(todo)
 
     def labels(self) -> dict[str, SectionLabel]:
+        if not self.model_labels:
+            return label_sections(self.book.sections, self.profile, LABEL_MODEL, lambda *a, **k: "{}")
         return label_sections(self.book.sections, self.profile, LABEL_MODEL, self.converse, self.store)
 
     def chunks(self, figures: dict[str, FigureText]) -> list[ChunkDraft]:

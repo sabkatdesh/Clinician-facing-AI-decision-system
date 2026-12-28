@@ -19,6 +19,12 @@ def test_no_book_content_tracked():
 
 
 def test_ignore_rules_cover_the_folders():
-    paths = ["data/ingestion/x/book/all.json", "eval/datasets/tables/t1.json", "eval/datasets/tables/p1.png", "a.pdf"]
+    paths = [
+        "data/ingestion/x/book/all.json",
+        "eval/datasets/tables/t1.json",
+        "eval/datasets/tables/p1.png",
+        "data/cards/x/card.json",
+        "a.pdf",
+    ]
     ignored = subprocess.run(["git", "check-ignore", *paths], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert ignored == paths

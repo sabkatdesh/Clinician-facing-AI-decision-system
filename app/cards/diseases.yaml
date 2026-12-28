@@ -1,0 +1,127 @@
+# 120 diseases (owner, 2026-12-28). batch 0 = pilots. Bangla names and synonyms are proposals the owner can correct.
+# icd11_code stays null until it is checked against WHO's published ICD-11 list.
+- {slug: pneumonia, name: Pneumonia, name_bn: নিউমোনিয়া, synonyms: [lower respiratory tract infection], group: respiratory, batch: 0, icd11_code: null}
+- {slug: acute-gastroenteritis, name: Acute gastroenteritis, name_bn: তীব্র ডায়রিয়া, synonyms: [acute diarrhoea, acute diarrhea, acute watery diarrhoea, gastroenteritis, diarrhoea, diarrhea], group: gi-liver, batch: 0, icd11_code: null,
+   extra_pages: {bd-imci-2019: ["29", "38", "40"]}}
+- {slug: dengue, name: Dengue, name_bn: ডেঙ্গু, synonyms: [dengue fever, dengue haemorrhagic fever, dengue shock syndrome], group: infection, batch: 1, icd11_code: null}
+- {slug: typhoid-fever, name: Typhoid fever, name_bn: টাইফয়েড, synonyms: [enteric fever, salmonella typhi], group: infection, batch: 1, icd11_code: null}
+- {slug: neonatal-sepsis, name: Neonatal sepsis, name_bn: নবজাতকের সেপসিস, synonyms: [serious bacterial infection, very severe disease], group: newborn, batch: 1, icd11_code: null,
+   extra_pages: {bd-imci-2019: ["41"], who-pocket-book: ["45", "52", "53", "54", "55", "56", "57", "58", "69", "70", "71", "72"], nelson-essentials: ["266", "368"]}}
+- {slug: bacterial-meningitis, name: Bacterial meningitis, name_bn: ব্যাকটেরিয়াল মেনিনজাইটিস, synonyms: [meningitis, pyogenic meningitis], group: infection, batch: 1, icd11_code: null,
+   extra_pages: {bd-imci-2019: ["17", "18", "29", "34", "38"], who-pocket-book: ["15", "53", "69", "70", "71", "72", "346", "353"], mollah: ["62"]}}
+- {slug: bronchiolitis, name: Bronchiolitis, name_bn: ব্রংকিওলাইটিস, synonyms: [], group: respiratory, batch: 1, icd11_code: null,
+   extra_pages: {bd-imci-2019: ["4", "11", "12", "17", "18"], who-pocket-book: ["75", "77", "91", "92", "312"], mollah: ["92", "93"]}}
+- {slug: asthma, name: Asthma, name_bn: হাঁপানি, synonyms: [bronchial asthma, wheeze], group: respiratory, batch: 1, icd11_code: null,
+   extra_pages: {bd-imci-2019: ["11", "17", "18"]}}
+- {slug: urinary-tract-infection, name: Urinary tract infection, name_bn: মূত্রনালির সংক্রমণ, synonyms: [UTI, pyelonephritis, cystitis], group: kidney, batch: 1, icd11_code: null, extra_pages: {who-pocket-book: ["71", "360"]}}
+- {slug: severe-acute-malnutrition, name: Severe acute malnutrition, name_bn: তীব্র অপুষ্টি, synonyms: [SAM, moderate acute malnutrition, kwashiorkor, marasmus], group: nutrition, batch: 1, icd11_code: null, extra_pages: {bd-imci-2019: ["8", "9", "10", "11", "17", "20", "21", "22", "23", "24", "32", "34"], who-pocket-book: ["14", "356"]}}
+- {slug: malaria, name: Malaria, name_bn: ম্যালেরিয়া, synonyms: [severe malaria], group: infection, batch: 1, icd11_code: null, extra_pages: {bd-imci-2019: ["14", "17"], who-pocket-book: ["357", "368", "369"]}}
+- {slug: measles, name: Measles, name_bn: হাম, synonyms: [rubeola], group: infection, batch: 1, icd11_code: null, extra_pages: {bd-imci-2019: ["11", "14", "27", "17"], who-pocket-book: ["369"], mollah: ["28"], nelson-essentials: ["117"]}}
+- {slug: sepsis-septic-shock, name: Sepsis and septic shock, name_bn: সেপসিস ও সেপটিক শক, synonyms: [septicaemia, septicemia, septic shock], group: infection, batch: 2, icd11_code: null, extra_pages: {who-pocket-book: ["13", "14", "15", "179", "180"], nelson-essentials: ["151", "152", "153", "154"]}}
+- {slug: febrile-seizure, name: Febrile seizure, name_bn: জ্বরজনিত খিঁচুনি, synonyms: [febrile convulsion], group: neuro, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["4", "6", "17"], nelson-essentials: ["689"]}}
+- {slug: perinatal-asphyxia, name: Perinatal asphyxia, name_bn: জন্মকালীন শ্বাসরোধ, synonyms: [birth asphyxia, hypoxic ischaemic encephalopathy, HIE], group: newborn, batch: 2, icd11_code: null, extra_pages: {who-pocket-book: ["46", "47", "48", "49", "50", "53", "54", "69", "70", "71", "72"], nelson-essentials: ["254", "255", "256", "257"]}}
+- {slug: neonatal-jaundice, name: Neonatal jaundice, name_bn: নবজাতকের জন্ডিস, synonyms: [neonatal hyperbilirubinemia], group: newborn, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["30", "42"], who-pocket-book: ["64", "65", "66"], nelson-essentials: ["249", "250", "251"]}}
+- {slug: preterm-low-birth-weight, name: Preterm and low birth weight, name_bn: অকালজাত ও কম ওজনের নবজাতক, synonyms: [prematurity, LBW], group: newborn, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["32", "36"], who-pocket-book: ["58", "59", "60", "61", "62", "63"]}}
+- {slug: dysentery, name: Dysentery, name_bn: আমাশয়, synonyms: [bloody diarrhoea, shigellosis], group: gi-liver, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["15", "17", "27"]}}
+- {slug: persistent-diarrhea, name: Persistent diarrhea, name_bn: দীর্ঘমেয়াদি ডায়রিয়া, synonyms: [persistent diarrhoea, chronic diarrhea], group: gi-liver, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["10", "11", "15", "27"], who-pocket-book: ["126", "209", "210"]}}
+- {slug: tuberculosis, name: Tuberculosis, name_bn: যক্ষ্মা, synonyms: [pulmonary tuberculosis, TB], group: respiratory, batch: 2, icd11_code: null, extra_pages: {bd-imci-2019: ["4", "8"]}}
+- {slug: rheumatic-fever, name: Rheumatic fever, name_bn: বাতজ্বর, synonyms: [acute rheumatic fever], group: heart, batch: 2, icd11_code: null, extra_pages: {who-pocket-book: ["122", "123"], mollah: ["122"]}}
+- {slug: heart-failure, name: Heart failure, name_bn: হার্ট ফেইলিউর, synonyms: [cardiac failure], group: heart, batch: 2, icd11_code: null, extra_pages: {who-pocket-book: ["120", "121", "314", "362"]}}
+- {slug: nephrotic-syndrome, name: Nephrotic syndrome, name_bn: নেফ্রোটিক সিনড্রোম, synonyms: [], group: kidney, batch: 3, icd11_code: null}
+- {slug: acute-glomerulonephritis, name: Acute glomerulonephritis, name_bn: একিউট গ্লোমেরুলোনেফ্রাইটিস, synonyms: [nephritic syndrome, post-streptococcal glomerulonephritis], group: kidney, batch: 3, icd11_code: null, extra_pages: {mollah: ["206", "207", "208", "209"], nelson-essentials: ["621", "622", "623", "624"]}}
+- {slug: epilepsy, name: Epilepsy, name_bn: মৃগী রোগ, synonyms: [seizure disorder], group: neuro, batch: 3, icd11_code: null, extra_pages: {who-pocket-book: ["23", "24", "25"], mollah: ["249"], nelson-essentials: ["691"]}}
+- {slug: status-epilepticus, name: Status epilepticus, name_bn: স্ট্যাটাস এপিলেপটিকাস, synonyms: [prolonged seizure], group: neuro, batch: 3, icd11_code: null, extra_pages: {bd-imci-2019: ["6", "17"], who-pocket-book: ["15", "23", "24"]}}
+- {slug: neonatal-seizures, name: Neonatal seizures, name_bn: নবজাতকের খিঁচুনি, synonyms: [neonatal convulsions], group: newborn, batch: 3, icd11_code: null, extra_pages: {mollah: ["66", "67"], who-pocket-book: ["53", "54", "72"]}}
+- {slug: neonatal-hypoglycemia, name: Neonatal hypoglycemia, name_bn: নবজাতকের রক্তে শর্করা স্বল্পতা, synonyms: [hypoglycaemia], group: newborn, batch: 3, icd11_code: null, extra_pages: {bd-imci-2019: ["29", "34"], who-pocket-book: ["53", "54"], mollah: ["68"], nelson-essentials: ["646", "647", "648", "649"]}}
+- {slug: otitis-media, name: Otitis media, name_bn: কান পাকা, synonyms: [acute otitis media, ear infection], group: respiratory, batch: 3, icd11_code: null}
+- {slug: pharyngitis-tonsillitis, name: Pharyngitis and tonsillitis, name_bn: গলা ব্যথা ও টনসিল প্রদাহ, synonyms: [sore throat, tonsillitis, pharyngitis], group: respiratory, batch: 3, icd11_code: null}
+- {slug: croup, name: Croup, name_bn: ক্রুপ, synonyms: [laryngotracheobronchitis], group: respiratory, batch: 3, icd11_code: null, extra_pages: {bd-imci-2019: ["4"]}}
+- {slug: viral-hepatitis, name: Viral hepatitis, name_bn: ভাইরাল হেপাটাইটিস, synonyms: [hepatitis], group: gi-liver, batch: 3, icd11_code: null}
+- {slug: encephalitis, name: Encephalitis, name_bn: এনসেফালাইটিস, synonyms: [viral encephalitis], group: infection, batch: 4, icd11_code: null, extra_pages: {mollah: ["238", "248", "249", "254"], who-pocket-book: ["23"], nelson-essentials: ["376", "377", "378", "379", "705", "708"]}}
+- {slug: tb-meningitis, name: Tuberculous meningitis, name_bn: টিবি মেনিনজাইটিস, synonyms: [TB meningitis], group: infection, batch: 4, icd11_code: null, extra_pages: {who-pocket-book: ["117"], mollah: ["36"], nelson-essentials: ["457"]}}
+- {slug: kala-azar, name: Kala-azar, name_bn: কালাজ্বর, synonyms: [visceral leishmaniasis, leishmaniasis], group: infection, batch: 4, icd11_code: null, extra_pages: {mollah: ["153"], nelson-essentials: ["442"]}}
+- {slug: cholera, name: Cholera, name_bn: কলেরা, synonyms: [], group: gi-liver, batch: 4, icd11_code: null, extra_pages: {bd-imci-2019: ["5", "16"], who-pocket-book: ["13", "126", "127", "353"], mollah: ["105", "106", "107", "108"], nelson-essentials: ["411"]}}
+- {slug: helminthiasis, name: Helminthiasis, name_bn: কৃমি রোগ, synonyms: [worm infestation, ascariasis, hookworm], group: gi-liver, batch: 4, icd11_code: null, extra_pages: {bd-imci-2019: ["9", "10"], who-pocket-book: ["208", "364"], mollah: ["116"], nelson-essentials: ["451", "452"]}}
+- {slug: amebiasis-giardiasis, name: Amebiasis and giardiasis, name_bn: অ্যামিবিয়াসিস ও জিয়ার্ডিয়াসিস, synonyms: [amoebiasis, giardiasis], group: gi-liver, batch: 4, icd11_code: null, extra_pages: {who-pocket-book: ["219", "353"], mollah: ["109"], nelson-essentials: ["411", "412", "447"]}}
+- {slug: iron-deficiency-anemia, name: Iron deficiency anemia, name_bn: আয়রন ঘাটতিজনিত রক্তস্বল্পতা, synonyms: [iron deficiency anaemia], group: nutrition, batch: 4, icd11_code: null, extra_pages: {bd-imci-2019: ["9", "10", "20"], who-pocket-book: ["161", "209", "307", "308", "364"], mollah: ["179", "294"], nelson-essentials: ["569", "591"]}}
+- {slug: rickets, name: Rickets, name_bn: রিকেটস, synonyms: [vitamin D deficiency], group: nutrition, batch: 4, icd11_code: null, extra_pages: {mollah: ["87", "88"], nelson-essentials: ["115", "121", "669"]}}
+- {slug: vitamin-a-deficiency, name: Vitamin A deficiency, name_bn: ভিটামিন এ ঘাটতি, synonyms: [xerophthalmia, night blindness], group: nutrition, batch: 4, icd11_code: null, extra_pages: {bd-imci-2019: ["9", "10"], mollah: ["38", "77", "78", "79", "87"], nelson-essentials: ["114"]}}
+- {slug: thalassemia, name: Thalassemia, name_bn: থ্যালাসেমিয়া, synonyms: [thalassaemia], group: blood-cancer, batch: 4, icd11_code: null, extra_pages: {mollah: ["179", "181"], nelson-essentials: ["567", "568", "569", "575"]}}
+- {slug: whooping-cough, name: Pertussis, name_bn: হুপিং কাশি, synonyms: [whooping cough], group: respiratory, batch: 5, icd11_code: null}
+- {slug: diphtheria, name: Diphtheria, name_bn: ডিপথেরিয়া, synonyms: [], group: infection, batch: 5, icd11_code: null}
+- {slug: tetanus, name: Tetanus, name_bn: ধনুষ্টংকার, synonyms: [], group: infection, batch: 5, icd11_code: null}
+- {slug: neonatal-tetanus, name: Neonatal tetanus, name_bn: নবজাতকের ধনুষ্টংকার, synonyms: [tetanus neonatorum], group: newborn, batch: 5, icd11_code: null}
+- {slug: poliomyelitis-afp, name: Poliomyelitis and acute flaccid paralysis, name_bn: পোলিও ও হঠাৎ অবশতা, synonyms: [polio, acute flaccid paralysis, AFP], group: infection, batch: 5, icd11_code: null}
+- {slug: varicella, name: Varicella, name_bn: জলবসন্ত, synonyms: [chickenpox], group: infection, batch: 5, icd11_code: null}
+- {slug: mumps, name: Mumps, name_bn: মাম্পস, synonyms: [], group: infection, batch: 5, icd11_code: null}
+- {slug: rubella, name: Rubella, name_bn: রুবেলা, synonyms: [german measles], group: infection, batch: 5, icd11_code: null}
+- {slug: chikungunya, name: Chikungunya, name_bn: চিকুনগুনিয়া, synonyms: [], group: infection, batch: 5, icd11_code: null}
+- {slug: rabies, name: Rabies, name_bn: জলাতঙ্ক, synonyms: [], group: infection, batch: 5, icd11_code: null}
+- {slug: empyema-effusion, name: Pleural effusion and empyema, name_bn: প্লুরাল ইফিউশন ও এমপায়েমা, synonyms: [pleural effusion, empyema, parapneumonic effusion], group: respiratory, batch: 6, icd11_code: null}
+- {slug: foreign-body-aspiration, name: Foreign body aspiration, name_bn: শ্বাসনালিতে বাইরের বস্তু, synonyms: [choking, foreign body inhalation], group: respiratory, batch: 6, icd11_code: null}
+- {slug: anaphylaxis, name: Anaphylaxis, name_bn: অ্যানাফাইল্যাক্সিস, synonyms: [anaphylactic shock], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: snake-bite, name: Snake bite, name_bn: সাপে কাটা, synonyms: [envenoming], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: drowning, name: Drowning, name_bn: পানিতে ডোবা, synonyms: [near drowning], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: organophosphate-poisoning, name: Organophosphate poisoning, name_bn: কীটনাশক বিষক্রিয়া, synonyms: [organophosphorus poisoning], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: kerosene-poisoning, name: Kerosene poisoning, name_bn: কেরোসিন বিষক্রিয়া, synonyms: [hydrocarbon poisoning, petroleum compounds], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: burns, name: Burns, name_bn: পুড়ে যাওয়া, synonyms: [], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: diabetes-dka, name: Type 1 diabetes and ketoacidosis, name_bn: ডায়াবেটিস ও কিটোএসিডোসিস, synonyms: [diabetes mellitus, DKA, diabetic ketoacidosis], group: endocrine-immune-emergency, batch: 6, icd11_code: null}
+- {slug: acute-kidney-injury, name: Acute kidney injury, name_bn: হঠাৎ কিডনি বিকল, synonyms: [acute renal failure, AKI], group: kidney, batch: 6, icd11_code: null}
+- {slug: acute-leukemia, name: Acute leukemia, name_bn: লিউকেমিয়া, synonyms: [leukaemia, ALL, AML], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: itp, name: Immune thrombocytopenia, name_bn: আইটিপি, synonyms: [ITP, idiopathic thrombocytopenic purpura], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: hemophilia, name: Hemophilia, name_bn: হিমোফিলিয়া, synonyms: [haemophilia], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: hemolytic-anemia-g6pd, name: Hemolytic anemia and G6PD deficiency, name_bn: হিমোলাইটিক রক্তস্বল্পতা, synonyms: [G6PD, haemolytic anaemia], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: aplastic-anemia, name: Aplastic anemia, name_bn: অ্যাপ্লাস্টিক অ্যানিমিয়া, synonyms: [aplastic anaemia], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: lymphoma, name: Lymphoma, name_bn: লিম্ফোমা, synonyms: [Hodgkin lymphoma, non-Hodgkin lymphoma], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: wilms-tumor, name: Wilms tumor, name_bn: উইলমস টিউমার, synonyms: [nephroblastoma], group: blood-cancer, batch: 7, icd11_code: null}
+- {slug: rheumatic-heart-disease, name: Rheumatic heart disease, name_bn: বাতজ্বরজনিত হৃদরোগ, synonyms: [mitral regurgitation, mitral stenosis], group: heart, batch: 7, icd11_code: null}
+- {slug: infective-endocarditis, name: Infective endocarditis, name_bn: ইনফেক্টিভ এন্ডোকার্ডাইটিস, synonyms: [endocarditis], group: heart, batch: 7, icd11_code: null}
+- {slug: myocarditis, name: Myocarditis, name_bn: মায়োকার্ডাইটিস, synonyms: [], group: heart, batch: 7, icd11_code: null}
+- {slug: ventricular-septal-defect, name: Ventricular septal defect, name_bn: হার্টে ছিদ্র (VSD), synonyms: [VSD], group: heart, batch: 8, icd11_code: null}
+- {slug: atrial-septal-defect, name: Atrial septal defect, name_bn: হার্টে ছিদ্র (ASD), synonyms: [ASD], group: heart, batch: 8, icd11_code: null}
+- {slug: patent-ductus-arteriosus, name: Patent ductus arteriosus, name_bn: পিডিএ, synonyms: [PDA], group: heart, batch: 8, icd11_code: null}
+- {slug: tetralogy-of-fallot, name: Tetralogy of Fallot, name_bn: টেট্রালজি অব ফ্যালট, synonyms: [Fallot, cyanotic spell], group: heart, batch: 8, icd11_code: null}
+- {slug: kawasaki-disease, name: Kawasaki disease, name_bn: কাওয়াসাকি রোগ, synonyms: [], group: heart, batch: 8, icd11_code: null}
+- {slug: respiratory-distress-syndrome, name: Respiratory distress syndrome of the newborn, name_bn: নবজাতকের শ্বাসকষ্ট সিনড্রোম, synonyms: [hyaline membrane disease, RDS], group: newborn, batch: 8, icd11_code: null}
+- {slug: transient-tachypnea, name: Transient tachypnea of the newborn, name_bn: নবজাতকের সাময়িক দ্রুত শ্বাস, synonyms: [TTN], group: newborn, batch: 8, icd11_code: null}
+- {slug: meconium-aspiration, name: Meconium aspiration syndrome, name_bn: মেকোনিয়াম অ্যাস্পিরেশন, synonyms: [], group: newborn, batch: 8, icd11_code: null}
+- {slug: necrotizing-enterocolitis, name: Necrotizing enterocolitis, name_bn: নেক্রোটাইজিং এন্টারোকোলাইটিস, synonyms: [NEC], group: newborn, batch: 8, icd11_code: null}
+- {slug: vitamin-k-deficiency-bleeding, name: Vitamin K deficiency bleeding, name_bn: ভিটামিন কে ঘাটতিজনিত রক্তক্ষরণ, synonyms: [haemorrhagic disease of the newborn], group: newborn, batch: 8, icd11_code: null}
+- {slug: congenital-hypothyroidism, name: Congenital hypothyroidism, name_bn: জন্মগত হাইপোথাইরয়েডিজম, synonyms: [], group: newborn, batch: 9, icd11_code: null}
+- {slug: congenital-syphilis, name: Congenital syphilis, name_bn: জন্মগত সিফিলিস, synonyms: [], group: newborn, batch: 9, icd11_code: null}
+- {slug: hiv, name: HIV infection, name_bn: এইচআইভি, synonyms: [HIV/AIDS], group: infection, batch: 9, icd11_code: null}
+- {slug: septic-arthritis, name: Septic arthritis, name_bn: সেপটিক আর্থ্রাইটিস, synonyms: [infectious arthritis], group: infection, batch: 9, icd11_code: null}
+- {slug: osteomyelitis, name: Osteomyelitis, name_bn: অস্টিওমাইলাইটিস, synonyms: [], group: infection, batch: 9, icd11_code: null}
+- {slug: cellulitis-abscess, name: Cellulitis and abscess, name_bn: সেলুলাইটিস ও ফোড়া, synonyms: [skin abscess, cellulitis], group: infection, batch: 9, icd11_code: null}
+- {slug: impetigo, name: Impetigo, name_bn: ইমপেটিগো, synonyms: [pyoderma], group: infection, batch: 9, icd11_code: null}
+- {slug: scabies, name: Scabies, name_bn: খোসপাঁচড়া, synonyms: [], group: infection, batch: 9, icd11_code: null}
+- {slug: tinea-candidiasis, name: Tinea and candidiasis, name_bn: ছত্রাক সংক্রমণ, synonyms: [ringworm, candidiasis, thrush], group: infection, batch: 9, icd11_code: null}
+- {slug: sinusitis, name: Sinusitis, name_bn: সাইনুসাইটিস, synonyms: [], group: respiratory, batch: 9, icd11_code: null}
+- {slug: pneumothorax, name: Pneumothorax, name_bn: নিউমোথোরাক্স, synonyms: [], group: respiratory, batch: 10, icd11_code: null}
+- {slug: epiglottitis, name: Epiglottitis, name_bn: এপিগ্লটাইটিস, synonyms: [], group: respiratory, batch: 10, icd11_code: null}
+- {slug: gerd, name: Gastroesophageal reflux disease, name_bn: রিফ্লাক্স, synonyms: [GERD, gastro-oesophageal reflux], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: constipation, name: Constipation, name_bn: কোষ্ঠকাঠিন্য, synonyms: [], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: intussusception, name: Intussusception, name_bn: ইনটাসাসেপশন, synonyms: [], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: pyloric-stenosis, name: Pyloric stenosis, name_bn: পাইলোরিক স্টেনোসিস, synonyms: [], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: appendicitis, name: Appendicitis, name_bn: অ্যাপেন্ডিসাইটিস, synonyms: [], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: hirschsprung-disease, name: Hirschsprung disease, name_bn: হার্শস্প্রাং রোগ, synonyms: [], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: acute-liver-failure, name: Acute liver failure, name_bn: হঠাৎ লিভার বিকল, synonyms: [hepatic failure], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: biliary-atresia, name: Biliary atresia and neonatal cholestasis, name_bn: বিলিয়ারি অ্যাট্রেশিয়া, synonyms: [neonatal cholestasis], group: gi-liver, batch: 10, icd11_code: null}
+- {slug: chronic-liver-disease, name: Chronic liver disease, name_bn: দীর্ঘমেয়াদি লিভার রোগ, synonyms: [cirrhosis, portal hypertension], group: gi-liver, batch: 11, icd11_code: null}
+- {slug: wilson-disease, name: Wilson disease, name_bn: উইলসন রোগ, synonyms: [], group: gi-liver, batch: 11, icd11_code: null}
+- {slug: pancreatitis, name: Pancreatitis, name_bn: অগ্ন্যাশয়ের প্রদাহ, synonyms: [acute pancreatitis], group: gi-liver, batch: 11, icd11_code: null}
+- {slug: chronic-kidney-disease, name: Chronic kidney disease, name_bn: দীর্ঘমেয়াদি কিডনি রোগ, synonyms: [chronic renal failure], group: kidney, batch: 11, icd11_code: null}
+- {slug: hemolytic-uremic-syndrome, name: Hemolytic uremic syndrome, name_bn: হিমোলাইটিক ইউরেমিক সিনড্রোম, synonyms: [haemolytic uraemic syndrome, HUS], group: kidney, batch: 11, icd11_code: null}
+- {slug: cerebral-palsy, name: Cerebral palsy, name_bn: সেরিব্রাল পালসি, synonyms: [], group: neuro, batch: 11, icd11_code: null}
+- {slug: guillain-barre-syndrome, name: Guillain-Barre syndrome, name_bn: গুলেন-ব্যারি সিনড্রোম, synonyms: [Guillain-Barré syndrome], group: neuro, batch: 11, icd11_code: null}
+- {slug: hydrocephalus, name: Hydrocephalus, name_bn: হাইড্রোসেফালাস, synonyms: [], group: neuro, batch: 11, icd11_code: null}
+- {slug: headache-migraine, name: Headache and migraine, name_bn: মাথাব্যথা ও মাইগ্রেন, synonyms: [migraine, headache], group: neuro, batch: 11, icd11_code: null}
+- {slug: autism, name: Autism spectrum disorder, name_bn: অটিজম, synonyms: [autism], group: neuro, batch: 11, icd11_code: null}
+- {slug: down-syndrome, name: Down syndrome, name_bn: ডাউন সিনড্রোম, synonyms: [trisomy 21], group: neuro, batch: 12, icd11_code: null}
+- {slug: muscular-dystrophy, name: Muscular dystrophy, name_bn: মাস্কুলার ডিস্ট্রফি, synonyms: [Duchenne], group: neuro, batch: 12, icd11_code: null}
+- {slug: short-stature, name: Short stature, name_bn: খাটো গড়ন, synonyms: [], group: endocrine-immune-emergency, batch: 12, icd11_code: null}
+- {slug: juvenile-idiopathic-arthritis, name: Juvenile idiopathic arthritis, name_bn: শিশুদের বাত, synonyms: [juvenile rheumatoid arthritis, JIA], group: endocrine-immune-emergency, batch: 12, icd11_code: null}
+- {slug: systemic-lupus, name: Systemic lupus erythematosus, name_bn: এসএলই, synonyms: [SLE, lupus], group: endocrine-immune-emergency, batch: 12, icd11_code: null}
+- {slug: iga-vasculitis, name: IgA vasculitis, name_bn: হেনক-শোনলাইন পারপুরা, synonyms: [Henoch-Schonlein purpura, HSP], group: endocrine-immune-emergency, batch: 12, icd11_code: null}
+- {slug: atopic-dermatitis, name: Atopic dermatitis, name_bn: একজিমা, synonyms: [eczema], group: endocrine-immune-emergency, batch: 12, icd11_code: null}
+- {slug: urticaria, name: Urticaria, name_bn: আমবাত, synonyms: [hives], group: endocrine-immune-emergency, batch: 12, icd11_code: null}

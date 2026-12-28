@@ -62,9 +62,13 @@ def test_parent_must_share_document(store):
 @pytest.mark.integration
 def test_one_signed_card(store):
     ids = parents(store)
+    approval = {"reviewer": "Dr Synthetic", "decision": "approved", "signed_at": "2026-12-28"}
+    store.insert("card_reviews", {**approval, "card_id": ids["cards"], "version": 1})
     store.update("cards", ids["cards"], {"status": "signed"})
+    second = store.insert("cards", {"disease_id": ids["diseases"], "version": 2})
+    store.insert("card_reviews", {**approval, "card_id": second, "version": 2})
     with pytest.raises(psycopg.errors.UniqueViolation):
-        store.insert("cards", _row("cards", ids) | {"status": "signed"})
+        store.update("cards", second, {"status": "signed"})
 
 
 @pytest.mark.integration

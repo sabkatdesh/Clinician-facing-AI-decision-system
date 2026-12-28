@@ -57,7 +57,37 @@ def build_nodes(entries: list[tuple[int, str, int]]) -> list[Node]:
     return nodes
 
 
-def read_outline(pdf: Path, profile: BookProfile) -> list[Node]:
+def nodes_from_headings(flows: dict[int, list[Line]], profile: BookProfile) -> list[Node]:
+    """For a book without bookmarks: the lines printed in a heading style, joined when they are one title."""
+    styles = profile.outline.heading_levels
+    entries: list[tuple[int, str, int]] = []
+    for page in sorted(flows):
+        run: list[Line] = []
+        kind = None  # the styles the lines of `run` fit
+        for line in [*flows[page], None]:
+            found = ()
+            if line is not None:
+                found = tuple(i for i, s in enumerate(styles) if s.matches(line.lead_font, line.lead_size))
+            joins = bool(run) and found == kind and line.bbox[1] - run[-1].bbox[3] < 0.6 * (line.bbox[3] - line.bbox[1])
+            if run and not joins:
+                title = " ".join(x.text for x in run)
+                rules = (styles[i] for i in kind if not styles[i].match or re.search(styles[i].match, title))
+                rule = next(rules, None)
+                if rule and sum(c.isalpha() for c in title) >= 3:  # not a chapter or list number on its own
+                    entries.append((rule.level, title, page))
+                run = []
+            if found:
+                run.append(line)
+                kind = found
+    return build_nodes(entries)
+
+
+def read_outline(pdf: Path, profile: BookProfile, flows: dict[int, list[Line]] | None = None) -> list[Node]:
+    """`flows` (each body page's lines in reading order) is needed when the tree comes from the headings."""
+    if profile.outline.source == "headings":
+        if flows is None:
+            raise ValueError("this book's outline is read from its headings: pass the parsed pages' lines")
+        return nodes_from_headings(flows, profile)
     entries = [(level, title, page) for level, title, page in open_pdf(pdf).get_toc() if page > 0]
     return build_nodes([entry for entry in entries if page_role(profile, entry[2]) == "body"])
 

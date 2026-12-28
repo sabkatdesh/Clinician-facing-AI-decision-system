@@ -1,0 +1,57 @@
+# IMCI chart booklet, Bangladesh. Page images only: typed by hand (app/ingestion/transcript.py).
+source:
+  slug: bd-imci-2019
+  title: "IMCI Chart Booklet (Bangladesh)"
+  edition: "2019"
+  publisher: "DGHS, Bangladesh (third-party scan)"
+  license: all-rights-reserved # internal use only (ADR 0008)
+  commercial_use: false
+  priority: 10
+
+file: books/BD-IMCI-chart-booklet-2019-English-healthnetbd-scan.pdf
+parser: transcript
+
+pages:
+  labels: { offset: 0 }
+
+outline:
+  levels: { 1: chapter, 2: section }
+headings:
+  styles: []
+layout:
+  columns: 1
+  margin_top: 0
+  margin_bottom: 10000
+  body_fonts: [none]
+
+tables: # no captions that can be read reliably: rows stay in the section text, doses are checked on the page
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  continued_regex: '(?!)'
+  reference_regex: '(?!)(x)'
+  note_max_size: 1
+  dosing_patterns: ['(?i)mg\s*/\s*kg']
+figures:
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  reference_regex: '(?!)(x)'
+
+section_types: # a heading is typed only when each of its parts ("Etiology and Epidemiology") is one of these terms
+  - { type: definition, match: "definitions?" }
+  - { type: epidemiology, match: "epidemiology|incidence|prevalence|risk factors" }
+  - { type: etiology, match: "etiology|etiologies|causes" }
+  - { type: pathophysiology, match: "pathophysiology|pathogenesis|physiology" }
+  - { type: clinical_features, match: "(?:clinical|common) (?:manifestations|presentation|features)|(?:signs|symptoms)|distinguishing features|history" }
+  - { type: physical_examination, match: "physical (?:examination|exam)" }
+  - { type: differential, match: "differential diagnosis" }
+  - { type: diagnosis, match: "diagnosis|clinical diagnosis" }
+  - { type: investigation, match: "laboratory|(?:laboratory|imaging|diagnostic|radiologic(?:al)?|initial diagnostic|screening)(?: (?:laboratory|imaging|diagnostic))? ?(?:studies|tests?|testing|evaluation|imaging|diagnosis)|imaging|diagnostic" }
+  - { type: treatment, match: "(?:initial |supportive |emergency |long-term )?(?:treatment|therapy|management)" }
+  - { type: complications, match: "complications" }
+  - { type: prognosis, match: "prognosis|outcomes?" }
+  - { type: prevention, match: "prevention" }
+
+disease:
+  strip: '^CHAPTER\s+\d+\s*'
+
+chunking: { target: 350, max: 512 }
