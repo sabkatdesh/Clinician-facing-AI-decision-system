@@ -1,0 +1,397 @@
+{
+ "$defs": {
+  "CardField": {
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "covered",
+      "not_in_sources"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "claims": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/Claim"
+     },
+     "title": "Claims",
+     "type": "array"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "title": "CardField",
+   "type": "object"
+  },
+  "Cite": {
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "section_key": {
+     "title": "Section Key",
+     "type": "string"
+    },
+    "page": {
+     "title": "Page",
+     "type": "string"
+    },
+    "table": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Table"
+    },
+    "figure": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Figure"
+    }
+   },
+   "required": [
+    "source",
+    "section_key",
+    "page"
+   ],
+   "title": "Cite",
+   "type": "object"
+  },
+  "Claim": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "minLength": 1,
+     "title": "Id",
+     "type": "string"
+    },
+    "text": {
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "cites": {
+     "items": {
+      "$ref": "#/$defs/Cite"
+     },
+     "minItems": 1,
+     "title": "Cites",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "text",
+    "cites"
+   ],
+   "title": "Claim",
+   "type": "object"
+  },
+  "Conflict": {
+   "additionalProperties": false,
+   "properties": {
+    "topic": {
+     "title": "Topic",
+     "type": "string"
+    },
+    "positions": {
+     "items": {
+      "$ref": "#/$defs/Claim"
+     },
+     "minItems": 2,
+     "title": "Positions",
+     "type": "array"
+    },
+    "preferred": {
+     "title": "Preferred",
+     "type": "string"
+    }
+   },
+   "required": [
+    "topic",
+    "positions",
+    "preferred"
+   ],
+   "title": "Conflict",
+   "type": "object"
+  },
+  "Dose": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "minLength": 1,
+     "title": "Id",
+     "type": "string"
+    },
+    "drug": {
+     "minLength": 1,
+     "title": "Drug",
+     "type": "string"
+    },
+    "indication": {
+     "title": "Indication",
+     "type": "string"
+    },
+    "route": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Route"
+    },
+    "printed": {
+     "minLength": 1,
+     "title": "Printed",
+     "type": "string"
+    },
+    "amount_min": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Amount Min"
+    },
+    "amount_max": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Amount Max"
+    },
+    "unit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit"
+    },
+    "per": {
+     "anyOf": [
+      {
+       "enum": [
+        "kg/dose",
+        "kg/day",
+        "dose",
+        "day",
+        "m2/day"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Per"
+    },
+    "frequency": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Frequency"
+    },
+    "duration": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Duration"
+    },
+    "max_dose": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Max Dose"
+    },
+    "limits": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Limits"
+    },
+    "cites": {
+     "items": {
+      "$ref": "#/$defs/Cite"
+     },
+     "minItems": 1,
+     "title": "Cites",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "drug",
+    "indication",
+    "printed",
+    "cites"
+   ],
+   "title": "Dose",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "disease": {
+   "title": "Disease",
+   "type": "string"
+  },
+  "format_version": {
+   "const": "1",
+   "default": "1",
+   "title": "Format Version",
+   "type": "string"
+  },
+  "status": {
+   "default": "draft",
+   "enum": [
+    "draft",
+    "ai_checked"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "definition": {
+   "$ref": "#/$defs/CardField"
+  },
+  "diagnostic_criteria": {
+   "$ref": "#/$defs/CardField"
+  },
+  "clinical_features": {
+   "$ref": "#/$defs/CardField"
+  },
+  "required_exams": {
+   "$ref": "#/$defs/CardField"
+  },
+  "investigations": {
+   "$ref": "#/$defs/CardField"
+  },
+  "differentials": {
+   "$ref": "#/$defs/CardField"
+  },
+  "first_line_management": {
+   "$ref": "#/$defs/CardField"
+  },
+  "escalation": {
+   "$ref": "#/$defs/CardField"
+  },
+  "red_flags": {
+   "$ref": "#/$defs/CardField"
+  },
+  "contraindications": {
+   "$ref": "#/$defs/CardField"
+  },
+  "complications": {
+   "$ref": "#/$defs/CardField"
+  },
+  "follow_up": {
+   "$ref": "#/$defs/CardField"
+  },
+  "doses": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Dose"
+   },
+   "title": "Doses",
+   "type": "array"
+  },
+  "conflicts": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/Conflict"
+   },
+   "title": "Conflicts",
+   "type": "array"
+  },
+  "doctor_questions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Doctor Questions",
+   "type": "array"
+  }
+ },
+ "required": [
+  "disease",
+  "definition",
+  "diagnostic_criteria",
+  "clinical_features",
+  "required_exams",
+  "investigations",
+  "differentials",
+  "first_line_management",
+  "escalation",
+  "red_flags",
+  "contraindications",
+  "complications",
+  "follow_up"
+ ],
+ "title": "Card",
+ "type": "object"
+}

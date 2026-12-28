@@ -15,6 +15,7 @@ backups/
 node_modules/
 .claude/*
 !.claude/commands/
+!.claude/agents/
 # docs/ is tracked (plan, ADRs, milestones). Only local-only material is ignored:
 docs/original-plan/
 memory/

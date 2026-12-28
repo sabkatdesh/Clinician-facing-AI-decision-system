@@ -71,6 +71,11 @@ def knowledge_db_url() -> str | None:
     return os.environ.get("KNOWLEDGE_DB_URL") or os.environ.get("SUPABASE_DB_URL")
 
 
+def cards_beta() -> bool:
+    """AI-checked cards may be shown, labelled (ADR 0016). Off unless CARDS_BETA is "true"."""
+    return (os.environ.get("CARDS_BETA") or "").strip().lower() == "true"
+
+
 DEFAULT_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000"
 
 

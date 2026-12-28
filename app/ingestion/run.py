@@ -24,9 +24,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 from app.ingestion.artifacts import DATA_ROOT, ArtifactStore, file_hash
-from app.ingestion.assemble import Book, assemble
+from app.ingestion.assemble import Book, assemble, split_page
 from app.ingestion.models import ParsedPage, from_json
-from app.ingestion.outline import read_outline
+from app.ingestion.outline import Node, read_outline
 from app.ingestion.parsers import get_parser
 from app.ingestion.profile import BookProfile, load_profile, page_role
 from app.ingestion.qa import failures, report, to_markdown
@@ -106,9 +106,15 @@ class Ingestion:
             self.store.put("vocabulary", "all", saved)
         return Counter(saved)
 
+    def outline(self, parsed: list[ParsedPage]) -> list[Node]:
+        flows = None
+        if self.profile.outline.source == "headings":
+            flows = {p.number: split_page(p, self.profile).lines for p in parsed}
+        return read_outline(self.pdf, self.profile, flows)
+
     def build(self, pages: str | None = None) -> tuple[Book, list[ParsedPage]]:
         parsed = self.load_pages(pages)
-        book = assemble(parsed, read_outline(self.pdf, self.profile), self.profile)
+        book = assemble(parsed, self.outline(parsed), self.profile)
         self.store.put("book", f"{self.parser}-{pages or 'all'}", asdict(book))
         return book, parsed
 
@@ -122,7 +128,7 @@ class Ingestion:
 
     def qa(self, pages: str | None = None) -> dict:
         book, parsed = self.build(pages)
-        nodes = read_outline(self.pdf, self.profile)
+        nodes = self.outline(parsed)
         result = report(book, parsed, nodes, self.raw_lines([p.number for p in parsed]))
         self.store.put("qa", f"{self.parser}-{pages or 'all'}", result)
         return result
@@ -167,13 +173,13 @@ def open_store(url: str):
         yield KnowledgeStore(OnePool())
 
 
-def _load(run: Ingestion, url: str) -> int:
+def _load(run: Ingestion, url: str, model_labels: bool = True) -> int:
     from app.ingestion.enrich import Enricher
     from app.knowledge.embeddings import get_embedder
 
     with open_store(url):
         pass  # fail before paying for anything
-    enricher = Enricher(run)
+    enricher = Enricher(run, model_labels=model_labels)
     bundle = enricher.bundle(get_embedder())
     with open_store(url) as store:
         report = store.load_document(bundle)
@@ -213,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--target", choices=tuple(URL_NAMES), default="dev", help="load: which database")
     parser.add_argument("--yes-main", action="store_true", help="load: needed for the main project")
+    parser.add_argument("--rules-only-labels", action="store_true", help="load: no model labels headings")
     parser.add_argument("--from-db", choices=tuple(URL_NAMES), help="qa: compare this database with the local data")
     args = parser.parse_args(argv)
     profile = load_profile(args.profile)
@@ -236,7 +243,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         if args.command == "load":
-            return _load(run, database_url(args.target, os.environ, yes_main=args.yes_main))
+            url = database_url(args.target, os.environ, yes_main=args.yes_main)
+            return _load(run, url, not args.rules_only_labels)
         if args.command == "qa":
             return _qa_from_db(run, database_url(args.from_db, os.environ, yes_main=True))  # reads only
         enricher = Enricher(run)

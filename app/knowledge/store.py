@@ -20,6 +20,11 @@ from app.knowledge.fusion import rrf
 
 DIMENSION = 1024  # knowledge.chunks.embedding
 SCHEMA = "knowledge"
+CARD_LABEL = "Made with AI, taken from the cited books."
+CARD_STATUS_LABELS = {
+    "ai_checked": "Checked by AI only, not read by a doctor. For testing, not for patient care.",
+    "signed": "Signed by a doctor.",
+}
 LOCK_WAIT = "90s"  # longer than the time after which the server drops a lost client
 
 # Writable columns per table. Names outside this list never reach SQL.
@@ -28,7 +33,7 @@ TABLES: dict[str, frozenset[str]] = {
     for name, columns in {
         "sources": "slug title edition publisher license commercial_use priority",
         "documents": "source_id file_name content_hash page_count pipeline_version ingested_at",
-        "diseases": "icd11_code name synonyms",
+        "diseases": "icd11_code name synonyms slug name_bn disease_group batch",
         "sections": "document_id parent_id path title level ordinal page_start page_end section_type disease_id "
         "text content_hash seq page_label_start page_label_end extra_types section_type_source disease_candidate",
         "chunks": "section_id ordinal contextual_header text embedding embedding_model kb_table_id figure_id "
@@ -36,13 +41,13 @@ TABLES: dict[str, frozenset[str]] = {
         "kb_tables": "section_id ordinal caption content page number page_label is_dosing needs_review content_hash",
         "figures": "section_id ordinal caption description page number page_label description_model needs_review "
         "content_hash",
-        "cards": "disease_id version status",
+        "cards": "disease_id version status format_version content_hash",
         "card_fields": "card_id field value conflict_flag",
-        "card_citations": "card_field_id section_id page quote_hash",
-        "card_reviews": "card_id version reviewer decision notes signed_at",
+        "card_citations": "card_field_id section_id page quote_hash claim_id kb_table_id figure_id page_label",
+        "card_reviews": "card_id version reviewer decision notes signed_at reviewer_kind report",
     }.items()
 }
-JSON_COLUMNS = {("kb_tables", "content"), ("card_fields", "value")}
+JSON_COLUMNS = {("kb_tables", "content"), ("card_fields", "value"), ("card_reviews", "report")}
 
 
 @dataclass(frozen=True)
@@ -210,12 +215,16 @@ class KnowledgeStore:
         self._pool = pool
 
     def insert(self, table: str, values: Mapping[str, Any]) -> UUID:
+        _columns(table, values)  # a bad name is refused before a connection is taken
+        with self._pool.connection() as conn, conn.transaction():
+            return self._insert(conn, table, values)
+
+    def _insert(self, conn: Any, table: str, values: Mapping[str, Any]) -> UUID:
         names, holders, params = _columns(table, values)
         query = sql.SQL("insert into {} ({}) values ({}) returning id").format(
             _table(table), sql.SQL(", ").join(names), sql.SQL(", ").join(holders)
         )
-        with self._pool.connection() as conn, conn.transaction():
-            return conn.execute(query, params).fetchone()["id"]
+        return conn.execute(query, params).fetchone()["id"]
 
     def get(self, table: str, row_id: UUID) -> dict | None:
         query = sql.SQL("select * from {} where id = %s").format(_table(table))
@@ -245,6 +254,161 @@ class KnowledgeStore:
             statements.append((query, params))
         with self._pool.connection() as conn, conn.transaction():
             return [conn.execute(query, params).fetchone()["id"] for query, params in statements]
+
+    def upsert_diseases(self, diseases: Sequence[Mapping[str, Any]]) -> None:
+        """Rows of the card registry, matched by name; other columns of an existing disease are kept."""
+        query = """insert into knowledge.diseases (slug, name, name_bn, synonyms, disease_group, batch, icd11_code)
+                   values (%(slug)s, %(name)s, %(name_bn)s, %(synonyms)s, %(group)s, %(batch)s, %(icd11_code)s)
+                   on conflict (name) do update set slug = excluded.slug, name_bn = excluded.name_bn,
+                   synonyms = excluded.synonyms, disease_group = excluded.disease_group, batch = excluded.batch,
+                   icd11_code = excluded.icd11_code"""
+        empty = {"name_bn": None, "synonyms": [], "icd11_code": None}
+        with self._pool.connection() as conn, conn.transaction():
+            for row in diseases:
+                conn.execute(query, {**empty, **row})
+
+    def save_card(
+        self, slug: str, card: Mapping[str, Any], fields: Sequence[Mapping[str, Any]], *, report: Mapping[str, Any]
+    ) -> UUID:
+        """A new version of an AI-checked card; the same content again returns the version that is there.
+
+        Each citation names its section by (source slug, path, ordinal). One that is not loaded stops the save.
+        Nothing here can sign: that is `sign_card`, for a doctor.
+        """
+        if card["status"] != "ai_checked":
+            raise ValueError("only an AI-checked card is saved")
+        if report.get("problems"):
+            raise ValueError("a card with code-check problems is not saved")
+        with self._pool.connection() as conn, conn.transaction():
+            disease = conn.execute("select id from knowledge.diseases where slug = %s for update", (slug,)).fetchone()
+            if disease is None:
+                raise ValueError(f"unknown disease: {slug}")
+            latest = conn.execute(
+                "select id, version, content_hash from knowledge.cards where disease_id = %s "
+                "order by version desc limit 1",
+                (disease["id"],),
+            ).fetchone()
+            if latest and latest["content_hash"] == card["content_hash"]:
+                return latest["id"]
+            conn.execute(
+                "update knowledge.cards set status = 'retired', updated_at = now() "
+                "where disease_id = %s and status = 'ai_checked'",
+                (disease["id"],),
+            )
+            version = latest["version"] + 1 if latest else 1
+            card_id = self._insert(conn, "cards", {**card, "disease_id": disease["id"], "version": version})
+            found: dict[tuple, tuple] = {}
+            for item in fields:
+                field_id = self._insert(
+                    conn,
+                    "card_fields",
+                    {"card_id": card_id, **{k: item[k] for k in ("field", "value", "conflict_flag")}},
+                )
+                rows = []
+                for cite in item["citations"]:
+                    key = tuple(cite[k] for k in ("source", "path", "ordinal", "table", "figure"))
+                    if key not in found:
+                        found[key] = self._find_cited(conn, *key)
+                    section_id, table_id, figure_id = found[key]
+                    rows.append((field_id, section_id, cite["claim_id"], cite["page_label"], table_id, figure_id))
+                with conn.cursor() as cursor:
+                    cursor.executemany(
+                        "insert into knowledge.card_citations "
+                        "(card_field_id, section_id, claim_id, page_label, kb_table_id, figure_id) "
+                        "values (%s, %s, %s, %s, %s, %s) on conflict do nothing",
+                        rows,
+                    )
+            self._insert(
+                conn,
+                "card_reviews",
+                {
+                    "card_id": card_id, "version": version, "reviewer": "card-validator", "reviewer_kind": "ai",
+                    "decision": "checked", "report": dict(report),
+                },
+            )  # fmt: skip
+        return card_id
+
+    def _find_cited(self, conn: Any, source: str, path: str, ordinal: int, table: str | None, figure: str | None):
+        row = conn.execute(
+            "select s.id from knowledge.sections s join knowledge.documents d on d.id = s.document_id "
+            "join knowledge.sources src on src.id = d.source_id where src.slug = %s and s.path = %s and s.ordinal = %s "
+            "order by d.ingested_at desc nulls last limit 1",
+            (source, path, ordinal),
+        ).fetchone()
+        if row is None:
+            raise ValueError(f"a cited section is not loaded: {source} {path} #{ordinal}")
+        ids = [row["id"]]
+        for name, number in (("kb_tables", table), ("figures", figure)):
+            linked = None
+            if number is not None:
+                linked = conn.execute(
+                    sql.SQL(
+                        "select t.id from {} t join knowledge.sections s on s.id = t.section_id "
+                        "where t.number = %s and s.document_id = "
+                        "(select document_id from knowledge.sections where id = %s)"
+                    ).format(_table(name)),
+                    (number, row["id"]),
+                ).fetchone()
+                if linked is None:
+                    raise ValueError(f"a cited table or figure is not loaded: {source} {name} {number}")
+            ids.append(linked["id"] if linked else None)
+        return tuple(ids)
+
+    def sign_card(self, card_id: UUID, reviewer: str, notes: str = "") -> None:
+        """A doctor's approval of exactly this version. Only the newest AI-checked or in-review one can be signed."""
+        with self._pool.connection() as conn, conn.transaction():
+            card = conn.execute(
+                "select disease_id, version, status from knowledge.cards where id = %s for update", (card_id,)
+            ).fetchone()
+            if card is None or card["status"] not in ("ai_checked", "in_review"):
+                raise ValueError("only an AI-checked or in-review card can be signed")
+            conn.execute(
+                "insert into knowledge.card_reviews (card_id, version, reviewer, reviewer_kind, decision, notes, "
+                "signed_at) values (%s, %s, %s, 'doctor', 'approved', %s, now())",
+                (card_id, card["version"], reviewer, notes),
+            )
+            conn.execute(
+                "update knowledge.cards set status = 'retired', updated_at = now() "
+                "where disease_id = %s and status = 'signed'",
+                (card["disease_id"],),
+            )
+            conn.execute("update knowledge.cards set status = 'signed', updated_at = now() where id = %s", (card_id,))
+
+    def served_card(self, disease_slug: str, beta: bool = False) -> dict | None:
+        """The signed card. With `beta`, an AI-checked one if there is no signed one. Always with its label."""
+        statuses = ["signed", "ai_checked"] if beta else ["signed"]
+        with self._pool.connection() as conn, conn.transaction():
+            card = conn.execute(
+                "select c.id, c.version, c.status, d.name from knowledge.cards c "
+                "join knowledge.diseases d on d.id = c.disease_id where d.slug = %s and c.status = any(%s) "
+                "order by (c.status = 'signed') desc, c.version desc limit 1",
+                (disease_slug, statuses),
+            ).fetchone()
+            if card is None:
+                return None
+            fields = conn.execute(
+                "select field, value from knowledge.card_fields where card_id = %s", (card["id"],)
+            ).fetchall()
+            citations = conn.execute(
+                "select f.field, c.claim_id, src.title as source, s.path as section, c.page_label as page, "
+                "t.number as table_number, g.number as figure_number from knowledge.card_citations c "
+                "join knowledge.card_fields f on f.id = c.card_field_id "
+                "join knowledge.sections s on s.id = c.section_id "
+                "join knowledge.documents d on d.id = s.document_id "
+                "join knowledge.sources src on src.id = d.source_id "
+                "left join knowledge.kb_tables t on t.id = c.kb_table_id "
+                "left join knowledge.figures g on g.id = c.figure_id "
+                "where f.card_id = %s order by f.field, c.claim_id, src.priority, c.page_label",
+                (card["id"],),
+            ).fetchall()
+        return {
+            "disease": card["name"],
+            "version": card["version"],
+            "status": card["status"],
+            "label": f"{CARD_LABEL} {CARD_STATUS_LABELS[card['status']]}",
+            "fields": {row["field"]: row["value"] for row in fields},
+            "citations": citations,
+        }
 
     def load_document(self, bundle: DocumentBundle) -> dict[str, dict[str, int]]:
         """Make the database equal to the bundle, all or nothing. Returns inserted, changed and deleted rows per table.

@@ -81,12 +81,22 @@ def test_down_drops_every_added_column():
     )
 
 
+def test_cards_down_drops_every_added_column():
+    import re
+
+    third = migrate.load_migrations()[2]
+    assert third.version == "0003"
+    added = re.findall(r"add column (\w+)", third.up_sql)
+    assert len(added) == 12
+    assert sorted(added) == sorted(re.findall(r"drop column (\w+)", third.down_sql))
+
+
 def test_store_may_write_every_added_column():
     import re
 
     from app.knowledge.store import TABLES as WRITABLE
 
-    for statement in migrate.load_migrations()[1].up_sql.split(";"):
+    for statement in ";".join(m.up_sql for m in migrate.load_migrations()[1:]).split(";"):
         if table := re.search(r"alter table knowledge\.(\w+)", statement):
             assert set(re.findall(r"add column (\w+)", statement)) <= WRITABLE[table[1]]
 
@@ -113,10 +123,33 @@ def test_up_down_up(dev_env):
         assert tables(conn) == TABLES
         full = columns(conn)
         migrate.down(conn, 1)
+        assert len(full - columns(conn)) == 12
+        full = columns(conn)
+        migrate.down(conn, 1)
         assert tables(conn) == TABLES
         assert len(full - columns(conn)) == 21
         migrate.down(conn, 1)
         assert tables(conn) == set()
         migrate.up(conn)
         assert tables(conn) == TABLES
-        assert columns(conn) == full
+        assert columns(conn) >= full
+
+
+@pytest.mark.integration
+def test_cards_down_and_up_keeps_books(dev_conn):
+    """0003 down and up again on a database with books in it. Everything is rolled back."""
+    third = migrate.load_migrations()[2]
+
+    def columns():
+        rows = dev_conn.execute(
+            "select table_name, column_name from information_schema.columns where table_schema = 'knowledge'"
+        ).fetchall()
+        return {(row["table_name"], row["column_name"]) for row in rows}
+
+    before = columns()
+    dev_conn.execute("delete from knowledge.card_reviews")
+    dev_conn.execute("delete from knowledge.cards")
+    dev_conn.execute(third.down_sql)
+    assert len(before - columns()) == 12
+    dev_conn.execute(third.up_sql)
+    assert columns() == before

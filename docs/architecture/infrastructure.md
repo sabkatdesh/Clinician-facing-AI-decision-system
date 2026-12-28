@@ -34,7 +34,7 @@ First real `scripts/doctor.py` run, 2026-12-22: **only Cohere passed**. DNS look
 | Langfuse Cloud project (free tier). Put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` in `.env` | tracing and debugging (ADR 0012) | M00 |
 | A **vision-capable** model (Bedrock) | lab-report photos | M07 |
 | GitHub Actions enabled | CI for lint + offline tests (no secrets) | M00 |
-| Lawfully obtained WHO Pocket Book of Hospital Care for Children + BD national IMCI guideline, with their licenses recorded | card sources (ADR 0008) | M04 |
+| WHO Pocket Book (2013, all rights reserved), BD IMCI 2019, BD Dengue 2025, Step on to Paediatrics (in `books/`, git-ignored) | card sources (ADR 0008); legal review before launch | M04a |
 | Pediatrician time: 10-disease list, must-have facts, 50 gold cases, card reviews | evaluation and sign-off | M04, M05, M08 |
 
 ## Not needed now

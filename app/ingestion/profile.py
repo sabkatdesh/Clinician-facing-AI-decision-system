@@ -67,7 +67,14 @@ class Pages(_Strict):
         return self
 
 
+class HeadingLevel(Style):
+    level: int = Field(ge=1)
+    match: Regex | None = None  # only titles this pattern finds, e.g. "^Chart"; the first fitting rule wins
+
+
 class Outline(_Strict):
+    source: Literal["pdf", "headings"] = "pdf"  # "headings": the book has no usable bookmarks
+    heading_levels: list[HeadingLevel] = []
     levels: dict[int, str]  # names for the top levels; deeper ones are "subsection"
     optional_prefix: Regex | None = None  # part of an outline title that may be printed apart from it
 

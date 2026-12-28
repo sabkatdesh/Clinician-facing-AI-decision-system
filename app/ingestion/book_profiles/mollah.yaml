@@ -1,0 +1,71 @@
+# Abid Hossain Mollah, Step on to Paediatrics. Page numbers here are PDF pages, from 1.
+source:
+  slug: mollah
+  title: "Step on to Paediatrics"
+  edition: "2017"
+  publisher: "Md Abid Hossain Mollah"
+  license: all-rights-reserved # internal use only (ADR 0008)
+  commercial_use: false
+  priority: 40
+file: "books/Md Abid Hossain Mollah - Step on to Paediatrics (2017) - libgen.li.pdf"
+parser: rules
+
+pages:
+  skip: [[1, 12], [370, 376]] # front matter, index
+  labels: { offset: 12 }
+
+outline:
+  source: headings # no usable bookmarks
+  levels: { 1: chapter, 2: section, 3: subsection }
+  heading_levels:
+    - { font: HelveticaNeueLTPro-Lt-SC, size: 30, level: 1 }
+    - { font: HelveticaNeueLTPro-Lt-SC, size: 21, level: 1 } # chapter 29
+    - { font: HelveticaNeueLTPro-Hv, size: 13, level: 2 }
+    - { font: HelveticaNeueLTPro-Hv-SC, size: 13, level: 3 }
+    - { font: TimesNewRomanPS-BoldMT, size: 13, level: 4 }
+
+headings:
+  styles:
+    - { font: HelveticaNeueLTPro-Lt-SC, size: 30 }
+    - { font: HelveticaNeueLTPro-Lt-SC, size: 21 }
+    - { font: HelveticaNeueLTPro-Hv, size: 13 }
+    - { font: HelveticaNeueLTPro-Hv-SC, size: 13 }
+    - { font: TimesNewRomanPS-BoldMT, size: 13 }
+
+layout:
+  columns: 2
+  margin_top: 20
+  margin_bottom: 765
+  body_fonts: [TimesNewRoman*]
+
+tables: # no captions that can be read reliably: rows stay in the section text, doses are checked on the page
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  continued_regex: '(?!)'
+  reference_regex: '(?!)(x)'
+  note_max_size: 1
+  dosing_patterns: ['(?i)mg\s*/\s*kg']
+figures:
+  caption_regex: '(?!)'
+  caption_style: { font: none, size: 1 }
+  reference_regex: '(?!)(x)'
+
+section_types: # a heading is typed only when each of its parts ("Etiology and Epidemiology") is one of these terms
+  - { type: definition, match: "definitions?" }
+  - { type: epidemiology, match: "epidemiology|incidence|prevalence|risk factors" }
+  - { type: etiology, match: "etiology|etiologies|causes" }
+  - { type: pathophysiology, match: "pathophysiology|pathogenesis|physiology" }
+  - { type: clinical_features, match: "(?:clinical|common) (?:manifestations|presentation|features)|(?:signs|symptoms)|distinguishing features|history" }
+  - { type: physical_examination, match: "physical (?:examination|exam)" }
+  - { type: differential, match: "differential diagnosis" }
+  - { type: diagnosis, match: "diagnosis|clinical diagnosis" }
+  - { type: investigation, match: "laboratory|(?:laboratory|imaging|diagnostic|radiologic(?:al)?|initial diagnostic|screening)(?: (?:laboratory|imaging|diagnostic))? ?(?:studies|tests?|testing|evaluation|imaging|diagnosis)|imaging|diagnostic" }
+  - { type: treatment, match: "(?:initial |supportive |emergency |long-term )?(?:treatment|therapy|management)" }
+  - { type: complications, match: "complications" }
+  - { type: prognosis, match: "prognosis|outcomes?" }
+  - { type: prevention, match: "prevention" }
+
+disease:
+  strip: '^\d+\.\s*'
+
+chunking: { target: 350, max: 512 }

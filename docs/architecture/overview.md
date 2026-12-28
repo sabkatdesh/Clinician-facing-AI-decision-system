@@ -41,11 +41,20 @@ After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_no
 ## Ingestion (app.ingestion, offline; nothing in the pipeline uses it yet)
 `python -m app.ingestion.run parse|qa --profile nelson-essentials [--pages 377-400]` turns a book PDF into local files under
 `data/ingestion/` (git-ignored). The second half (`figures`, `load`, `cost`) labels the headings, reads the figure notes (`data/ingestion/<slug>/notes/`, written by hand or by Claude in a session; unchecked flowchart steps stay out of search), cuts chunks, embeds them and loads one book in one
-transaction (`KnowledgeStore.load_document`). Nelson Essentials is loaded in dev and main (M03b).
+transaction (`KnowledgeStore.load_document`). Nelson Essentials is loaded in dev and main (M03b). Mollah, the WHO Pocket Book,
+BD Dengue 2025 and BD IMCI 2019 (typed transcript) are loaded in dev only (M04a, `load --rules-only-labels`: no model labels
+their headings, so most sections are `other`).
 1. `profile.py` reads `book_profiles/<book>.yaml`: skipped pages, heading styles, caption patterns, dosing patterns, parser. A second book needs only a new YAML file.
 2. `parsers/`: one page to lines, fills, rules, images and tables. `rules` (used, ADR 0015), `pymupdf`, `docling` (in its own `.venv-docling`).
 3. `outline.py` ties each PDF outline entry to its printed heading; `assemble.py` puts lines in reading order and into sections; `tables.py` joins continued tables, checks numbers and flags `is_dosing` and `needs_review`.
 4. `qa.py` reports coverage, orphans, duplicates and a fingerprint, in numbers only. `artifacts.py` saves each page, so a stopped run continues.
+
+## Disease cards (app.cards, offline; no route uses them yet)
+`python -m app.cards.run pack|check|event|status|show|report|load`. Cards are drafted and validated by agents into
+`data/cards/` (git-ignored); code checks cover schema, citations, numbers and copying (ADR 0017). `load` writes the
+AI-checked ones to `knowledge.cards` (migration 0003). `KnowledgeStore.served_card` returns signed cards only;
+with `beta=True` (`CARDS_BETA`) also AI-checked ones, labelled. Only `sign_card`, for a doctor, can sign (ADR 0016).
+42 of 120 cards exist (M04b paused); they are in dev only.
 
 ## Data stores
 - Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports
