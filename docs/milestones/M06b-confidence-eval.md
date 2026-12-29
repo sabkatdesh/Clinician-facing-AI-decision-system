@@ -50,3 +50,10 @@ through the existing test stack, which deletes them afterwards.
   (a first try failed: the machine had no network); `doctor.py` all PASS except Upstash (expected). One `ValidationError`
   in `stage_1a` during the browser run was not reproduced (E19). Not marked done: owner review is open, and no doctor has
   approved the cards, vignettes, must-not-miss list or thresholds. Spend 2.49 of 4 USD.
+- 2026-12-29: AI code review of the M06 diff (not the owner's review). Fixed, each with a failing test first: the HITL 1
+  and 2 nodes still printed emoji and model text; a covered condition named outside the list was hidden even when not
+  ranked; test questions accepted "yes", which recorded the card claim as true; per-hour treatment rates passed the dose
+  filter. Offline 568 passed. The stored test-split replies re-score to the same numbers.
+- 2026-12-29: browser check after the fixes: a burn case (no card) reached HITL 3 with "no condition in our sources",
+  unsourced names apart, and no confidence line; not signed. Port 8000 was reserved by Windows, so the local test server
+  ran on 8100 with a temporary proxy change. Login, tables and queue faked as before.

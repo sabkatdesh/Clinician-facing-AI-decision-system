@@ -129,12 +129,12 @@ def merge(checked: list[dict], replies: list[dict], findings: dict, cards: dict,
     shown = [d["slug"] for d in ranked] or [c["slug"] for c in (retrieval["candidates"] or retrieval["closest"])]
     shown = [s for s in shown if s in cards]
 
-    covered = {name.casefold() for name in retrieval["coverage"]}
+    listed = {d["name"].casefold() for d in ranked}  # a covered condition the search missed must still show
     outside: dict[str, dict] = {}
     for reply in replies:
         for x in reply.get("outside_kb", []):
             name = " ".join(str(x["name"]).split())
-            if len(name) > 80 or _DOSE.search(name) or name.casefold() in covered:
+            if len(name) > 80 or _DOSE.search(name) or name.casefold() in listed:
                 continue
             entry = outside.setdefault(name.casefold(), {"name": name, "findings": [], "samples": 0})
             entry["samples"] += 1

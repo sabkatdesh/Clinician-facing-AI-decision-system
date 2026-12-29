@@ -38,3 +38,12 @@ def test_claim_and_its_citation_both_go():
     assert [c["id"] for c in out["fields"]["red_flags"]["claims"]] == ["c2"]
     assert [c["claim_id"] for c in out["citations"]] == ["c2"]
     assert len(source["citations"]) == 2  # the card itself is untouched
+
+
+@pytest.mark.parametrize("text", ["insulin 0.1 units/kg/hour", "start 10 ml/kg/hour", "give 0.05 U/kg per hour"])
+def test_treatment_rates_are_doses(text):
+    assert has_dose(text)
+
+
+def test_urine_output_is_not_a_dose():
+    assert not has_dose("urine output below 0.5 ml/kg/hour")

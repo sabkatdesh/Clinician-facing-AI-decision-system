@@ -12,6 +12,12 @@ const CHOICES: [AnswerStatus, string][] = [
   ['awaiting', 'Awaiting result'],
 ]
 
+// A test or examination asks for a result: "Yes" would record the card claim itself as true.
+const choicesFor = (field: string) =>
+  field === 'investigations' || field === 'required_exams'
+    ? CHOICES.filter(([status]) => status !== 'present' && status !== 'absent')
+    : CHOICES
+
 export default function HITL3bMissingData({ state }: { state: PipelineStateResponse }) {
   const invalidate = useInvalidatePipeline()
   const items = state.values.missing_items ?? []
@@ -64,7 +70,7 @@ export default function HITL3bMissingData({ state }: { state: PipelineStateRespo
             For {item.name}. {item.sources.join('; ')}
           </span>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            {CHOICES.map(([status, label]) => (
+            {choicesFor(item.field).map(([status, label]) => (
               <label key={status} className="flex items-center gap-1.5 py-1 text-sm text-slate-700">
                 <input type="radio" name={item.item_id} checked={picked[item.item_id] === status}
                   onChange={() => setPicked(p => ({ ...p, [item.item_id]: status }))} />

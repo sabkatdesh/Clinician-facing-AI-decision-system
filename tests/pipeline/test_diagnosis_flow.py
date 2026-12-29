@@ -169,3 +169,14 @@ def test_exam_advice_survives_a_cp1252_stdout(monkeypatch, problems):
     monkeypatch.setattr(graph, "handle_incomplete_output", lambda recommendation, errors: recommendation)
 
     assert "exam_recommendation" in graph.stage_1b({"patient_info": {}})
+
+
+@pytest.mark.parametrize("node", ["hitl_approval_node", "hitl_exam_input_node"])
+def test_pause_nodes_survive_a_cp1252_stdout(monkeypatch, node):
+    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp1252"))
+    monkeypatch.setattr(graph, "interrupt", lambda payload: None)
+    advice = MagicMock(clinical_summary="temperature \u2265 38")
+    for name in ("primary_recommendation", "alternative_1", "alternative_2"):
+        getattr(advice, name).confidence_score = 0.5
+
+    assert getattr(graph, node)({"exam_recommendation": advice}) == {}

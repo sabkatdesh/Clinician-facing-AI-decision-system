@@ -1,5 +1,8 @@
 """What to ask when confidence is not high: card claims no finding answers, written by code."""
 
+import pytest
+
+from app.pipeline.diagnosis.answers import check
 from app.pipeline.diagnosis.missing import MAX_ITEMS, select
 
 
@@ -63,3 +66,11 @@ def test_both_of_the_top_two_get_questions():
 
     assert [x["slug"] for x in out[:2]] == ["baritis", "fooitis"] and len(out) == 5
     assert out[0]["question"] == "Is this true for this child? sign 0"
+
+
+@pytest.mark.parametrize("field", ["investigations", "required_exams"])
+def test_a_result_cannot_be_answered_yes(field):
+    values = {"missing_items": [{"item_id": "a:c1", "field": field}]}
+
+    with pytest.raises(ValueError, match="result"):
+        check("hitl_3b_missing_data", {"answers": [{"item_id": "a:c1", "status": "present"}]}, values)

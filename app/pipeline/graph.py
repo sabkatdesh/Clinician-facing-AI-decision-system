@@ -166,7 +166,6 @@ def hitl_approval_node(state: PipelineState) -> dict:
     """HITL #1 — Doctor approves or modifies exam recommendation."""
 
     if state.get("doctor_approved_recommendation") is not None:
-        print("[HITL #1] Doctor input already received, continuing...")
         return {}
 
     session_id, doctor_id, _ = _ids(state)
@@ -177,7 +176,7 @@ def hitl_approval_node(state: PipelineState) -> dict:
 
     display = (
         "\n" + "=" * 70 + "\n"
-        "⏸️  HITL PAUSE #1 — EXAM RECOMMENDATION APPROVAL\n"
+        "HITL PAUSE #1 — EXAM RECOMMENDATION APPROVAL\n"
         + "=" * 70 + "\n\n"
         f"PRIMARY  (rank 1): {primary.exam_types}  |  Confidence: {primary.confidence_score:.0%}\n"
         f"  Why: {primary.why_recommended}\n\n"
@@ -192,8 +191,6 @@ def hitl_approval_node(state: PipelineState) -> dict:
         "  [M] Type a modified recommendation\n"
         + "=" * 70 + "\n"
     )
-    print(display)
-
     interrupt_payload = {
         "type":                   "recommendation_approval",
         "recommendation_summary": display,
@@ -209,7 +206,6 @@ def hitl_exam_input_node(state: PipelineState) -> dict:
     """HITL #2 — Doctor types raw systemic examination findings."""
 
     if state.get("systemic_examination_text"):
-        print("[HITL #2] Exam text already provided, continuing...")
         return {}
 
     session_id, doctor_id, _ = _ids(state)
@@ -224,7 +220,7 @@ def hitl_exam_input_node(state: PipelineState) -> dict:
 
     display = (
         "\n" + "=" * 70 + "\n"
-        "⏸️  HITL PAUSE #2 — SYSTEMIC EXAMINATION INPUT\n"
+        "HITL PAUSE #2 — SYSTEMIC EXAMINATION INPUT\n"
         + "=" * 70 + "\n\n"
         f"Recommended examination systems: {exam_types}\n\n"
         "Please type the full systemic examination findings.\n"
@@ -232,11 +228,10 @@ def hitl_exam_input_node(state: PipelineState) -> dict:
         "for each recommended system.\n\n"
         + "=" * 70 + "\n"
     )
-    print(display)
-
     interrupt({
         "type":                "exam_input",
         "recommended_systems": exam_types,
+        "summary":             display,
         "message":             "Doctor: please enter systemic examination findings",
     })
     return {}
@@ -536,7 +531,8 @@ if __name__ == "__main__":
 
     thread_id = str(uuid.uuid4())
     print(f"\nThread ID: {thread_id}")
-    run_pipeline(thread_id, _read_block("Chief complaints"))
+    state = run_pipeline(thread_id, _read_block("Chief complaints"))
+    print(state["interrupt"]["recommendation_summary"])
 
     if input("\nApprove recommendation? [A/M]: ").strip().upper() == "A":
         resume_after_approval(thread_id, approved=True)
