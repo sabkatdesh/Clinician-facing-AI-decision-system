@@ -1,5 +1,12 @@
 import { api } from './client'
-import type { RequiredTest } from './pipeline'
+
+/** Only reports written before M06 have these. */
+export interface RequiredTest {
+  test_name: string
+  reason: string
+  priority: 'urgent' | 'routine' | 'optional'
+  expected_finding: string
+}
 
 export interface Session {
   id: string

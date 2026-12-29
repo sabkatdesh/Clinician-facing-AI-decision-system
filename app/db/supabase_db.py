@@ -135,36 +135,24 @@ def create_patient(doctor_id: str, chief_complain_raw: str) -> str:
     return res.data[0]["id"]
 
 
-def update_patient_from_stage_1a(patient_id: str, patient_info: Any) -> None:
-    """
-    After Stage 1A extracts structured PatientInfo, write demographics to DB.
-    patient_info is a PatientInfo Pydantic object.
-    """
+def update_patient_from_stage_1a(patient_id: str, patient_info: dict) -> None:
+    """After Stage 1A, write demographics to DB. patient_info is an IntakeSummary as a dict."""
     sb = get_client()
 
-    gi = getattr(patient_info, "general_info", None)
-    if gi is None:
-        return
-
+    age_months = patient_info.get("age_months")
     update_data = {
-        "name":                 getattr(gi, "name",            None),
-        "age":                  getattr(gi, "age",             None),
-        "gender":               getattr(gi, "gender",          None),
-        "contact_number":       getattr(gi, "contact_number",  None),
-        "address":              getattr(gi, "address",         None),
-        "patient_id_external":  getattr(gi, "patient_id",      None),
-        "admission_datetime":   (
-            gi.admission_datetime.isoformat()
-            if getattr(gi, "admission_datetime", None)
-            else None
-        ),
+        "name":                patient_info.get("name"),
+        "age":                 None if age_months is None else age_months // 12,  # the column is whole years
+        "gender":              {"M": "Male", "F": "Female"}.get(patient_info.get("sex")),
+        "contact_number":      patient_info.get("contact_number"),
+        "address":             patient_info.get("address"),
+        "patient_id_external": patient_info.get("patient_id"),
+        "admission_datetime":  datetime.now(timezone.utc).isoformat(),
     }
 
     # Remove None values so we don't overwrite existing data with nulls
     update_data = {k: v for k, v in update_data.items() if v is not None}
-
-    if update_data:
-        sb.table("patients").update(update_data).eq("id", patient_id).execute()
+    sb.table("patients").update(update_data).eq("id", patient_id).execute()
 
 
 def get_patient(patient_id: str) -> Optional[dict]:
@@ -412,86 +400,22 @@ def log_hitl_resume(hitl_log_id: str, doctor_response: Any) -> None:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# CRAG ATTEMPTS
-# ─────────────────────────────────────────────────────────────────────────────
-
-def log_crag_attempt(
-    session_id:      str,
-    doctor_id:       str,
-    attempt_number:  int,
-    crag_output:     Any,
-    doctor_response: Optional[str] = None,
-) -> str:
-    """
-    Log one CRAG attempt.
-    crag_output is a CRAGOutput Pydantic object.
-    Returns the row ID.
-    """
-    sb = get_client()
-
-    required_tests      = _safe_json(getattr(crag_output, "required_tests",      None))
-    red_flags           = _safe_json(getattr(crag_output, "red_flags",           None))
-    supporting_evidence = _safe_json(getattr(crag_output, "supporting_evidence", []))
-    against_evidence    = _safe_json(getattr(crag_output, "against_evidence",    []))
-    missing_data        = _safe_json(getattr(crag_output, "missing_data",        None))
-
-    res = sb.table("crag_attempts").upsert({
-        "id":                   _row_id(session_id, "crag", attempt_number),
-        "session_id":           session_id,
-        "doctor_id":            doctor_id,
-        "attempt_number":       attempt_number,
-        "verdict":              crag_output.verdict,
-        "confidence_score":     crag_output.confidence_score,
-        "retry_recommended":    crag_output.retry_recommended,
-        "primary_diagnosis":    getattr(crag_output, "validated_primary_diagnosis", None),
-        "final_diagnosis":      crag_output.final_diagnosis,
-        "missing_data":         missing_data,
-        "doctor_response":      doctor_response,
-        "supporting_evidence":  supporting_evidence,
-        "against_evidence":     against_evidence,
-        "required_tests":       required_tests,
-        "red_flags":            red_flags,
-    }).execute()
-    return res.data[0]["id"]
-
-
-# ─────────────────────────────────────────────────────────────────────────────
 # FINAL REPORTS
 # ─────────────────────────────────────────────────────────────────────────────
 
-def save_final_report(
-    session_id:         str,
-    patient_id:         str,
-    doctor_id:          str,
-    crag_output:        Any,
-    doctor_confirmed:   bool,
-    doctor_final_note:  Optional[str],
-    total_crag_attempts: int,
-) -> str:
+def save_final_report(session_id: str, patient_id: str, doctor_id: str, report: dict) -> str:
     """
-    Write the final report after HITL #4 confirmation.
-    Returns the report row ID.
+    Write the final report after the doctor's decision (HITL #3).
+    report holds the clinical columns (app/pipeline/diagnosis/report.py). Returns the report row ID.
     """
     sb = get_client()
 
     res = sb.table("final_reports").upsert({
-        "id":                           _row_id(session_id, "final_report"),
-        "session_id":                   session_id,
-        "patient_id":                   patient_id,
-        "doctor_id":                    doctor_id,
-        "verdict":                      crag_output.verdict,
-        "final_diagnosis":              crag_output.final_diagnosis,
-        "final_diagnosis_confidence":   crag_output.final_diagnosis_confidence,
-        "validated_primary_diagnosis":  getattr(crag_output, "validated_primary_diagnosis", None),
-        "corrected_diagnosis":          getattr(crag_output, "corrected_diagnosis",          None),
-        "clinical_reasoning_summary":   getattr(crag_output, "clinical_reasoning_summary",   None),
-        "supporting_evidence":          _safe_json(getattr(crag_output, "supporting_evidence", [])),
-        "against_evidence":             _safe_json(getattr(crag_output, "against_evidence",    [])),
-        "required_tests":               _safe_json(getattr(crag_output, "required_tests",      None)),
-        "red_flags":                    _safe_json(getattr(crag_output, "red_flags",           None)),
-        "doctor_confirmed":             doctor_confirmed,
-        "doctor_final_note":            doctor_final_note,
-        "total_crag_attempts":          total_crag_attempts,
+        "id":         _row_id(session_id, "final_report"),
+        "session_id": session_id,
+        "patient_id": patient_id,
+        "doctor_id":  doctor_id,
+        **_safe_json(report),
     }).execute()
     return res.data[0]["id"]
 

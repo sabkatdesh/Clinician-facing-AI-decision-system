@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import functools
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from app.cards.registry import Disease
+from app.cards.registry import Disease, load_registry
+from app.config import cards_beta
 from app.retrieval.v2 import candidates as cand
 from app.retrieval.v2 import cards as card_reader
 from app.retrieval.v2.context import assemble
@@ -61,3 +63,16 @@ class Retriever:
             abstain=None if items else NOT_IN_KB,
             timings_ms={"context": (time.perf_counter() - start) * 1000},
         )
+
+
+@functools.lru_cache(maxsize=1)
+def get_retriever() -> Retriever:
+    """The pipeline's retriever. Built on first use: nothing connects at import time."""
+    from app.knowledge.embeddings import get_embedder, pipeline_card_embedder
+    from app.knowledge.store import get_store
+    from app.retrieval.v2.llm import completer
+
+    return Retriever(
+        get_store(), get_embedder(), completer(), load_registry(),
+        beta=cards_beta(), index_embedder=pipeline_card_embedder(),
+    )  # fmt: skip

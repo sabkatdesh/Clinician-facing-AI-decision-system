@@ -6,7 +6,7 @@ import {
   CheckCircle, XCircle, FlaskConical, AlertTriangle, ArrowLeft, Trash2,
 } from 'lucide-react'
 import { patientsApi, type FinalReport } from '@/api/sessions'
-import { VerdictBadge } from '@/components/pipeline/hitl/HITL4Confirmation'
+import VerdictBadge from '@/components/pipeline/VerdictBadge'
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', {
@@ -30,7 +30,6 @@ function timeAgo(iso: string): string {
 
 function ReportCard({ report }: { report: FinalReport }) {
   const [open, setOpen] = useState(false)
-  const pct = Math.round(report.final_diagnosis_confidence * 100)
 
   return (
     <div className="bg-white border border-slate-100 rounded-2xl overflow-hidden">
@@ -52,13 +51,9 @@ function ReportCard({ report }: { report: FinalReport }) {
           <p className="text-sm font-semibold text-slate-800">{report.final_diagnosis}</p>
           <p className="text-xs text-slate-400 mt-0.5">
             {formatDate(report.created_at)}
-            {report.total_crag_attempts > 1 && ` · ${report.total_crag_attempts} CRAG attempts`}
           </p>
         </div>
         <div className="flex-shrink-0 flex flex-col items-end gap-1 ml-2">
-          <span className={`text-xs font-semibold ${
-            pct >= 80 ? 'text-emerald-600' : pct >= 60 ? 'text-amber-600' : 'text-red-500'
-          }`}>{pct}%</span>
           {open ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
         </div>
       </button>

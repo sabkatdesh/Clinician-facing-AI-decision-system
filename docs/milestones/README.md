@@ -21,9 +21,10 @@ Version 1 is built as a sequence of milestones. **One milestone per session, or 
 | [M04b](M04b-card-batches.md) | Cards 2: 118 more cards, two agents, batches of 10 | M04a | paused (42 of 120 cards) |
 | [M05a](M05a-eval-baseline.md) | Eval harness, datasets, baseline ([shared design](M05-retrieval-eval.md)) | M04a | verifying |
 | [M05b](M05b-retrieval-v2.md) | Retrieval v2, embedding benchmark, judge: reach Tier T1 | M05a | verifying |
-| [M06](M06-diagnosis-flow.md) | Diagnosis flow redesign: retrieval before diagnosis, calibrated confidence | M05b, M01 | planned |
-| [M07](M07-input-ux.md) | Input UX: pediatric exam fields, structured labs, "awaiting report" | M06 | planned |
-| [M08](M08-clinical-eval.md) | Offline clinical evaluation on 50 gold cases: Tier T2 gate | M06, M07 | planned |
+| [M06a](M06a-diagnosis-graph.md) | Diagnosis 1: new graph, card-grounded differential, citation verifier, out-of-KB ([shared design](M06-diagnosis-flow.md)) | M05b, M01 | verifying |
+| [M06b](M06b-confidence-eval.md) | Diagnosis 2: confidence, targeted HITL 3b, diagnosis eval | M06a | verifying |
+| [M07](M07-input-ux.md) | Input UX: pediatric exam fields, structured labs, "awaiting report" | M06b | planned |
+| [M08](M08-clinical-eval.md) | Offline clinical evaluation on 50 gold cases: Tier T2 gate | M06b, M07 | planned |
 
 Statuses are `planned`, `in progress`, `verifying` and `done`. A milestone becomes `done` only when every checklist item has evidence.
 
@@ -32,9 +33,9 @@ Statuses are `planned`, `in progress`, `verifying` and `done`. A milestone becom
 ```mermaid
 flowchart LR
   M00 --> M01
-  M00 --> M02 --> M03a --> M03b --> M04a --> M05a --> M05b --> M06 --> M07 --> M08
+  M00 --> M02 --> M03a --> M03b --> M04a --> M05a --> M05b --> M06a --> M06b --> M07 --> M08
   M04a --> M04b
-  M01 --> M06
+  M01 --> M06a
 ```
 
 - M01 and M02 can run in parallel: different files, different branches.

@@ -22,11 +22,7 @@ def test_sessions_in_a_row(tmp_path):
     reports = []
     with live_stack.Stack(tmp_path) as stack:
         for number in range(1, SESSIONS + 1):
-            loop = number % 4 == 0  # every fourth case goes through the missing-data question
-            complaint = f"Synthetic case {number}: fever and cough for 3 days."
-            if loop:
-                complaint += " SYNTHETIC-NEEDS-DATA"
-            thread_id = stack.run_case(complaint, extra_answer="SYNTHETIC-EXTRA-ANSWER" if loop else None)
+            thread_id = stack.run_case(f"Synthetic case {number}: fever and cough for 3 days.")
             report = stack.duplicate_rows(thread_id)
             reports.append(report)
             print(json.dumps({"session": number, **report}), flush=True)

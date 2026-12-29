@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Check, Loader2 } from 'lucide-react'
 import { EMPTY_FORM, type IntakeFormData } from '@/types/intake'
-import { composeIntakeText } from '@/lib/compose'
+import { composeIntakeText, ageText } from '@/lib/compose'
 import { pipelineApi } from '@/api/pipeline'
 import Step1Who from '@/components/intake/Step1Who'
 import Step2Complaints from '@/components/intake/Step2Complaints'
@@ -140,7 +140,7 @@ function IntakeSummary({
   const rows: { label: string; value: string; step: number }[] = [
     {
       label: 'Patient',
-      value: [form.name || 'No name', form.age ? `${form.age}y` : '', form.gender].filter(Boolean).join(', ') || '—',
+      value: [form.name || 'No name', ageText(form.age, form.ageMonths), form.gender].filter(Boolean).join(', ') || '—',
       step: 0,
     },
     {

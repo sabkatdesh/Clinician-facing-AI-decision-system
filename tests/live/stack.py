@@ -19,7 +19,7 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKER = Path(__file__).with_name("fake_worker.py")
-LOG_TABLES = ("stage_logs", "hitl_logs", "crag_attempts", "final_reports")
+LOG_TABLES = ("stage_logs", "hitl_logs", "final_reports")
 NEEDS = ("SUPABASE_URL", "SUPABASE_SERVICE_KEY", "SUPABASE_ANON_KEY", "SUPABASE_DB_URL")
 
 
@@ -168,18 +168,14 @@ class Stack:
         body = {"resume_type": resume_type, "payload": payload}
         return self.http.post(f"/pipeline/resume/{thread_id}", json=body).status_code
 
-    def run_case(self, complaint: str, extra_answer: str | None = None) -> str:
+    def run_case(self, complaint: str) -> str:
         """One case from complaint to final report, answering every pause once and then again (expects 409)."""
         thread_id = self.start(complaint)
-        steps = [
+        for pause, payload in (
             ("hitl_1_recommendation_approval", {"approved": True}),
             ("hitl_2_exam_input", {"exam_text": "synthetic: chest clear, no murmur"}),
-            ("hitl_3_diagnosis_approval", {"approved": True}),
-        ]
-        if extra_answer:
-            steps.append(("hitl_3b_crag_missing_data", {"additional_data": extra_answer}))
-        steps.append(("hitl_4_crag_confirmation", {"confirmed": True, "doctor_final_note": ""}))
-        for pause, payload in steps:
+            ("hitl_3_diagnosis_approval", {"decision": "undetermined"}),
+        ):
             self.wait_for(thread_id, pause)
             assert self.answer(thread_id, pause, payload) == 202
             assert self.answer(thread_id, pause, payload) == 409
@@ -192,7 +188,6 @@ class Stack:
         keys = {
             "stage_logs": ("stage_name",),
             "hitl_logs": ("hitl_type", "displayed_data"),
-            "crag_attempts": ("attempt_number",),
             "final_reports": ("session_id",),
         }
         duplicates, counts = {}, {}

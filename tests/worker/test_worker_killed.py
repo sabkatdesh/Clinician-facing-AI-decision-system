@@ -6,7 +6,7 @@ import pytest
 
 import app.db.supabase_db as db
 
-LOG_TABLES = ("stage_logs", "hitl_logs", "crag_attempts", "final_reports")
+LOG_TABLES = ("stage_logs", "hitl_logs", "final_reports")
 
 
 class FakeSupabase:
@@ -27,16 +27,6 @@ class FakeSupabase:
         return SimpleNamespace(insert=lambda row: write(row, False), upsert=lambda row: write(row, True))
 
 
-def _crag():
-    return SimpleNamespace(
-        verdict="confirmed",
-        confidence_score=0.9,
-        retry_recommended=False,
-        final_diagnosis="synthetic",
-        final_diagnosis_confidence=0.9,
-    )
-
-
 @pytest.fixture
 def fake(monkeypatch):
     client = FakeSupabase()
@@ -44,11 +34,10 @@ def fake(monkeypatch):
     return client
 
 
-def _write_everything(attempt: int = 1):
+def _write_everything():
     db.log_stage("s1", "d1", "stage_1a", {}, {}, started_at=0.0)
     db.log_hitl_pause("s1", "d1", "hitl_1", "hitl_1_recommendation_approval", {}, key="checkpoint-1")
-    db.log_crag_attempt("s1", "d1", attempt, _crag())
-    db.save_final_report("s1", "p1", "d1", _crag(), True, None, attempt)
+    db.save_final_report("s1", "p1", "d1", {"verdict": "confirmed", "final_diagnosis": "synthetic"})
 
 
 def test_rerun_writes_no_duplicates(fake):
@@ -58,12 +47,10 @@ def test_rerun_writes_no_duplicates(fake):
     assert {name: len(rows) for name, rows in fake.tables.items()} == dict.fromkeys(LOG_TABLES, 1)
 
 
-def test_real_second_attempts_are_kept(fake):
-    db.log_crag_attempt("s1", "d1", 1, _crag())
-    db.log_crag_attempt("s1", "d1", 2, _crag())
-    db.log_stage("s1", "d1", "crag_node_attempt_1", {}, {}, started_at=0.0)
-    db.log_stage("s2", "d1", "crag_node_attempt_1", {}, {}, started_at=0.0)
-    db.log_hitl_pause("s1", "d1", "hitl_3b", "hitl_3b_crag_missing_data", {}, key="checkpoint-1")
-    db.log_hitl_pause("s1", "d1", "hitl_3b", "hitl_3b_crag_missing_data", {}, key="checkpoint-2")
+def test_real_second_rows_are_kept(fake):
+    db.log_stage("s1", "d1", "differential_node", {}, {}, started_at=0.0)
+    db.log_stage("s2", "d1", "differential_node", {}, {}, started_at=0.0)
+    db.log_hitl_pause("s1", "d1", "hitl_1", "hitl_1_recommendation_approval", {}, key="checkpoint-1")
+    db.log_hitl_pause("s1", "d1", "hitl_1", "hitl_1_recommendation_approval", {}, key="checkpoint-2")
 
-    assert [len(fake.tables[name]) for name in LOG_TABLES[:3]] == [2, 2, 2]
+    assert [len(fake.tables[name]) for name in LOG_TABLES[:2]] == [2, 2]

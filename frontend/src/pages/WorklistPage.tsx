@@ -8,9 +8,8 @@ import { useAuthStore } from '@/stores/authStore'
 const HITL_LABELS: Record<string, string> = {
   hitl_1_recommendation_approval: 'Review exam plan',
   hitl_2_exam_input:              'Enter examination findings',
+  hitl_3b_missing_data:           'Answer questions',
   hitl_3_diagnosis_approval:      'Review diagnosis',
-  hitl_3b_crag_missing_data:      'Answer clinical questions',
-  hitl_4_crag_confirmation:       'Confirm final report',
 }
 
 export default function WorklistPage() {

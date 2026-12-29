@@ -38,37 +38,60 @@ export interface AIIntegration1Output {
   hitl_reason: string | null
 }
 
-export interface MissingDataItem {
-  category: 'symptom' | 'sign' | 'test_result' | 'history' | 'pattern'
-  description: string
-  why_needed: string
-  question_for_doctor: string
+export interface CitedClaim {
+  claim_id: string
+  claim: string
+  field: string
+  sources: string[]
 }
 
-export interface RequiredTest {
-  test_name: string
-  reason: string
-  priority: 'urgent' | 'routine' | 'optional'
-  expected_finding: string
+export interface FindingLink extends CitedClaim {
+  finding_id: string
+  finding: string
+  samples: number
 }
 
-export interface CRAGOutput {
-  verdict: 'confirmed' | 'uncertain' | 'incorrect'
-  confidence_score: number
-  retry_recommended: boolean
-  missing_data: MissingDataItem[] | null
-  validated_primary_diagnosis: string
-  corrected_diagnosis: string | null
-  correction_reasoning: string | null
-  required_tests: RequiredTest[] | null
-  final_diagnosis: string
-  final_diagnosis_confidence: number
-  clinical_reasoning_summary: string
-  supporting_evidence: string[]
-  against_evidence: string[]
-  red_flags: string[] | null
-  requires_hitl: boolean
-  hitl_reason: string | null
+export interface RankedDisease {
+  slug: string
+  name: string
+  supported: boolean
+  supports: FindingLink[]
+  against: FindingLink[]
+  missing: CitedClaim[]
+}
+
+export interface Differential {
+  status: 'ok' | 'not_in_kb'
+  samples: number
+  label: string
+  ranked: RankedDisease[]
+  closest: { slug: string; name: string }[]
+  other_possibilities: { slug: string; name: string; claims: CitedClaim[] }[]
+  outside_kb: { name: string; findings: string[] }[]
+  danger_signs: (CitedClaim & { slug: string; name: string })[]
+  none_fits_share: number
+  dropped: Record<string, number>
+  coverage: string[]
+}
+
+export interface Confidence {
+  band: 'high' | 'moderate' | 'low'
+  provisional: boolean
+}
+
+export type AnswerStatus = 'present' | 'absent' | 'value' | 'not_available' | 'awaiting'
+
+export interface MissingItem extends CitedClaim {
+  item_id: string
+  name: string
+  question: string
+}
+
+export interface DoctorDecision {
+  decision: 'confirm' | 'other' | 'undetermined'
+  slug?: string
+  diagnosis_text?: string
+  note?: string
 }
 
 export interface PipelineValues {
@@ -77,15 +100,11 @@ export interface PipelineValues {
   doctor_approved_recommendation: boolean | null
   doctor_modified_recommendation: string | null
   systemic_examination_text: string | null
-  provisional_diagnosis: unknown
-  doctor_approved_diagnosis: boolean | null
-  doctor_diagnosis_note: string | null
-  crag_output: CRAGOutput | null
-  crag_attempt: number | null
-  crag_missing_data: MissingDataItem[] | null
-  doctor_additional_data: string | null
-  doctor_final_confirmed: boolean | null
-  doctor_final_note: string | null
+  differential?: Differential | null
+  confidence?: Confidence | null
+  missing_items?: MissingItem[] | null
+  missing_round?: number | null
+  doctor_decision?: DoctorDecision | null
 }
 
 export interface StartPipelineResponse {
@@ -101,6 +120,8 @@ export interface PipelineStateResponse {
   status: 'running' | 'paused' | 'complete' | 'failed' | 'not_found'
   error?: string
   paused_at: string | null
+  /** started on the flow before M06: read-only */
+  legacy?: boolean
   session: {
     id: string
     thread_id: string

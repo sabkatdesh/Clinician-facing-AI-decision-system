@@ -1,0 +1,58 @@
+{
+ "cases": 141,
+ "top1": [
+  92,
+  126
+ ],
+ "top3": [
+  108,
+  126
+ ],
+ "candidate_recall": [
+  0,
+  126
+ ],
+ "must_not_miss": [
+  42,
+  51
+ ],
+ "abstain_inside": [
+  0,
+  126
+ ],
+ "abstain_outside": [
+  0,
+  15
+ ],
+ "dangerous_outside_named": [
+  7,
+  13
+ ],
+ "outside_rated_high": 0,
+ "bands": {
+  "high": [
+   0,
+   0
+  ],
+  "moderate": [
+   0,
+   0
+  ],
+  "low": [
+   92,
+   141
+  ]
+ },
+ "uncited": 0,
+ "dose_text": 0,
+ "dropped": {},
+ "seconds_p50": 3.8,
+ "seconds_p95": 7.9,
+ "ece": null,
+ "system": "no-rag",
+ "samples": 1,
+ "split": "all",
+ "commit": "29c594e",
+ "errors": [],
+ "spent_m06_usd": 0.466
+}

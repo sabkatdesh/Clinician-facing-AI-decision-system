@@ -10,7 +10,6 @@ import HITL1ExamApproval from '@/components/pipeline/hitl/HITL1ExamApproval'
 import HITL2ExamFindings from '@/components/pipeline/hitl/HITL2ExamFindings'
 import HITL3DiagnosisReview from '@/components/pipeline/hitl/HITL3DiagnosisReview'
 import HITL3bMissingData from '@/components/pipeline/hitl/HITL3bMissingData'
-import HITL4Confirmation from '@/components/pipeline/hitl/HITL4Confirmation'
 
 export default function SessionPage() {
   const { threadId } = useParams<{ threadId: string }>()
@@ -55,7 +54,9 @@ export default function SessionPage() {
     )
   }
 
-  const screen = data.status === 'failed'
+  const screen = data.legacy && data.status !== 'complete'
+    ? <LegacyScreen message={data.error} />
+    : data.status === 'failed'
     ? <FailedScreen state={data} />
     : stalled
       ? <SlowScreen onCheckAgain={checkAgain} />
@@ -106,6 +107,16 @@ function FailedScreen({ state }: { state: PipelineStateResponse }) {
   )
 }
 
+function LegacyScreen({ message }: { message?: string }) {
+  return (
+    <div className="max-w-md mx-auto px-4 py-12 text-center">
+      <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
+      <h1 className="text-slate-800 font-medium mb-1">This case cannot be continued</h1>
+      <p className="text-sm text-slate-500">{message}</p>
+    </div>
+  )
+}
+
 function SlowScreen({ onCheckAgain }: { onCheckAgain: () => void }) {
   return (
     <div className="max-w-md mx-auto px-4 py-12 text-center">
@@ -135,12 +146,10 @@ function pipelineScreen(data: PipelineStateResponse) {
         return <HITL1ExamApproval state={data} />
       case 'hitl_2_exam_input':
         return <HITL2ExamFindings state={data} />
+      case 'hitl_3b_missing_data':
+        return <HITL3bMissingData state={data} />
       case 'hitl_3_diagnosis_approval':
         return <HITL3DiagnosisReview state={data} />
-      case 'hitl_3b_crag_missing_data':
-        return <HITL3bMissingData state={data} />
-      case 'hitl_4_crag_confirmation':
-        return <HITL4Confirmation state={data} />
       default:
         return <HITLPlaceholder label="Your input needed" detail={data.paused_at} />
     }

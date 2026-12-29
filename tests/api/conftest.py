@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 import app.api.server as server
 
-HITL_3B = "hitl_3b_crag_missing_data"
+HITL_3 = "hitl_3_diagnosis_approval"
 
 
 class Backend:
@@ -18,16 +18,16 @@ class Backend:
             "doctor_id": "doctor-1",
             "patient_id": "patient-1",
             "status": "paused_hitl",
-            "paused_at": HITL_3B,
-            "current_stage": HITL_3B,
+            "paused_at": HITL_3,
+            "current_stage": HITL_3,
         }
         self.graph = {
-            "values": {"chief_complain": "synthetic"},
-            "paused_at": HITL_3B,
-            "next": ["hitl_crag_missing_node"],
+            "values": {"chief_complain": "synthetic", "differential": {"ranked": [{"slug": "fooitis"}]}},
+            "paused_at": HITL_3,
+            "next": ["hitl_diagnosis_node"],
             "status": "paused",
             "checkpoint_id": "checkpoint-1",
-            "interrupt": {"type": "crag_missing_data", "questions": ["synthetic?"]},
+            "interrupt": {"type": "diagnosis_approval"},
         }
         self.enqueued: list[dict] = []
         self.logged: list[dict] = []

@@ -9,6 +9,7 @@ import {
   type CVSForm, type RSForm, type CNSForm,
   type GITForm, type GUSForm, type MSKForm,
 } from '@/lib/composeExamText'
+import { examFindings } from '@/lib/examFindings'
 
 const SYSTEM_LABELS: Record<ExamSystem, string> = {
   CVS: 'CVS', RS: 'Resp', CNS: 'CNS', GIT: 'GIT', GUS: 'GUS', MSK: 'MSK',
@@ -240,7 +241,7 @@ export default function HITL2ExamFindings({ state }: { state: PipelineStateRespo
     setError('')
     setSubmitting(true)
     try {
-      await pipelineApi.resume(state.thread_id, 'hitl_2_exam_input', { exam_text: text })
+      await pipelineApi.resume(state.thread_id, 'hitl_2_exam_input', { exam_text: text, exam_findings: examFindings(text) })
       invalidate(state.thread_id)
     } catch {
       setError('Failed to submit. Please try again.')

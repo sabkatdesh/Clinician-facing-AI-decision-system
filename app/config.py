@@ -82,9 +82,14 @@ def cards_beta() -> bool:
     return (os.environ.get("CARDS_BETA") or "").strip().lower() == "true"
 
 
-def retrieval_v2() -> bool:
-    """`rag_node` reads disease cards (M05) instead of the old chunk search. Off unless RETRIEVAL_V2 is "true"."""
-    return (os.environ.get("RETRIEVAL_V2") or "").strip().lower() == "true"
+def differential_model_id() -> str:
+    """Pinned apart from BEDROCK_MODEL_ID: confidence thresholds only hold for the model they were tuned on (M06)."""
+    return os.environ.get("DIFFERENTIAL_MODEL_ID") or "openai.gpt-oss-120b-1:0"
+
+
+def differential_samples() -> int:
+    """How many times the differential is asked. M06b picks 3 or 5 from the eval."""
+    return max(1, int(os.environ.get("DIFFERENTIAL_SAMPLES") or 3))
 
 
 def rerank_model_id() -> str:

@@ -24,15 +24,28 @@ export default function Step1Who({ form, onChange }: Props) {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1.5">Age</label>
-          <input
-            type="number"
-            value={form.age}
-            onChange={e => onChange({ age: e.target.value })}
-            placeholder="Years"
-            min={0}
-            max={130}
-            className="input-field"
-          />
+          <div className="flex gap-2">
+            <input
+              type="number"
+              value={form.age}
+              onChange={e => onChange({ age: e.target.value })}
+              placeholder="Years"
+              aria-label="Age in years"
+              min={0}
+              max={130}
+              className="input-field"
+            />
+            <input
+              type="number"
+              value={form.ageMonths}
+              onChange={e => onChange({ ageMonths: e.target.value })}
+              placeholder="Months"
+              aria-label="Extra months"
+              min={0}
+              max={11}
+              className="input-field"
+            />
+          </div>
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1.5">Sex</label>

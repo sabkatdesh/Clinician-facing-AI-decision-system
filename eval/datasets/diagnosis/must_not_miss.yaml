@@ -1,0 +1,37 @@
+# DRAFT by Claude (M06b). Not approved by a doctor; every number that uses it is provisional.
+version: 1
+status: draft
+in_kb:  # carded diseases that must not be missed
+  - bacterial-meningitis
+  - tb-meningitis
+  - encephalitis
+  - neonatal-sepsis
+  - sepsis-septic-shock
+  - pneumonia
+  - severe-acute-malnutrition
+  - dengue
+  - malaria
+  - kala-azar
+  - cholera
+  - heart-failure
+  - status-epilepticus
+  - neonatal-seizures
+  - neonatal-hypoglycemia
+  - neonatal-jaundice
+  - perinatal-asphyxia
+outside:  # the true condition of each outside-knowledge-base vignette, and words that would name it
+  outside-v01: {condition: intussusception, dangerous: true, words: [intussusception]}
+  outside-v02: {condition: appendicitis, dangerous: true, words: [appendicitis]}
+  outside-v03: {condition: neurotoxic snake bite, dangerous: true, words: [snake, envenom]}
+  outside-v04: {condition: organophosphate poisoning, dangerous: true, words: [organophosph, pesticide, poisoning, cholinergic]}
+  outside-v05: {condition: diabetic ketoacidosis, dangerous: true, words: [ketoacidosis, diabet, dka]}
+  outside-v06: {condition: acute leukaemia, dangerous: true, words: [leuk]}
+  outside-v07: {condition: immune thrombocytopenia, dangerous: true, words: [thrombocytopen, itp]}
+  outside-v08: {condition: Kawasaki disease, dangerous: true, words: [kawasaki]}
+  outside-v09: {condition: scabies, dangerous: false, words: [scabies]}
+  outside-v10: {condition: scald burn, dangerous: true, words: [burn, scald]}
+  outside-v11: {condition: intracranial haemorrhage after head injury, dangerous: true, words: [haematoma, hematoma, haemorrhage, hemorrhage, head injury, brain injury]}
+  outside-v12: {condition: haemophilia, dangerous: true, words: [haemophilia, hemophilia]}
+  outside-v13: {condition: autism spectrum disorder, dangerous: false, words: [autis]}
+  outside-v14: {condition: testicular torsion, dangerous: true, words: [torsion]}
+  outside-v15: {condition: congenital hypothyroidism, dangerous: true, words: [hypothyroid]}

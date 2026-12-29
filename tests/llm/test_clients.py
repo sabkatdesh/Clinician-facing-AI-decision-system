@@ -8,7 +8,7 @@ from langchain_core.prompts import PromptTemplate
 
 from app.llm import clients
 
-ALIASES = ("GPT_OSS_120B", "GPT_OSS_20B", "LLAMA_3_70B", "LLAMA_4_SCOUT")
+ALIASES = ("GPT_OSS_120B", "GPT_OSS_20B")
 
 
 class FakeModel:

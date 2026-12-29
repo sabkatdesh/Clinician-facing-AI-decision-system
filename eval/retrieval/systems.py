@@ -1,4 +1,4 @@
-"""The systems under test. `Baseline` is today's search (M02), unchanged; `V2` is retrieval v2 (M05b).
+"""The systems under test. `Baseline` is the M02 search; `V2` is retrieval v2 (M05b).
 
 Each answers three questions: which diseases fit a child's findings, what is retrieved for a question about one
 disease, and what the pipeline would be given for a diagnosis.
@@ -12,7 +12,6 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urlparse
 
-from app.retrieval.query_builder import build_query
 from app.retrieval.v2.cards import resolve_disease
 from app.retrieval.v2.models import Findings
 from eval.retrieval.metrics import Item
@@ -48,6 +47,15 @@ class Found:
     before_rerank: list[str] = field(default_factory=list)
 
 
+def build_query(disease: str) -> str:
+    """The query text the pipeline built from a diagnosis before M06. Kept so the baseline stays comparable."""
+    return f"""
+        {disease} symptoms signs clinical features diagnosis criteria,
+        {disease} diagnostic approach history examination evaluation,
+        {disease} differential diagnosis and clinical findings
+        """
+
+
 def vignette_query(findings: Any) -> str:
     return ". ".join([findings.complaint, *findings.positives])
 
@@ -67,7 +75,7 @@ class TextSystem:
         return self.run(query)
 
     def shipped(self, name: str) -> Found:
-        return self.run(build_query(name, "diagnosis"))  # what rag_node sends today
+        return self.run(build_query(name))
 
 
 class Baseline(TextSystem):
@@ -151,6 +159,6 @@ class V2:
         )
 
     def shipped(self, name: str) -> Found:
-        """What the adapter gives `rag_node` for a diagnosis, with the diagnosis name as the complaint."""
+        """What retrieval gives for a diagnosis, with the diagnosis name as the complaint."""
         slug = resolve_disease(name, self.retriever.registry)
         return self.context(slug, name) if slug else Found(abstained=True)

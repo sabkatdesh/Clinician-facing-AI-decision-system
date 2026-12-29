@@ -138,7 +138,10 @@ def main_real() -> int:
         ("run_pipeline            ", lambda: graph.run_pipeline(thread_id, CHIEF_COMPLAINT)),
         ("resume: approve exams   ", lambda: graph.resume_after_approval(thread_id, True)),
         ("resume: exam findings   ", lambda: graph.resume_after_exam_input(thread_id, EXAM_FINDINGS)),
-        ("resume: approve diagnosis", lambda: graph.resume_after_diagnosis_approval(thread_id, True, "")),
+        (
+            "resume: approve diagnosis",
+            lambda: graph.resume_after_diagnosis_approval(thread_id, {"decision": "undetermined"}),
+        ),
     ]
     reached = 0
     try:
