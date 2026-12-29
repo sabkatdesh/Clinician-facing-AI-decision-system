@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import re
 
-# an amount per kg, or a drug-sized amount on its own; urine output per hour and lab concentrations are not doses
+# an amount per kg, or a drug-sized amount on its own; urine output and lab concentrations are not doses
 DOSE = re.compile(
-    r"\d\s*(?:mg|mcg|micrograms?|g|ml|units?|iu)\s*/\s*kg(?!\s*/\s*h)"
+    r"\d\s*(?:mg|mcg|micrograms?|g|ml|units?|u|iu)\s*/\s*kg"
     r"|\d\s*(?:mg|mcg|micrograms?)\b(?!\s*/\s*(?:\d*\s*(?:d?l|ml)\b|m2|m²|mmol))",
     re.IGNORECASE,
 )
@@ -19,8 +19,11 @@ DOSE = re.compile(
 _GROWTH = re.compile(r"weight (?:gain|loss)[^.;]*?g\s*/\s*kg", re.IGNORECASE)  # a rate of growth, not a dose
 
 
+_URINE = re.compile(r"urine[^;]{0,60}?ml\s*/\s*kg\s*(?:/|per)\s*h(?:our|r)?", re.IGNORECASE)  # an output, not a dose
+
+
 def has_dose(text: str) -> bool:
-    return bool(DOSE.search(_GROWTH.sub("", text)))
+    return bool(DOSE.search(_URINE.sub("", _GROWTH.sub("", text))))
 
 
 def without_doses(card: dict) -> dict:

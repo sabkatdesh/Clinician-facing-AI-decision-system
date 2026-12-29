@@ -6,6 +6,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+# questions about these ask for a result: "yes" would record the card claim itself as true
+RESULT_FIELDS = ("required_exams", "investigations")
+
 
 class _Answer(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -85,4 +88,7 @@ def check(resume_type: str, payload: dict, values: dict) -> dict:
         given = [a.item_id for a in answer.answers]
         if len(given) != len(set(given)) or not set(given) <= asked:
             raise ValueError("those answers do not match the open questions")
+        tests = {x["item_id"] for x in values.get("missing_items") or [] if x.get("field") in RESULT_FIELDS}
+        if any(a.item_id in tests and a.status in ("present", "absent") for a in answer.answers):
+            raise ValueError("type the result of that test or examination, or say it cannot be checked")
     return answer.model_dump(exclude_none=True)

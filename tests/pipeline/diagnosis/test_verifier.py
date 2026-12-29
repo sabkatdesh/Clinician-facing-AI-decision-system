@@ -113,3 +113,14 @@ def test_not_in_kb_ranks_nothing():
     out = run(disease("fooitis", link("f1", "c1")), retrieval=retrieval)
     assert out["status"] == "not_in_kb" and out["ranked"] == []
     assert out["closest"] == [{"slug": "fooitis", "name": "Fooitis"}] and out["other_possibilities"]
+
+
+def test_a_covered_condition_the_search_missed_stays_visible():
+    retrieval = {**RETRIEVAL, "coverage": ["Baritis", "Fooitis", "Quuxitis"]}
+    reply = {
+        "ranked": [disease("fooitis", link("f1", "c1"))],
+        "outside_kb": [{"name": "Quuxitis", "finding_ids": ["f1"]}],
+        "none_fits": False,
+    }
+
+    assert [x["name"] for x in run(replies=[reply], retrieval=retrieval)["outside_kb"]] == ["Quuxitis"]
