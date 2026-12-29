@@ -1,0 +1,479 @@
+version: 1
+disease: amebiasis-giardiasis
+status: draft
+card_hash: 356ce078444a18829611e5d6d6293093c49f3e2b961071d9645438e9b72e4270
+facts:
+- id: amebiasis-giardiasis-F01
+  category: red_flag
+  table: false
+  text: In a child of 2 months to 5 years, urgent referral is needed if the child cannot drink or feed, vomits all
+    intake, has had fits, or is drowsy or unresponsive.
+  values:
+  - 2 months
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c52
+    - c60
+    - c61
+- id: amebiasis-giardiasis-F02
+  category: management
+  table: false
+  text: 'Before transferring a child with a danger sign: stop any ongoing fit with diazepam, protect against hypoglycaemia,
+    maintain warmth and give other pre-referral drugs without delaying departure.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c53
+    - c54
+    - c55
+- id: amebiasis-giardiasis-F03
+  category: dose
+  table: false
+  text: Where amoebic dysentery is a possibility after failed anti-Shigella treatment, the metronidazole regimen
+    is 10 mg/kg thrice daily over 5 days.
+  values:
+  - 10 mg/kg
+  - three times a day
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c77
+    - c85
+    - d1
+- id: amebiasis-giardiasis-F04
+  category: management
+  table: false
+  text: A child with bloody stool who has not improved after 2 full days on the first antibiotic should be reassessed
+    and switched to a second drug effective against local Shigella.
+  values:
+  - 2 full days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card: []
+- id: amebiasis-giardiasis-F05
+  category: criteria
+  table: false
+  text: Amoebiasis is confirmed for treatment when a reliable laboratory sees E. histolytica trophozoites with engulfed
+    red cells in a fresh stool sample.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c19
+    - c72
+- id: amebiasis-giardiasis-F06
+  category: management
+  table: false
+  text: In severe acute malnutrition without access to a laboratory, dysentery is managed by covering Shigella first
+    and amoebae next, on clinical judgement.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card: []
+- id: amebiasis-giardiasis-F07
+  category: red_flag
+  table: false
+  text: Blood in the stool of an infant or young child may have a surgical cause such as intussusception, which
+    calls for a surgeon.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c35
+    - c58
+- id: amebiasis-giardiasis-F08
+  category: red_flag
+  table: false
+  text: Bloody stool is rare in newborns and very young infants, so bacterial sepsis must be considered and, if
+    suspected, treated with ceftriaxone 100 mg/kg daily for 5 days.
+  values:
+  - 100 mg/kg
+  - once daily
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card: []
+- id: amebiasis-giardiasis-F09
+  category: dose
+  table: false
+  text: For a severely malnourished child with Giardia, or clinically suspected giardiasis, metronidazole is dosed
+    at 7.5 mg/kg 8-hourly across 7 days.
+  values:
+  - 7.5 mg/kg
+  - every 8 h
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: a0c7508d1475e3ea
+    page: '219'
+  anchors:
+    card:
+    - d5
+- id: amebiasis-giardiasis-F10
+  category: management
+  table: false
+  text: In a malnourished child with ongoing diarrhoea, inability to do stool microscopy should not delay metronidazole
+    for possible giardiasis.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: a0c7508d1475e3ea
+    page: '219'
+  anchors:
+    card:
+    - c47
+    - c48
+    - d5
+- id: amebiasis-giardiasis-F11
+  category: dose
+  table: true
+  text: The drug dosage annex raises the single metronidazole dose from the usual 7.5 mg/kg to 10 mg/kg for giardiasis
+    and amoebiasis.
+  values:
+  - 7.5 mg/kg
+  - 10 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '366'
+  anchors:
+    card:
+    - d10
+    - d11
+- id: amebiasis-giardiasis-F12
+  category: feature
+  table: false
+  text: Amoebic colitis tends to begin slowly, with cramping belly pain, tenderness and fever.
+  values: []
+  source:
+  - source: mollah
+    section_key: 900f957d9ae817d7
+    page: '291'
+  anchors:
+    card:
+    - c7
+- id: amebiasis-giardiasis-F13
+  category: feature
+  table: false
+  text: Typical amoebic bowel symptoms are frequent stools, about 6-8 daily, containing blood and much mucus, often
+    with painful straining.
+  values:
+  - 6-8 motions/day
+  source:
+  - source: mollah
+    section_key: 900f957d9ae817d7
+    page: '291'
+  anchors:
+    card:
+    - c8
+    - c9
+- id: amebiasis-giardiasis-F14
+  category: feature
+  table: false
+  text: Liver abscess, the commonest disease outside the gut, presents with high fever and steady dull pain under
+    the right ribs or in the epigastrium, usually without jaundice.
+  values: []
+  source:
+  - source: mollah
+    section_key: 207718d12c0c733f
+    page: '291'
+  anchors:
+    card:
+    - c11
+    - c13
+- id: amebiasis-giardiasis-F15
+  category: investigation
+  table: false
+  text: For suspected amoebic liver abscess, ultrasound or CT shows where the cavity lies and how large it is.
+  values: []
+  source:
+  - source: mollah
+    section_key: fb478ee17a32afb9
+    page: '291'
+  anchors:
+    card:
+    - c26
+- id: amebiasis-giardiasis-F16
+  category: investigation
+  table: false
+  text: A chest film in amoebic liver disease may reveal a raised right diaphragm or fluid in the right pleural
+    space.
+  values: []
+  source:
+  - source: mollah
+    section_key: fb478ee17a32afb9
+    page: '291'
+  anchors:
+    card:
+    - c25
+- id: amebiasis-giardiasis-F17
+  category: investigation
+  table: false
+  text: Blood testing for antibodies helps diagnose amoebiasis outside the intestine, including abscess of the liver.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 25a8b1aa8c956573
+    page: '412'
+  anchors:
+    card:
+    - c27
+- id: amebiasis-giardiasis-F18
+  category: red_flag
+  table: false
+  text: Dangerous intestinal complications of amoebiasis include fulminant colitis with bowel perforation and toxic
+    megacolon.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6fad56010ebb2887
+    page: '291'
+  anchors:
+    card:
+    - c65
+- id: amebiasis-giardiasis-F19
+  category: red_flag
+  table: false
+  text: A liver abscess that bursts can cause empyema, generalised peritonitis or a fatal purulent pericarditis.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6fad56010ebb2887
+    page: '291'
+  anchors:
+    card:
+    - c67
+- id: amebiasis-giardiasis-F20
+  category: management
+  table: false
+  text: After metronidazole for amoebic dysentery, a second drug acting inside the bowel lumen must follow.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: aec92d621f15280b
+    page: '413'
+  anchors:
+    card:
+    - c45
+    - c81
+    - c82
+    - d3
+    - d4
+- id: amebiasis-giardiasis-F21
+  category: dose
+  table: false
+  text: Luminal drug choices after tissue treatment are paromomycin 25-35 mg/kg/day in 8-hourly doses for 7 days,
+    or diloxanide furoate 20 mg/kg/day in 8-hourly doses for 10 days.
+  values:
+  - 25-35 mg/kg/day
+  - 20 mg/kg/day
+  - 8 hourly
+  - 7 days
+  - 10 days
+  source:
+  - source: mollah
+    section_key: d79c0c159e4c2ce9
+    page: '291'
+  anchors:
+    card:
+    - d3
+    - d4
+- id: amebiasis-giardiasis-F22
+  category: dose
+  table: false
+  text: An alternative to metronidazole in amoebiasis is tinidazole, 50 mg/kg as one daily dose for 3-5 days.
+  values:
+  - 50 mg/kg/day
+  - 3-5 days
+  source:
+  - source: mollah
+    section_key: d79c0c159e4c2ce9
+    page: '291'
+  anchors:
+    card:
+    - d2
+- id: amebiasis-giardiasis-F23
+  category: feature
+  table: false
+  text: Giardiasis characteristically creeps on with poor appetite, nausea, gas, a swollen belly, watery stools
+    and falling weight.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 699584d388992f48
+    page: '411'
+  anchors:
+    card:
+    - c18
+- id: amebiasis-giardiasis-F24
+  category: feature
+  table: false
+  text: Giardia infection may be silent or come back in repeated episodes, and fever or vomiting are not usual.
+  values: []
+  source:
+  - source: mollah
+    section_key: 8f231e593eb8d232
+    page: '292'
+  anchors:
+    card:
+    - c14
+    - c15
+    - c17
+- id: amebiasis-giardiasis-F25
+  category: feature
+  table: false
+  text: Long-standing Giardia infection can lead to malabsorption, lack of vitamin A and B12, and intolerance of
+    lactose.
+  values: []
+  source:
+  - source: mollah
+    section_key: 42e5bec6cb80842e
+    page: '292'
+  anchors:
+    card:
+    - c69
+    - c70
+- id: amebiasis-giardiasis-F26
+  category: investigation
+  table: false
+  text: A single stool sample can miss Giardia, so up to three may be needed; antigen immunoassay or nucleic acid
+    testing performs better than microscopy.
+  values:
+  - three specimens
+  source:
+  - source: nelson-essentials
+    section_key: 25a8b1aa8c956573
+    page: '412'
+  anchors:
+    card:
+    - c6
+    - c29
+- id: amebiasis-giardiasis-F27
+  category: dose
+  table: false
+  text: For giardiasis, one textbook gives metronidazole as 15 mg/kg per day, split 8-hourly, for 5-7 days.
+  values:
+  - 15 mg/kg/day
+  - 8 hourly
+  - 5-7 days
+  source:
+  - source: mollah
+    section_key: 6ae31089599bc3eb
+    page: '292'
+  anchors:
+    card:
+    - c75
+- id: amebiasis-giardiasis-F28
+  category: dose
+  table: false
+  text: Above 3 years of age, giardiasis can be treated with one dose of tinidazole at 50 mg/kg.
+  values:
+  - '>3 years'
+  - 50 mg/kg/day
+  - Single dose
+  source:
+  - source: mollah
+    section_key: 6ae31089599bc3eb
+    page: '292'
+  anchors:
+    card:
+    - d6
+- id: amebiasis-giardiasis-F29
+  category: dose
+  table: false
+  text: 'Nitazoxanide for giardiasis goes by age, twice daily for 3 days: 100 mg at 12-48 months, 200 mg at 4-12
+    years, 500 mg beyond 12 years.'
+  values:
+  - 12-48 months
+  - 100 mg
+  - 4-12 years
+  - 200 mg
+  - '>12 years'
+  - 500 mg
+  - 12 hourly
+  - 3 days
+  source:
+  - source: mollah
+    section_key: 6ae31089599bc3eb
+    page: '292'
+  anchors:
+    card:
+    - d7
+    - d8
+    - d9
+- id: amebiasis-giardiasis-F30
+  category: exam
+  table: false
+  text: Every child with diarrhoea needs the level of dehydration graded from signs, symptoms and continuing losses,
+    as this sets urgency and fluid volume.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: c1079f05951c5de6
+    page: '412'
+  anchors:
+    card: []
+- id: amebiasis-giardiasis-F31
+  category: management
+  table: false
+  text: Oral rehydration usually suffices for mild or moderate fluid loss, whereas severe dehydration generally
+    needs intravenous fluid and possibly intensive care.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: c1079f05951c5de6
+    page: '412'
+  anchors:
+    card:
+    - c50
+    - c51
+- id: amebiasis-giardiasis-F32
+  category: exam
+  table: false
+  text: In prolonged diarrhoea, look also for dehydration, malnutrition, micronutrient lack and infections elsewhere
+    such as pneumonia, urinary infection, thrush or sepsis.
+  values: []
+  source:
+  - source: mollah
+    section_key: 2022e97cb34e1443
+    page: '109'
+  anchors:
+    card: []
+- id: amebiasis-giardiasis-F33
+  category: management
+  table: false
+  text: Persistent diarrhoea accompanied by signs of dehydration counts as severe and usually means hospital admission.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1f6ae824fb71c183
+    page: '109'
+  anchors:
+    card: []

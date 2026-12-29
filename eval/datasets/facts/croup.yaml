@@ -1,0 +1,486 @@
+version: 1
+disease: croup
+status: draft
+card_hash: 82d5236c7077d8667435a365f9758f86357ac584b150bbc1f3737bcf3f6c33c9
+facts:
+- id: croup-F01
+  category: criteria
+  table: false
+  text: In the mild form the child has fever, hoarseness and a bark-like cough, and the noisy inspiration appears
+    only on becoming upset.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 713c268cbc7183d5
+    page: '102'
+  anchors:
+    card:
+    - c8
+- id: croup-F02
+  category: criteria
+  table: false
+  text: Severity is graded severe when stridor persists in a resting child, with fast breathing and indrawing of
+    the lower chest.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 713c268cbc7183d5
+    page: '102'
+  anchors:
+    card:
+    - c9
+- id: croup-F03
+  category: red_flag
+  table: false
+  text: Blueness or a low pulse oximeter reading marks the illness as severe.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 713c268cbc7183d5
+    page: '102'
+  anchors:
+    card:
+    - c9
+    - c117
+- id: croup-F04
+  category: red_flag
+  table: false
+  text: IMCI puts a calm child with stridor, or with saturation under the cut-off, in the pink class that needs
+    urgent hospital referral.
+  values:
+  - <90%
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c61
+    - c79
+    - c80
+    - c98
+    - c116
+- id: croup-F05
+  category: red_flag
+  table: false
+  text: 'Check for danger signs: cannot drink or feed, vomiting all intake, convulsions, lethargy or unconsciousness;
+    any one means urgent referral.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c17
+    - c18
+    - c81
+    - c82
+- id: croup-F06
+  category: management
+  table: false
+  text: Before sending a pink-class child onward under IMCI, give the initial gentamicin injection and the initial
+    amoxicillin by mouth.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c61
+    - c80
+    - c98
+- id: croup-F07
+  category: management
+  table: false
+  text: Admit every child whose illness is graded severe.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c77
+    - c118
+- id: croup-F08
+  category: red_flag
+  table: false
+  text: 'Restlessness plus marked lower chest retraction signals impending total blockage: intubate at once, or
+    if unable, send urgently where intubation or tracheostomy is possible.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '104'
+  anchors:
+    card:
+    - c69
+    - c70
+    - c83
+- id: croup-F09
+  category: red_flag
+  table: false
+  text: Quieter symptoms are not always recovery; the child may be tiring and heading towards respiratory failure.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d13ca67adeceb0a0
+    page: '400'
+  anchors:
+    card:
+    - c84
+- id: croup-F10
+  category: feature
+  table: false
+  text: The usual patient is an infant or young child, seen in autumn or early winter after an ordinary cold.
+  values:
+  - 6 months
+  - 3 years
+  source:
+  - source: nelson-essentials
+    section_key: b94500fac38e6649
+    page: '399'
+  anchors:
+    card:
+    - c5
+    - c7
+- id: croup-F11
+  category: feature
+  table: false
+  text: It is a viral illness, chiefly due to parainfluenza, with RSV among other causes.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: b94500fac38e6649
+    page: '399'
+  anchors:
+    card:
+    - c1
+    - c4
+- id: croup-F12
+  category: exam
+  table: false
+  text: Hold back from invasive procedures without an anaesthetist present, since they can trigger complete obstruction.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c75
+- id: croup-F13
+  category: exam
+  table: false
+  text: Look and listen for a sudden bark-like cough, hoarseness, noise on breathing in, suprasternal retraction
+    and mild fever.
+  values: []
+  source:
+  - source: mollah
+    section_key: 87c20bfa3adf0043
+    page: '100'
+  anchors:
+    card:
+    - c12
+    - c13
+    - c14
+    - c15
+- id: croup-F14
+  category: investigation
+  table: false
+  text: Diagnosis is clinical, and routine blood tests do not help to establish it; a raised white count points
+    to epiglottitis or bacterial tracheitis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: e7b088a521938056
+    page: '399'
+  - source: nelson-essentials
+    section_key: d6c215e46bbc054f
+    page: '399'
+  anchors:
+    card:
+    - c11
+    - c25
+    - c27
+- id: croup-F15
+  category: investigation
+  table: false
+  text: A neck radiograph may show a narrowed subglottic air column, called the steeple sign.
+  values: []
+  source:
+  - source: mollah
+    section_key: 07ea5882e3d2947a
+    page: '101'
+  - source: nelson-essentials
+    section_key: e7b088a521938056
+    page: '399'
+  anchors:
+    card:
+    - c23
+    - c24
+- id: croup-F16
+  category: criteria
+  table: false
+  text: Think of epiglottitis instead when a toxic child drools, cannot drink, has soft stridor and hardly coughs.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c29
+- id: croup-F17
+  category: criteria
+  table: false
+  text: An abrupt choking episode in the history favours an inhaled foreign body.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c31
+- id: croup-F18
+  category: criteria
+  table: false
+  text: A grey membrane in the throat, swollen bull neck, bloody nasal discharge or missing DPT doses suggest diphtheria.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c32
+- id: croup-F19
+  category: red_flag
+  table: false
+  text: Look for another airway lesion, with imaging and laryngoscopy, if the infant is very young, stridor changes
+    with position, or illness drags on.
+  values:
+  - 4 months
+  - 1 week
+  source:
+  - source: nelson-essentials
+    section_key: d6c215e46bbc054f
+    page: '399'
+  anchors:
+    card:
+    - c40
+- id: croup-F20
+  category: red_flag
+  table: false
+  text: Bacterial tracheitis can follow the viral illness; such a child may look toxic and need a tube in the airway.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d6c215e46bbc054f
+    page: '399'
+  anchors:
+    card:
+    - c44
+- id: croup-F21
+  category: management
+  table: false
+  text: A mild case goes home with supportive measures, chiefly continued breastfeeds, fluids and food.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '102'
+  anchors:
+    card:
+    - c45
+    - c46
+- id: croup-F22
+  category: dose
+  table: false
+  text: First-line steroid is a single oral dose of dexamethasone, started as early as possible.
+  values:
+  - 0.6 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c51
+    - c52
+    - c103
+    - d1
+- id: croup-F23
+  category: dose
+  table: false
+  text: Prednisolone given once is an alternative to dexamethasone.
+  values:
+  - 1 mg/kg
+  source:
+  - source: mollah
+    section_key: 413088a87464c0a7
+    page: '101'
+  anchors:
+    card:
+    - c101
+    - d2
+- id: croup-F24
+  category: dose
+  table: false
+  text: Where stocked, budesonide can be delivered by nebulizer as the steroid.
+  values:
+  - 2 mg
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - d3
+- id: croup-F25
+  category: management
+  table: false
+  text: If the child vomits the steroid, dose again; a tablet can be dissolved in water for those who cannot swallow
+    it.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '103'
+  anchors:
+    card:
+    - c55
+    - c56
+    - d1
+- id: croup-F26
+  category: dose
+  table: false
+  text: In severe disease try nebulised adrenaline; when it helps, it may be repeated hourly under close watch.
+  values:
+  - 2 ml
+  - 1:1000
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '104'
+  anchors:
+    card:
+    - c57
+    - c105
+    - c107
+    - d4
+- id: croup-F27
+  category: red_flag
+  table: false
+  text: Relief from adrenaline is often short-lived, so improvement seen soon after nebulisation can wear off.
+  values:
+  - 30 min
+  - 2 h
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '104'
+  anchors:
+    card:
+    - c58
+    - d4
+- id: croup-F28
+  category: management
+  table: false
+  text: Because symptoms can rebound, a child given aerosol adrenaline needs admission or a period of observation.
+  values:
+  - 2-3 hours
+  source:
+  - source: nelson-essentials
+    section_key: d13ca67adeceb0a0
+    page: '400'
+  anchors:
+    card:
+    - c59
+    - c60
+- id: croup-F29
+  category: management
+  table: false
+  text: Antibiotics do not work against this viral illness and are not to be used to treat it.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '104'
+  anchors:
+    card:
+    - c99
+- id: croup-F30
+  category: management
+  table: false
+  text: Keep disturbance to a minimum, and avoid both sedating drugs and cough suppressants.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 7211987aeac6193d
+    page: '104'
+  anchors:
+    card:
+    - c47
+    - c85
+    - c111
+- id: croup-F31
+  category: management
+  table: false
+  text: Prefer oral intake to drips, because the upset of cannulation may bring on total airway blockage.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 7211987aeac6193d
+    page: '104'
+  anchors:
+    card:
+    - c49
+    - c87
+- id: croup-F32
+  category: management
+  table: false
+  text: Treat a distressing high temperature with paracetamol.
+  values:
+  - 39 °C
+  source:
+  - source: who-pocket-book
+    section_key: 7211987aeac6193d
+    page: '104'
+  anchors:
+    card:
+    - c50
+- id: croup-F33
+  category: management
+  table: false
+  text: Oxygen is reserved for impending complete obstruction when intubation or tracheostomy is needed, as nasal
+    catheters can distress the child and worsen it.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: eb481e6c37df0b7b
+    page: '104'
+  anchors:
+    card:
+    - c66
+    - c67
+    - c68
+    - c109
+- id: croup-F34
+  category: management
+  table: false
+  text: Nurse the admitted child near the nursing station, with nurses checking breathing regularly and doctors
+    twice daily.
+  values:
+  - 3 h
+  source:
+  - source: who-pocket-book
+    section_key: 9e9b89e1080c98de
+    page: '105'
+  anchors:
+    card:
+    - c95
+    - c96

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
     r"^data/|^books/|\.pdf$|^eval/datasets/tables/(?!README\.md$|manifest\.yaml$)|^eval/.*\.(png|jpe?g)$"
+    r"|^eval/datasets/judge/(?!README\.md$|labels\.yaml$)"  # claims with source text stay in data/ (M05)
 )
 
 

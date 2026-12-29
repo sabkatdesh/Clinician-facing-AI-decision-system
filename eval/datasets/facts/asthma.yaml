@@ -1,0 +1,488 @@
+version: 1
+disease: asthma
+status: draft
+card_hash: a23cd59885b1cf0f7172799ff4a68e0f88a1aaea3b5c8877eda6df747f5fbb2f
+facts:
+- id: asthma-F01
+  category: criteria
+  table: false
+  text: Suspect it when wheeze keeps coming back, usually alongside cough, hard breathing or a tight chest, especially
+    if symptoms peak at night or near dawn.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: fc6ddf5730d0bdbe
+    page: '96'
+  anchors:
+    card:
+    - c5
+- id: asthma-F02
+  category: criteria
+  table: false
+  text: Clear improvement after a fast-acting bronchodilator supports the diagnosis; when unsure, a test dose is
+    worth giving.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: fc6ddf5730d0bdbe
+    page: '97'
+  anchors:
+    card:
+    - c6
+    - c35
+- id: asthma-F03
+  category: criteria
+  table: false
+  text: Beyond the age of 2 years, this disease accounts for most wheezy episodes; in younger children viral infections
+    are the usual cause.
+  values:
+  - 2 years
+  source:
+  - source: who-pocket-book
+    section_key: 2f8fdbe220bd8689
+    page: '91'
+  - source: who-pocket-book
+    section_key: 2f8fdbe220bd8689
+    page: '92'
+  anchors:
+    card:
+    - c3
+    - c4
+- id: asthma-F04
+  category: feature
+  table: false
+  text: History should cover earlier wheeze, night or dawn symptoms, past bronchodilator effect, any long-term treatment,
+    and allergy in relatives.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 5dda7a4274fcb8e4
+    page: '92'
+  anchors:
+    card:
+    - c32
+- id: asthma-F05
+  category: feature
+  table: false
+  text: Flare-ups are commonly set off by viral illness, smoke and other irritants, allergens, exertion, emotion
+    or weather shifts.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 016e072e8625accb
+    page: '313'
+  anchors:
+    card:
+    - c24
+- id: asthma-F06
+  category: exam
+  table: false
+  text: Typical chest findings are a lengthened breathing-out phase with audible wheeze, an over-inflated chest
+    and, when severe, indrawing and use of neck muscles.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: fc6ddf5730d0bdbe
+    page: '97'
+  - source: who-pocket-book
+    section_key: c9c46e342adeadda
+    page: '92'
+  anchors:
+    card:
+    - c27
+    - c33
+- id: asthma-F07
+  category: red_flag
+  table: false
+  text: A quiet chest with very poor air movement means life-threatening obstruction, even though little or no wheeze
+    is heard.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '97'
+  - source: nelson-essentials
+    section_key: 016e072e8625accb
+    page: '313'
+  anchors:
+    card:
+    - c28
+    - c96
+- id: asthma-F08
+  category: red_flag
+  table: false
+  text: Admit as life-threatening if there is central cyanosis, low saturation, inability to drink or talk, or exhaustion
+    with confusion.
+  values:
+  - 90%
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '97'
+  anchors:
+    card:
+    - c96
+    - c97
+- id: asthma-F09
+  category: red_flag
+  table: false
+  text: General danger signs (cannot drink, vomits all feeds, convulsions, lethargy or unconsciousness) call for
+    urgent referral after pre-referral treatment.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c84
+    - c95
+- id: asthma-F10
+  category: red_flag
+  table: false
+  text: During a severe attack with rapid breathing, a carbon dioxide level that looks normal warns that respiratory
+    arrest is near.
+  values:
+  - 35-45 mm Hg
+  source:
+  - source: nelson-essentials
+    section_key: ecb081c185ee7678
+    page: '316'
+  anchors:
+    card:
+    - c43
+- id: asthma-F11
+  category: investigation
+  table: false
+  text: No one test proves the diagnosis; spirometry helps and is usually possible only once a child is past about
+    five.
+  values:
+  - 5 years
+  source:
+  - source: nelson-essentials
+    section_key: 089209795365727c
+    page: '313'
+  - source: nelson-essentials
+    section_key: 089209795365727c
+    page: '314'
+  anchors:
+    card:
+    - c8
+    - c13
+- id: asthma-F12
+  category: investigation
+  table: false
+  text: Order a chest film at the first episode or for unexplained recurrences; later attacks need it only with
+    fever or focal signs.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 089209795365727c
+    page: '314'
+  anchors:
+    card:
+    - c144
+- id: asthma-F13
+  category: investigation
+  table: false
+  text: If treatment fails or the child suddenly worsens, take a chest radiograph for pneumothorax, remembering
+    that over-inflation can imitate it.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: c0b78e6763a8fdc6
+    page: '101'
+  anchors:
+    card:
+    - c38
+    - c39
+- id: asthma-F14
+  category: criteria
+  table: false
+  text: Consider foreign body instead when choking began abruptly, wheeze is one-sided and bronchodilators do nothing.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: c9c46e342adeadda
+    page: '93'
+  anchors:
+    card:
+    - c46
+- id: asthma-F15
+  category: criteria
+  table: false
+  text: A first wheeze before age 2 with crackles and little bronchodilator effect points toward bronchiolitis.
+  values:
+  - 2 years
+  source:
+  - source: who-pocket-book
+    section_key: c9c46e342adeadda
+    page: '93'
+  anchors:
+    card:
+    - c44
+- id: asthma-F16
+  category: management
+  table: false
+  text: Respiratory distress or recurrent wheeze gets salbutamol through inhaler plus spacer, or nebuliser, then
+    a fresh assessment after a quarter hour.
+  values:
+  - 15 min
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '97'
+  anchors:
+    card:
+    - c56
+    - c57
+- id: asthma-F17
+  category: management
+  table: false
+  text: Give oxygen to cyanosed children or those too breathless to talk or feed, aiming for saturation above the
+    stated target.
+  values:
+  - 95%
+  - 90%
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '98'
+  anchors:
+    card:
+    - c59
+    - c96
+- id: asthma-F18
+  category: dose
+  table: false
+  text: Nebulised salbutamol is 2.5 mg per dose, driven by oxygen when the attack is severe.
+  values:
+  - 2.5 mg
+  - 0.5 ml
+  - 5 mg/ml
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '98'
+  anchors:
+    card:
+    - d4
+    - c60
+    - c129
+- id: asthma-F19
+  category: dose
+  table: false
+  text: By spacer, build up puff by puff to six for under-fives and twelve for older children, then reassess and
+    repeat.
+  values:
+  - 200 µg
+  - six puffs
+  - 12 puffs
+  - 5 years
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '98'
+  anchors:
+    card:
+    - d2
+    - d3
+    - c63
+    - c128
+- id: asthma-F20
+  category: dose
+  table: false
+  text: Severe attacks need oral prednisolone at 1 mg per kg for a few days, with a ceiling dose; repeat it if vomited.
+  values:
+  - 1 mg/kg
+  - 3–5 days
+  - 60 mg
+  - 20 mg
+  - 2–5 years
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '99'
+  anchors:
+    card:
+    - d6
+    - d7
+    - c68
+    - c131
+- id: asthma-F21
+  category: dose
+  table: false
+  text: Without any way to deliver salbutamol, inject adrenaline 1:1000 under the skin by weight, capped, repeating
+    once after 15 minutes if no better.
+  values:
+  - 1:1000
+  - 0.3 ml
+  - 15 min
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '99'
+  anchors:
+    card:
+    - d5
+    - c66
+- id: asthma-F22
+  category: dose
+  table: false
+  text: For poor responders, intravenous magnesium sulfate 50% is run in slowly over twenty minutes at 50 mg per
+    kg.
+  values:
+  - 50%
+  - 0.1 ml/kg
+  - 50 mg/kg
+  - 20 min
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '100'
+  anchors:
+    card:
+    - d9
+    - c88
+    - c136
+- id: asthma-F23
+  category: dose
+  table: false
+  text: 'Aminophylline is a last resort: a monitored slow intravenous load, then six-hourly maintenance.'
+  values:
+  - 5–6 mg/kg
+  - 300 mg
+  - 20 min
+  - 5 mg/kg
+  - 6 h
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '100'
+  anchors:
+    card:
+    - d10
+    - d11
+    - c89
+    - c90
+- id: asthma-F24
+  category: red_flag
+  table: false
+  text: Skip the aminophylline load after recent exposure to it or caffeine, and halt the infusion for vomiting,
+    very fast pulse, headache or fits.
+  values:
+  - 24 h
+  - 180/ min
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '100'
+  anchors:
+    card:
+    - c105
+    - c106
+    - d10
+    - d11
+- id: asthma-F25
+  category: management
+  table: false
+  text: Antibiotics are not routine here; reserve them for persisting fever with other evidence of pneumonia.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: ac66743c02641ccc
+    page: '100'
+  anchors:
+    card:
+    - c157
+    - c101
+    - c148
+- id: asthma-F26
+  category: management
+  table: false
+  text: In primary care, refer a child with repeated wheeze or cough lasting beyond two weeks to be assessed for
+    this disease or TB.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c93
+- id: asthma-F27
+  category: management
+  table: false
+  text: At discharge prescribe inhaled salbutamol with a spacer, teach the technique, and plan long-term treatment
+    by how often and how badly symptoms occur.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: d3fe11df4d9bc5fa
+    page: '101'
+  anchors:
+    card:
+    - c118
+    - c71
+- id: asthma-F28
+  category: management
+  table: false
+  text: Persistent disease is controlled mainly with regular inhaled corticosteroid, the preferred first long-term
+    drug at any age.
+  values: []
+  source:
+  - source: mollah
+    section_key: e403a351574a7231
+    page: '98'
+  - source: nelson-essentials
+    section_key: e159a78d24882d3b
+    page: '316'
+  anchors:
+    card:
+    - c73
+- id: asthma-F29
+  category: criteria
+  table: false
+  text: Daytime symptoms twice weekly or more, or waking at night twice monthly or more, mean daily anti-inflammatory
+    therapy is needed.
+  values:
+  - two or more times per week
+  - two or more times per month
+  source:
+  - source: nelson-essentials
+    section_key: e159a78d24882d3b
+    page: '316'
+  anchors:
+    card:
+    - c146
+- id: asthma-F30
+  category: dose
+  table: false
+  text: Inhaled beclomethasone bands for ages six to twelve are low 100-200, medium 200-400 and high above 400 micrograms.
+  values:
+  - 100-200 µgm
+  - 200-400 µgm
+  - '>400 µgm'
+  source:
+  - source: mollah
+    section_key: 5b02c6e1a2ad194e
+    page: '99'
+  anchors:
+    card:
+    - d17
+    - d18
+    - d19
+- id: asthma-F31
+  category: management
+  table: false
+  text: Families should keep the child away from tobacco and wood smoke and from people with viral infections, and
+    give influenza vaccine.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 9e6698085a657e76
+    page: '314'
+  anchors:
+    card:
+    - c83

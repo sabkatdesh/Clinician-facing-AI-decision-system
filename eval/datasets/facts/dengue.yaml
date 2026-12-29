@@ -1,0 +1,557 @@
+version: 1
+disease: dengue
+status: draft
+card_hash: ea868f03a1f4426474e66e35ae5f597d3dae25288d2fa8dd05133dcb594821bf
+facts:
+- id: dengue-F01
+  category: criteria
+  table: false
+  text: 'Without warning signs: febrile illness plus at least two of nausea/vomiting, rash, body aches, a positive
+    tourniquet test or low white count.'
+  values:
+  - 2-7 days
+  - <5000/mm3
+  source:
+  - source: bd-dengue-2025
+    section_key: a7dc2093dfe8e730
+    page: '45'
+  anchors:
+    card:
+    - c8
+- id: dengue-F02
+  category: criteria
+  table: false
+  text: 'Severity is severe if any one is present: leak causing shock or breathing distress; heavy bleeding; major
+    organ damage such as very high transaminases, reduced consciousness or organ failure.'
+  values:
+  - 1000iu/L
+  source:
+  - source: bd-dengue-2025
+    section_key: 9b83e7c39d737128
+    page: '45'
+  anchors:
+    card:
+    - c10
+    - c11
+- id: dengue-F03
+  category: criteria
+  table: false
+  text: 'Case is confirmed by any of: positive RT-PCR, positive NS1, IgM/IgG seroconversion, or a fourfold IgG rise
+    on paired samples.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: e1da729651266a73
+    page: '45'
+  anchors:
+    card:
+    - c7
+- id: dengue-F04
+  category: feature
+  table: false
+  text: 'Typical picture in a child: continuous high fever with headache, muscle and bone or joint pain, rash, gut
+    upset and sometimes minor bleeds.'
+  values:
+  - 2-7 days
+  source:
+  - source: bd-dengue-2025
+    section_key: 89d05aca0fa26bd1
+    page: '71'
+  anchors:
+    card:
+    - c16
+    - c17
+    - c18
+    - c21
+- id: dengue-F05
+  category: feature
+  table: false
+  text: Leak phase usually begins once temperature falls, mostly after day three, although a few children are still
+    febrile when it starts.
+  values:
+  - 3rd day
+  - 4th or 5th day
+  source:
+  - source: bd-dengue-2025
+    section_key: dc3067a266fd0e23
+    page: '29'
+  anchors:
+    card:
+    - c22
+- id: dengue-F06
+  category: red_flag
+  table: false
+  text: 'Warning signs from the gut and liver: constant severe belly pain or tenderness, repeated vomiting, and
+    an enlarged liver.'
+  values:
+  - ≥3 episodes in 1 hr
+  - ≥4 in 6 hrs
+  - ≥2cm
+  source:
+  - source: bd-dengue-2025
+    section_key: dc3067a266fd0e23
+    page: '28'
+  anchors:
+    card:
+    - c95
+    - c96
+    - c97
+- id: dengue-F07
+  category: red_flag
+  table: false
+  text: 'Other warning signs: clinical fluid collections, bleeding from mucosae, drowsiness or irritability, and
+    haematocrit climbing on serial readings.'
+  values:
+  - 6 hours
+  source:
+  - source: bd-dengue-2025
+    section_key: dc3067a266fd0e23
+    page: '28'
+  anchors:
+    card:
+    - c97
+    - c98
+    - c99
+- id: dengue-F08
+  category: red_flag
+  table: false
+  text: 'Shock indicators: cold peripheries, slow refill, fast weak pulse, fast or deep breathing, narrowed pulse
+    pressure, little urine, restlessness or lethargy.'
+  values:
+  - ≤20 mmHg
+  source:
+  - source: bd-dengue-2025
+    section_key: e75f8065e36f7a46
+    page: '33'
+  anchors:
+    card:
+    - c100
+    - c101
+- id: dengue-F09
+  category: red_flag
+  table: true
+  text: 'Age-based systolic cut-offs for low blood pressure: one limit for infants, a formula using age from toddler
+    to school years, a fixed one for adolescents.'
+  values:
+  - <70
+  - <70 + (age in year × 2)
+  - <90
+  source:
+  - source: bd-dengue-2025
+    section_key: e3e8b3674a78df49
+    page: '88'
+  anchors:
+    card:
+    - c14
+    - c15
+- id: dengue-F10
+  category: red_flag
+  table: false
+  text: Suspect hidden haemorrhage with unexplained tachycardia, or a normal/low haematocrit while vitals are unstable
+    or urine is falling.
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 0af9516c55bcfaeb
+    page: '36'
+  anchors:
+    card:
+    - c104
+- id: dengue-F11
+  category: exam
+  table: false
+  text: 'Bedside check of a febrile child: general look, hydration, pulse, BP and refill, breathing and effusion,
+    abdomen and liver, bleeding, and nutrition.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 6b99f958d7af237f
+    page: '73'
+  anchors:
+    card:
+    - c28
+    - c29
+    - c30
+- id: dengue-F12
+  category: exam
+  table: false
+  text: 'Tourniquet test: hold cuff between systolic and diastolic pressure, release, then count petechiae below
+    it.'
+  values:
+  - 5 minutes
+  - 10 or more petechiae
+  source:
+  - source: bd-dengue-2025
+    section_key: 1709d974f30fd928
+    page: '31'
+  anchors:
+    card:
+    - c31
+    - c32
+- id: dengue-F13
+  category: investigation
+  table: false
+  text: NS1 antigen is positive from the start of illness but may turn negative later; IgM antibody becomes detectable
+    only afterwards.
+  values:
+  - 4-5 days
+  - 5 days
+  source:
+  - source: bd-dengue-2025
+    section_key: b812c3b9645d6ad6
+    page: '39'
+  anchors:
+    card:
+    - c35
+    - c36
+- id: dengue-F14
+  category: investigation
+  table: false
+  text: 'Haematocrit rise from baseline marks plasma leak: a smaller rise means it is starting, a larger one that
+    it is established. Bleeding can hide the rise.'
+  values:
+  - 10 %
+  - 20%
+  source:
+  - source: bd-dengue-2025
+    section_key: b812c3b9645d6ad6
+    page: '38'
+  anchors:
+    card:
+    - c38
+    - c39
+- id: dengue-F15
+  category: investigation
+  table: false
+  text: 'First visit tests: blood count with haematocrit, NS1, antibodies when indicated, liver transaminases and
+    CRP.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 4aaeecee3956a3f8
+    page: '74'
+  anchors:
+    card:
+    - c34
+    - c135
+- id: dengue-F16
+  category: management
+  table: false
+  text: A child lacking warning signs, comorbidity and social risk can be looked after at home, with a daily blood
+    count starting no later than the third day.
+  values:
+  - third day
+  source:
+  - source: bd-dengue-2025
+    section_key: 2c4ebea213cecfda
+    page: '75'
+  anchors:
+    card:
+    - c49
+    - c127
+- id: dengue-F17
+  category: management
+  table: false
+  text: Admit children with warning signs or coexisting disease; poor social circumstances may also justify admission.
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 4aaeecee3956a3f8
+    page: '74'
+  anchors:
+    card:
+    - c66
+    - c67
+- id: dengue-F18
+  category: management
+  table: false
+  text: Caregivers should come back at once for worsening as fever settles, not drinking, bad belly pain, behaviour
+    change, bleeding, cold skin or no urine.
+  values:
+  - 6 hours
+  source:
+  - source: bd-dengue-2025
+    section_key: fd633cefcf57563b
+    page: '75'
+  anchors:
+    card:
+    - c106
+    - c107
+- id: dengue-F19
+  category: dose
+  table: false
+  text: 'Paracetamol for fever: weight-based single dose, given six-hourly, with a daily ceiling.'
+  values:
+  - 15 mg/kg
+  - 60 mg/kg
+  - 24 hours
+  source:
+  - source: bd-dengue-2025
+    section_key: 2ddff43487f9a160
+    page: '76'
+  anchors:
+    card:
+    - d1
+    - d2
+- id: dengue-F20
+  category: management
+  table: false
+  text: 'Contraindicated: NSAIDs including aspirin and ibuprofen, and steroids in ordinary dengue, because of bleeding
+    risk.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 2ddff43487f9a160
+    page: '76'
+  - source: who-pocket-book
+    section_key: 36954971e1aa8226
+    page: '188'
+  anchors:
+    card:
+    - c110
+    - c112
+- id: dengue-F21
+  category: dose
+  table: false
+  text: In the febrile stage, whether at home or admitted, total daily intake by mouth plus drip is set by body
+    weight.
+  values:
+  - 50 mL/kg
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '79'
+  anchors:
+    card:
+    - d3
+    - d4
+- id: dengue-F22
+  category: management
+  table: false
+  text: 'Febrile or non-shock critical phase drip: glucose with normal saline; young infants get half-strength saline
+    with glucose instead.'
+  values:
+  - 6 months
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '79'
+  anchors:
+    card:
+    - c55
+    - d5
+- id: dengue-F23
+  category: dose
+  table: false
+  text: Whole critical phase allowance is maintenance plus a five percent deficit, using the lower of actual or
+    ideal weight in most cases.
+  values:
+  - 50ml/kg
+  source:
+  - source: bd-dengue-2025
+    section_key: 4a39c833278fbcf7
+    page: '78'
+  anchors:
+    card:
+    - c57
+    - c59
+- id: dengue-F24
+  category: dose
+  table: false
+  text: 'Leaking without shock (DHF grade I-II): begin IV at a low hourly rate, review at six hours, and escalate
+    to the shock protocol if unstable or oliguric.'
+  values:
+  - 1.5ml/kg/hour
+  - 6 hours
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '79'
+  anchors:
+    card:
+    - c61
+    - c63
+    - c139
+    - d5
+- id: dengue-F25
+  category: dose
+  table: false
+  text: 'Compensated shock: oxygen, check haematocrit and sugar, then saline or Hartmann infusion; step down the
+    rate once better.'
+  values:
+  - 10ml/kg/hour
+  - 1-2 hour
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '80'
+  anchors:
+    card:
+    - c73
+    - c74
+    - c142
+    - d6
+- id: dengue-F26
+  category: dose
+  table: false
+  text: 'Decompensated shock: give oxygen immediately and a rapid crystalloid bolus, preferably in ICU.'
+  values:
+  - 20 ml/kg
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '81'
+  anchors:
+    card:
+    - c76
+    - c145
+    - d8
+- id: dengue-F27
+  category: dose
+  table: false
+  text: Colloid (dextran 40 or starch) is used when haematocrit keeps rising despite crystalloid; each bolus and
+    the daily total are capped.
+  values:
+  - 10 ml/kg
+  - 30 ml/kg/24 hours
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '81'
+  anchors:
+    card:
+    - c79
+    - d9
+- id: dengue-F28
+  category: dose
+  table: false
+  text: 'Falling haematocrit with unimproved vitals means concealed bleeding: transfuse fresh whole blood or packed
+    cells at once.'
+  values:
+  - 10ml/kg
+  - 5ml/kg
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '81'
+  anchors:
+    card:
+    - c80
+    - c149
+    - c167
+    - d10
+    - d11
+- id: dengue-F29
+  category: management
+  table: false
+  text: 'Refractory shock after two crystalloid boluses: look for acidosis, bleeding, low calcium and low sugar.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 9d490394a671aec4
+    page: '83'
+  anchors:
+    card:
+    - c82
+- id: dengue-F30
+  category: management
+  table: false
+  text: Platelet or plasma transfusion is not supported for bleeding in routine dengue care and can worsen fluid
+    overload; fresh red cells or blood are preferred.
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 349579a5796e3a5f
+    page: '62'
+  anchors:
+    card:
+    - c89
+    - c90
+- id: dengue-F31
+  category: management
+  table: false
+  text: Avoid intramuscular injections and nasogastric tube insertion to look for hidden bleeding.
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: cbed34c2158aa158
+    page: '68'
+  anchors:
+    card:
+    - c114
+    - c115
+- id: dengue-F32
+  category: red_flag
+  table: false
+  text: 'Fluid overload in a child: climbing respiratory and heart rates between checks, chest indrawing, basal
+    crackles, raised JVP, puffy face.'
+  values:
+  - 5 breaths/minute
+  - 25 beat /minute
+  source:
+  - source: bd-dengue-2025
+    section_key: 0b66c0dbe51849bb
+    page: '84'
+  anchors:
+    card:
+    - c108
+    - c109
+- id: dengue-F33
+  category: management
+  table: false
+  text: 'Overload without shock: stop all IV fluid; frusemide only when vital signs are stable.'
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 0b66c0dbe51849bb
+    page: '84'
+  anchors:
+    card:
+    - c91
+    - c92
+- id: dengue-F34
+  category: management
+  table: false
+  text: Refer to HDU/ICU for persisting profound shock, severe metabolic derangement, two or more failing organs,
+    or DIC with uncontrolled bleeding.
+  values: []
+  source:
+  - source: bd-dengue-2025
+    section_key: 648aa2a5676b9f4f
+    page: '110'
+  anchors:
+    card:
+    - c88
+- id: dengue-F35
+  category: management
+  table: false
+  text: 'Before transferring a child in shock: IV access and bolus, sample for count and haematocrit first if possible,
+    correct low glucose, give oxygen.'
+  values:
+  - '>95%'
+  source:
+  - source: bd-dengue-2025
+    section_key: 122092cb359f286e
+    page: '49'
+  anchors:
+    card:
+    - c70
+    - c71
+- id: dengue-F36
+  category: management
+  table: false
+  text: Discharge needs a fever-free spell without medicines, days elapsed since shock, good appetite, settled haematocrit,
+    no fluid distress and recovering platelets.
+  values:
+  - 24 hours
+  - 50,000 /mm3
+  source:
+  - source: bd-dengue-2025
+    section_key: 6f2d77f23c854420
+    page: '64'
+  anchors:
+    card:
+    - c130
+    - c131
+    - c132
+    - c153

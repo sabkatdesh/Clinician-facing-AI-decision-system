@@ -1,0 +1,413 @@
+version: 1
+disease: helminthiasis
+status: draft
+card_hash: 21f3301351808a14bad5570bad14459f25769cebb56f8b359701cc8ad9a75cc9
+facts:
+- id: helminthiasis-F01
+  category: criteria
+  table: false
+  text: Diagnose roundworm infection from clinical suspicion backed by eggs or adult worms found on stool testing.
+  values: []
+  source:
+  - source: mollah
+    section_key: e4d6ec5df19096c0
+    page: '293'
+  anchors:
+    card:
+    - c26
+    - c20
+- id: helminthiasis-F02
+  category: feature
+  table: false
+  text: Roundworm infection often gives vague complaints such as nausea, crampy tummy pain and irregular bowels.
+  values: []
+  source:
+  - source: mollah
+    section_key: 43c31600813c06f8
+    page: '292'
+  anchors:
+    card:
+    - c9
+- id: helminthiasis-F03
+  category: feature
+  table: false
+  text: A child with roundworms may bring up a worm in vomit or pass one with faeces.
+  values: []
+  source:
+  - source: mollah
+    section_key: 43c31600813c06f8
+    page: '292'
+  anchors:
+    card:
+    - c10
+- id: helminthiasis-F04
+  category: feature
+  table: false
+  text: Larvae crossing the lungs can cause cough, bloody sputum, raised eosinophils and passing shadows on chest
+    film (Loeffler picture).
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 345d3adfc96c0ef9
+    page: '450'
+  - source: mollah
+    section_key: 43c31600813c06f8
+    page: '292'
+  anchors:
+    card:
+    - c12
+- id: helminthiasis-F05
+  category: feature
+  table: false
+  text: Worms are a cause of recurrent abdominal pain, with a swollen gassy belly, poor absorption and faltering
+    growth.
+  values: []
+  source:
+  - source: mollah
+    section_key: d04044aa31cf6dfb
+    page: '116'
+  anchors:
+    card:
+    - c27
+    - c13
+    - c50
+- id: helminthiasis-F06
+  category: feature
+  table: false
+  text: Anaemia is the chief consequence of hookworm disease.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60392dcacb2cbb30
+    page: '450'
+  anchors:
+    card:
+    - c15
+- id: helminthiasis-F07
+  category: exam
+  table: false
+  text: Itchy papules or vesicles on the soles or toe webs mark where hookworm larvae entered the skin.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60392dcacb2cbb30
+    page: '450'
+  anchors:
+    card:
+    - c17
+- id: helminthiasis-F08
+  category: feature
+  table: false
+  text: Pinworm typically presents with itching around the anus at night and disturbed sleep; girls may develop
+    vaginitis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 7ad757eb0bea1cc7
+    page: '451'
+  anchors:
+    card:
+    - c18
+    - c54
+- id: helminthiasis-F09
+  category: exam
+  table: false
+  text: Check both palms for pallor and grade it as severe, some or none to classify anaemia.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card:
+    - c19
+- id: helminthiasis-F10
+  category: investigation
+  table: false
+  text: Examine a fresh stool sample for parasite eggs to confirm roundworm or hookworm.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 345d3adfc96c0ef9
+    page: '450'
+  - source: nelson-essentials
+    section_key: 60392dcacb2cbb30
+    page: '450'
+  anchors:
+    card:
+    - c22
+    - c23
+- id: helminthiasis-F11
+  category: investigation
+  table: false
+  text: A full blood count may reveal eosinophilia in roundworm infection.
+  values: []
+  source:
+  - source: mollah
+    section_key: e4d6ec5df19096c0
+    page: '293'
+  anchors:
+    card:
+    - c21
+- id: helminthiasis-F12
+  category: investigation
+  table: false
+  text: For suspected pinworm, press sticky tape on the perianal skin in the morning and look for eggs under the
+    microscope.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 7ad757eb0bea1cc7
+    page: '451'
+  anchors:
+    card:
+    - c24
+- id: helminthiasis-F13
+  category: dose
+  table: false
+  text: 'Routine deworming dose for ages 1-2 years: albendazole 200 mg or mebendazole 500 mg, one dose only.'
+  values:
+  - 1-2 year
+  - 200 mg
+  - 500 mg
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d1
+    - d3
+    - c59
+- id: helminthiasis-F14
+  category: dose
+  table: false
+  text: Between 2 and 5 years the single deworming dose is albendazole 400 mg or mebendazole 500 mg.
+  values:
+  - 2-5 year
+  - 400 mg
+  - 500 mg
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d2
+    - d4
+    - c59
+- id: helminthiasis-F15
+  category: management
+  table: false
+  text: Deworm children from one year of age every 6 months, giving a clinic dose when none was taken in the preceding
+    6 months.
+  values:
+  - 6 months
+  - one year
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c36
+    - c57
+- id: helminthiasis-F16
+  category: dose
+  table: false
+  text: 'Alternative mebendazole course for roundworm: 100 mg every 12 hours for 3 days.'
+  values:
+  - 100 mg
+  - 12 hourly
+  - 3 days
+  source:
+  - source: mollah
+    section_key: 1cb5336b7f21f251
+    page: '293'
+  anchors:
+    card:
+    - d9
+    - c62
+- id: helminthiasis-F17
+  category: dose
+  table: false
+  text: Other single-dose options for roundworm are pyrantel pamoate 10 mg/kg or levamisole 3 mg/kg.
+  values:
+  - 10 mg/kg
+  - 3 mg/kg
+  source:
+  - source: mollah
+    section_key: 1cb5336b7f21f251
+    page: '293'
+  anchors:
+    card:
+    - d5
+    - d6
+- id: helminthiasis-F18
+  category: management
+  table: false
+  text: In roundworm infection, treat every household member at the same time and support the child's nutrition.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1cb5336b7f21f251
+    page: '293'
+  anchors:
+    card:
+    - c30
+    - c31
+- id: helminthiasis-F19
+  category: management
+  table: false
+  text: Hookworm needs an anthelmintic (albendazole, mebendazole or pyrantel) together with correction of the anaemia.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60392dcacb2cbb30
+    page: '450'
+  anchors:
+    card:
+    - c32
+    - c33
+- id: helminthiasis-F20
+  category: management
+  table: false
+  text: Pinworm is treated with one oral dose of albendazole or pyrantel, given again after 2 weeks.
+  values:
+  - 2 weeks
+  source:
+  - source: nelson-essentials
+    section_key: 7ad757eb0bea1cc7
+    page: '451'
+  anchors:
+    card:
+    - c35
+    - c58
+- id: helminthiasis-F21
+  category: dose
+  table: false
+  text: 'For some pallor, give iron once daily for 14 days: syrup 2.0 ml at 12 months to 3 years, 2.5 ml at 3 to
+    5 years.'
+  values:
+  - 14 days
+  - 2.0 ml
+  - 2.5 ml
+  - 12 months up to 3 years
+  - 3 years up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card: []
+- id: helminthiasis-F22
+  category: red_flag
+  table: false
+  text: Severe palmar pallor means severe anaemia and requires urgent referral to hospital.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card:
+    - c43
+- id: helminthiasis-F23
+  category: red_flag
+  table: false
+  text: A heavy roundworm load can block the bowel, a particular hazard in children because their gut is narrow.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 345d3adfc96c0ef9
+    page: '450'
+  - source: mollah
+    section_key: feea815d7a561970
+    page: '293'
+  anchors:
+    card:
+    - c44
+- id: helminthiasis-F24
+  category: red_flag
+  table: false
+  text: Roundworms can also cause appendicitis, pancreatitis, gallbladder inflammation or biliary blockage.
+  values: []
+  source:
+  - source: mollah
+    section_key: feea815d7a561970
+    page: '293'
+  - source: nelson-essentials
+    section_key: 345d3adfc96c0ef9
+    page: '450'
+  anchors:
+    card:
+    - c52
+    - c45
+- id: helminthiasis-F25
+  category: red_flag
+  table: false
+  text: Inability to drink, vomiting all intake, convulsions, lethargy or unconsciousness call for pre-referral
+    treatment and immediate hospital transfer.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c69
+    - c70
+    - c71
+    - c90
+    - c72
+    - c64
+    - c65
+- id: helminthiasis-F26
+  category: management
+  table: false
+  text: In severe acute malnutrition with worms, postpone deworming until the rehabilitation phase.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 60ce8bd45b3fc953
+    page: '208'
+  anchors:
+    card:
+    - c38
+- id: helminthiasis-F27
+  category: management
+  table: false
+  text: Do not add iron for a severely malnourished child already receiving nutritional therapy food.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card: []
+- id: helminthiasis-F28
+  category: dose
+  table: true
+  text: Mebendazole is not advised for infants younger than 5 months because data are limited.
+  values:
+  - 5 months
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '365'
+  anchors:
+    card:
+    - c47
+    - d7
+    - d9
+- id: helminthiasis-F29
+  category: feature
+  table: false
+  text: Pork tapeworm cysts in the brain can present with focal or generalised fits.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 3fdd115e772adbe0
+    page: '452'
+  anchors:
+    card: []

@@ -1,0 +1,401 @@
+version: 1
+disease: urinary-tract-infection
+status: draft
+card_hash: a8af4a3466677c130f68c2f65ac5d2b96e2c6bc409860e9bf7da0e661ee3b420
+facts:
+- id: urinary-tract-infection-F01
+  category: criteria
+  table: false
+  text: Unexplained temperature of at least 38 °C lasting a day or more should raise suspicion of a urine infection
+    in any infant or child.
+  values:
+  - ≥ 38 °C
+  - 24 h
+  source:
+  - source: who-pocket-book
+    section_key: 35eb522efc373161
+    page: '185'
+  anchors:
+    card:
+    - c15
+- id: urinary-tract-infection-F02
+  category: feature
+  table: false
+  text: Young children often show only vague problems such as vomiting, feeding badly, irritability, drowsiness,
+    poor growth, tummy pain, or jaundice in the newborn.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35eb522efc373161
+    page: '185'
+  anchors:
+    card:
+    - c83
+    - c84
+- id: urinary-tract-infection-F03
+  category: feature
+  table: false
+  text: Fever is the sole finding in about half of affected infants, so urine must be tested to catch it.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35eb522efc373161
+    page: '185'
+  anchors:
+    card:
+    - c14
+- id: urinary-tract-infection-F04
+  category: feature
+  table: false
+  text: Bladder-only infection in older children causes burning, urgency, frequency, wetting, lower abdominal pain
+    or smelly urine, usually without fever.
+  values: []
+  source:
+  - source: mollah
+    section_key: 06d0e7bfd154376c
+    page: '221'
+  anchors:
+    card:
+    - c18
+- id: urinary-tract-infection-F05
+  category: feature
+  table: false
+  text: Kidney involvement is suggested by high fever with rigors, flank pain, ongoing vomiting, dehydration and
+    tenderness at the renal angle.
+  values: []
+  source:
+  - source: mollah
+    section_key: 06d0e7bfd154376c
+    page: '221'
+  anchors:
+    card:
+    - c17
+- id: urinary-tract-infection-F06
+  category: exam
+  table: false
+  text: Check blood pressure in each child with this infection, since complicated cases can raise it.
+  values: []
+  source:
+  - source: mollah
+    section_key: 06d0e7bfd154376c
+    page: '221'
+  anchors:
+    card:
+    - c20
+- id: urinary-tract-infection-F07
+  category: investigation
+  table: false
+  text: Where culture is unavailable, rely on the clinical picture plus microscopy of a good urine specimen for
+    organisms and white cells.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4882ef3b8620719d
+    page: '184'
+  anchors:
+    card:
+    - c5
+- id: urinary-tract-infection-F08
+  category: investigation
+  table: false
+  text: Pus cells above five in each high-power field on routine urine microscopy support infection; the specimen
+    should reach the laboratory within half an hour.
+  values:
+  - '>5'
+  - 30 minutes
+  source:
+  - source: mollah
+    section_key: ae8618bd19f63e30
+    page: '222'
+  anchors:
+    card:
+    - c6
+    - c25
+- id: urinary-tract-infection-F09
+  category: investigation
+  table: false
+  text: A urine sample with neither bacteria nor pus cells, or a negative dipstick, excludes the infection.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: d099961d070be747
+    page: '185'
+  anchors:
+    card:
+    - c7
+    - c92
+- id: urinary-tract-infection-F10
+  category: investigation
+  table: false
+  text: For culture in an ill infant, obtain urine by in-out catheter or bladder needle aspiration when a clean
+    sample cannot be had.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: d099961d070be747
+    page: '185'
+  anchors:
+    card:
+    - c27
+- id: urinary-tract-infection-F11
+  category: investigation
+  table: false
+  text: Adhesive perineal collection bags contaminate easily and should not supply urine for culture.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4c39dffd11ffacac
+    page: '416'
+  anchors:
+    card:
+    - c29
+- id: urinary-tract-infection-F12
+  category: criteria
+  table: false
+  text: In infants and young children, confirmation needs pus in urine together with growth of one organism reaching
+    50,000 colonies per mL; older children need over 100,000.
+  values:
+  - 50,000 CFU/mL
+  - '>100,000 CFU/mL'
+  source:
+  - source: nelson-essentials
+    section_key: 4c39dffd11ffacac
+    page: '416'
+  anchors:
+    card:
+    - c82
+- id: urinary-tract-infection-F13
+  category: management
+  table: false
+  text: A child without marked fever, systemic illness or loin signs may go home on an oral antibacterial for a
+    week to ten days.
+  values:
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: 82b3c761a30bff80
+    page: '185'
+  anchors:
+    card:
+    - c39
+    - c40
+    - c76
+- id: urinary-tract-infection-F14
+  category: dose
+  table: false
+  text: 'First-line oral co-trimoxazole in the urine infection chapter: trimethoprim 10 mg/kg with sulfamethoxazole
+    40 mg/kg, 12-hourly, over 5 days.'
+  values:
+  - 10 mg/kg
+  - 40 mg/kg
+  - 12 h
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 82b3c761a30bff80
+    page: '185'
+  anchors:
+    card:
+    - c90
+    - d1
+    - d2
+- id: urinary-tract-infection-F15
+  category: dose
+  table: true
+  text: Oral amoxicillin, an alternative agent, is listed in the drug table at 25 mg per kg two times daily.
+  values:
+  - 25 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '356'
+  anchors:
+    card: []
+- id: urinary-tract-infection-F16
+  category: dose
+  table: true
+  text: Cefalexin, another alternative, is tabulated at 12.5 mg per kg per dose, four doses daily.
+  values:
+  - 12.5 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '358'
+  anchors:
+    card: []
+- id: urinary-tract-infection-F17
+  category: dose
+  table: false
+  text: If the first drug fails, the child worsens or complications appear, switch to injectable gentamicin 7.5
+    mg/kg daily with ampicillin 50 mg/kg 6-hourly, or a parenteral cephalosporin.
+  values:
+  - 7.5 mg/kg
+  - 50 mg/kg
+  - 6 h
+  source:
+  - source: who-pocket-book
+    section_key: 82b3c761a30bff80
+    page: '185'
+  anchors:
+    card:
+    - c48
+    - c69
+    - c71
+    - d4
+    - d5
+- id: urinary-tract-infection-F18
+  category: dose
+  table: false
+  text: Babies younger than 2 months receive gentamicin 7.5 mg/kg once a day until fever settles, then are reassessed
+    for oral step-down.
+  values:
+  - < 2 months
+  - 7.5 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 82b3c761a30bff80
+    page: '186'
+  anchors:
+    card:
+    - c42
+    - c43
+    - c74
+    - d3
+- id: urinary-tract-infection-F19
+  category: management
+  table: false
+  text: Give injections rather than oral drugs to young infants and to any child who looks toxic, is dried out or
+    cannot keep fluids down.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: a71a18907ce5f79f
+    page: '417'
+  anchors:
+    card:
+    - c49
+- id: urinary-tract-infection-F20
+  category: red_flag
+  table: false
+  text: 'Inability to drink or breastfeed, vomiting everything, convulsions, lethargy or unconsciousness mean very
+    severe disease: give pre-referral care and send urgently to hospital.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c50
+    - c53
+    - c54
+- id: urinary-tract-infection-F21
+  category: red_flag
+  table: false
+  text: High fever with costovertebral angle tenderness points to pyelonephritis, and septicaemia is the other complication
+    to watch for.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 82b3c761a30bff80
+    page: '186'
+  anchors:
+    card:
+    - c21
+    - c55
+    - c56
+- id: urinary-tract-infection-F22
+  category: red_flag
+  table: false
+  text: No expected improvement after 2 days of therapy calls for reassessment, a repeat culture and prompt imaging
+    to look for a kidney abscess.
+  values:
+  - 2 days
+  source:
+  - source: nelson-essentials
+    section_key: a71a18907ce5f79f
+    page: '417'
+  anchors:
+    card:
+    - c51
+- id: urinary-tract-infection-F23
+  category: management
+  table: false
+  text: Encourage frequent drinking or breastfeeding to help clear the infection and avoid dehydration.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9a19a3382c33a0d7
+    page: '186'
+  anchors:
+    card:
+    - c44
+- id: urinary-tract-infection-F24
+  category: management
+  table: false
+  text: Relieve pain using paracetamol and keep away from NSAIDs.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9a19a3382c33a0d7
+    page: '186'
+  anchors:
+    card:
+    - c45
+    - c57
+- id: urinary-tract-infection-F25
+  category: management
+  table: false
+  text: Co-trimoxazole is contraindicated in newborns born preterm or who are jaundiced.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '361'
+  anchors:
+    card:
+    - c89
+    - d1
+    - d2
+    - d8
+- id: urinary-tract-infection-F26
+  category: management
+  table: false
+  text: A child with repeat episodes needs work-up for a structural cause, which may mean referral to a bigger centre
+    for ultrasound.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: bf5df8c507c7f7f6
+    page: '186'
+  anchors:
+    card:
+    - c52
+    - c61
+    - c79
+- id: urinary-tract-infection-F27
+  category: investigation
+  table: false
+  text: After a first feverish episode in a baby or a child not yet toilet trained, scan kidneys and bladder for
+    malformation or hydronephrosis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4c39dffd11ffacac
+    page: '417'
+  anchors:
+    card:
+    - c80
+- id: urinary-tract-infection-F28
+  category: management
+  table: false
+  text: To prevent recurrence, treat constipation, empty the bladder fully and clean girls from front to back.
+  values: []
+  source:
+  - source: mollah
+    section_key: 512b781c92fc39a7
+    page: '223'
+  anchors:
+    card:
+    - c67
+    - c68

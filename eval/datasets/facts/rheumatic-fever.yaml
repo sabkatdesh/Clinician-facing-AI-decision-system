@@ -1,0 +1,478 @@
+version: 1
+disease: rheumatic-fever
+status: draft
+card_hash: b5588367d1ab2c6075ad20eb7b78d2f6eac2a551e59773bff81a44e49916a3eb
+facts:
+- id: rheumatic-fever-F01
+  category: criteria
+  table: false
+  text: A clinical diagnosis needs proof of earlier group A strep infection together with either a pair of major
+    features, or a single major feature plus a couple of minor ones.
+  source:
+  - source: who-pocket-book
+    section_key: 312fcae000f63253
+    page: '193'
+  anchors:
+    card:
+    - c9
+- id: rheumatic-fever-F02
+  category: criteria
+  table: false
+  text: 'Major features are: heart inflammation, arthritis of several joints, chorea, the marginatum type of skin
+    erythema, and nodules under the skin.'
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c12
+- id: rheumatic-fever-F03
+  category: criteria
+  table: false
+  text: Minor features are fever, pain in several joints without swelling being required, and a raised ESR or white
+    cell count.
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c13
+- id: rheumatic-fever-F04
+  category: criteria
+  table: true
+  text: Acceptable proof of recent strep infection (up to 45 days back) includes a high or climbing ASO or other
+    antibody titre, a throat culture or rapid antigen test that is positive, or scarlet fever.
+  values:
+  - 45 days
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c10
+    - c11
+- id: rheumatic-fever-F05
+  category: criteria
+  table: false
+  text: In a child who already has rheumatic valve disease, a recurrence can be diagnosed from two minor features
+    with evidence of strep infection.
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c21
+- id: rheumatic-fever-F06
+  category: criteria
+  table: false
+  text: Chorea, or carditis that has crept in slowly, can be accepted without any further major feature and without
+    laboratory proof of strep.
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c19
+- id: rheumatic-fever-F07
+  category: feature
+  table: false
+  text: The peak risk of both strep throat and this illness is at school age, roughly 5-15 years.
+  values:
+  - 5-15 years
+  source:
+  - source: mollah
+    section_key: c35c80244a803312
+    page: '138'
+  anchors:
+    card:
+    - c137
+- id: rheumatic-fever-F08
+  category: feature
+  table: false
+  text: Illness starts about 2-4 weeks after strep pharyngitis, when the throat has settled; around a third of children
+    recall no sore throat at all.
+  values:
+  - 2-4 weeks
+  source:
+  - source: mollah
+    section_key: 222f6762861c5574
+    page: '137'
+  anchors:
+    card:
+    - c3
+    - c4
+    - c139
+- id: rheumatic-fever-F09
+  category: feature
+  table: false
+  text: The arthritis typically flits between big joints (knee, ankle, elbow, wrist), which are hot, swollen and
+    very tender, and it settles strikingly with aspirin; a single joint, small joints, spine or hip are unusual.
+  source:
+  - source: mollah
+    section_key: c35c80244a803312
+    page: '138'
+  anchors:
+    card:
+    - c29
+    - c30
+    - c31
+    - c32
+    - c33
+- id: rheumatic-fever-F10
+  category: feature
+  table: false
+  text: Sydenham chorea shows as jerky incoordinate movements, a milkmaid grip, darting tongue, worsening handwriting,
+    mood swings and falling school performance; it goes away in sleep.
+  source:
+  - source: mollah
+    section_key: 5609584c9b04ca09
+    page: '139'
+  anchors:
+    card:
+    - c45
+    - c46
+    - c47
+- id: rheumatic-fever-F11
+  category: exam
+  table: false
+  text: 'Look for carditis: a heart rate too fast for the degree of fever, a new mitral or aortic regurgitant murmur,
+    pericardial involvement, a big heart or failure.'
+  source:
+  - source: nelson-essentials
+    section_key: f5b899ed57d48080
+    page: '556'
+  anchors:
+    card:
+    - c43
+- id: rheumatic-fever-F12
+  category: exam
+  table: false
+  text: 'Murmurs to listen for: pansystolic at the apex going to the axilla, an apical mid-diastolic rumble, and
+    an early diastolic decrescendo murmur of aortic leak.'
+  source:
+  - source: mollah
+    section_key: 5609584c9b04ca09
+    page: '138'
+  anchors:
+    card:
+    - c41
+    - c42
+- id: rheumatic-fever-F13
+  category: exam
+  table: false
+  text: Erythema marginatum is a rare non-itchy, snake-like edged rash with pale centres on trunk and limbs, sparing
+    the face, and brought out by warmth.
+  source:
+  - source: mollah
+    section_key: 5609584c9b04ca09
+    page: '139'
+  anchors:
+    card:
+    - c51
+    - c52
+- id: rheumatic-fever-F14
+  category: exam
+  table: false
+  text: Subcutaneous nodules are firm and painless, found over bony points and extensor tendons, and are linked
+    with heart involvement.
+  source:
+  - source: mollah
+    section_key: 5609584c9b04ca09
+    page: '139'
+  anchors:
+    card:
+    - c49
+- id: rheumatic-fever-F15
+  category: red_flag
+  table: false
+  text: Signs of serious disease are fever with rapid or laboured breathing, drowsiness, chest pain or fainting.
+  source:
+  - source: who-pocket-book
+    section_key: 2ce627216e3ff00a
+    page: '193'
+  anchors:
+    card:
+    - c27
+    - c28
+    - c149
+    - c150
+- id: rheumatic-fever-F16
+  category: red_flag
+  table: false
+  text: Heart failure is suggested by tachycardia, breathing distress and hepatomegaly.
+  source:
+  - source: who-pocket-book
+    section_key: 2ce627216e3ff00a
+    page: '193'
+  anchors:
+    card:
+    - c77
+- id: rheumatic-fever-F17
+  category: investigation
+  table: false
+  text: Order ASO and anti-DNase B antibodies, ESR, CRP and a blood count.
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '193'
+  anchors:
+    card:
+    - c58
+    - c60
+    - c61
+- id: rheumatic-fever-F18
+  category: investigation
+  table: false
+  text: Get a chest film and, where it can be done, a Doppler echo to assess the heart.
+  source:
+  - source: who-pocket-book
+    section_key: b2f05ca2d62650d9
+    page: '194'
+  anchors:
+    card:
+    - c63
+    - c65
+- id: rheumatic-fever-F19
+  category: investigation
+  table: false
+  text: The ECG may show first degree heart block, seen as a long PR interval.
+  source:
+  - source: mollah
+    section_key: 28f4c7ce8bf9994b
+    page: '139'
+  anchors:
+    card:
+    - c62
+- id: rheumatic-fever-F20
+  category: management
+  table: false
+  text: A child with acute rheumatic fever should be managed as an inpatient.
+  source:
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '194'
+  anchors:
+    card:
+    - c90
+- id: rheumatic-fever-F21
+  category: dose
+  table: false
+  text: Aspirin is started at 20 mg/kg per dose six-hourly until joints settle (1–2 weeks), then lowered to 15 mg/kg
+    for another 3–6 weeks.
+  values:
+  - 20 mg/kg every 6 h
+  - 1–2 weeks
+  - 15 mg/kg
+  - 3–6 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '194'
+  anchors:
+    card:
+    - d5
+    - d6
+    - c132
+- id: rheumatic-fever-F22
+  category: dose
+  table: false
+  text: 'To clear strep, the preferred drug is one intramuscular benzathine penicillin injection: 6,00,000 units
+    below 30 kg, 12,00,000 units above that weight.'
+  values:
+  - 6,00,000 unit
+  - <30 kg
+  - 12,00,000 unit
+  - '>30 kg'
+  source:
+  - source: mollah
+    section_key: 4aab7c45a049e587
+    page: '139'
+  anchors:
+    card:
+    - c102
+    - d1
+    - d2
+- id: rheumatic-fever-F23
+  category: dose
+  table: false
+  text: 'Oral substitutes for eradication, each for 10 days and split six-hourly: penicillin V 50 mg/kg/day, or
+    erythromycin 40 mg/kg/day (the choice if penicillin allergic).'
+  values:
+  - 50 mg/kg/day
+  - 40 mg/kg/day
+  - 10 days
+  source:
+  - source: mollah
+    section_key: 4aab7c45a049e587
+    page: '139'
+  - source: mollah
+    section_key: a05f43beb49461d2
+    page: '122'
+  anchors:
+    card:
+    - c103
+    - d3
+    - d4
+- id: rheumatic-fever-F24
+  category: management
+  table: false
+  text: When the heart is failing, keep the child resting in bed on a low-salt diet and give oxygen.
+  source:
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '194'
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '195'
+  anchors:
+    card:
+    - c105
+    - c106
+- id: rheumatic-fever-F25
+  category: dose
+  table: false
+  text: Heart failure in this illness is treated with furosemide 1 mg/kg six-hourly.
+  values:
+  - 1 mg/kg every 6 h
+  source:
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '195'
+  anchors:
+    card:
+    - d8
+    - c155
+- id: rheumatic-fever-F26
+  category: dose
+  table: false
+  text: Severe heart failure calls for oral prednisolone, 1 mg/kg daily over 1 week.
+  values:
+  - 1 mg/kg per day
+  - 1 week
+  source:
+  - source: who-pocket-book
+    section_key: 5d8282aeaf420df9
+    page: '195'
+  anchors:
+    card:
+    - d7
+    - c134
+- id: rheumatic-fever-F27
+  category: red_flag
+  table: false
+  text: Use digoxin only if needed and carefully in acute carditis, since it can trigger rhythm disturbance.
+  source:
+  - source: mollah
+    section_key: 4aab7c45a049e587
+    page: '140'
+  anchors:
+    card:
+    - c80
+- id: rheumatic-fever-F28
+  category: dose
+  table: false
+  text: 'Every child needs secondary prophylaxis: benzathine penicillin 600 000 U intramuscularly at 3–4 weeks intervals,
+    or penicillin V 250 mg two times daily by mouth.'
+  values:
+  - 600 000 U
+  - 3–4 weeks
+  - 250 mg
+  source:
+  - source: who-pocket-book
+    section_key: a090d28e20117546
+    page: '195'
+  anchors:
+    card:
+    - c117
+    - d12
+    - d13
+    - c128
+    - c130
+- id: rheumatic-fever-F29
+  category: management
+  table: true
+  text: 'Prophylaxis length, taking the longer option: no carditis, 5 years or to age 21; carditis that healed,
+    10 years or to age 21; lasting valve damage, 10 years or to age 40, occasionally for life.'
+  values:
+  - 5 years
+  - 21 years
+  - 10 years
+  - until 40
+  source:
+  - source: mollah
+    section_key: d11813ff2ab53ff7
+    page: '140'
+  - source: mollah
+    section_key: f74ff097d6aaccc9
+    page: '140'
+  anchors:
+    card:
+    - c119
+    - c120
+    - c121
+- id: rheumatic-fever-F30
+  category: management
+  table: false
+  text: After discharge, see the child every 3–6 months and keep immunisations current.
+  values:
+  - 3–6 months
+  source:
+  - source: who-pocket-book
+    section_key: a090d28e20117546
+    page: '195'
+  anchors:
+    card:
+    - c122
+    - c123
+- id: rheumatic-fever-F31
+  category: management
+  table: false
+  text: A first attack is prevented by giving any strep sore throat a 10 days oral course of penicillin V or erythromycin.
+  values:
+  - 10 days
+  source:
+  - source: mollah
+    section_key: f74ff097d6aaccc9
+    page: '140'
+  anchors:
+    card:
+    - c115
+- id: rheumatic-fever-F32
+  category: dose
+  table: true
+  text: For chorea the first choice is oral phenobarbital 16-32 mg six to eight hourly; haloperidol or chlorpromazine
+    are fallbacks, and anti-inflammatory drugs are usually unnecessary.
+  values:
+  - 16-32 mg every 6-8 hour
+  source:
+  - source: mollah
+    section_key: d11813ff2ab53ff7
+    page: '140'
+  anchors:
+    card:
+    - c81
+    - c112
+    - c113
+    - d9
+- id: rheumatic-fever-F33
+  category: management
+  table: false
+  text: Think of chronic rheumatic valve disease when a child with past rheumatic fever has a murmur or heart failure;
+    admit for failure or suspected endocarditis and refer for echo.
+  source:
+  - source: who-pocket-book
+    section_key: 3026e804ae9066f7
+    page: '122'
+  - source: who-pocket-book
+    section_key: e015a277c467ae78
+    page: '123'
+  anchors:
+    card:
+    - c148
+    - c91
+    - c92

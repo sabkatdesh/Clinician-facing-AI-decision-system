@@ -20,7 +20,8 @@ APP_MODULES = (
     "app.llm.prompts",
     "app.pipeline.crag",
     "app.pipeline.graph",
-    "app.retrieval.chapters",
+    "app.retrieval.v2.adapter",
+    "app.retrieval.v2.llm",
     "app.retrieval.search",
     "app.worker.celery_app",
 )
@@ -47,3 +48,7 @@ def test_app_modules_import_without_env_or_network():
         timeout=180,
     )
     assert result.returncode == 0, result.stderr[-2000:]
+
+
+def test_chapters_removed():
+    assert not (TESTS_DIR.parent / "app" / "retrieval" / "chapters.py").exists()

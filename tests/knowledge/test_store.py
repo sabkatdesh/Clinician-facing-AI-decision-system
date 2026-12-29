@@ -13,7 +13,7 @@ UPDATES = {
     "sources": {"priority": 2}, "documents": {"page_count": 3}, "diseases": {"icd11_code": "SYN-1"},
     "sections": {"title": "changed"}, "chunks": {"text": "changed"}, "kb_tables": {"caption": "changed"},
     "figures": {"caption": "changed"}, "cards": {"status": "in_review"}, "card_fields": {"conflict_flag": True},
-    "card_citations": {"page": 2}, "card_reviews": {"notes": "changed"},
+    "card_citations": {"page": 2}, "card_reviews": {"notes": "changed"}, "card_index": {"text": "changed"},
 }  # fmt: skip
 
 
@@ -33,11 +33,13 @@ def _row(table: str, ids: dict) -> dict:
         "card_fields": {"card_id": ids["cards"], "field": "red_flags", "value": ["synthetic"]},
         "card_citations": {"card_field_id": ids["card_fields"], "section_id": ids["sections"], "page": 1},
         "card_reviews": {"card_id": ids["cards"], "version": 1, "reviewer": "synthetic", "decision": "rejected"},
+        "card_index": {"card_id": ids["cards"], "disease_id": ids["diseases"], "field": "f", "item_id": "c2",
+                       "text": "synthetic", "embedding": [0.1] * 1024, "embedding_model": "m", "content_hash": "c"},
     }[table]  # fmt: skip
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("table", sorted(TABLES))
+@pytest.mark.parametrize("table", sorted(set(TABLES) - {"disease_sections"}))  # no id column
 def test_crud_roundtrip(store, table):
     ids = parents(store)
     row_id = store.insert(table, _row(table, ids))

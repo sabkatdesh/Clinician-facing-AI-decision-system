@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: neonatal-hypoglycemia-v1
+    expected: neonatal-hypoglycemia
+    lang: en
+    findings:
+      age_months: 0
+      sex: M
+      complaint: "Born 5 hours ago, shaky and not sucking well"
+      positives: ["mother took insulin injections during pregnancy", "birth weight 4.3 kg, very chubby", "trembling of arms and legs", "weak sucking", "looks pale"]
+      negatives: ["no fever", "cried at once after birth", "no chest indrawing", "soft spot on head is flat"]
+      vitals: {temp_c: 36.6, rr: 48, hr: 146}
+  - id: neonatal-hypoglycemia-v2
+    expected: neonatal-hypoglycemia
+    lang: banglish
+    findings:
+      age_months: 0
+      sex: F
+      complaint: "2 din boyosh, aj sokal theke thik moto dudh tanche na, beshi ghumacche"
+      positives: ["somoyer 5 soptaho age jonmo", "jonmer ojon 1.8 kg", "gota raat dhore prai khay nai", "sorir thanda lagche", "haat paa dhila"]
+      negatives: ["khichuni nai", "nabhi lal ba puj nai", "bomi nai", "shash koshto nai"]
+      vitals: {temp_c: 35.8, rr: 44, hr: 128}
+  - id: neonatal-hypoglycemia-v3
+    expected: neonatal-hypoglycemia
+    lang: bn
+    findings:
+      age_months: 0
+      sex: M
+      complaint: "১ দিন বয়সী বাচ্চার খিঁচুনি হচ্ছে, ডাকলে সাড়া দেয় না"
+      positives: ["হাত-পা বারবার ঝাঁকুনি দিচ্ছে", "মাঝে মাঝে শ্বাস বন্ধ হয়ে যাচ্ছে", "বুকের দুধ একদম টানতে পারছে না", "জন্মের সময় ওজন কম ছিল, ১.৬ কেজি", "জন্মের পর থেকে প্রায় কিছু খাওয়ানো হয়নি", "শরীর নেতিয়ে আছে"]
+      negatives: ["জ্বর নেই", "প্রসবে কোনো জটিলতা ছিল না, জন্মের সাথে সাথে কেঁদেছে", "মাথার চাঁদি ফোলা নয়", "জন্ডিস নেই"]
+      vitals: {temp_c: 36.0, rr: 26, hr: 96}

@@ -1,0 +1,459 @@
+version: 1
+disease: epilepsy
+status: draft
+card_hash: c30cde7b41418e5973f00623b9bbfd72a8fc3d2db65077eb6bda0ca925e670d3
+facts:
+- id: epilepsy-F01
+  category: criteria
+  table: false
+  text: The label applies once a child has had a pair of fits with a gap of 24 hours or more between them.
+  values:
+  - 24 hours
+  source:
+  - source: mollah
+    section_key: bae72c05ec0ed13b
+    page: '246'
+  anchors:
+    card:
+    - c7
+- id: epilepsy-F02
+  category: criteria
+  table: false
+  text: Status means a fit that does not stop, or repeated fits with no return of awareness in between, lasting
+    beyond 30 minutes.
+  values:
+  - 30 minutes
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '690'
+  anchors:
+    card:
+    - c125
+- id: epilepsy-F03
+  category: criteria
+  table: false
+  text: A fever fit counts as complex, not simple, if it is focal, goes past 15 minutes, comes back within 24 hours,
+    or occurs in a child with prior neurological problems.
+  values:
+  - 15 minutes
+  - 24 hours
+  source:
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  anchors:
+    card:
+    - c59
+- id: epilepsy-F04
+  category: feature
+  table: false
+  text: Absence attacks show as abruptly stopping what the child was doing, staring vacantly and rolling the eyes
+    up.
+  source:
+  - source: mollah
+    section_key: 102a614655aedaf5
+    page: '247'
+  anchors:
+    card: []
+- id: epilepsy-F05
+  category: feature
+  table: false
+  text: West syndrome combines clustered spasms in an infant, loss of developmental skills and a grossly abnormal
+    EEG (hypsarrhythmia); onset peaks at 3-8 months.
+  values:
+  - 3-8 months
+  source:
+  - source: nelson-essentials
+    section_key: d191a1064020f4f8
+    page: '690'
+  anchors:
+    card:
+    - c22
+    - c21
+- id: epilepsy-F06
+  category: feature
+  table: false
+  text: Juvenile myoclonic epilepsy typically starts in early teenage years with jerks worst in the morning that
+    make the patient drop things, plus tonic-clonic and absence fits.
+  source:
+  - source: nelson-essentials
+    section_key: d191a1064020f4f8
+    page: '690'
+  anchors:
+    card:
+    - c19
+- id: epilepsy-F07
+  category: feature
+  table: false
+  text: 'Features favouring pseudoseizure over a true fit: occurs with onlookers, never during sleep, no tongue
+    bite or incontinence, can be stopped on command, and there is usually some gain.'
+  source:
+  - source: mollah
+    section_key: 5fae320edda5c3b2
+    page: '248'
+  anchors:
+    card: []
+- id: epilepsy-F08
+  category: exam
+  table: false
+  text: In a convulsing or unresponsive child, check for neck stiffness, a bulging fontanelle, pupil size and light
+    reaction, head injury, rash and blood pressure.
+  source:
+  - source: who-pocket-book
+    section_key: 8751531a52a6257b
+    page: '23'
+  anchors:
+    card:
+    - c37
+    - c38
+- id: epilepsy-F09
+  category: exam
+  table: false
+  text: History of each attack should cover triggers such as lost sleep, flickering light or missed medicines, any
+    aura, focal or generalised spread, duration, what follows it, and development.
+  source:
+  - source: mollah
+    section_key: 08e2a5be657fb456
+    page: '247'
+  anchors:
+    card:
+    - c28
+    - c29
+    - c30
+    - c31
+    - c32
+- id: epilepsy-F10
+  category: investigation
+  table: false
+  text: Measure blood sugar in any unconscious child; where testing is unavailable, give treatment for low sugar
+    anyway.
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c44
+- id: epilepsy-F11
+  category: investigation
+  table: false
+  text: Low blood sugar means under 2.5 mmol/litre (45 mg/dl), or under 3.0 mmol/litre (54 mg/dl) if severely malnourished.
+  values:
+  - 2.5 mmol/litre
+  - 45 mg/dl
+  - 3.0 mmol/litre
+  - 54 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c46
+- id: epilepsy-F12
+  category: investigation
+  table: false
+  text: EEG can sometimes confirm the diagnosis, but a normal tracing never rules it out.
+  source:
+  - source: mollah
+    section_key: b4aff8c1dfad0c8a
+    page: '247'
+  anchors:
+    card:
+    - c39
+- id: epilepsy-F13
+  category: investigation
+  table: false
+  text: Image the brain when clinical assessment leaves the cause unclear; MRI beats CT and is especially advised
+    for focal fits.
+  source:
+  - source: mollah
+    section_key: b4aff8c1dfad0c8a
+    page: '247'
+  anchors:
+    card:
+    - c40
+    - c41
+    - c142
+- id: epilepsy-F14
+  category: investigation
+  table: false
+  text: Do a lumbar puncture for suspected meningitis only when unequal pupils, rigid posture, limb or trunk paralysis
+    and irregular breathing are all absent.
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '23'
+  anchors:
+    card: []
+- id: epilepsy-F15
+  category: investigation
+  table: false
+  text: A well child with one unprovoked fit that stopped on its own and a normal examination needs no blood tests.
+  source:
+  - source: nelson-essentials
+    section_key: d0c5b97290bd3ba2
+    page: '691'
+  anchors:
+    card: []
+- id: epilepsy-F16
+  category: red_flag
+  table: false
+  text: Between 2 months and 5 years, a history of fits or a fit in progress is a general danger sign, classed as
+    very severe disease needing urgent hospital referral.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c85
+    - c88
+    - c89
+    - c90
+- id: epilepsy-F17
+  category: management
+  table: false
+  text: 'Before sending on a child with a danger sign: diazepam for an active fit, guard against low sugar, keep
+    warm, and do not let assessment delay transfer.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c61
+    - c62
+    - c63
+- id: epilepsy-F18
+  category: red_flag
+  table: false
+  text: Infantile spasms are an emergency because developmental outcome depends on starting effective treatment
+    quickly.
+  source:
+  - source: nelson-essentials
+    section_key: d191a1064020f4f8
+    page: '690'
+  anchors:
+    card:
+    - c87
+- id: epilepsy-F19
+  category: management
+  table: false
+  text: In status, first secure the airway, clear secretions, support breathing with oxygen (face mask 5L/min or
+    nasal catheter 1-2 L/min) and open an IV line.
+  values:
+  - 5L/min
+  - 1-2 L/min
+  source:
+  - source: mollah
+    section_key: 14533e76ba58a52b
+    page: '249'
+  anchors:
+    card: []
+- id: epilepsy-F20
+  category: dose
+  table: false
+  text: A convulsing child in shock gets a rapid normal saline bolus of 20 ml/kg, repeated if there is no improvement.
+  values:
+  - 20 ml/kg
+  source:
+  - source: mollah
+    section_key: 14533e76ba58a52b
+    page: '249'
+  anchors:
+    card: []
+- id: epilepsy-F21
+  category: management
+  table: false
+  text: Start a benzodiazepine once a fit has run over 5 minutes; if no IV access, use the rectal, nasal, buccal
+    or IM route.
+  values:
+  - 5 minutes
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - c129
+- id: epilepsy-F22
+  category: dose
+  table: false
+  text: First step for status is rectal diazepam 0.5 mg/kg, capped at 10 mg, given again after 10 minutes.
+  values:
+  - 0.5 mg/kg
+  - 10 mg
+  - 10 minutes
+  source:
+  - source: mollah
+    section_key: 1ec600691daef9da
+    page: '249'
+  anchors:
+    card:
+    - c138
+    - c131
+    - d1
+- id: epilepsy-F23
+  category: dose
+  table: false
+  text: When diazepam fails, infuse phenytoin 20 mg/kg (ceiling 1,500 mg) over 20 minutes, no faster than 1 mg/kg/min
+    or 50 mg/min.
+  values:
+  - 20 mg/kg
+  - 1,500 mg
+  - 20 minutes
+  - 1 mg/kg/min
+  - 50 mg/min
+  source:
+  - source: mollah
+    section_key: 1ec600691daef9da
+    page: '249'
+  anchors:
+    card: []
+- id: epilepsy-F24
+  category: dose
+  table: false
+  text: If fitting persists despite phenytoin, the next drug is phenobarbitone at 20 mg/kg over 20 mins.
+  values:
+  - 20 mg/kg
+  - 20 mins
+  source:
+  - source: mollah
+    section_key: 1ec600691daef9da
+    page: '249'
+  anchors:
+    card: []
+- id: epilepsy-F25
+  category: dose
+  table: true
+  text: IV or intranasal lorazepam for status is 0.1 mg/kg, not above 4 mg a dose.
+  values:
+  - 0.1 mg/kg
+  - 4 mg
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card: []
+- id: epilepsy-F26
+  category: dose
+  table: true
+  text: 'Levetiracetam as a second-line IV agent in status: 60 mg/kg, with 4,500 mg as the upper limit.'
+  values:
+  - 60 mg/kg
+  - 4,500 mg
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card: []
+- id: epilepsy-F27
+  category: management
+  table: false
+  text: For generalised tonic-clonic fits the drug options are sodium valproate, carbamazepine, phenytoin or phenobarbitone.
+  source:
+  - source: mollah
+    section_key: 84663cdf64cd0cde
+    page: '248'
+  anchors:
+    card:
+    - c68
+- id: epilepsy-F28
+  category: management
+  table: false
+  text: Focal (partial) fits are treated with carbamazepine or phenytoin.
+  source:
+  - source: mollah
+    section_key: 84663cdf64cd0cde
+    page: '248'
+  anchors:
+    card:
+    - c67
+- id: epilepsy-F29
+  category: management
+  table: false
+  text: Choices for absence attacks are valproate, ethosuximide, clonazepam or clobazam.
+  source:
+  - source: mollah
+    section_key: 84663cdf64cd0cde
+    page: '248'
+  anchors:
+    card:
+    - c69
+    - c116
+- id: epilepsy-F30
+  category: management
+  table: false
+  text: Infantile spasms are treated first with ACTH, high-dose oral steroid or vigabatrin; vigabatrin is preferred
+    when tuberous sclerosis is the cause.
+  source:
+  - source: nelson-essentials
+    section_key: d191a1064020f4f8
+    page: '690'
+  anchors:
+    card:
+    - c82
+    - c84
+- id: epilepsy-F31
+  category: management
+  table: false
+  text: Because valproate can harm a fetus, levetiracetam is preferred for juvenile myoclonic epilepsy in girls
+    and women.
+  source:
+  - source: nelson-essentials
+    section_key: d191a1064020f4f8
+    page: '690'
+  anchors:
+    card:
+    - c119
+    - c99
+- id: epilepsy-F32
+  category: management
+  table: false
+  text: Daily medicine after a first unprovoked fit is usually advised when the chance of another reaches 75%.
+  values:
+  - 75%
+  source:
+  - source: nelson-essentials
+    section_key: 29d9e5d83d3975ee
+    page: '692'
+  anchors:
+    card:
+    - c77
+- id: epilepsy-F33
+  category: management
+  table: false
+  text: Tell the family about triggers, regular dosing and keeping a fit diary, and to avoid flashing screens, swimming,
+    climbing and driving.
+  source:
+  - source: mollah
+    section_key: 84663cdf64cd0cde
+    page: '248'
+  anchors:
+    card:
+    - c106
+    - c107
+    - c93
+    - c97
+    - c140
+- id: epilepsy-F34
+  category: management
+  table: false
+  text: After at least 2 years free of fits, the medicine can be tapered off slowly across 6-12 weeks.
+  values:
+  - 2 years
+  - 6-12 weeks
+  source:
+  - source: mollah
+    section_key: 5a9156efce927238
+    page: '248'
+  anchors:
+    card:
+    - c111

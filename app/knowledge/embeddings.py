@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from typing import Any, Protocol
 
 from app import deadline
-from app.config import embedding_settings
+from app.config import card_embedding_settings, embedding_settings
 from app.errors import EmbeddingError
 
 logger = logging.getLogger(__name__)
@@ -78,6 +78,103 @@ class TitanEmbedder:
                 handle.write(json.dumps(row) + "\n")
         except OSError as exc:
             logger.warning("could not write the usage log (%s)", type(exc).__name__)
+
+
+class PatientEmbedder(TitanEmbedder):
+    """For offline jobs (index build, eval): wait out throttling instead of failing fast as the pipeline does."""
+
+    WAITS = (2, 5, 10, 20, 30, *(60,) * 15)  # seconds
+
+    def embed_query(self, text: str) -> list[float]:
+        from botocore.exceptions import ClientError, ConnectionError, HTTPClientError
+
+        for wait in self.WAITS:
+            try:
+                return super().embed_query(text)
+            except (ConnectionError, HTTPClientError) as exc:  # a read timeout is one of these
+                logger.warning("embedding call failed (%s), waiting %ss", type(exc).__name__, wait)
+                time.sleep(wait)
+            except ClientError as exc:
+                if exc.response.get("Error", {}).get("Code") != "ThrottlingException":
+                    raise
+                logger.warning("embedding throttled, waiting %ss", wait)
+                time.sleep(wait)
+        return super().embed_query(text)
+
+
+def batch_embedder() -> PatientEmbedder:
+    return PatientEmbedder(embedding_settings() | {"max_attempts": 3})
+
+
+class CohereEmbedder:
+    """Cohere embed-v4 on Bedrock, an option for the card index (ADR 0018). Documents and queries are embedded differently."""
+
+    BATCH = 96
+
+    def __init__(self, settings: dict, client: Any = None, *, waits: Sequence[float] = (), meter: Any = None):
+        self.model_id: str = settings["model_id"]
+        self.dimension: int = settings["dimension"]
+        self._client = client or build_client(settings)
+        self._waits = tuple(waits)  # throttling: none in the pipeline, long ones in offline jobs
+        self._meter = meter
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._embed([text], "search_query")[0]
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        steps = range(0, len(texts), self.BATCH)
+        return [v for i in steps for v in self._embed(list(texts[i : i + self.BATCH]), "search_document")]
+
+    def _embed(self, texts: list[str], kind: str) -> list[list[float]]:
+        from botocore.exceptions import ClientError
+
+        if any(not t.strip() or len(t) > MAX_CHARS for t in texts):
+            raise EmbeddingError("an empty or over-long text cannot be embedded")
+        deadline.check()
+        body = json.dumps(
+            {"texts": texts, "input_type": kind, "embedding_types": ["float"], "output_dimension": self.dimension}
+        )
+        characters = sum(len(t) for t in texts)  # the reply has no token count: about 4 characters a token
+        ticket = self._meter.reserve(self.model_id, characters // 2, 0) if self._meter else None
+        try:
+            response = self._invoke(body)
+        except ClientError:
+            if ticket:
+                self._meter.cancel(ticket)  # refused by the service: nothing was billed
+            raise
+        if ticket:
+            self._meter.record(ticket, characters // 4, 0)
+        try:
+            vectors = [[float(v) for v in row] for row in json.loads(response["body"].read())["embeddings"]["float"]]
+        except (KeyError, TypeError, ValueError):
+            raise EmbeddingError("the embedding reply could not be read") from None
+        if len(vectors) != len(texts) or any(len(v) != self.dimension for v in vectors):
+            raise EmbeddingError(f"expected {len(texts)} vectors of {self.dimension} dimensions")
+        return vectors
+
+    def _invoke(self, body: str) -> Any:
+        from botocore.exceptions import ClientError
+
+        for wait in self._waits:
+            try:
+                return self._client.invoke_model(modelId=self.model_id, body=body)
+            except ClientError as exc:
+                if exc.response.get("Error", {}).get("Code") != "ThrottlingException":
+                    raise
+                logger.warning("embedding throttled, waiting %ss", wait)
+                time.sleep(wait)
+        return self._client.invoke_model(modelId=self.model_id, body=body)
+
+
+def card_embedder(*, patient: bool = False, meter: Any = None) -> Embedder:
+    """The card index's embedder. `patient`: offline jobs wait out throttling instead of failing fast.
+
+    `meter` counts Cohere calls here; an eval run already reserves its Titan tokens as a whole.
+    """
+    settings = card_embedding_settings() | {"max_attempts": 3 if patient else 1}
+    if "cohere." in settings["model_id"]:
+        return CohereEmbedder(settings, waits=PatientEmbedder.WAITS if patient else (), meter=meter)
+    return (PatientEmbedder if patient else TitanEmbedder)(settings)
 
 
 @functools.lru_cache(maxsize=1)

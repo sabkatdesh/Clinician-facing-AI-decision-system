@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "rickets-v1"
+    expected: "rickets"
+    lang: "en"
+    findings:
+      age_months: 18
+      sex: "F"
+      complaint: "Legs look curved and she is walking with a waddle"
+      positives: ["Both legs bend outward when standing", "Wrists and ankles look thick", "Row of small bumps felt on both sides of the front of the chest", "Soft spot on top of the head still wide open", "Only a few teeth so far", "Lives in a dark room and is rarely taken outdoors", "Eats mostly rice gruel, almost no egg, fish or milk", "Shorter than other children of her age"]
+      negatives: ["No fever", "No injury", "No fits", "No swelling or redness of joints"]
+      vitals: {temp_c: 36.8, rr: 30, hr: 112}
+  - id: "rickets-v2"
+    expected: "rickets"
+    lang: "banglish"
+    findings:
+      age_months: 4
+      sex: "M"
+      complaint: "Matha-r pichoner har norom lage, ma chinta korchen"
+      positives: ["Mathar pichone angul diye chap dile har debe jay, chere dile abar thik hoye jay", "Shudhu buker dudh khay, alada kono drop ba supplement pay na", "Shob somoy kapor diye dheke ghorer bhitore rakha hoy", "Matha-r upor-er norom jayga boro", "Ektu nistej, gha-hat-pa dhila lage"]
+      negatives: ["Jor nei", "Khichuni hoyni", "Matha-y aghat paoar itihash nei", "Dudh tante parche, bomi nei"]
+      vitals: {temp_c: 36.7, rr: 40, hr: 132}
+  - id: "rickets-v3"
+    expected: "rickets"
+    lang: "bn"
+    findings:
+      age_months: 7
+      sex: "M"
+      complaint: "আজ সকাল থেকে বারবার খিঁচুনি আর শ্বাস নেওয়ার সময় শব্দ"
+      positives: ["হাসপাতালে আসার পরও একবার খিঁচুনি হয়েছে", "হাত ও পায়ের পাতা শক্ত হয়ে বেঁকে যাচ্ছে", "শ্বাস টানার সময় চিকন শব্দ হচ্ছে", "কানের সামনে টোকা দিলে মুখের পেশি কেঁপে ওঠে", "বুকের দুই পাশে হাড়ের জোড়ায় গুটি গুটি ফোলা", "কব্জি মোটা", "শুধু বুকের দুধ আর চালের গুঁড়া খায়, রোদে বের করা হয় না"]
+      negatives: ["জ্বর নেই", "ঘাড় শক্ত নয়", "মাথার চাঁদি ফুলে ওঠেনি", "পাতলা পায়খানা নেই"]
+      vitals: {temp_c: 36.9, rr: 48, hr: 150}

@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "neonatal-jaundice-q1", disease: "neonatal-jaundice", text: "when is newborn jaundice pathological, what causes to think of", lang: "en", fact_ids: ["neonatal-jaundice-F01", "neonatal-jaundice-F02", "neonatal-jaundice-F06", "neonatal-jaundice-F07", "neonatal-jaundice-F08", "neonatal-jaundice-F09", "neonatal-jaundice-F10", "neonatal-jaundice-F11"]}
+  - {id: "neonatal-jaundice-q2", disease: "neonatal-jaundice", text: "phototherapy and exchange transfusion bilirubin cut off term vs preterm", lang: "en", fact_ids: ["neonatal-jaundice-F20", "neonatal-jaundice-F21", "neonatal-jaundice-F22", "neonatal-jaundice-F23", "neonatal-jaundice-F24", "neonatal-jaundice-F25", "neonatal-jaundice-F26", "neonatal-jaundice-F30"]}
+  - {id: "neonatal-jaundice-q3", disease: "neonatal-jaundice", text: "jaundiced neonate workup, which tests before treatment", lang: "en", fact_ids: ["neonatal-jaundice-F12", "neonatal-jaundice-F13", "neonatal-jaundice-F17", "neonatal-jaundice-F18", "neonatal-jaundice-F19"]}
+  - {id: "neonatal-jaundice-q4", disease: "neonatal-jaundice", text: "নবজাতকের জন্ডিসে কোন কোন বিপদচিহ্ন দেখলে জরুরি রেফার করব?", lang: "bn", fact_ids: ["neonatal-jaundice-F02", "neonatal-jaundice-F03", "neonatal-jaundice-F05", "neonatal-jaundice-F14", "neonatal-jaundice-F15", "neonatal-jaundice-F16"]}
+  - {id: "neonatal-jaundice-q5", disease: "neonatal-jaundice", text: "phototherapy cholakalin baby r care ki, kokhon bondho korbo", lang: "banglish", fact_ids: ["neonatal-jaundice-F27", "neonatal-jaundice-F28", "neonatal-jaundice-F29", "neonatal-jaundice-F31"]}

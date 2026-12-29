@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: typhoid-fever-q1, disease: typhoid-fever, text: "when to suspect typhoid in a child and what to look for on exam", lang: en, fact_ids: [typhoid-fever-F01, typhoid-fever-F02, typhoid-fever-F03, typhoid-fever-F04, typhoid-fever-F05, typhoid-fever-F06, typhoid-fever-F07, typhoid-fever-F08, typhoid-fever-F09]}
+  - {id: typhoid-fever-q2, disease: typhoid-fever, text: "enteric fever antibiotic dose, and what if no response", lang: en, fact_ids: [typhoid-fever-F15, typhoid-fever-F16, typhoid-fever-F17, typhoid-fever-F18, typhoid-fever-F19, typhoid-fever-F20]}
+  - {id: typhoid-fever-q3, disease: typhoid-fever, text: "typhoid complications and danger signs, when to refer", lang: en, fact_ids: [typhoid-fever-F24, typhoid-fever-F25, typhoid-fever-F26, typhoid-fever-F27, typhoid-fever-F28, typhoid-fever-F29, typhoid-fever-F30]}
+  - {id: typhoid-fever-q4, disease: typhoid-fever, text: "টাইফয়েড নিশ্চিত করতে কোন পরীক্ষা কখন করব? Widal কতটা ভরসাযোগ্য?", lang: bn, fact_ids: [typhoid-fever-F10, typhoid-fever-F11, typhoid-fever-F12, typhoid-fever-F13, typhoid-fever-F14]}
+  - {id: typhoid-fever-q5, disease: typhoid-fever, text: "typhoid er bacchake ward e ki supportive care dibo, ar monitoring kivabe?", lang: banglish, fact_ids: [typhoid-fever-F21, typhoid-fever-F22, typhoid-fever-F23, typhoid-fever-F31]}

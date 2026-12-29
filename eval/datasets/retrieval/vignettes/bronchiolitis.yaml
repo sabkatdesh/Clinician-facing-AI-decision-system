@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: bronchiolitis-v1
+    expected: bronchiolitis
+    lang: en
+    findings:
+      age_months: 5
+      sex: M
+      complaint: "Cough and whistling breathing since yesterday, after a cold"
+      positives: ["blocked, runny nose for four days", "slight fever", "first time he has ever breathed like this", "lower chest pulls in with each breath", "chest looks puffed up", "whistling and fine crackly sounds on both sides", "takes less breast milk than usual", "older sister has a cold", "whistling did not improve after inhaler puffs through a spacer"]
+      negatives: ["no convulsion", "not drowsy", "lips not blue", "no sudden choking episode", "no asthma or allergy in the family"]
+      vitals: {temp_c: 37.9, rr: 58, hr: 152}
+  - id: bronchiolitis-v2
+    expected: bronchiolitis
+    lang: banglish
+    findings:
+      age_months: 2
+      sex: F
+      complaint: "Baccha majhe majhe shash bondho kore fele, ar thik moto dudh tanche na"
+      positives: ["shomoy er age jonmo hoyeche", "aaj shokale duibar kichu khon er jonno shash theme chilo", "halka kashi shuru hoyeche", "nak ektu bondho", "ghore baba dhumpan kore", "buker niche halka debe jay"]
+      negatives: ["jor nai", "khichuni nai", "age kokhono ei rokom hoy nai", "shashe ghor ghor ba bashi er moto shobdo ekhono shona jay nai"]
+      vitals: {temp_c: 36.8, rr: 54, hr: 148}
+  - id: bronchiolitis-v3
+    expected: bronchiolitis
+    lang: bn
+    findings:
+      age_months: 4
+      sex: M
+      complaint: "তিন-চার দিন সর্দি-কাশির পর এখন খুব শ্বাসকষ্ট, বুকের দুধ টানতে পারছে না"
+      positives: ["প্রতিটি শ্বাসের সাথে গোঙানির শব্দ", "নাকের পাখা ফুলে ওঠে", "শ্বাসের তালে মাথা ওঠানামা করে", "বুকের নিচের অংশ গভীরভাবে দেবে যায়", "ঠোঁট ও জিভ নীলচে", "বুকে বাঁশির মতো শব্দ ও হালকা খড়খড় আওয়াজ", "শ্বাস ছাড়তে বেশি সময় লাগে", "ক্লান্ত ও নিস্তেজ হয়ে পড়ছে", "অক্সিজেন স্যাচুরেশন ৮৪%"]
+      negatives: ["খিঁচুনি হয়নি", "হঠাৎ গলায় কিছু আটকানোর ঘটনা নেই", "আগে কখনো এমন হয়নি", "জন্মগত হৃদরোগের ইতিহাস নেই"]
+      vitals: {temp_c: 38.1, rr: 76, hr: 178}

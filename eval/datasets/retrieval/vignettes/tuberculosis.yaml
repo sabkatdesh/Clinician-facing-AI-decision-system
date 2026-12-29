@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "tuberculosis-v1"
+    expected: "tuberculosis"
+    lang: "en"
+    findings:
+      age_months: 52
+      sex: "M"
+      complaint: "Coughing for five weeks and getting thinner"
+      positives: ["dry cough every day, not better after two courses of antibiotic syrup", "warm most evenings for about three weeks", "weight has dropped since the last visit three months ago", "eats little and no longer wants to play", "grandfather in the same room has been coughing for months and once spat blood", "a few crackles over the right upper chest"]
+      negatives: ["no wheeze", "no chest indrawing", "no sudden choking episode", "no bouts of coughing ending in a whoop"]
+      vitals: {temp_c: 38.1, rr: 32, hr: 112}
+  - id: "tuberculosis-v2"
+    expected: "tuberculosis"
+    lang: "banglish"
+    findings:
+      age_months: 30
+      sex: "F"
+      complaint: "golar pashe gota, 2 mash dhore aste aste boro hocche"
+      positives: ["golar dan pashe koekta gota eksathe lege ache, chaple betha nei", "boro gotar majhkhan ta norom hoye asche", "antibiotic khawar poreo gota kome nai", "ojon onek din dhore barche na", "majhe majhe halka jor", "fufu onek din dhore kashchen"]
+      negatives: ["golay betha ba lal bhab nei", "datey ba mathar chamray kono gha nei", "shash koshto nei", "gota gorom ba lal na"]
+      vitals: {temp_c: 37.6, rr: 28, hr: 108}
+  - id: "tuberculosis-v3"
+    expected: "tuberculosis"
+    lang: "bn"
+    findings:
+      age_months: 20
+      sex: "M"
+      complaint: "দুই সপ্তাহের বেশি জ্বর, এখন ঝিমিয়ে পড়েছে এবং আজ খিঁচুনি হয়েছে"
+      positives: ["প্রথমে অল্প জ্বর আর খিটখিটে ভাব ছিল", "কয়েক দিন ধরে বমি হচ্ছে", "ডাকলে ঠিকমতো সাড়া দেয় না", "ঘাড় শক্ত", "বাম চোখ ট্যারা হয়ে গেছে, আগে ছিল না", "বাইরে থেকে পাঁচ দিন ইনজেকশন অ্যান্টিবায়োটিক পেয়েও উন্নতি নেই", "বাড়িতে চাচার অনেক দিন ধরে কাশি আর ওজন কমছে", "শিশুটি বেশ রোগা"]
+      negatives: ["পাতলা পায়খানা নেই", "শরীরে কোনো র‍্যাশ বা রক্তবিন্দুর মতো দাগ নেই", "মাথায় আঘাতের ইতিহাস নেই"]
+      vitals: {temp_c: 38.6, rr: 36, hr: 138}

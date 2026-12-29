@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: nephrotic-syndrome-v1
+    expected: nephrotic-syndrome
+    lang: en
+    findings:
+      age_months: 40
+      sex: M
+      complaint: "Swelling of the face and body for 8 days"
+      positives: ["eyes almost shut with puffiness, worst on waking", "tummy has become big and full of fluid", "both feet and shins pit when pressed", "scrotum swollen", "passing much less urine than usual, colour looks normal"]
+      negatives: ["no red or cola-coloured urine", "no fever", "no recent sore throat or skin sores", "no breathing difficulty", "no yellow eyes"]
+      vitals: {temp_c: 36.8, rr: 26, hr: 104, bp: "92/60"}
+  - id: nephrotic-syndrome-v2
+    expected: nephrotic-syndrome
+    lang: banglish
+    findings:
+      age_months: 30
+      sex: F
+      complaint: "5 din dhore sokale chokh fula, allergy er osudh e komche na"
+      positives: ["ghum theke uthle chokher pata fula, bikale ektu kome", "mayer mote jama ar juta tight hoye geche", "paye angul diye chap dile halka gorto hoy", "prosrab ager cheye kom"]
+      negatives: ["chulkani ba rash nai", "prosrab lal na", "jor nai", "shash koshto nai", "khawa dawa motamuti thik ache"]
+      vitals: {temp_c: 36.7, rr: 28, hr: 108, bp: "90/58"}
+  - id: nephrotic-syndrome-v3
+    expected: nephrotic-syndrome
+    lang: bn
+    findings:
+      age_months: 62
+      sex: M
+      complaint: "দুই সপ্তাহ ধরে সারা শরীর ফোলা, গতকাল থেকে জ্বর ও তীব্র পেট ব্যথা"
+      positives: ["মুখ, হাত-পা ও অণ্ডকোষ ফোলা", "পেট অনেক ফুলে টানটান, হাত দিলে ব্যথায় কেঁদে ওঠে", "পেটে কান পেতে কোনো শব্দ পাওয়া যাচ্ছে না", "হাত-পা ঠান্ডা, নাড়ি দুর্বল", "নখে চাপ দিলে রং ফিরতে ৪ সেকেন্ড লাগে", "সারাদিনে প্রস্রাব খুব সামান্য", "নিস্তেজ হয়ে পড়ে আছে, বমি করছে"]
+      negatives: ["প্রস্রাব লাল নয়", "খিঁচুনি হয়নি", "জন্ডিস নেই", "শরীরের কোনো এক পাশ দুর্বল নয়"]
+      vitals: {temp_c: 39.1, rr: 38, hr: 152, bp: "78/50"}

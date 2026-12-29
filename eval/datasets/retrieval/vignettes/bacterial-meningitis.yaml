@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: bacterial-meningitis-v1
+    expected: bacterial-meningitis
+    lang: en
+    findings:
+      age_months: 48
+      sex: M
+      complaint: "High fever for 2 days with headache and throwing up"
+      positives: ["cannot bend chin to chest, cries when head is lifted", "very sleepy, answers only when shaken", "one fit this morning", "bright light bothers him"]
+      negatives: ["no fast breathing or chest indrawing", "no loose stool", "no head injury"]
+      vitals: {temp_c: 39.4, rr: 30, hr: 138}
+  - id: bacterial-meningitis-v2
+    expected: bacterial-meningitis
+    lang: banglish
+    findings:
+      age_months: 5
+      sex: F
+      complaint: "2 din dhore dudh khete chay na, khub khitkhite"
+      positives: ["kole nile aro beshi kande, chikon golay kanna", "gham ghum bhab, thik moto takay na", "mathar talu ektu uchu ar shokto", "halka jor", "2 bar bomi"]
+      negatives: ["khichuni hoy nai", "gha shokto mone hoy na", "shash koshto nai", "payekhana patla na"]
+      vitals: {temp_c: 37.9, rr: 44, hr: 164}
+  - id: bacterial-meningitis-v3
+    expected: bacterial-meningitis
+    lang: bn
+    findings:
+      age_months: 30
+      sex: M
+      complaint: "জ্বর, বারবার খিঁচুনি, এখন ডাকলে সাড়া দিচ্ছে না"
+      positives: ["অজ্ঞান, ব্যথা দিলে সামান্য নড়ে", "ঘাড় শক্ত, পিঠ ধনুকের মতো বাঁকা", "দুই চোখের মণি সমান নয়", "পায়ে ও পেটে বেগুনি দাগ, চাপ দিলে মিলায় না", "হাত-পা ঠান্ডা, নাড়ি দুর্বল", "শ্বাস অনিয়মিত"]
+      negatives: ["মাথায় আঘাতের ইতিহাস নেই", "বিষ বা ওষুধ খাওয়ার ইতিহাস নেই"]
+      vitals: {temp_c: 40.1, rr: 36, hr: 172}

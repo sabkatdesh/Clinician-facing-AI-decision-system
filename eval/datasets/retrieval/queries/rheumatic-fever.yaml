@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: rheumatic-fever-q1, disease: rheumatic-fever, text: "acute rheumatic fever diagnostic criteria and tests in a child", lang: en, fact_ids: [rheumatic-fever-F01, rheumatic-fever-F02, rheumatic-fever-F03, rheumatic-fever-F04, rheumatic-fever-F05, rheumatic-fever-F06, rheumatic-fever-F17, rheumatic-fever-F18, rheumatic-fever-F19]}
+  - {id: rheumatic-fever-q2, disease: rheumatic-fever, text: "rheumatic carditis with heart failure, what to give and doses?", lang: en, fact_ids: [rheumatic-fever-F11, rheumatic-fever-F15, rheumatic-fever-F16, rheumatic-fever-F20, rheumatic-fever-F24, rheumatic-fever-F25, rheumatic-fever-F26, rheumatic-fever-F27]}
+  - {id: rheumatic-fever-q3, disease: rheumatic-fever, text: "rheumatic fever secondary prophylaxis dose and how long", lang: en, fact_ids: [rheumatic-fever-F28, rheumatic-fever-F29, rheumatic-fever-F30, rheumatic-fever-F33]}
+  - {id: rheumatic-fever-q4, disease: rheumatic-fever, text: "বাতজ্বরে অ্যাসপিরিন আর পেনিসিলিনের ডোজ কত?", lang: bn, fact_ids: [rheumatic-fever-F21, rheumatic-fever-F22, rheumatic-fever-F23, rheumatic-fever-F31]}
+  - {id: rheumatic-fever-q5, disease: rheumatic-fever, text: "batjor e joint, skin ar chorea er lokkhon ki, chorea hole ki dibo?", lang: banglish, fact_ids: [rheumatic-fever-F07, rheumatic-fever-F08, rheumatic-fever-F09, rheumatic-fever-F10, rheumatic-fever-F12, rheumatic-fever-F13, rheumatic-fever-F14, rheumatic-fever-F32]}

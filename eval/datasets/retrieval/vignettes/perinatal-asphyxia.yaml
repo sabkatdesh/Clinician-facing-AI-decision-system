@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "perinatal-asphyxia-v1"
+    expected: "perinatal-asphyxia"
+    lang: "en"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "Born at home yesterday, now having jerking spells and very sleepy"
+      positives: ["mother was in labour for almost two days", "did not cry at birth and started breathing only after several minutes of rubbing and mouth-to-mouth", "repeated rhythmic jerking of one arm and leg since about 16 hours of age", "hard to wake, sucks weakly", "arms and legs feel a bit loose", "startle response is feeble", "both pupils small"]
+      negatives: ["no fever", "cord stump clean", "soft spot not bulging", "no visible malformation"]
+      vitals: {temp_c: 36.6, rr: 44, hr: 112}
+  - id: "perinatal-asphyxia-v2"
+    expected: "perinatal-asphyxia"
+    lang: "banglish"
+    findings:
+      age_months: 0
+      sex: "F"
+      complaint: "baby khub kanna korche ar ghumacche na, jonmo hoyeche 8 ghonta age"
+      positives: ["delivery er somoy nari golay pechano chilo", "jonmer por shathe shathe kade nai, pith ghoshe dewar por shash shuru hoy", "chokh boro kore takiye thake, ektu chuilei chomke ute", "halka shobde o dui hat jore chhoriye dey", "chokher moni boro"]
+      negatives: ["khichuni nai", "jor nai", "haat pa dhila na", "bomi nai"]
+      vitals: {temp_c: 36.8, rr: 54, hr: 158}
+  - id: "perinatal-asphyxia-v3"
+    expected: "perinatal-asphyxia"
+    lang: "bn"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "জন্মের পর থেকে সাড়া দিচ্ছে না, মাঝে মাঝে শ্বাস বন্ধ হয়ে যাচ্ছে"
+      positives: ["প্রসবের আগে মায়ের খিঁচুনি হয়েছিল ও রক্তচাপ খুব বেশি ছিল", "জন্মের সময় কাঁদেনি, অনেকক্ষণ ব্যাগ দিয়ে শ্বাস দিতে হয়েছে", "ডাকলে বা চিমটি দিলেও কোনো সাড়া নেই", "সারা শরীর একেবারে নেতিয়ে আছে, নিজে থেকে নড়ে না", "চুষতে বা গিলতে পারে না", "দুই চোখের মণি অসমান", "হাত-পায়ের রিফ্লেক্স পাওয়া যাচ্ছে না", "প্রস্রাব খুব কম হয়েছে", "ঠোঁট নীলচে, আঙুল চাপ দিলে রং ফিরতে ৫ সেকেন্ড লাগে"]
+      negatives: ["জ্বর নেই", "শরীরে কোনো আঘাতের দাগ বা মাথায় ফোলা নেই", "নাভিতে পুঁজ নেই"]
+      vitals: {temp_c: 35.8, rr: 16, hr: 86}

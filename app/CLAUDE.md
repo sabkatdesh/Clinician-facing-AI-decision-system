@@ -14,7 +14,7 @@
 | `errors.py`, `deadline.py` | typed errors, the retry rule, safe messages; the per-task time limit. |
 | `pipeline/checkpoint.py` | the Postgres connection pool for the checkpointer. |
 | `llm/prompts.py` | prompts, parsers, chains. |
-| `retrieval/` | `query_builder.py`, `search.py` (embed + hybrid search); `chapters.py` is unused until M05 removes it. |
+| `retrieval/` | today's path: `query_builder.py`, `search.py`. `v2/` (cards, claim index, rerank, section fallback; M05) runs only with `RETRIEVAL_V2=true`; `v2/adapter.py` is what `rag_node` calls. |
 | `knowledge/` | `store.py` (the only knowledge SQL, with `db/migrations/`), `embeddings.py`, `fusion.py`. |
 | `schemas/clinical.py` | Pydantic models for LLM outputs. |
 | `validation/validators.py` | pure validation functions. |

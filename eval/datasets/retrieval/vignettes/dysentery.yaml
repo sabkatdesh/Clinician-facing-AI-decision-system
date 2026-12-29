@@ -1,0 +1,35 @@
+version: 1
+status: draft
+vignettes:
+  - id: "dysentery-v1"
+    expected: "dysentery"
+    lang: "en"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "Passing red-stained loose motions since yesterday morning"
+      positives: ["goes to toilet about 10 times a day, only a little each time", "fresh red blood and slime mixed through the stool", "fever since two days", "cries with tummy cramps and keeps straining", "thirsty and grabs the cup", "eyes look a bit sunken"]
+      negatives: ["no vomiting of everything taken", "no fits", "no lump felt in the belly", "no bleeding from gums or skin"]
+      vitals: {temp_c: 38.9, rr: 32, hr: 132}
+
+  - id: "dysentery-v2"
+    expected: "dysentery"
+    lang: "banglish"
+    findings:
+      age_months: 16
+      sex: "F"
+      complaint: "Hothat onek jor, ekbar khichuni hoyechilo, tarpor patla payukhana"
+      positives: ["khichuni ekbar, alpo somoy chilo, ekhon jege ache", "prothome panir moto payukhana, aj sokal theke am ar rokto mishano", "payukhanar somoy kosh dey ar kande", "khete chay na", "pet e haat dile biroktto hoy"]
+      negatives: ["ghar shokto na", "kashi ba shash koshto nai", "pet fula nai", "buker dudh khete parche"]
+      vitals: {temp_c: 39.6, rr: 38, hr: 156}
+
+  - id: "dysentery-v3"
+    expected: "dysentery"
+    lang: "bn"
+    findings:
+      age_months: 22
+      sex: "M"
+      complaint: "চার দিন ধরে পায়খানার সাথে রক্ত যাচ্ছে, আজ থেকে বাচ্চা নেতিয়ে পড়েছে"
+      positives: ["দিনে অনেকবার অল্প অল্প পায়খানা, তাতে রক্ত আর আম", "ডাকলে ঠিকমতো সাড়া দেয় না", "পেট ফুলে আছে, চাপ দিলে ব্যথা পায়", "পানি মুখে দিলে খেতে পারছে না", "চোখ বসে গেছে", "পেটের চামড়া টেনে ছাড়লে খুব ধীরে ফেরে", "পায়খানার সময় মলদ্বার বের হয়ে আসে", "গায়ে জ্বর"]
+      negatives: ["পেটে কোনো চাকা পাওয়া যায়নি", "শরীরে কোথাও কালশিটে দাগ নেই", "খিঁচুনি হয়নি"]
+      vitals: {temp_c: 39.2, rr: 46, hr: 168}

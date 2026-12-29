@@ -1,0 +1,518 @@
+version: 1
+disease: status-epilepticus
+status: draft
+card_hash: d5d07262ec6b21b86d8d06fb538dbf7d3e8244a88e3be41e5a533f2e903cad71
+facts:
+- id: status-epilepticus-F01
+  category: criteria
+  table: false
+  text: The diagnosis applies when a fit goes on, or fits keep returning with no waking in between, beyond half
+    an hour.
+  values:
+  - 30 minutes
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '690'
+  anchors:
+    card:
+    - c2
+- id: status-epilepticus-F02
+  category: criteria
+  table: false
+  text: Suspect this emergency if the child is still fitting a further interval after the second diazepam dose.
+  values:
+  - 10 min
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c52
+- id: status-epilepticus-F03
+  category: criteria
+  table: false
+  text: 'Do not wait for the formal duration: start a benzodiazepine once a fit has lasted past a few minutes.'
+  values:
+  - 5 minutes
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - x3b
+- id: status-epilepticus-F04
+  category: red_flag
+  table: false
+  text: A child convulsing now, with a history of convulsions, or lethargic or unconscious has a general danger
+    sign and is classed as very severe disease needing urgent attention.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c5
+    - c7
+    - c76
+    - c78
+- id: status-epilepticus-F05
+  category: management
+  table: false
+  text: 'Before urgent hospital referral: stop an ongoing fit with diazepam, assess rapidly, protect against hypoglycaemia
+    and keep the child warm, without delaying transfer.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c46
+    - c58
+    - c59
+    - c60
+- id: status-epilepticus-F06
+  category: management
+  table: false
+  text: 'First secure the airway: suction out secretions or vomit, position with head tilt and chin lift, and support
+    breathing by bag and mask or intubation if apnoea threatens.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 14533e76ba58a52b
+    page: '249'
+  anchors:
+    card: []
+- id: status-epilepticus-F07
+  category: dose
+  table: false
+  text: For breathlessness or blueness give oxygen, either by face mask or by nasal catheter at the stated flow
+    rates.
+  values:
+  - 5L/min
+  - 1-2 L/min
+  source:
+  - source: mollah
+    section_key: 14533e76ba58a52b
+    page: '249'
+  anchors:
+    card:
+    - d1
+    - d2
+- id: status-epilepticus-F08
+  category: dose
+  table: false
+  text: First-line drug is rectal diazepam by body weight, given again if the fit has not stopped after the waiting
+    interval.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d9
+    - c51
+    - x1a
+    - x1b
+- id: status-epilepticus-F09
+  category: dose
+  table: false
+  text: A single rectal diazepam dose has an upper limit.
+  values:
+  - max 10 mg
+  source:
+  - source: mollah
+    section_key: 1ec600691daef9da
+    page: '249'
+  anchors:
+    card:
+    - d9
+    - x1b
+- id: status-epilepticus-F10
+  category: dose
+  table: true
+  text: Rectal volumes of the diazepam ampoule rise by weight band, from under five kilograms up to the oldest preschool
+    band.
+  values:
+  - 10 mg/2 ml
+  - 0.5 ml
+  - 1.0 ml
+  - 1.5 ml
+  - 2.0 ml
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d10
+    - d11
+    - d12
+    - d13
+    - x2a
+- id: status-epilepticus-F11
+  category: management
+  table: false
+  text: For rectal dosing use a small syringe with the needle removed, pass it well inside the rectum, then squeeze
+    the buttocks closed for some minutes.
+  values:
+  - 4–5 cm
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card: []
+- id: status-epilepticus-F12
+  category: dose
+  table: false
+  text: When a drip is already in place, the second diazepam dose may go intravenously at a lower amount than the
+    rectal one.
+  values:
+  - 0.25 mg/kg
+  - 0.05 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - d30
+    - x9a
+- id: status-epilepticus-F13
+  category: red_flag
+  table: false
+  text: Diazepam is capped at two doses; a continuing fit calls for a second-line anticonvulsant instead of a third.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c87
+    - c66
+    - c52
+- id: status-epilepticus-F14
+  category: dose
+  table: false
+  text: 'Second-line option: phenobarbital into muscle or vein, run over a quarter of an hour.'
+  values:
+  - 15 mg/kg
+  - 15 min
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - d15
+    - x5a
+- id: status-epilepticus-F15
+  category: dose
+  table: false
+  text: 'Alternative second-line option: intravenous phenytoin infused slowly, using a line separate from the one
+    for diazepam.'
+  values:
+  - 15–18 mg/kg
+  - 60 min
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - d16
+    - c89
+    - x6a
+- id: status-epilepticus-F16
+  category: red_flag
+  table: false
+  text: Phenytoin is caustic, so a reliable vein is essential; leakage into tissue causes local injury.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c88
+    - d16
+- id: status-epilepticus-F17
+  category: dose
+  table: false
+  text: In a baby younger than a fortnight, control fits with phenobarbital rather than diazepam.
+  values:
+  - 20 mg/kg
+  - 2 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c64
+    - c98
+    - d14
+- id: status-epilepticus-F18
+  category: red_flag
+  table: false
+  text: Breathing can stop, particularly after diazepam, so a correctly sized bag and mask must be at hand.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c44
+- id: status-epilepticus-F19
+  category: management
+  table: false
+  text: With high fever, undress the child and give nothing by mouth until the fit is controlled because of aspiration
+    risk; paracetamol or ibuprofen follow once swallowing is safe.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 765f1a3ddb28c547
+    page: '15'
+  anchors:
+    card:
+    - c53
+    - c85
+- id: status-epilepticus-F20
+  category: dose
+  table: true
+  text: Lorazepam, intravenous or intranasal, is another benzodiazepine choice, dosed by weight with a per-dose
+    ceiling.
+  values:
+  - 0.1 mg/kg
+  - 4 mg
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - d21
+- id: status-epilepticus-F21
+  category: dose
+  table: true
+  text: Midazolam can be given by vein, muscle, nose or cheek when choosing a benzodiazepine, with a per-dose ceiling.
+  values:
+  - 0.1-0.2 mg/kg
+  - 10 mg
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - d25
+    - x7b
+- id: status-epilepticus-F22
+  category: dose
+  table: true
+  text: Levetiracetam by vein is a further second-line agent, with a weight-based dose and a maximum.
+  values:
+  - 60 mg/kg
+  - 4,500 mg
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - d23
+- id: status-epilepticus-F23
+  category: management
+  table: false
+  text: Refractory fitting needs a midazolam or pentobarbital infusion with airway protection, blood pressure support
+    and ideally EEG monitoring, then general anaesthesia if that fails.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - c68
+    - c69
+    - c70
+    - x10b
+- id: status-epilepticus-F24
+  category: investigation
+  table: false
+  text: Check blood sugar in an unconscious child; low values are defined by a lower cut-off normally and a higher
+    one in severe malnutrition.
+  values:
+  - 2.5 mmol/litre
+  - 45 mg/dl
+  - 3.0 mmol/litre
+  - 54 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card: []
+- id: status-epilepticus-F25
+  category: management
+  table: false
+  text: If glucose cannot be measured in an unconscious child, give treatment for hypoglycaemia anyway.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c20
+- id: status-epilepticus-F26
+  category: management
+  table: false
+  text: To guard against low sugar during transfer in a child who cannot swallow, pass milk or sugar water down
+    a nasogastric tube.
+  values:
+  - 50 ml
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d7
+- id: status-epilepticus-F27
+  category: investigation
+  table: false
+  text: Immediate bloods include glucose, sodium, calcium, magnesium, full count, anticonvulsant levels and toxicology
+    where relevant.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '691'
+  anchors:
+    card:
+    - c26
+    - c27
+- id: status-epilepticus-F28
+  category: investigation
+  table: false
+  text: Lumbar puncture is indicated for suspected meningitis only when nothing suggests raised pressure inside
+    the skull.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '23'
+  anchors:
+    card:
+    - c29
+- id: status-epilepticus-F29
+  category: red_flag
+  table: false
+  text: Unequal pupils, rigid posturing, limb or trunk paralysis and irregular respiration point to raised intracranial
+    pressure and forbid lumbar puncture.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '23'
+  anchors:
+    card:
+    - c82
+    - c86
+- id: status-epilepticus-F30
+  category: feature
+  table: false
+  text: In a known epileptic child, stopping anticonvulsants suddenly or taking them irregularly is a key trigger.
+  values: []
+  source:
+  - source: mollah
+    section_key: 7d80516ab030bb1e
+    page: '249'
+  anchors:
+    card:
+    - c9
+- id: status-epilepticus-F31
+  category: feature
+  table: false
+  text: Underlying causes to consider are CNS infection, low glucose, electrolyte disturbance, head injury, poisoning
+    or drugs, stroke or bleed, metabolic disease and hypoxia.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5bc586f5d9e38c4f
+    page: '690'
+  anchors:
+    card:
+    - c11
+    - c8
+- id: status-epilepticus-F32
+  category: exam
+  table: false
+  text: Look for stiff neck, bulging fontanelle, pupil changes, head trauma, petechiae, abnormal posture and blood
+    pressure, and track the level of consciousness.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 8751531a52a6257b
+    page: '23'
+  anchors:
+    card:
+    - c17
+    - c18
+    - c19
+- id: status-epilepticus-F33
+  category: management
+  table: false
+  text: A shocked child, shown by low systolic pressure and slow capillary refill, gets a rapid normal saline bolus,
+    repeated if there is no improvement (severe malnutrition needs a different fluid plan).
+  values:
+  - 20 ml/kg
+  - '>3 seconds'
+  source:
+  - source: mollah
+    section_key: 14533e76ba58a52b
+    page: '249'
+  anchors:
+    card:
+    - c74
+    - c81
+    - c102
+    - d3
+    - x8a
+- id: status-epilepticus-F34
+  category: management
+  table: false
+  text: Keep watching heart rate, blood pressure, capillary refill, oxygen saturation and breathing pattern during
+    and after treatment.
+  values: []
+  source:
+  - source: mollah
+    section_key: 7a4019a9de5e0c13
+    page: '250'
+  anchors:
+    card:
+    - c24
+- id: status-epilepticus-F35
+  category: management
+  table: false
+  text: To prevent another episode, counsel parents on taking anticonvulsants regularly and avoiding triggers.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6c2ebcb5480642c2
+    page: '250'
+  anchors:
+    card:
+    - c96
+    - c97

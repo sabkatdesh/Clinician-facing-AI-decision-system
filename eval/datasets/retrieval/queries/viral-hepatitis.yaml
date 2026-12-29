@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "viral-hepatitis-q1", disease: "viral-hepatitis", text: "acute viral hepatitis child when to admit or refer, danger signs?", lang: "en", fact_ids: ["viral-hepatitis-F01", "viral-hepatitis-F02", "viral-hepatitis-F03", "viral-hepatitis-F04", "viral-hepatitis-F05"]}
+  - {id: "viral-hepatitis-q2", disease: "viral-hepatitis", text: "jaundice with fever child, which tests for viral hepatitis and how to interpret?", lang: "en", fact_ids: ["viral-hepatitis-F10", "viral-hepatitis-F11", "viral-hepatitis-F12", "viral-hepatitis-F13", "viral-hepatitis-F14", "viral-hepatitis-F15", "viral-hepatitis-F16"]}
+  - {id: "viral-hepatitis-q3", disease: "viral-hepatitis", text: "HBsAg positive mother newborn prophylaxis, hep A contact prophylaxis dose", lang: "en", fact_ids: ["viral-hepatitis-F24", "viral-hepatitis-F25", "viral-hepatitis-F26", "viral-hepatitis-F27", "viral-hepatitis-F28"]}
+  - {id: "viral-hepatitis-q4", disease: "viral-hepatitis", text: "বাচ্চার ভাইরাল হেপাটাইটিস হলে চিকিৎসা কী, খাবার ও বিশ্রাম কেমন হবে, ভিটামিন কে কখন দেব?", lang: "bn", fact_ids: ["viral-hepatitis-F17", "viral-hepatitis-F18", "viral-hepatitis-F19", "viral-hepatitis-F20", "viral-hepatitis-F21"]}
+  - {id: "viral-hepatitis-q5", disease: "viral-hepatitis", text: "bachchar hepatitis er lokkhon ki, koto din incubation, kon type chronic hoy?", lang: "banglish", fact_ids: ["viral-hepatitis-F06", "viral-hepatitis-F07", "viral-hepatitis-F08", "viral-hepatitis-F09", "viral-hepatitis-F22", "viral-hepatitis-F23"]}

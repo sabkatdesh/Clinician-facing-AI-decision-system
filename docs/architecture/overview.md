@@ -27,16 +27,24 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 | 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (normalized in `llm/stage_rules.py`) |
 | 1C-ii | stage_1c_ii | LLAMA_4_SCOUT | SystemicExaminationCoT (primary + 2 alt diagnoses) |
 | HITL3 | hitl_diagnosis_node | — | approve provisional diagnosis / note |
-| RAG | rag_node | — | per diagnosis: build_query → embed → hybrid search in `knowledge` (top 15) |
+| RAG | rag_node | — | per diagnosis: today's hybrid search (top 15), or retrieval v2 with `RETRIEVAL_V2=true` |
 After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_node → hitl_crag_node → final report.
 
 ## Retrieval (app.retrieval, app.knowledge)
 1. `build_query(disease, "diagnosis")`.
 2. `retrieval.search.search(query)`: Titan embedding (`knowledge.embeddings`), then `KnowledgeStore.hybrid_search`:
-   pgvector cosine (HNSW) and Postgres full-text, joined by reciprocal rank fusion. No rerank and no chapter filter
-   until M05 (`chapters.py` is unused).
+   pgvector cosine (HNSW) and Postgres full-text, joined by reciprocal rank fusion. No rerank and no filter.
 3. If nothing is found for the primary diagnosis, `crag.apply_evidence_rule` marks the result unverified and turns a
    `confirmed` verdict into `uncertain`. Since M03b the knowledge tables hold Nelson Essentials.
+
+### Retrieval v2 (`app/retrieval/v2/`, M05, off by default)
+`RETRIEVAL_V2=true` makes `rag_node` use it. It serves disease cards (with `CARDS_BETA`, AI-checked ones, labelled).
+- **Context for a named disease:** the whole card (claims with their source and page, every dose line). If the disease has
+  no card, a search inside its mapped sections (`knowledge.disease_sections`) that returns whole sections. The product
+  audience gets no book text from unlicensed sources, so with today's five sources it gets cards only.
+- **Candidate diseases from findings** (`service.candidates_for`, not called by the pipeline yet; M06): claim-level index
+  `knowledge.card_index` (Titan, as the section chunks; `CARD_EMBEDDING_MODEL_ID` can change it), vector + full-text, weighted RRF, then one listwise LLM rerank (`RERANK_MODEL_ID`).
+- Index and disease-section map: `scripts/build_retrieval_index.py` (dev only). Measured by `python -m eval.run retrieval`.
 
 ## Ingestion (app.ingestion, offline; nothing in the pipeline uses it yet)
 `python -m app.ingestion.run parse|qa --profile nelson-essentials [--pages 377-400]` turns a book PDF into local files under
@@ -49,7 +57,7 @@ their headings, so most sections are `other`).
 3. `outline.py` ties each PDF outline entry to its printed heading; `assemble.py` puts lines in reading order and into sections; `tables.py` joins continued tables, checks numbers and flags `is_dosing` and `needs_review`.
 4. `qa.py` reports coverage, orphans, duplicates and a fingerprint, in numbers only. `artifacts.py` saves each page, so a stopped run continues.
 
-## Disease cards (app.cards, offline; no route uses them yet)
+## Disease cards (app.cards, offline; served only by retrieval v2)
 `python -m app.cards.run pack|check|event|status|show|report|load`. Cards are drafted and validated by agents into
 `data/cards/` (git-ignored); code checks cover schema, citations, numbers and copying (ADR 0017). `load` writes the
 AI-checked ones to `knowledge.cards` (migration 0003). `KnowledgeStore.served_card` returns signed cards only;
@@ -59,7 +67,7 @@ with `beta=True` (`CARDS_BETA`) also AI-checked ones, labelled. Only `sign_card`
 ## Data stores
 - Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports
   (DDL in [`schema.sql`](schema.sql)), LangGraph checkpoint tables.
-- `knowledge` schema (same Postgres, `db/migrations/`): sources, documents, diseases, sections, chunks, tables, figures, cards and reviews. RLS on with no policies and no grants: only the backend's direct connection reads it.
+- `knowledge` schema (same Postgres, `db/migrations/`): sources, documents, diseases, sections, chunks, tables, figures, cards and reviews, the card index and the disease-section map. RLS on with no policies and no grants: only the backend's direct connection reads it.
 - Upstash Redis: Celery broker/backend only (certificate verified on `rediss://`).
 
 ## Run commands

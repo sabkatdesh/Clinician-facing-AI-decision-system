@@ -66,6 +66,12 @@ def embedding_settings() -> dict:
     }
 
 
+def card_embedding_settings() -> dict:
+    """The model of the retrieval v2 card index (ADR 0018); section chunks keep EMBEDDING_MODEL_ID."""
+    settings = embedding_settings()
+    return settings | {"model_id": os.environ.get("CARD_EMBEDDING_MODEL_ID") or settings["model_id"]}
+
+
 def knowledge_db_url() -> str | None:
     """Where the knowledge schema lives; the main database unless KNOWLEDGE_DB_URL says otherwise."""
     return os.environ.get("KNOWLEDGE_DB_URL") or os.environ.get("SUPABASE_DB_URL")
@@ -74,6 +80,16 @@ def knowledge_db_url() -> str | None:
 def cards_beta() -> bool:
     """AI-checked cards may be shown, labelled (ADR 0016). Off unless CARDS_BETA is "true"."""
     return (os.environ.get("CARDS_BETA") or "").strip().lower() == "true"
+
+
+def retrieval_v2() -> bool:
+    """`rag_node` reads disease cards (M05) instead of the old chunk search. Off unless RETRIEVAL_V2 is "true"."""
+    return (os.environ.get("RETRIEVAL_V2") or "").strip().lower() == "true"
+
+
+def rerank_model_id() -> str:
+    """Pinned apart from BEDROCK_MODEL_ID, so changing the pipeline's model does not change retrieval."""
+    return os.environ.get("RERANK_MODEL_ID") or "openai.gpt-oss-120b-1:0"
 
 
 DEFAULT_ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000"

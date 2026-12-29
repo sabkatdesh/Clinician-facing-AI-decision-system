@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "epilepsy-v1"
+    expected: "epilepsy"
+    lang: "en"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "Two episodes of whole body shaking, three weeks apart"
+      positives: ["suddenly went stiff and then jerked both arms and legs for about 2 minutes", "bit the side of his tongue", "wet his pants during the episode", "slept and was muddled for half an hour afterwards", "second episode happened early in the morning after staying up late"]
+      negatives: ["no fever on either day", "no head injury", "no neck stiffness", "no weakness of any limb", "nothing swallowed by accident"]
+      vitals: {temp_c: 36.8, rr: 22, hr: 92}
+  - id: "epilepsy-v2"
+    expected: "epilepsy"
+    lang: "banglish"
+    findings:
+      age_months: 78
+      sex: "F"
+      complaint: "majhe majhe hotath chup kore takiye thake, porashonay pichiye jacche"
+      positives: ["kotha bolte bolte theme jay, koyek second por abar shuru kore", "tokhon chokh upore uthe jay", "dakle shara dey na", "dine onek bar hoy, koyek mash dhore", "pore kichu mone thake na", "school theke bole monojog nai"]
+      negatives: ["jor nai", "mathay aghat nai", "pore jay na", "hat pa e durbolota nai"]
+      vitals: {temp_c: 36.7, rr: 22, hr: 90}
+  - id: "epilepsy-v3"
+    expected: "epilepsy"
+    lang: "bn"
+    findings:
+      age_months: 60
+      sex: "M"
+      complaint: "৪০ মিনিট ধরে খিঁচুনি চলছে, জ্ঞান ফিরছে না"
+      positives: ["হাত পা শক্ত হয়ে বারবার ঝাঁকুনি দিচ্ছে", "ডাকলে বা ব্যথা দিলে সাড়া নেই", "মুখে ফেনা ও লালা জমে আছে", "ঠোঁট নীলচে", "গত এক বছরে কয়েকবার একই রকম হয়েছে", "প্রতিদিনের ওষুধ ৫ দিন আগে থেকে বন্ধ"]
+      negatives: ["জ্বর নেই", "ঘাড় শক্ত নয়", "মাথায় আঘাতের ইতিহাস নেই", "বিষ বা অন্য কিছু খাওয়ার ইতিহাস নেই"]
+      vitals: {temp_c: 37.2, rr: 38, hr: 148, spo2: 88}

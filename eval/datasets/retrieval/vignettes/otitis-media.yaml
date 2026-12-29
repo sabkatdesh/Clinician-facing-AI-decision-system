@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "otitis-media-v1"
+    expected: "otitis-media"
+    lang: "en"
+    findings:
+      age_months: 20
+      sex: "M"
+      complaint: "Woke up screaming last night holding his right ear"
+      positives: ["runny nose and mild cough for 4 days", "fever since yesterday", "keeps pulling at the right ear and cannot settle to sleep", "right ear drum looks very red and pushed outward", "left ear looks normal"]
+      negatives: ["no discharge from either ear", "no swelling or pain behind the ear", "no fits", "drinking well", "no neck stiffness"]
+      vitals: {temp_c: 38.8, rr: 32, hr: 128}
+  - id: "otitis-media-v2"
+    expected: "otitis-media"
+    lang: "banglish"
+    findings:
+      age_months: 8
+      sex: "F"
+      complaint: "2 din dhore khub khitkhite, thik moto dudh khacche na"
+      positives: ["kichu din age thekei nak diye pani porche", "halka jor", "shuiye dile beshi kande, raate ghumate pare na", "ekta kaner porda lalche ar ghola dekhacche"]
+      negatives: ["kan diye kichu ber hoy nai", "kaner pichone fola nai", "khichuni nai", "bomi nai", "buk debe jacche na", "matha r talu fola nai"]
+      vitals: {temp_c: 37.9, rr: 38, hr: 134}
+  - id: "otitis-media-v3"
+    expected: "otitis-media"
+    lang: "bn"
+    findings:
+      age_months: 36
+      sex: "M"
+      complaint: "কানের পেছনে ফুলে গেছে, সাথে অনেক জ্বর"
+      positives: ["দশ দিন আগে কানে ব্যথা শুরু হয়েছিল", "পাঁচ দিন ধরে বাম কান থেকে হলুদ পুঁজ পড়ছে", "বাম কানের পেছনে লাল ফোলা, চাপ দিলে খুব ব্যথা পায়", "বাম কানটা নিচের দিকে ও বাইরের দিকে সরে গেছে", "ঝিমিয়ে আছে, খেতে চাইছে না"]
+      negatives: ["খিঁচুনি হয়নি", "ঘাড় শক্ত নয়", "সব খাবার বমি করে দিচ্ছে না", "গায়ে কোনো র‍্যাশ নেই"]
+      vitals: {temp_c: 39.6, rr: 34, hr: 148}

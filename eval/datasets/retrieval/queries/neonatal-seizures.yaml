@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: neonatal-seizures-q1, disease: neonatal-seizures, text: "newborn fitting, phenobarbitone loading and repeat dose, what if still not controlled?", lang: en, fact_ids: [neonatal-seizures-F17, neonatal-seizures-F22, neonatal-seizures-F23, neonatal-seizures-F24, neonatal-seizures-F25, neonatal-seizures-F29]}
+  - {id: neonatal-seizures-q2, disease: neonatal-seizures, text: "jitteriness vs seizure in neonate, subtle signs?", lang: en, fact_ids: [neonatal-seizures-F01, neonatal-seizures-F02, neonatal-seizures-F03]}
+  - {id: neonatal-seizures-q3, disease: neonatal-seizures, text: "neonatal convulsion causes by age of onset and what tests to send", lang: en, fact_ids: [neonatal-seizures-F05, neonatal-seizures-F06, neonatal-seizures-F07, neonatal-seizures-F08, neonatal-seizures-F09, neonatal-seizures-F10, neonatal-seizures-F12, neonatal-seizures-F13, neonatal-seizures-F14, neonatal-seizures-F15, neonatal-seizures-F16]}
+  - {id: neonatal-seizures-q4, disease: neonatal-seizures, text: "নবজাতকের খিঁচুনিতে গ্লুকোজ, ক্যালসিয়াম, ম্যাগনেসিয়াম কম থাকলে কত ডোজ দেব?", lang: bn, fact_ids: [neonatal-seizures-F04, neonatal-seizures-F20, neonatal-seizures-F21, neonatal-seizures-F26, neonatal-seizures-F27, neonatal-seizures-F28]}
+  - {id: neonatal-seizures-q5, disease: neonatal-seizures, text: "newborn er khichuni, sepsis thakle kon antibiotic koto dose, kokhon refer korbo?", lang: banglish, fact_ids: [neonatal-seizures-F11, neonatal-seizures-F18, neonatal-seizures-F19, neonatal-seizures-F30, neonatal-seizures-F31, neonatal-seizures-F32, neonatal-seizures-F33]}

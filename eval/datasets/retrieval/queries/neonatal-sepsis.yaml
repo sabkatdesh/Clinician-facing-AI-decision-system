@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "neonatal-sepsis-q1", disease: "neonatal-sepsis", text: "danger signs of serious infection in a baby under 2 months, when to refer?", lang: "en", fact_ids: ["neonatal-sepsis-F01", "neonatal-sepsis-F02", "neonatal-sepsis-F03", "neonatal-sepsis-F05", "neonatal-sepsis-F06", "neonatal-sepsis-F09", "neonatal-sepsis-F10", "neonatal-sepsis-F11", "neonatal-sepsis-F33"]}
+  - {id: "neonatal-sepsis-q2", disease: "neonatal-sepsis", text: "newborn sepsis antibiotic choice, dose and duration", lang: "en", fact_ids: ["neonatal-sepsis-F17", "neonatal-sepsis-F18", "neonatal-sepsis-F19", "neonatal-sepsis-F20", "neonatal-sepsis-F27", "neonatal-sepsis-F28", "neonatal-sepsis-F29", "neonatal-sepsis-F30"]}
+  - {id: "neonatal-sepsis-q3", disease: "neonatal-sepsis", text: "neonatal sepsis workup and risk factors", lang: "en", fact_ids: ["neonatal-sepsis-F04", "neonatal-sepsis-F07", "neonatal-sepsis-F08", "neonatal-sepsis-F12", "neonatal-sepsis-F13", "neonatal-sepsis-F14"]}
+  - {id: "neonatal-sepsis-q4", disease: "neonatal-sepsis", text: "রেফার করার আগে ছোট শিশুকে কী কী দেব, আর রেফার সম্ভব না হলে কী করব?", lang: "bn", fact_ids: ["neonatal-sepsis-F15", "neonatal-sepsis-F16", "neonatal-sepsis-F24", "neonatal-sepsis-F25", "neonatal-sepsis-F26"]}
+  - {id: "neonatal-sepsis-q5", disease: "neonatal-sepsis", text: "sick newborn er supportive care ki? oxygen, fluid, sugar, khichuni, jor", lang: "banglish", fact_ids: ["neonatal-sepsis-F21", "neonatal-sepsis-F22", "neonatal-sepsis-F23", "neonatal-sepsis-F31", "neonatal-sepsis-F32"]}

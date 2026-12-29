@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: typhoid-fever-v1
+    expected: typhoid-fever
+    lang: en
+    findings:
+      age_months: 96
+      sex: M
+      complaint: "Fever for 9 days, getting higher day by day"
+      positives: ["tummy ache", "has not passed stool for 3 days", "headache", "does not want to eat", "tongue has a thick white-brown coat", "spleen can be felt", "a few small pink flat spots on the upper tummy"]
+      negatives: ["no neck stiffness", "no fast or difficult breathing", "no burning on passing urine", "no joint swelling"]
+      vitals: {temp_c: 39.4, rr: 24, hr: 98}
+  - id: typhoid-fever-v2
+    expected: typhoid-fever
+    lang: banglish
+    findings:
+      age_months: 20
+      sex: F
+      complaint: "5 din dhore jor, sathe patla paykhana"
+      positives: ["din e 4 bar patla paykhana", "majhe majhe bomi", "khete chay na", "khitkhite hoye ache", "pet ektu fola", "liver ektu boro"]
+      negatives: ["paykhanay rokto nei", "ghar shokto na", "buk debe jacche na", "kan theke pani porche na"]
+      vitals: {temp_c: 38.8, rr: 34, hr: 132}
+  - id: typhoid-fever-v3
+    expected: typhoid-fever
+    lang: bn
+    findings:
+      age_months: 120
+      sex: M
+      complaint: "দুই সপ্তাহ ধরে জ্বর, আজ সকাল থেকে হঠাৎ তীব্র পেট ব্যথা"
+      positives: ["বারবার বমি", "পেট ফুলে আছে, হাত দিলেই ব্যথায় কুঁকড়ে যায়", "খুব ফ্যাকাশে", "হাত-পা ঠান্ডা", "ঝিমিয়ে আছে, এলোমেলো কথা বলছে", "জিভে ময়লার পুরু আস্তর"]
+      negatives: ["ঘাড় শক্ত নয়", "পেটে আঘাত লাগার ইতিহাস নেই", "শ্বাসকষ্ট নেই"]
+      vitals: {temp_c: 39.2, rr: 36, hr: 148}

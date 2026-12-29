@@ -1,0 +1,447 @@
+version: 1
+disease: sepsis-septic-shock
+status: draft
+card_hash: 8009f723755c143a265afa9dc9ee9694144c760255870b7e78836b8bbb52568e
+facts:
+- id: sepsis-septic-shock-F01
+  category: criteria
+  table: false
+  text: Think of septicaemia in any febrile, very unwell child once other explanations have not turned up.
+  source:
+  - source: who-pocket-book
+    section_key: 183a3949994dbccc
+    page: '179'
+  anchors:
+    card:
+    - c1
+- id: sepsis-septic-shock-F02
+  category: criteria
+  table: false
+  text: Septic shock is recognised by poorly perfused cool hands, refill slower than the cut-off, a rapid thready
+    pulse, low blood pressure and altered mentation.
+  values:
+  - 3 s
+  source:
+  - source: who-pocket-book
+    section_key: 285770ff92239783
+    page: '179'
+  anchors:
+    card:
+    - c20
+    - c87
+- id: sepsis-septic-shock-F03
+  category: criteria
+  table: false
+  text: The systemic inflammatory response needs at least two abnormalities among temperature (high or low), heart
+    rate, fast breathing and white cell count.
+  values:
+  - 38°C
+  - 36°C
+  - 12,000 cells
+  source:
+  - source: nelson-essentials
+    section_key: f806f026010649e7
+    page: '151'
+  anchors:
+    card:
+    - c12
+    - c13
+    - c14
+    - c15
+    - c16
+- id: sepsis-septic-shock-F04
+  category: feature
+  table: false
+  text: Sepsis may arise secondary to bacterial infection elsewhere, for example of the lungs, meninges or urinary
+    tract.
+  source:
+  - source: who-pocket-book
+    section_key: 183a3949994dbccc
+    page: '179'
+  anchors:
+    card:
+    - c2
+- id: sepsis-septic-shock-F05
+  category: feature
+  table: false
+  text: Haemorrhagic skin spots (petechiae, purpura) point to meningococcal disease in places where that infection
+    is frequent.
+  source:
+  - source: who-pocket-book
+    section_key: 183a3949994dbccc
+    page: '179'
+  anchors:
+    card:
+    - c11
+- id: sepsis-septic-shock-F06
+  category: feature
+  table: false
+  text: 'Early distributive shock can be warm: the child stays alert, pulses are full, refill is brisk and some
+    urine is still passed.'
+  source:
+  - source: nelson-essentials
+    section_key: 3a9b52f5bbf4dcab
+    page: '152'
+  anchors:
+    card:
+    - c17
+- id: sepsis-septic-shock-F07
+  category: feature
+  table: false
+  text: Without treatment, distributive shock progresses to mottled cold limbs, slow refill, vasoconstriction and
+    falling blood pressure.
+  source:
+  - source: nelson-essentials
+    section_key: 3a9b52f5bbf4dcab
+    page: '152'
+  anchors:
+    card:
+    - c18
+- id: sepsis-septic-shock-F08
+  category: exam
+  table: false
+  text: Strip the child completely and search the whole body for a local infective focus before concluding none
+    exists.
+  source:
+  - source: who-pocket-book
+    section_key: ee2acd16607121a3
+    page: '179'
+  anchors:
+    card:
+    - c24
+- id: sepsis-septic-shock-F09
+  category: exam
+  table: false
+  text: Signs of systemic illness include poor feeding or drinking, fits, drowsiness, vomiting all intake and rapid
+    breathing.
+  source:
+  - source: who-pocket-book
+    section_key: ee2acd16607121a3
+    page: '179'
+  anchors:
+    card:
+    - c9
+- id: sepsis-septic-shock-F10
+  category: investigation
+  table: false
+  text: 'Work-up is guided by presentation: blood count, blood culture, urine analysis with culture, and a chest
+    film.'
+  source:
+  - source: who-pocket-book
+    section_key: 285770ff92239783
+    page: '179'
+  anchors:
+    card:
+    - c27
+- id: sepsis-septic-shock-F11
+  category: investigation
+  table: false
+  text: Exclude competing causes of fever with a malaria smear and, where meningitis is possible, a lumbar puncture.
+  source:
+  - source: who-pocket-book
+    section_key: ee2acd16607121a3
+    page: '179'
+  anchors:
+    card:
+    - c6
+    - c7
+    - c33
+    - c34
+- id: sepsis-septic-shock-F12
+  category: investigation
+  table: false
+  text: Resuscitation of a shocked child comes ahead of tests; correct low glucose during stabilisation, then check
+    blood gas and lactate.
+  source:
+  - source: nelson-essentials
+    section_key: 87bac58d0fabb821
+    page: '152'
+  anchors:
+    card:
+    - c29
+    - c59
+    - c30
+- id: sepsis-septic-shock-F13
+  category: red_flag
+  table: false
+  text: A child of 2 months to 5 years with any general danger sign (unable to drink, vomits everything, convulsions,
+    lethargic or unconscious) is very severely ill and needs urgent referral.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c71
+    - c72
+    - c82
+    - c83
+    - c84
+    - c85
+- id: sepsis-septic-shock-F14
+  category: management
+  table: false
+  text: 'Before sending a child with danger signs onward: stop any ongoing fit with diazepam, guard against hypoglycaemia,
+    keep warm, and do not let these steps delay transfer.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c60
+    - c58
+    - c57
+    - c73
+- id: sepsis-septic-shock-F15
+  category: management
+  table: false
+  text: Antibiotic therapy must begin without delay once septicaemia is suspected.
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c41
+- id: sepsis-septic-shock-F16
+  category: dose
+  table: false
+  text: First-line regimen is intravenous ampicillin six-hourly together with once-daily gentamicin, continued for
+    about a week to ten days.
+  values:
+  - 50 mg/kg
+  - 6 h
+  - 7.5 mg/kg
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c42
+    - d4
+    - d5
+- id: sepsis-septic-shock-F17
+  category: dose
+  table: false
+  text: The alternative regimen is ceftriaxone by vein as a single daily dose, run in slowly.
+  values:
+  - 80–100 mg/kg
+  - 30–60 min
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c43
+    - d6
+- id: sepsis-septic-shock-F18
+  category: dose
+  table: false
+  text: If Staphylococcus is strongly suspected, switch to flucloxacillin six-hourly combined with daily gentamicin.
+  values:
+  - 50 mg/kg
+  - 6 h
+  - 7.5 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c44
+    - d7
+    - d8
+- id: sepsis-septic-shock-F19
+  category: management
+  table: false
+  text: Oxygen is indicated for a septic child who is shocked or struggling to breathe.
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c45
+- id: sepsis-septic-shock-F20
+  category: dose
+  table: false
+  text: For septic shock push isotonic crystalloid (saline or Ringer's lactate) fast, reassess, and repeat while
+    shock persists up to a ceiling total.
+  values:
+  - 20 ml/kg
+  - 60 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c122
+    - c123
+    - c49
+    - c126
+    - c129
+    - d29
+- id: sepsis-septic-shock-F21
+  category: dose
+  table: true
+  text: On the shock fluid chart, a toddler aged one to under three years receives this bolus volume.
+  values:
+  - 250 ml
+  - 3 years
+  - 14 kg
+  source:
+  - source: who-pocket-book
+    section_key: 18bbcf775afd9c0d
+    page: '13'
+  anchors:
+    card:
+    - d33
+- id: sepsis-septic-shock-F22
+  category: management
+  table: false
+  text: Shock not responding to fluid boluses calls for an adrenaline or dopamine infusion where these are available.
+  source:
+  - source: who-pocket-book
+    section_key: c155dac51a729280
+    page: '180'
+  anchors:
+    card:
+    - c127
+    - c130
+- id: sepsis-septic-shock-F23
+  category: dose
+  table: false
+  text: In septic shock with mean arterial pressure not held, noradrenaline is infused within this dose range.
+  values:
+  - 0.01–3 mcg/kg/min
+  source:
+  - source: bd-dengue-2025
+    section_key: d1c50a6f547744a5
+    page: '111'
+  anchors:
+    card: []
+- id: sepsis-septic-shock-F24
+  category: dose
+  table: false
+  text: A severely malnourished child in shock gets much slower, smaller IV fluid, using a glucose-containing solution.
+  values:
+  - 15 ml/kg
+  - 1 h
+  source:
+  - source: who-pocket-book
+    section_key: d2e5d9d86864f9d3
+    page: '14'
+  anchors:
+    card:
+    - c61
+    - c62
+    - d16
+- id: sepsis-septic-shock-F25
+  category: red_flag
+  table: false
+  text: In malnourished children, halt IV fluid if breathing and pulse rates climb, liver grows, lung crackles or
+    gallop appear, or neck veins fill.
+  values:
+  - 5/min
+  - 15/min
+  source:
+  - source: who-pocket-book
+    section_key: d2e5d9d86864f9d3
+    page: '14'
+  anchors:
+    card: []
+- id: sepsis-septic-shock-F26
+  category: management
+  table: false
+  text: Where malaria or anaemia accompanies shock, be careful with fast fluids; severe anaemia should be treated
+    with blood instead.
+  source:
+  - source: who-pocket-book
+    section_key: 18bbcf775afd9c0d
+    page: '13'
+  anchors:
+    card:
+    - c94
+    - d29
+    - d30
+    - d31
+    - d32
+    - d33
+    - d34
+- id: sepsis-septic-shock-F27
+  category: dose
+  table: false
+  text: When haemoglobin monitoring shows a need, transfuse fresh whole blood or packed cells, with speed set by
+    circulatory state.
+  values:
+  - 20 ml/kg
+  - 10 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: d3a63d3a8d23eeb7
+    page: '180'
+  anchors:
+    card:
+    - c56
+    - d27
+    - d28
+- id: sepsis-septic-shock-F28
+  category: management
+  table: false
+  text: Paracetamol or ibuprofen is for high fever that distresses the child.
+  values:
+  - 39 °C
+  source:
+  - source: who-pocket-book
+    section_key: d3a63d3a8d23eeb7
+    page: '180'
+  anchors:
+    card:
+    - c46
+- id: sepsis-septic-shock-F29
+  category: management
+  table: false
+  text: 'Inpatient review: nursing checks several-hourly and medical rounds twice daily at minimum.'
+  values:
+  - 3 h
+  source:
+  - source: who-pocket-book
+    section_key: dabe9437bfacf621
+    page: '180'
+  anchors:
+    card:
+    - c106
+- id: sepsis-septic-shock-F30
+  category: red_flag
+  table: false
+  text: 'Watch for deterioration: new shock, blueness, falling urine output, bleeding (including from needle sites)
+    or skin ulcers.'
+  source:
+  - source: who-pocket-book
+    section_key: dabe9437bfacf621
+    page: '180'
+  anchors:
+    card:
+    - c88
+    - c89
+    - c90
+- id: sepsis-septic-shock-F31
+  category: red_flag
+  table: false
+  text: Sedative drugs given for intubation can tip a child from compensated into decompensated shock.
+  source:
+  - source: nelson-essentials
+    section_key: db83de692b5e8224
+    page: '153'
+  anchors:
+    card:
+    - c91

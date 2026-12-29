@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: rheumatic-fever-v1
+    expected: rheumatic-fever
+    lang: en
+    findings:
+      age_months: 108
+      sex: M
+      complaint: "Fever and painful swollen joints for 5 days"
+      positives: ["Right knee was swollen first, now it is better and the left ankle and elbow are swollen", "Affected joints are warm, red and very painful to touch", "Had a sore throat about three weeks ago that got better without medicine", "Heart beating fast even when resting", "Soft blowing sound heard over the tip of the heart"]
+      negatives: ["No injury to the limbs", "No bleeding from gums or skin", "Small joints of hands and spine not affected", "No pallor"]
+      vitals: {temp_c: 38.6, rr: 24, hr: 126}
+  - id: rheumatic-fever-v2
+    expected: rheumatic-fever
+    lang: banglish
+    findings:
+      age_months: 126
+      sex: F
+      complaint: "Kichu din dhore haat pa nijer theke nore, jinish haat theke pore jay"
+      positives: ["Hater lekha age cheye onek kharap hoye geche", "Ohetuk kanna ar rag kore, school e porasona kharap hocche", "Ghumale nora chora bondho thake", "Haat samne melle dhorle angul ar kobji baka hoye jay", "Jiv ber korle vitore bahire nore, dhore rakhte pare na", "Koyek mash age gola betha hoyechilo, ma thik mone korte parche na"]
+      negatives: ["Jor nai", "Khichuni ba oggan hoy nai", "Gira fula ba betha nai", "Matha betha ba bomi nai"]
+      vitals: {temp_c: 36.8, rr: 22, hr: 96}
+  - id: rheumatic-fever-v3
+    expected: rheumatic-fever
+    lang: bn
+    findings:
+      age_months: 144
+      sex: F
+      complaint: "তিন দিন ধরে শ্বাসকষ্ট, বুকে ব্যথা আর জ্বর"
+      positives: ["শুয়ে থাকলে শ্বাস নিতে কষ্ট বাড়ে, উঠে বসে থাকতে হয়", "বুক ধড়ফড় করে, একবার অজ্ঞান হওয়ার মতো হয়েছিল", "পেটের ডান দিকে উপরে কলিজা বড় ও ব্যথা", "বুকের বাম পাশে স্টেথোস্কোপে জোরে অস্বাভাবিক শব্দ, বগলের দিকে ছড়ায়", "কনুই আর হাঁটুর কাছে চামড়ার নিচে ছোট শক্ত গোটা, ব্যথা নেই", "দুই বছর আগে একবার গিরায় গিরায় ব্যথা ও ফোলা হয়েছিল, এরপর নিয়মিত কোনো ওষুধ খায়নি", "মাসখানেক আগে গলা ব্যথা হয়েছিল"]
+      negatives: ["ঠোঁট বা জিভ নীল নয়", "জন্ম থেকে হার্টের কোনো সমস্যা জানা নেই", "শরীরে রক্তক্ষরণের দাগ নেই"]
+      vitals: {temp_c: 38.3, rr: 44, hr: 148}

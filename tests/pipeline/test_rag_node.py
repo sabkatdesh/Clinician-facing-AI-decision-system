@@ -11,7 +11,18 @@ DIAGNOSIS = SimpleNamespace(
 )
 
 
-def test_rag_node_searches_once_per_diagnosis(monkeypatch):
+def test_flag_on_uses_cards(monkeypatch):
+    seen = []
+    monkeypatch.setenv("RETRIEVAL_V2", "true")
+    fake = {"primary_results": [{}], "alt1_results": [], "alt2_results": []}
+    monkeypatch.setattr(graph, "rag_results_for", lambda names, complaint: seen.append((names, complaint)) or fake)
+    result = graph.rag_node({"provisional_diagnosis": DIAGNOSIS, "chief_complain": "cough"})
+    assert result["rag_results"] == fake
+    assert seen == [(["zebra fever", "harbor cough", "meadow colic"], "cough")]
+
+
+def test_flag_off_uses_old_search(monkeypatch):
+    monkeypatch.delenv("RETRIEVAL_V2", raising=False)
     queries = []
     monkeypatch.setattr(graph, "rag_search", lambda query: queries.append(query) or [{"content": query}])
     result = graph.rag_node({"provisional_diagnosis": DIAGNOSIS})

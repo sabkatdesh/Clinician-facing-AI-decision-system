@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: neonatal-hypoglycemia-q1, disease: neonatal-hypoglycemia, text: "newborn low sugar cut-off and IV glucose dose", lang: en, fact_ids: [neonatal-hypoglycemia-F01, neonatal-hypoglycemia-F12, neonatal-hypoglycemia-F13, neonatal-hypoglycemia-F16, neonatal-hypoglycemia-F17, neonatal-hypoglycemia-F24]}
+  - {id: neonatal-hypoglycemia-q2, disease: neonatal-hypoglycemia, text: "baby of diabetic mother: when to check glucose and how to manage?", lang: en, fact_ids: [neonatal-hypoglycemia-F07, neonatal-hypoglycemia-F09, neonatal-hypoglycemia-F10, neonatal-hypoglycemia-F11, neonatal-hypoglycemia-F14, neonatal-hypoglycemia-F15]}
+  - {id: neonatal-hypoglycemia-q3, disease: neonatal-hypoglycemia, text: "persistent neonatal hypoglycaemia beyond day 3, causes and workup", lang: en, fact_ids: [neonatal-hypoglycemia-F08, neonatal-hypoglycemia-F25, neonatal-hypoglycemia-F26, neonatal-hypoglycemia-F27, neonatal-hypoglycemia-F28]}
+  - {id: neonatal-hypoglycemia-q4, disease: neonatal-hypoglycemia, text: "নবজাতকের রক্তে সুগার কমে গেলে কী কী লক্ষণ দেখা যায়, আর দেরি হলে কী ক্ষতি হয়?", lang: bn, fact_ids: [neonatal-hypoglycemia-F02, neonatal-hypoglycemia-F03, neonatal-hypoglycemia-F04, neonatal-hypoglycemia-F05, neonatal-hypoglycemia-F06]}
+  - {id: neonatal-hypoglycemia-q5, disease: neonatal-hypoglycemia, text: "sick young infant refer korar age sugar fall thekate ki khawabo, koto ml?", lang: banglish, fact_ids: [neonatal-hypoglycemia-F18, neonatal-hypoglycemia-F19, neonatal-hypoglycemia-F20, neonatal-hypoglycemia-F21, neonatal-hypoglycemia-F22, neonatal-hypoglycemia-F23]}

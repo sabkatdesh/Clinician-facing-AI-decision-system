@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "sepsis-septic-shock-v1"
+    expected: "sepsis-septic-shock"
+    lang: "en"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "High fever for 2 days, now very weak and hardly responding"
+      positives: ["sleepy and difficult to wake fully", "hands and feet cold to touch", "colour takes 5 seconds to return after pressing the fingertip", "pulse at the wrist is thin and very quick", "blood pressure 68/40", "passed very little urine since morning", "infected scratch on the left leg with pus and spreading redness"]
+      negatives: ["no neck stiffness", "no loose stools", "no bleeding from gums or nose", "chest clear on listening"]
+      vitals: {temp_c: 39.4, rr: 46, hr: 172}
+  - id: "sepsis-septic-shock-v2"
+    expected: "sepsis-septic-shock"
+    lang: "banglish"
+    findings:
+      age_months: 14
+      sex: "F"
+      complaint: "Kal theke jor, aj khub khitkhite ar kichu khete chacche na"
+      positives: ["shorir onek gorom, haat paa o gorom", "naari joray lafacche", "nokh chepe chharle sathe sathe rong fire ashe", "jorer tulonay buk onek druto dhorfor korche", "jor komleo baccha nistej dekhacche", "ekbar bomi hoyeche", "sokal theke prosrab kom"]
+      negatives: ["ghar shokto na", "shash nite buk debe jacche na", "kaan theke pani porche na", "patla paykhana nai", "gaye kono dana ba dag nai"]
+      vitals: {temp_c: 39.1, rr: 44, hr: 180}
+  - id: "sepsis-septic-shock-v3"
+    expected: "sepsis-septic-shock"
+    lang: "bn"
+    findings:
+      age_months: 48
+      sex: "M"
+      complaint: "একদিনের জ্বর, এখন অজ্ঞানের মতো এবং গায়ে কালচে দাগ"
+      positives: ["ডাকলে বা চিমটি কাটলে প্রায় সাড়া দেয় না", "পায়ে ও পেটে বেগুনি-লাল দাগ, চাপ দিলে মিলিয়ে যায় না, সংখ্যায় দ্রুত বাড়ছে", "হাত-পা বরফের মতো ঠান্ডা ও ছোপ ছোপ রঙ", "কবজিতে নাড়ি প্রায় পাওয়া যায় না", "রক্তচাপ ৬০/৩০", "সুই দেওয়ার জায়গা থেকে রক্ত চুইয়ে পড়ছে", "সারাদিনে প্রস্রাব হয়নি"]
+      negatives: ["ঘাড় শক্ত নয়", "কোনো আঘাতের ইতিহাস নেই", "পাতলা পায়খানা নেই", "কোনো খাবার বা ওষুধে অ্যালার্জির ঘটনা নেই"]
+      vitals: {temp_c: 35.6, rr: 56, hr: 186}

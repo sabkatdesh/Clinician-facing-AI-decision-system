@@ -1,0 +1,522 @@
+version: 1
+disease: pneumonia
+status: draft
+card_hash: cb006c8467cdc3ac6669a27e873d478fd15bc1c24481fb9f4d7fc542a4d729e9
+facts:
+- id: pneumonia-F01
+  category: criteria
+  table: false
+  text: Between 2 and 11 months of age, a respiratory rate from 50 per minute upward counts as tachypnoea.
+  values:
+  - 2 months up to 11 months
+  - 50 breaths per minute or more
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c7
+- id: pneumonia-F02
+  category: criteria
+  table: false
+  text: For ages one to five years, tachypnoea starts at 40 per minute.
+  values:
+  - 12 months up to 5 years
+  - 40 breaths per minute or more
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c8
+- id: pneumonia-F03
+  category: criteria
+  table: false
+  text: A coughing child aged 2 months to 5 years with either a high respiratory rate or an indrawn lower chest,
+    and no sign of severity, is classed as non-severe disease (yellow).
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c9
+- id: pneumonia-F04
+  category: criteria
+  table: false
+  text: 'Severe classification follows from any one of: a general danger sign, stridor while the child is quiet,
+    or low oxygen saturation.'
+  values:
+  - SpO2 <90%
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c10
+    - c107
+- id: pneumonia-F05
+  category: red_flag
+  table: false
+  text: 'General danger signs to ask and look for: cannot drink or suckle, brings everything back up, history of
+    fits or fitting now, and abnormal sleepiness or unconsciousness.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c22
+    - c71
+    - c72
+- id: pneumonia-F06
+  category: red_flag
+  table: false
+  text: Central cyanosis, grunting or very deep indrawing of the chest marks severe disease needing hospital care.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4e38db887a227291
+    page: '80'
+  anchors:
+    card:
+    - c11
+    - c74
+- id: pneumonia-F07
+  category: feature
+  table: false
+  text: Chest auscultation and percussion may show crackles, reduced or bronchial breathing sounds, altered vocal
+    resonance or a pleural rub.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4e38db887a227291
+    page: '80'
+  anchors:
+    card:
+    - c15
+- id: pneumonia-F08
+  category: feature
+  table: false
+  text: In very young babies, stopping breathing can be the earliest clue, and newborns may show just fever or low
+    oxygen with few chest findings.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5c5e04691be66ee2
+    page: '403'
+  anchors:
+    card:
+    - c17
+- id: pneumonia-F09
+  category: feature
+  table: false
+  text: A wheezing child without fever, indrawn chest or danger signs is unlikely to have this lung infection, so
+    antibiotics are withheld.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 2f8fdbe220bd8689
+    page: '92'
+  anchors:
+    card:
+    - c77
+- id: pneumonia-F10
+  category: exam
+  table: false
+  text: Respiratory rate is counted over a full minute with the child settled, then the chest is checked for indrawing,
+    and the child is listened to for stridor and wheeze.
+  values:
+  - one minute
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c20
+    - c21
+- id: pneumonia-F11
+  category: exam
+  table: false
+  text: When wheeze comes with a high respiratory rate or indrawing, try inhaled salbutamol, then reassess breathing
+    before assigning a class.
+  values:
+  - three times 20 minutes apart
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c38
+    - d26
+- id: pneumonia-F12
+  category: investigation
+  table: false
+  text: Every suspected case should have pulse oximetry; where possible, a chest film helps pick up effusion, empyema,
+    air leak or pneumatocoele.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: b008a78135b84f13
+    page: '82'
+  anchors:
+    card:
+    - c25
+- id: pneumonia-F13
+  category: investigation
+  table: false
+  text: Chest radiography is reserved for severe, complicated, non-responding, diagnostically unclear or HIV-associated
+    illness.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 187c80832b314321
+    page: '77'
+  anchors:
+    card:
+    - c26
+- id: pneumonia-F14
+  category: dose
+  table: false
+  text: 'Home treatment of non-severe disease from 2 to under 12 months: one amoxicillin 250 mg dispersible tablet,
+    morning and evening.'
+  values:
+  - 2 months up to 12 months
+  - 4 - <10 kg
+  - 250 mg
+  - two times daily for 5 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d1
+- id: pneumonia-F15
+  category: dose
+  table: false
+  text: From one year to under three years, two amoxicillin 250 mg tablets are given per dose, twice a day.
+  values:
+  - 12 months up to 3 years
+  - 10 - <14 kg
+  - 250 mg
+  - two times daily for 5 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d3
+- id: pneumonia-F16
+  category: dose
+  table: false
+  text: Children three to under five years take three amoxicillin 250 mg tablets each time, twice daily.
+  values:
+  - 3 years up to 5 years
+  - 14 - <19 kg
+  - 250 mg
+  - two times daily for 5 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d5
+- id: pneumonia-F17
+  category: management
+  table: false
+  text: Before sending a severe case to hospital, give one dose each of injectable gentamicin and oral amoxicillin,
+    and do not delay transfer.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c44
+- id: pneumonia-F18
+  category: dose
+  table: false
+  text: Pre-referral intramuscular gentamicin volume, using the undiluted vial, rises with weight band from infancy
+    to five years.
+  values:
+  - 80 mg/2 ml
+  - 0.5 - 1.0 ml
+  - 1.1 - 1.8 ml
+  - 1.9 - 2.7 ml
+  - 2.8 - 3.5 ml
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d7
+    - d8
+    - d9
+    - d10
+- id: pneumonia-F19
+  category: dose
+  table: false
+  text: Inpatient first-line therapy for severe disease includes parenteral ampicillin, or benzylpenicillin as the
+    alternative.
+  values:
+  - 50 mg/kg
+  - 50 000 U/kg
+  - every 6 h
+  - at least 5 days
+  source:
+  - source: who-pocket-book
+    section_key: f19b2b87945d75ed
+    page: '82'
+  anchors:
+    card:
+    - d16
+    - d17
+- id: pneumonia-F20
+  category: dose
+  table: false
+  text: The penicillin is paired with once-daily parenteral gentamicin in admitted severe cases.
+  values:
+  - 7.5 mg/kg
+  - once a day
+  - at least 5 days
+  source:
+  - source: who-pocket-book
+    section_key: f19b2b87945d75ed
+    page: '82'
+  anchors:
+    card:
+    - d18
+- id: pneumonia-F21
+  category: management
+  table: false
+  text: No improvement in two days with suspected staphylococcus calls for replacing the penicillin with cloxacillin
+    while gentamicin continues.
+  values:
+  - 48 h
+  - 50 mg/kg
+  - every 6 h
+  source:
+  - source: who-pocket-book
+    section_key: f19b2b87945d75ed
+    page: '82'
+  anchors:
+    card:
+    - c61
+    - d19
+- id: pneumonia-F22
+  category: dose
+  table: false
+  text: If the first-line regimen fails, ceftriaxone is the next choice, given once a day.
+  values:
+  - 80 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: f19b2b87945d75ed
+    page: '82'
+  anchors:
+    card:
+    - c62
+    - c105
+    - d20
+- id: pneumonia-F23
+  category: management
+  table: false
+  text: Start oxygen, preferably by nasal prongs, whenever saturation is low, and titrate with oximetry.
+  values:
+  - < 90%
+  - '> 90%'
+  source:
+  - source: who-pocket-book
+    section_key: f19b2b87945d75ed
+    page: '82'
+  anchors:
+    card:
+    - c48
+- id: pneumonia-F24
+  category: management
+  table: false
+  text: Give age-appropriate maintenance fluid without overloading; a child unable to drink gets small frequent
+    amounts by nasogastric tube.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: a51b6a91166a2ec5
+    page: '83'
+  anchors:
+    card:
+    - c52
+    - c78
+- id: pneumonia-F25
+  category: management
+  table: false
+  text: A child managed at home is reviewed early; unchanged breathing, indrawing, fever or feeding at that visit
+    means urgent referral.
+  values:
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: b0036b0a23a7c6dc
+    page: '18'
+  anchors:
+    card:
+    - c59
+    - c91
+- id: pneumonia-F26
+  category: management
+  table: false
+  text: Caregivers should come back at once if the child cannot drink or suckle, gets sicker or becomes febrile.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 3a404109926b6693
+    page: '27'
+  anchors:
+    card:
+    - c152
+- id: pneumonia-F27
+  category: management
+  table: false
+  text: Cough remedies containing codeine, antihistamines or alcohol are contraindicated as harmful.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 6eb11e1575300fc9
+    page: '14'
+  anchors:
+    card:
+    - c75
+- id: pneumonia-F28
+  category: criteria
+  table: false
+  text: For a baby below two months, the tachypnoea cut-off is 60 per minute.
+  values:
+  - 60 breaths per minute or more
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c12
+- id: pneumonia-F29
+  category: red_flag
+  table: false
+  text: In a young infant, severe indrawing, abnormal temperature, poor feeding or reduced movement signals severe
+    infection needing urgent referral after first antibiotic doses.
+  values:
+  - 37.5 °C
+  - 35.5 °C
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c119
+    - c120
+    - c130
+- id: pneumonia-F30
+  category: management
+  table: false
+  text: A baby aged 7 to 59 days whose sole sign is tachypnoea can be treated with oral amoxicillin at home, with
+    review on day four.
+  values:
+  - 7-59 DAYS
+  - 7 days
+  - 4 days
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c128
+    - c141
+- id: pneumonia-F31
+  category: dose
+  table: false
+  text: 'Young infant weighing 4.0-5.9 kg: per-dose amounts of amoxicillin and of gentamicin from the 80 mg vial.'
+  values:
+  - 4.0-5.9 kg
+  - 250 mg
+  - 10 ml
+  - 80 mg/2 ml
+  - 0.6 ml
+  source:
+  - source: bd-imci-2019
+    section_key: e75b76420fd1cbd3
+    page: '38'
+  anchors:
+    card:
+    - d37
+    - d47
+    - d49
+- id: pneumonia-F32
+  category: management
+  table: false
+  text: Effusions are drained unless tiny, and empyema needs antistaphylococcal cover plus gentamicin with a prolonged
+    total course.
+  values:
+  - 50 mg/kg
+  - 7.5 mg/kg
+  - 3 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 2499663938eba545
+    page: '88'
+  anchors:
+    card:
+    - c85
+    - d21
+    - d22
+- id: pneumonia-F33
+  category: red_flag
+  table: false
+  text: Suspect empyema when temperature stays up in spite of antibiotics; the affected side is dull with faint
+    or absent air entry.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 41419ed6b9df5537
+    page: '88'
+  anchors:
+    card:
+    - c24
+    - c84
+- id: pneumonia-F34
+  category: management
+  table: false
+  text: Cough with fever persisting beyond two weeks despite adequate antibiotics should prompt evaluation for tuberculosis.
+  values:
+  - 2 weeks
+  source:
+  - source: who-pocket-book
+    section_key: ffd1b7e8ff1eeb41
+    page: '84'
+  anchors:
+    card:
+    - c36
+- id: pneumonia-F35
+  category: management
+  table: false
+  text: Admit any HIV-infected child with this diagnosis and treat along the severe pathway.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 0accd982c5692a7c
+    page: '87'
+  anchors:
+    card:
+    - c68

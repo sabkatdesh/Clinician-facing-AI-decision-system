@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "tuberculosis-q1", disease: "tuberculosis", text: "when to suspect TB in a child with long cough or fever", lang: "en", fact_ids: ["tuberculosis-F01", "tuberculosis-F02", "tuberculosis-F03", "tuberculosis-F05", "tuberculosis-F06", "tuberculosis-F07", "tuberculosis-F08", "tuberculosis-F18", "tuberculosis-F19"]}
+  - {id: "tuberculosis-q2", disease: "tuberculosis", text: "childhood TB tests: gastric aspirate, Mantoux, CXR, Xpert", lang: "en", fact_ids: ["tuberculosis-F04", "tuberculosis-F12", "tuberculosis-F13", "tuberculosis-F14", "tuberculosis-F15", "tuberculosis-F16", "tuberculosis-F17"]}
+  - {id: "tuberculosis-q3", disease: "tuberculosis", text: "paediatric anti-TB drug dose and regimen duration", lang: "en", fact_ids: ["tuberculosis-F20", "tuberculosis-F21", "tuberculosis-F22", "tuberculosis-F23", "tuberculosis-F24", "tuberculosis-F25", "tuberculosis-F28", "tuberculosis-F29", "tuberculosis-F30", "tuberculosis-F31"]}
+  - {id: "tuberculosis-q4", disease: "tuberculosis", text: "বাচ্চার টিবি মেনিনজাইটিস সন্দেহ হলে কিভাবে ধরবো আর চিকিৎসা কি?", lang: "bn", fact_ids: ["tuberculosis-F09", "tuberculosis-F10", "tuberculosis-F11", "tuberculosis-F26", "tuberculosis-F27"]}
+  - {id: "tuberculosis-q5", disease: "tuberculosis", text: "barite TB rogi thakle bacchader INH prophylaxis koto dose, ar ki korbo?", lang: "banglish", fact_ids: ["tuberculosis-F32", "tuberculosis-F33", "tuberculosis-F34"]}

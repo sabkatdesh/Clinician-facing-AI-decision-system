@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "neonatal-jaundice-v1"
+    expected: "neonatal-jaundice"
+    lang: "en"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "4-day-old baby whose eyes and body have turned yellow"
+      positives: ["born at term at home", "colour first noticed on the second day and spreading since", "palms and soles look yellow", "still taking the breast"]
+      negatives: ["no fever", "no fits", "stool is not pale", "cord stump is clean"]
+      vitals: {temp_c: 36.8, rr: 44, hr: 138}
+  - id: "neonatal-jaundice-v2"
+    expected: "neonatal-jaundice"
+    lang: "banglish"
+    findings:
+      age_months: 0
+      sex: "F"
+      complaint: "18 ghonta boyosh er bacchar chokh ar mukh holud lagche"
+      positives: ["mayer blood group O positive", "ager baccha kew jonmer por holud hoye hospital e chilo", "ektu fyakashe lagche", "buker dudh tanche"]
+      negatives: ["jor nei", "khichuni nei", "pet fola nei", "hat paer talu ekhono holud na"]
+      vitals: {temp_c: 36.7, rr: 48, hr: 152}
+  - id: "neonatal-jaundice-v3"
+    expected: "neonatal-jaundice"
+    lang: "bn"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "৬ দিনের বাচ্চা দুধ টানছে না, সারা শরীর গাঢ় হলুদ"
+      positives: ["হাতের তালু ও পায়ের পাতা গাঢ় হলুদ", "নেতিয়ে আছে, সহজে জাগে না", "তীক্ষ্ণ সুরে কাঁদছে", "মাঝে মাঝে শরীর ধনুকের মতো পেছনে বেঁকে যাচ্ছে", "জন্মের সময় ওজন ২.৩ কেজি"]
+      negatives: ["নাভিতে পুঁজ বা লালভাব নেই", "পায়খানা সাদাটে নয়"]
+      vitals: {temp_c: 37.9, rr: 56, hr: 164}

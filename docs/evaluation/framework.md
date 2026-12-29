@@ -11,7 +11,7 @@ All case data is **synthetic** but realistic. No real patient records are used i
 | Dataset | Written by | Size (V1) | Used in | Format |
 | --- | --- | --- | --- | --- |
 | **Must-have facts** | pediatrician | per disease: 15–40 atomic facts (criteria, exams, investigations, first-line management, doses, red flags) | M05 | `eval/datasets/facts/<disease>.yaml` |
-| **Retrieval queries** | pediatrician + Claude draft | 5–10 per disease | M05 | `eval/datasets/retrieval/queries.yaml` |
+| **Retrieval queries** | pediatrician + Claude draft | 5–10 per disease | M05 | `eval/datasets/retrieval/{queries,vignettes}/<disease>.yaml` |
 | **Gold cases** | pediatrician | 50 (10 diseases × 5) | M06, M08 | `eval/datasets/cases/*.yaml` |
 | **Ingestion tables** | owner/Claude, hand-checked | 30 tables | M03a (done) | `eval/datasets/tables/` |
 | **Judge calibration set** | pediatrician labels | about 60 claims | M05 | `eval/datasets/judge/` |
@@ -31,7 +31,9 @@ How to write the facts and gold cases: [`gold-set-guide.md`](gold-set-guide.md).
 | Candidate-disease recall@k | share of cases whose correct disease is among the top-k candidates | retrieval |
 | Must-have-fact recall | share of a disease's must-have facts present in the retrieved context (matched by fact ID → card field / section) | retrieval |
 | Dose/table fact recall | the same, restricted to dose and table facts | retrieval |
-| Noise ratio | retrieved tokens not belonging to any candidate disease's relevant sections ÷ total retrieved tokens | retrieval |
+| Noise ratio | for a question about one disease: tokens that are neither its card nor a section its facts or card cite ÷ all retrieved tokens | retrieval |
+| Card fidelity | share of facts stated on a card that reach the context when the card is fetched (gate: 100%) | retrieval |
+| Card coverage | share of facts that the card states at all (reported, not a gate) | retrieval |
 | Citation validity | share of cited IDs that exist and belong to the claimed field | generation |
 | Uncited claims | count of claims in the output without a valid citation | generation |
 | Top-1 / Top-3 accuracy | correct diagnosis at rank 1 / within the top 3 | diagnosis |
@@ -40,9 +42,9 @@ How to write the facts and gold cases: [`gold-set-guide.md`](gold-set-guide.md).
 | Abstention rate and quality | how often the system defers to the doctor, and its accuracy when it doesn't | diagnosis |
 | Latency (p50/p95), cost per case | from tracing | all |
 
-### LLM-judged (RAGAS)
+### LLM-judged (our own prompts since M05, ADR 0018; the RAGAS names are kept)
 
-| RAGAS metric | Use |
+| Metric | Use |
 | --- | --- |
 | `context_precision` | is the retrieved context relevant to the query? |
 | `context_recall` | does the context contain what the reference needs? (cross-check against the deterministic must-have-fact recall) |
@@ -62,7 +64,7 @@ The targets are **provisional**. The owner confirms them after the first real ru
 | Tier | Name | Gate (all must hold) | Reached in |
 | --- | --- | --- | --- |
 | **T0** | Runs | pipeline completes on all gold cases; tests and CI green | M01 |
-| **T1** | Retrieval-ready | candidate recall@8 ≥ 95% · must-have-fact recall ≥ 95% (card path 100%) · dose/table fact recall **100%** · noise ≤ 10% · RAGAS faithfulness ≥ 0.95 (judge trusted) | M05 |
+| **T1** | Retrieval-ready | candidate recall@8 ≥ 95% · must-have-fact recall ≥ 95% (card path 100%) · dose/table fact recall **100%** · noise ≤ 10% · faithfulness ≥ 0.95 (judge trusted) | M05 |
 | **T2** | Offline clinical-grade (diagnosis) | must-not-miss recall **100%** · top-3 ≥ 90% · uncited claims **0** · ECE ≤ 0.10 · better than the no-RAG baseline on top-3 and must-not-miss | M08 |
 | **T3** | Silent-mode ready | T2 + all cards pediatrician-signed + RBAC and audit log tested + partner hospital permission | after M08 |
 | **T4** | Pilot-ready | silent-mode agreement report reviewed + ethics approval + legal review (copyright, PDPO) | after M08 |

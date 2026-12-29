@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "persistent-diarrhea-q1", disease: "persistent-diarrhea", text: "loose stool more than 2 weeks child - how to classify, severe dehydration fluid, when to refer?", lang: "en", fact_ids: ["persistent-diarrhea-F01", "persistent-diarrhea-F02", "persistent-diarrhea-F03", "persistent-diarrhea-F05", "persistent-diarrhea-F10", "persistent-diarrhea-F11", "persistent-diarrhea-F12", "persistent-diarrhea-F13", "persistent-diarrhea-F19"]}
+  - {id: "persistent-diarrhea-q2", disease: "persistent-diarrhea", text: "persistent diarrhoea zinc, vit A, antibiotic dose?", lang: "en", fact_ids: ["persistent-diarrhea-F14", "persistent-diarrhea-F15", "persistent-diarrhea-F16", "persistent-diarrhea-F17", "persistent-diarrhea-F18", "persistent-diarrhea-F26", "persistent-diarrhea-F27"]}
+  - {id: "persistent-diarrhea-q3", disease: "persistent-diarrhea", text: "inpatient diet for persistent diarrhoea and signs of diet failure", lang: "en", fact_ids: ["persistent-diarrhea-F22", "persistent-diarrhea-F23", "persistent-diarrhea-F24", "persistent-diarrhea-F25"]}
+  - {id: "persistent-diarrhea-q4", disease: "persistent-diarrhea", text: "দুই সপ্তাহের বেশি পাতলা পায়খানা, কী কী পরীক্ষা করব আর কী খুঁজব?", lang: "bn", fact_ids: ["persistent-diarrhea-F04", "persistent-diarrhea-F06", "persistent-diarrhea-F07", "persistent-diarrhea-F08", "persistent-diarrhea-F09"]}
+  - {id: "persistent-diarrhea-q5", disease: "persistent-diarrhea", text: "onek din dhore patla paikhana, basay ki khabar ar fluid dibo, kobe follow up?", lang: "banglish", fact_ids: ["persistent-diarrhea-F20", "persistent-diarrhea-F21", "persistent-diarrhea-F28"]}

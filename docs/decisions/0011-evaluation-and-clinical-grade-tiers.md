@@ -28,3 +28,9 @@
 ## Consequences
 - The pediatrician's dataset work is on the critical path (before M04, M05, M08).
 - The eval harness is built in M05 and is a required check for M05, M06 and M08.
+
+## Update 2026-12-29 (M05)
+The judged metrics use our own prompts instead of the RAGAS library (ADR 0018). The M05 eval set is drafted by Claude
+and not approved by a doctor, so T1 can at best be provisionally reached, and the thresholds stay provisional.
+First T1 run (2026-12-29): not reached (dose recall 0.779). Thresholds unchanged. Candidate recall@8 is now
+measured (gate 0.95), and card fidelity is an added gate of 1.0.

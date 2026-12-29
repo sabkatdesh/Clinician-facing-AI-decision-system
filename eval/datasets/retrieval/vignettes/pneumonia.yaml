@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "pneumonia-v1"
+    expected: "pneumonia"
+    lang: "en"
+    findings:
+      age_months: 28
+      sex: "M"
+      complaint: "Hot body and cough for three days, breathing quickly since last night"
+      positives: ["high fever", "wet cough", "breathing faster than usual", "lower ribs pull inward with each breath in", "crackling sounds over the right lower back", "eating less but still drinking"]
+      negatives: ["no fits", "not unusually sleepy", "no noisy breathing when calm", "no whistling sound in the chest", "lips and tongue are pink"]
+      vitals: {temp_c: 39.1, rr: 48, hr: 142}
+  - id: "pneumonia-v2"
+    expected: "pneumonia"
+    lang: "banglish"
+    findings:
+      age_months: 1
+      sex: "F"
+      complaint: "5 shoptaher baccha, 2 din dhore halka kashi ar shash taratari nicche"
+      positives: ["shash onek druto, shanto obosthay dui bar gune eki", "majhe majhe halka kashi", "nak ektu bondho"]
+      negatives: ["jor nei, gaa thandao na", "buker khacha gobhir bhabe dabe na", "buker dudh thik moto khacche", "khichuni hoy ni", "noracora shabhabik", "nil hoye jay ni"]
+      vitals: {temp_c: 36.8, rr: 66, hr: 152}
+  - id: "pneumonia-v3"
+    expected: "pneumonia"
+    lang: "bn"
+    findings:
+      age_months: 14
+      sex: "F"
+      complaint: "চার দিন ধরে জ্বর ও কাশি, আজ সকাল থেকে কিছুই খেতে বা পান করতে পারছে না"
+      positives: ["খুব নেতিয়ে পড়েছে, ডাকলে সহজে সাড়া দেয় না", "শ্বাস ছাড়ার সময় কোঁকানোর মতো শব্দ হচ্ছে", "শ্বাস নেওয়ার সময় বুকের নিচের অংশ গভীরভাবে ভেতরে ঢুকে যাচ্ছে", "ঠোঁট ও জিভ নীলচে", "আঙুলে যন্ত্র লাগিয়ে অক্সিজেন ৮৬% পাওয়া গেছে", "বুকের বাম পাশে শ্বাসের শব্দ কম"]
+      negatives: ["খিঁচুনি হয়নি", "হঠাৎ কিছু গলায় আটকানোর ঘটনা নেই", "পাতলা পায়খানা নেই", "ঘাড় শক্ত নয়"]
+      vitals: {temp_c: 39.4, rr: 62, hr: 172}

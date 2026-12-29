@@ -1,0 +1,421 @@
+version: 1
+disease: viral-hepatitis
+status: draft
+card_hash: c14f3b2bb54da05ac7abb118316f0dca57593448dfcd74b2686a9013efcbbae4
+facts:
+- id: viral-hepatitis-F01
+  category: red_flag
+  table: false
+  text: Urgent referral is needed for a child aged 2 months to 5 years who cannot drink or breastfeed, vomits all
+    intake, has had fits or is fitting, or is very sleepy or unresponsive.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c79
+    - c85
+    - c86
+    - c87
+    - c88
+- id: viral-hepatitis-F02
+  category: management
+  table: false
+  text: 'Before sending off a child with a general danger sign: control an ongoing fit with diazepam, prevent hypoglycaemia,
+    maintain warmth and give other pre-referral therapy without delaying transfer.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c80
+    - c81
+    - c82
+- id: viral-hepatitis-F03
+  category: red_flag
+  table: false
+  text: Admit if there is heavy vomiting with dehydration, PT is prolonged, or any feature of hepatic encephalopathy
+    appears.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 144ea76199f4bdb6
+    page: '415'
+  anchors:
+    card:
+    - c26
+    - c75
+    - c76
+    - c77
+    - c90
+    - c91
+    - c92
+    - c114
+- id: viral-hepatitis-F04
+  category: management
+  table: false
+  text: Acute severe or chronic hepatitis in a child warrants discussion with a major referral centre.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 2ac4a1ac68390075
+    page: '506'
+  anchors:
+    card:
+    - c78
+- id: viral-hepatitis-F05
+  category: investigation
+  table: false
+  text: PT is the useful marker of serious liver cell damage and of a course heading towards fulminant failure.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4e26dacdc18692da
+    page: '414'
+  anchors:
+    card:
+    - c32
+    - c115
+- id: viral-hepatitis-F06
+  category: feature
+  table: false
+  text: A prodrome of roughly 1-2 weeks with fever, tiredness, poor appetite, nausea, vomiting, headache and body
+    or joint aches comes before jaundice.
+  values:
+  - 1-2 weeks
+  source:
+  - source: mollah
+    section_key: 69acc6e1e7bf12d8
+    page: '163'
+  anchors:
+    card:
+    - c17
+- id: viral-hepatitis-F07
+  category: exam
+  table: false
+  text: In the jaundiced stage expect yellow eyes and an enlarged tender liver, with pain under the right ribs or
+    in the epigastrium.
+  values: []
+  source:
+  - source: mollah
+    section_key: 69acc6e1e7bf12d8
+    page: '164'
+  anchors:
+    card:
+    - c18
+    - c25
+- id: viral-hepatitis-F08
+  category: feature
+  table: false
+  text: Dark urine and pale stools often accompany the icteric stage.
+  values: []
+  source:
+  - source: mollah
+    section_key: 69acc6e1e7bf12d8
+    page: '164'
+  anchors:
+    card:
+    - c19
+- id: viral-hepatitis-F09
+  category: feature
+  table: false
+  text: Young children infected with hepatitis A, B or C frequently have no symptoms or only a vague illness without
+    jaundice.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4302f981f2d14eb9
+    page: '413'
+  anchors:
+    card:
+    - c15
+- id: viral-hepatitis-F10
+  category: criteria
+  table: false
+  text: Diagnosis rests on the clinical picture together with suitable laboratory tests.
+  values: []
+  source:
+  - source: mollah
+    section_key: 34645e06fab19ac0
+    page: '164'
+  anchors:
+    card:
+    - c10
+- id: viral-hepatitis-F11
+  category: investigation
+  table: false
+  text: 'Baseline liver work-up: serum bilirubin, SGPT, alkaline phosphatase, prothrombin time and an abdominal
+    ultrasound for liver texture and ascites.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 3a75617dbee55822
+    page: '164'
+  anchors:
+    card:
+    - c29
+    - c31
+- id: viral-hepatitis-F12
+  category: investigation
+  table: false
+  text: 'Viral serology to request: IgM antibodies against hepatitis A and E, HBsAg, and anti-HCV.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 3a75617dbee55822
+    page: '164'
+  anchors:
+    card:
+    - c30
+- id: viral-hepatitis-F13
+  category: criteria
+  table: false
+  text: A positive HAV IgM with little or no IgG points presumptively to a current hepatitis A infection.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4e26dacdc18692da
+    page: '414'
+  anchors:
+    card:
+    - c11
+- id: viral-hepatitis-F14
+  category: criteria
+  table: false
+  text: HBsAg positivity indicates hepatitis B, which may be either recent or long-standing; anti-HBc helps detect
+    it in the window period.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4e26dacdc18692da
+    page: '414'
+  anchors:
+    card:
+    - c12
+- id: viral-hepatitis-F15
+  category: investigation
+  table: false
+  text: When an infant below 1 year has hepatitis B, test the mother for HBsAg, as mother-to-child spread is likely.
+  values:
+  - 1 year
+  source:
+  - source: nelson-essentials
+    section_key: 4e26dacdc18692da
+    page: '414'
+  anchors:
+    card:
+    - c14
+- id: viral-hepatitis-F16
+  category: criteria
+  table: false
+  text: 'Consider other causes too: other viruses, sepsis, biliary obstruction, hepatotoxic drugs such as isoniazid,
+    valproate or paracetamol, toxins, Wilson disease, metabolic and autoimmune liver disease.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 56ebd13d08a7c199
+    page: '415'
+  - source: nelson-essentials
+    section_key: 2ac4a1ac68390075
+    page: '506'
+  anchors:
+    card:
+    - c36
+    - c37
+    - c38
+    - c39
+    - c40
+    - c41
+    - c44
+    - c95
+    - c96
+    - c116
+    - c117
+    - c118
+    - c119
+- id: viral-hepatitis-F17
+  category: management
+  table: false
+  text: 'Care of acute disease is supportive only: rest, enough fluids and good nutrition, with no specific antiviral.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 7e2f44f7be504c25
+    page: '164'
+  - source: nelson-essentials
+    section_key: 144ea76199f4bdb6
+    page: '415'
+  anchors:
+    card:
+    - c45
+- id: viral-hepatitis-F18
+  category: management
+  table: false
+  text: Give a normal, preferably energy-rich diet; restricting fat does not help. Limit outdoor activity, but strict
+    long bed rest is unnecessary.
+  values: []
+  source:
+  - source: mollah
+    section_key: 7e2f44f7be504c25
+    page: '164'
+  anchors:
+    card:
+    - c47
+    - c48
+    - c49
+- id: viral-hepatitis-F19
+  category: management
+  table: false
+  text: Use intravenous fluids when vomiting persists or the child cannot take feeds by mouth.
+  values: []
+  source:
+  - source: mollah
+    section_key: 7e2f44f7be504c25
+    page: '164'
+  anchors:
+    card:
+    - c50
+- id: viral-hepatitis-F20
+  category: dose
+  table: false
+  text: Vitamin K1 is indicated once clotting is deranged, judged by PT or INR cut-offs (no dose stated in the source).
+  values:
+  - '>15 sec'
+  - INR > 1.5
+  source:
+  - source: mollah
+    section_key: 7e2f44f7be504c25
+    page: '164'
+  anchors:
+    card:
+    - c51
+    - c93
+- id: viral-hepatitis-F21
+  category: management
+  table: false
+  text: Lactulose, gut sterilisation and purgatives give no benefit in uncomplicated disease.
+  values: []
+  source:
+  - source: mollah
+    section_key: 7e2f44f7be504c25
+    page: '164'
+  anchors:
+    card:
+    - c94
+- id: viral-hepatitis-F22
+  category: criteria
+  table: true
+  text: 'Usual incubation: hepatitis A 15-30 days, B 60-180 days, C 30-60 days, E 35-60 days.'
+  values:
+  - 15-30 days
+  - 60-180 days
+  - 30-60 days
+  - 35-60 days
+  source:
+  - source: nelson-essentials
+    section_key: b6d1038ed336f7d8
+    page: '414'
+  anchors:
+    card: []
+- id: viral-hepatitis-F23
+  category: feature
+  table: false
+  text: A and E never become chronic, whereas B, C and D can persist and lead to cirrhosis and liver cancer.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 06e3886bc69c0a57
+    page: '415'
+  anchors:
+    card:
+    - c3
+    - c4
+    - c104
+- id: viral-hepatitis-F24
+  category: dose
+  table: false
+  text: 'Newborn of an HBsAg-positive mother: give hepatitis B vaccine plus HBIG soon after delivery, then further
+    vaccine doses at 1 and 6 months.'
+  values:
+  - 0.5 mL
+  - 12 hours
+  - 1 and 6 months
+  source:
+  - source: nelson-essentials
+    section_key: a6e877c5c8ebf363
+    page: '416'
+  anchors:
+    card:
+    - c60
+    - c63
+    - c64
+    - d3
+- id: viral-hepatitis-F25
+  category: dose
+  table: false
+  text: If maternal HBsAg status is not known, vaccinate the baby early; should she test positive, add HBIG without
+    delay and within the first week.
+  values:
+  - 12 hours
+  - 1 week
+  source:
+  - source: nelson-essentials
+    section_key: a6e877c5c8ebf363
+    page: '416'
+  anchors:
+    card:
+    - c59
+    - c62
+- id: viral-hepatitis-F26
+  category: dose
+  table: false
+  text: 'Hepatitis A contacts who are unvaccinated and under 12 months or immunocompromised: intramuscular immunoglobulin
+    is the preferred prophylaxis.'
+  values:
+  - 0.02 mL/kg
+  - 12 months
+  source:
+  - source: nelson-essentials
+    section_key: a6e877c5c8ebf363
+    page: '416'
+  anchors:
+    card:
+    - c55
+    - d1
+- id: viral-hepatitis-F27
+  category: management
+  table: false
+  text: Unvaccinated household contacts of hepatitis A aged 12 months to 40 years should get one vaccine dose, no
+    later than 2 weeks after last exposure.
+  values:
+  - 12 months to 40 years
+  - 2 weeks
+  source:
+  - source: nelson-essentials
+    section_key: a6e877c5c8ebf363
+    page: '416'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c54
+    - d2
+- id: viral-hepatitis-F28
+  category: management
+  table: false
+  text: 'Counsel the family on stopping spread of hepatitis A: wash hands and dispose safely of stool, soiled nappies,
+    clothes and blood-stained items.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 144ea76199f4bdb6
+    page: '415'
+  anchors:
+    card:
+    - c110

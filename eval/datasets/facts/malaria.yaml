@@ -1,0 +1,510 @@
+version: 1
+disease: malaria
+status: draft
+card_hash: 035207a0524dde30ec46585513714cb7089beec8d8a0b4f48a5fa6d41adab975
+facts:
+- id: malaria-F01
+  category: criteria
+  table: false
+  text: A febrile child (by history, touch or axillary reading) needs a malaria rapid test once risk level has been
+    decided.
+  values:
+  - 37.5 °C
+  - 99.5 °F
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c6
+    - c7
+- id: malaria-F02
+  category: criteria
+  table: false
+  text: Risk areas cover the hill tracts (Bandarban, Rangamati, Khagrachari) and Cox's Bazar with Chattogram; in
+    the northeast Habiganj, Sylhet, Moulvi Bazar and Sunamganj; further north Netrokona, Mymensingh, Sherpur and
+    Kurigram.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c4
+    - c5
+- id: malaria-F03
+  category: criteria
+  table: false
+  text: Where testing cannot be done, a feverish child from a high or low risk setting is managed as a malaria case.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c9
+- id: malaria-F04
+  category: criteria
+  table: false
+  text: Uncomplicated disease means fever plus a positive smear or rapid test, without altered consciousness, severe
+    anaemia, low glucose, breathing distress or jaundice.
+  values:
+  - 37.5°C
+  source:
+  - source: who-pocket-book
+    section_key: 84ce644ff9d5b605
+    page: '163'
+  anchors:
+    card:
+    - c10
+    - c11
+    - c12
+    - c13
+    - c6
+- id: malaria-F05
+  category: red_flag
+  table: false
+  text: Fever with a stiff neck or any general danger sign is classed as very severe febrile disease, in risk and
+    non-risk areas alike.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c87
+    - c88
+- id: malaria-F06
+  category: red_flag
+  table: false
+  text: 'General danger signs: cannot drink or breastfeed, vomits all intake, history of fits or fitting now, lethargy
+    or unconsciousness.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c34
+    - c35
+- id: malaria-F07
+  category: red_flag
+  table: false
+  text: Severity is indicated by coma or reduced consciousness, inability to sit or walk unaided, or repeated generalised
+    fits (over two in a day).
+  values:
+  - 24 h
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '156'
+  anchors:
+    card:
+    - c14
+    - c15
+- id: malaria-F08
+  category: red_flag
+  table: false
+  text: Acidotic deep breathing, lung oedema, unusual bleeding, marked pallor, or jaundice accompanied by other
+    organ failure each mark severe illness.
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '156'
+  anchors:
+    card:
+    - c16
+    - c17
+- id: malaria-F09
+  category: red_flag
+  table: false
+  text: Shock with low systolic pressure, or dark urine from haemoglobin loss, puts the child in the severe group.
+  values:
+  - 50 mm Hg
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '157'
+  anchors:
+    card:
+    - c18
+- id: malaria-F10
+  category: feature
+  table: false
+  text: In infants the picture is repeated fever spikes with irritability, weak feeding, vomiting, yellowness and
+    an enlarged spleen.
+  source:
+  - source: mollah
+    section_key: 52045b9bf42ac6c1
+    page: '155'
+  anchors:
+    card:
+    - c24
+- id: malaria-F11
+  category: feature
+  table: false
+  text: Classic cold, hot and sweating phases can be missing, falciparum fever is often irregular, and the child
+    may seem well between bouts.
+  source:
+  - source: mollah
+    section_key: 52045b9bf42ac6c1
+    page: '155'
+  anchors:
+    card:
+    - c25
+    - c26
+- id: malaria-F12
+  category: exam
+  table: false
+  text: Examine conscious level, blood pressure, breathing rate and depth and pallor, and check neck and skin to
+    rule out other causes.
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '156'
+  anchors:
+    card:
+    - c38
+    - c39
+- id: malaria-F13
+  category: investigation
+  table: false
+  text: Thick films screen for parasites, while thin films identify the species and give the percentage of red cells
+    infected.
+  source:
+  - source: nelson-essentials
+    section_key: 756b4e64bb282589
+    page: '447'
+  anchors:
+    card: []
+- id: malaria-F14
+  category: investigation
+  table: false
+  text: In suspected severe illness, a negative rapid test makes this diagnosis unlikely, so another cause has to
+    be found.
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '157'
+  anchors:
+    card:
+    - c44
+- id: malaria-F15
+  category: investigation
+  table: false
+  text: Measure glucose in every possibly severe case to detect hypoglycaemia.
+  values:
+  - < 2.5 mmol/litre
+  - < 45 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '157'
+  anchors:
+    card:
+    - c41
+    - c13
+    - c19
+    - c151
+- id: malaria-F16
+  category: investigation
+  table: false
+  text: A drowsy or comatose child needs CSF examination to exclude meningitis; if this is postponed, add an antibiotic
+    to the antimalarial.
+  source:
+  - source: who-pocket-book
+    section_key: cc7f2be6a122ec58
+    page: '157'
+  anchors:
+    card:
+    - c45
+    - c68
+- id: malaria-F17
+  category: management
+  table: false
+  text: Before urgent referral of a very severe febrile child give artesunate, an antibiotic, sugar to prevent hypoglycaemia,
+    and paracetamol if fever is high.
+  values:
+  - 38.5 °C
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c80
+    - c155
+    - d87
+    - d88
+    - d89
+    - d90
+- id: malaria-F18
+  category: dose
+  table: false
+  text: 'Severe falciparum disease: parenteral artesunate is preferred, IV or IM at admission, repeated at 12 and
+    24 hours and daily thereafter until oral drugs are possible.'
+  values:
+  - 2.4 mg/kg
+  - 12 h
+  - 24 h
+  source:
+  - source: who-pocket-book
+    section_key: 38bef368a9df13a9
+    page: '158'
+  anchors:
+    card:
+    - c60
+    - c143
+    - d27
+- id: malaria-F19
+  category: dose
+  table: false
+  text: 'Quinine alternative: salt loading infusion, then maintenance every eight hours; never push as an IV bolus.'
+  values:
+  - 20 mg/kg
+  - 10 ml/kg
+  - 2–4 h
+  - 10 mg/kg
+  - 8 h
+  - 5 mg/kg per h
+  source:
+  - source: who-pocket-book
+    section_key: 38bef368a9df13a9
+    page: '158'
+  anchors:
+    card:
+    - c61
+    - c97
+    - d56
+    - d57
+- id: malaria-F20
+  category: dose
+  table: false
+  text: IM artemether, reserved for when artesunate and quinine are unavailable, is a larger first dose followed
+    by a smaller daily one.
+  values:
+  - 3.2 mg/kg
+  - 1.6 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 38bef368a9df13a9
+    page: '158'
+  anchors:
+    card:
+    - d34
+    - d35
+- id: malaria-F21
+  category: management
+  table: false
+  text: Injectable therapy continues for at least a day, then a complete oral artemisinin combination course must
+    follow.
+  values:
+  - 24 h
+  source:
+  - source: who-pocket-book
+    section_key: 38bef368a9df13a9
+    page: '158'
+  anchors:
+    card:
+    - c63
+    - c64
+    - c149
+- id: malaria-F22
+  category: dose
+  table: true
+  text: 'Uncomplicated falciparum: artemether-lumefantrine at six time points over three days, one or two tablets
+    per dose by weight band.'
+  values:
+  - 20 mg artemether
+  - 120 mg lumefantrine
+  - 5 - <15 kg
+  - 1 tablet
+  - 15 - <20 kg
+  - 2 tablets
+  - 0, 8, 24, 36, 48 and 60 hr
+  source:
+  - source: bd-imci-2019
+    section_key: 16c013c31720e1ba
+    page: '13'
+  anchors:
+    card:
+    - c54
+    - c130
+    - d1
+    - d2
+- id: malaria-F23
+  category: management
+  table: false
+  text: Watch the child for an hour after the initial co-artemether dose, re-dose if it is vomited, and give later
+    doses with food.
+  source:
+  - source: bd-imci-2019
+    section_key: 16c013c31720e1ba
+    page: '13'
+  anchors:
+    card:
+    - c55
+    - c56
+- id: malaria-F24
+  category: dose
+  table: true
+  text: 'Vivax at 2 to under 12 months: three-day chloroquine (half tablet, half, then quarter) and no primaquine.'
+  values:
+  - 150 mg
+  - 50 mg base per 5 ml
+  - 2 months up to 12 months
+  - 4 - <10 kg
+  - 7.5 ml
+  - 4 ml
+  source:
+  - source: bd-imci-2019
+    section_key: 16c013c31720e1ba
+    page: '13'
+  anchors:
+    card:
+    - c57
+    - c94
+    - c169
+    - d5
+    - d6
+    - d7
+    - d8
+- id: malaria-F25
+  category: dose
+  table: true
+  text: 'Vivax at 1 to under 5 years: chloroquine one tablet on days one and two, half on day three, plus one primaquine
+    tablet daily for two weeks.'
+  values:
+  - 150 mg
+  - 12 months up to 5 years
+  - 10-19 kg
+  - 15 ml
+  - 7.5 ml
+  - 2.5 mg
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 16c013c31720e1ba
+    page: '13'
+  anchors:
+    card:
+    - c57
+    - c134
+    - d9
+    - d10
+    - d11
+    - d12
+    - d13
+- id: malaria-F26
+  category: management
+  table: false
+  text: Tetracycline and doxycycline, used as quinine partners, must not be given to young children or to pregnant
+    or lactating women.
+  values:
+  - 8 years
+  source:
+  - source: mollah
+    section_key: ba3e971a25c76162
+    page: '157'
+  anchors:
+    card:
+    - c96
+- id: malaria-F27
+  category: dose
+  table: false
+  text: 'Hypoglycaemia (correct below 3 mmol/l): rapid IV 10% dextrose, recheck after half an hour and repeat if
+    still low.'
+  values:
+  - < 3 mmol/l
+  - 5 ml/kg
+  - 10% glucose
+  - 30 min
+  source:
+  - source: who-pocket-book
+    section_key: 61907a76e432e7a2
+    page: '161'
+  anchors:
+    card:
+    - c113
+    - d80
+- id: malaria-F28
+  category: dose
+  table: true
+  text: A convulsing child gets rectal diazepam, repeated if the fit persists.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d73
+- id: malaria-F29
+  category: dose
+  table: false
+  text: Transfuse promptly for very low haemoglobin (higher cut-off if shock, coma, acidosis, heart failure or heavy
+    parasitaemia), using packed cells or whole blood slowly.
+  values:
+  - Hb ≤ 4 g/dl
+  - Hb 4–5 g/dl
+  - 10 ml/kg packed cells
+  - 20 ml/kg whole blood
+  - 3–4 h
+  source:
+  - source: who-pocket-book
+    section_key: 61907a76e432e7a2
+    page: '161'
+  anchors:
+    card:
+    - c108
+    - c109
+    - c110
+    - d81
+    - d82
+- id: malaria-F30
+  category: management
+  table: false
+  text: Corticosteroids, low molecular weight dextran and other anti-inflammatory agents are harmful and should
+    be withheld in severe cases.
+  source:
+  - source: who-pocket-book
+    section_key: f9662efd6e04906e
+    page: '159'
+  anchors:
+    card:
+    - c99
+    - c175
+- id: malaria-F31
+  category: management
+  table: false
+  text: Severe cases need frequent nurse and doctor review, with glucose checked regularly until fully conscious.
+  values:
+  - every 3 h
+  - twice a day
+  source:
+  - source: who-pocket-book
+    section_key: ed73d8f96abc289a
+    page: '163'
+  anchors:
+    card:
+    - c72
+    - c74
+- id: malaria-F32
+  category: management
+  table: false
+  text: If a test-positive child is still febrile after three days, reassess fully without repeating the rapid test;
+    refer danger signs, and use microscopy to decide on second-line drugs.
+  values:
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: bf2466bde053221c
+    page: '19'
+  anchors:
+    card:
+    - c119
+    - c120
+    - c121

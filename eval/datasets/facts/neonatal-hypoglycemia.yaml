@@ -1,0 +1,415 @@
+version: 1
+disease: neonatal-hypoglycemia
+status: draft
+card_hash: f34e2121636a017b2e2ecc742e20923a318fac4db413a3c95a169979a40122da
+facts:
+- id: neonatal-hypoglycemia-F01
+  category: criteria
+  table: false
+  text: In a drowsy, unconscious or fitting young infant, treat as low sugar when the glucose reading is under 2.2
+    mmol/l (40 mg/100 ml).
+  values:
+  - 2.2 mmol/l
+  - 40 mg/100 ml
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c3
+    - c58
+    - d1
+- id: neonatal-hypoglycemia-F02
+  category: criteria
+  table: false
+  text: Clinically, the diagnosis means plasma glucose has fallen far enough to produce signs that the brain is
+    not working properly.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: abd8f5a453c60215
+    page: '646'
+  anchors:
+    card:
+    - c1
+- id: neonatal-hypoglycemia-F03
+  category: feature
+  table: false
+  text: 'Babies show vague signs: jittery movements, trouble feeding, paleness, floppiness, low body temperature,
+    reduced consciousness or fits.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: cb5b2fde3302bf0f
+    page: '646'
+  anchors:
+    card:
+    - c5
+    - c6
+    - c7
+    - c8
+- id: neonatal-hypoglycemia-F04
+  category: feature
+  table: false
+  text: Sweating, fast heart rate and similar adrenaline-driven warnings are usually missing in infants, unlike
+    in older children.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: cb5b2fde3302bf0f
+    page: '646'
+  anchors:
+    card:
+    - c9
+- id: neonatal-hypoglycemia-F05
+  category: red_flag
+  table: false
+  text: Pauses in breathing together with a slow heart in a baby can be caused by low glucose.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: cb5b2fde3302bf0f
+    page: '646'
+  anchors:
+    card:
+    - c8
+    - c41
+- id: neonatal-hypoglycemia-F06
+  category: red_flag
+  table: false
+  text: Severe or long-lasting episodes that go untreated may leave permanent harm such as intellectual disability
+    and later seizures; the youngest babies are most vulnerable.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: cb5b2fde3302bf0f
+    page: '647'
+  anchors:
+    card:
+    - c43
+    - c44
+    - c45
+- id: neonatal-hypoglycemia-F07
+  category: feature
+  table: false
+  text: Main newborn risk groups are babies of mothers with diabetes (excess insulin, usually temporary) and preterm
+    or small-for-dates babies (poor fuel reserves).
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 987c3fd835960e68
+    page: '646'
+  anchors:
+    card:
+    - c22
+    - c23
+    - c24
+- id: neonatal-hypoglycemia-F08
+  category: red_flag
+  table: false
+  text: Low glucose persisting past the first 2-3 days suggests a hormone or metabolic disorder, and infection has
+    to be excluded every time.
+  values:
+  - 2-3 days
+  source:
+  - source: nelson-essentials
+    section_key: 987c3fd835960e68
+    page: '646'
+  anchors:
+    card:
+    - c25
+    - c26
+- id: neonatal-hypoglycemia-F09
+  category: investigation
+  table: true
+  text: A baby born to a diabetic mother needs a heel-prick glucose check within 1 hour of delivery.
+  values:
+  - 1 hour
+  source:
+  - source: mollah
+    section_key: 3ee0ee91aaf7e592
+    page: '67'
+  anchors:
+    card:
+    - c14
+- id: neonatal-hypoglycemia-F10
+  category: management
+  table: true
+  text: If that infant of a diabetic mother is well with a normal reading, begin breastfeeding and recheck every
+    4-6 hours for a minimum of 24 hours.
+  values:
+  - 4-6 hourly
+  - 24 hours
+  source:
+  - source: mollah
+    section_key: 3ee0ee91aaf7e592
+    page: '67'
+  anchors:
+    card:
+    - c47
+    - c48
+- id: neonatal-hypoglycemia-F11
+  category: dose
+  table: true
+  text: 'Symptom-free infant of a diabetic mother with glucose below 50 mg/dl: start an IV glucose drip at 6 mg/kg/minute,
+    keep breastfeeding and test 4 hourly.'
+  values:
+  - 50 mg/dl
+  - 6 mg/kg/minute
+  - 4 hourly
+  source:
+  - source: mollah
+    section_key: 3ee0ee91aaf7e592
+    page: '67'
+  anchors:
+    card: []
+- id: neonatal-hypoglycemia-F12
+  category: dose
+  table: false
+  text: First treatment for a symptomatic young infant with low glucose is an IV bolus of 10% dextrose, 2 ml/kg.
+  values:
+  - 10%
+  - 2 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c30
+    - d1
+    - d2
+- id: neonatal-hypoglycemia-F13
+  category: dose
+  table: false
+  text: After the bolus, run 10% glucose continuously at 5 ml/kg per h over the following days as feeding is gradually
+    increased.
+  values:
+  - 5 ml/kg per h
+  - 10%
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c34
+    - c60
+    - d3
+- id: neonatal-hypoglycemia-F14
+  category: dose
+  table: true
+  text: In a symptomatic infant of a diabetic mother, the drip goes at 6-8 mg/kg/min and is stepped up as required
+    to hold glucose normal.
+  values:
+  - 6-8 mg/kg/min
+  source:
+  - source: mollah
+    section_key: 3ee0ee91aaf7e592
+    page: '67'
+  anchors:
+    card:
+    - c61
+- id: neonatal-hypoglycemia-F15
+  category: investigation
+  table: true
+  text: During treatment of symptomatic low sugar, repeat the reading every 30-60 minutes until it settles.
+  values:
+  - 30-60 minutes
+  source:
+  - source: mollah
+    section_key: 3ee0ee91aaf7e592
+    page: '67'
+  anchors:
+    card:
+    - c67
+- id: neonatal-hypoglycemia-F16
+  category: management
+  table: false
+  text: 'Where a rapid glucose test is unavailable for a sick drowsy or convulsing infant, do not wait: presume
+    it is low and treat with IV glucose.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c4
+    - c31
+    - d1
+    - d2
+- id: neonatal-hypoglycemia-F17
+  category: management
+  table: false
+  text: When no drip can be sited, deliver expressed milk or glucose down a nasogastric tube.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c32
+- id: neonatal-hypoglycemia-F18
+  category: dose
+  table: false
+  text: Before referring a sick young infant who can swallow but not suckle, give expressed breastmilk, or else
+    sugar water, 20-50 ml (10 ml/kg).
+  values:
+  - 20-50 ml
+  - 10 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: 3ccb3eb526729668
+    page: '34'
+  anchors:
+    card:
+    - c74
+    - d12
+    - d13
+- id: neonatal-hypoglycemia-F19
+  category: management
+  table: false
+  text: A sick young infant unable to swallow gets 20-50 ml (10 ml/kg) of breastmilk or sugar water by NG tube before
+    transfer; one who can breastfeed should simply be put to the breast.
+  values:
+  - 20-50 ml
+  - 10 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: 3ccb3eb526729668
+    page: '34'
+  anchors:
+    card:
+    - c73
+    - c75
+    - d14
+- id: neonatal-hypoglycemia-F20
+  category: management
+  table: false
+  text: Keep the baby warm during transfer, using skin-to-skin contact or covering clothes, hat, socks and blanket.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 3ccb3eb526729668
+    page: '34'
+  anchors:
+    card:
+    - c71
+    - c72
+- id: neonatal-hypoglycemia-F21
+  category: red_flag
+  table: false
+  text: 'A young infant who is drowsy, fitting, unable to feed or apnoeic counts as critically ill: refer urgently
+    after pre-referral antibiotics and protection against low sugar.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c64
+    - c68
+    - c70
+    - c78
+    - c79
+- id: neonatal-hypoglycemia-F22
+  category: exam
+  table: false
+  text: Examine a sick young infant for bulging fontanelle, central cyanosis, breathing rate, chest indrawing, temperature,
+    amount of movement and signs of umbilical or skin infection.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card: []
+- id: neonatal-hypoglycemia-F23
+  category: management
+  table: false
+  text: Because serious infection may coexist, a young infant with danger signs is admitted and started on ampicillin
+    (or penicillin) plus gentamicin.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c38
+    - c82
+- id: neonatal-hypoglycemia-F24
+  category: dose
+  table: false
+  text: Ongoing neonatal fits are treated with phenobarbital, loading 20 mg/kg IV, then extra 10 mg/kg doses to
+    a ceiling of 40 mg/kg, watching for apnoea.
+  values:
+  - 20 mg/kg
+  - 10 mg/kg
+  - 40 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c37
+    - c39
+    - c46
+    - c63
+    - d4
+    - d5
+- id: neonatal-hypoglycemia-F25
+  category: feature
+  table: false
+  text: Excess insulin should be suspected in a large-for-dates baby with severe lows, often 1-3 hours after feeds,
+    who needs unusually high glucose rates.
+  values:
+  - 1-3 hours
+  source:
+  - source: nelson-essentials
+    section_key: 203766ac0bbe8a27
+    page: '648'
+  anchors:
+    card: []
+- id: neonatal-hypoglycemia-F26
+  category: investigation
+  table: false
+  text: Missing ketones in blood and urine during a low episode points to hyperinsulinism rather than a counter-regulatory
+    hormone deficiency.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 203766ac0bbe8a27
+    page: '648'
+  anchors:
+    card:
+    - c15
+- id: neonatal-hypoglycemia-F27
+  category: management
+  table: false
+  text: Persistent hyperinsulinism is managed with high-rate IV glucose and diazoxide, so it needs referral-level
+    care; some babies eventually require surgery on the pancreas.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 203766ac0bbe8a27
+    page: '648'
+  anchors:
+    card: []
+- id: neonatal-hypoglycemia-F28
+  category: exam
+  table: false
+  text: Look for cleft lip or palate, roving eye movements, a very small penis or undescended testes, which hint
+    at pituitary hormone deficiency.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 537c54110c84faad
+    page: '649'
+  anchors:
+    card: []

@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "dysentery-q1", disease: "dysentery", text: "bloody diarrhoea child - which antibiotic, dose, how many days? second line?", lang: "en", fact_ids: ["dysentery-F03", "dysentery-F13", "dysentery-F14", "dysentery-F15", "dysentery-F16", "dysentery-F22", "dysentery-F23"]}
+  - {id: "dysentery-q2", disease: "dysentery", text: "when to admit or refer dysentery? danger signs and complications", lang: "en", fact_ids: ["dysentery-F08", "dysentery-F09", "dysentery-F10", "dysentery-F24", "dysentery-F25", "dysentery-F26", "dysentery-F27"]}
+  - {id: "dysentery-q3", disease: "dysentery", text: "diagnosis of dysentery in a child, causes and tests", lang: "en", fact_ids: ["dysentery-F01", "dysentery-F02", "dysentery-F04", "dysentery-F05", "dysentery-F11", "dysentery-F12"]}
+  - {id: "dysentery-q4", disease: "dysentery", text: "রক্ত আমাশয়ের বাচ্চাকে স্যালাইন, জিংক, খাবার কীভাবে দেব? কী দেওয়া যাবে না?", lang: "bn", fact_ids: ["dysentery-F06", "dysentery-F07", "dysentery-F17", "dysentery-F18", "dysentery-F19", "dysentery-F20", "dysentery-F31"]}
+  - {id: "dysentery-q5", disease: "dysentery", text: "amashoy er bacchar khichuni, high jor ba payukhana r rasta ber hoye gele ki korbo? follow up kobe?", lang: "banglish", fact_ids: ["dysentery-F21", "dysentery-F28", "dysentery-F29", "dysentery-F30", "dysentery-F32"]}

@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: asthma-q1, disease: asthma, text: "how to diagnose asthma in a child with recurrent wheeze, what else to rule out", lang: en, fact_ids: [asthma-F01, asthma-F02, asthma-F03, asthma-F04, asthma-F05, asthma-F06, asthma-F11, asthma-F12, asthma-F14, asthma-F15]}
+  - {id: asthma-q2, disease: asthma, text: "acute severe asthma child: oxygen, salbutamol and steroid dose", lang: en, fact_ids: [asthma-F16, asthma-F17, asthma-F18, asthma-F19, asthma-F20, asthma-F21, asthma-F25]}
+  - {id: asthma-q3, disease: asthma, text: "asthma not responding to nebuliser and steroid, next drugs and cautions", lang: en, fact_ids: [asthma-F13, asthma-F22, asthma-F23, asthma-F24]}
+  - {id: asthma-q4, disease: asthma, text: "শিশুর হাঁপানিতে কোন কোন বিপদচিহ্ন দেখলে ভর্তি বা রেফার করতে হবে?", lang: bn, fact_ids: [asthma-F07, asthma-F08, asthma-F09, asthma-F10, asthma-F26]}
+  - {id: asthma-q5, disease: asthma, text: "bachchar asthma bar bar hole long term e ki dibo, discharge er somoy ki advice", lang: banglish, fact_ids: [asthma-F27, asthma-F28, asthma-F29, asthma-F30, asthma-F31]}

@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "otitis-media-q1", disease: "otitis-media", text: "acute otitis media child - amoxicillin dose, syrup/tablet, second line?", lang: "en", fact_ids: ["otitis-media-F12", "otitis-media-F13", "otitis-media-F14", "otitis-media-F15", "otitis-media-F28", "otitis-media-F26", "otitis-media-F16", "otitis-media-F18"]}
+  - {id: "otitis-media-q2", disease: "otitis-media", text: "how to confirm AOM on exam, vs effusion? any tests needed?", lang: "en", fact_ids: ["otitis-media-F01", "otitis-media-F03", "otitis-media-F04", "otitis-media-F05", "otitis-media-F06", "otitis-media-F07", "otitis-media-F09", "otitis-media-F10", "otitis-media-F11"]}
+  - {id: "otitis-media-q3", disease: "otitis-media", text: "ear infection danger signs, when to refer?", lang: "en", fact_ids: ["otitis-media-F08", "otitis-media-F22", "otitis-media-F23", "otitis-media-F24", "otitis-media-F25", "otitis-media-F27"]}
+  - {id: "otitis-media-q4", disease: "otitis-media", text: "বাচ্চার কান থেকে দুই সপ্তাহের বেশি পুঁজ পড়ছে, চিকিৎসা কী?", lang: "bn", fact_ids: ["otitis-media-F02", "otitis-media-F17", "otitis-media-F19", "otitis-media-F20", "otitis-media-F21"]}
+  - {id: "otitis-media-q5", disease: "otitis-media", text: "kan pakar por follow up e ki dekhbo, hearing problem hote pare?", lang: "banglish", fact_ids: ["otitis-media-F18", "otitis-media-F23", "otitis-media-F25", "otitis-media-F29"]}

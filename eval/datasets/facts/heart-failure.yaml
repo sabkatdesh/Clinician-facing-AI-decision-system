@@ -1,0 +1,494 @@
+version: 1
+disease: heart-failure
+status: draft
+card_hash: bf3ed0c8d2e4b40d7d9a5964e7523c00da48b67125e56812b101e6b0ce018653
+facts:
+- id: heart-failure-F01
+  category: criteria
+  table: false
+  text: Diagnosis is made clinically, with relevant tests used as supporting evidence.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4726b27c33eb3d6b
+    page: '131'
+  anchors:
+    card:
+    - c9
+- id: heart-failure-F02
+  category: criteria
+  table: false
+  text: 'Tachycardia cut-offs: above 160/min for infants under one year, above 120/min from one to five years.'
+  values:
+  - 160/min
+  - < 12 months
+  - 120/min
+  - 12 months to 5 years
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c5
+    - c6
+    - c90
+- id: heart-failure-F03
+  category: exam
+  table: false
+  text: Listen for a gallop together with crepitations at both lung bases.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c7
+    - c19
+- id: heart-failure-F04
+  category: exam
+  table: false
+  text: 'Palpate the abdomen: the liver is typically big and tender.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c7
+- id: heart-failure-F05
+  category: feature
+  table: false
+  text: A baby with a failing heart breathes rapidly or sweats, most noticeably during feeds.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  - source: nelson-essentials
+    section_key: 95d0acbab1ff612a
+    page: '554'
+  anchors:
+    card:
+    - c7
+    - c16
+- id: heart-failure-F06
+  category: feature
+  table: false
+  text: Beyond infancy, look for swelling of face, hands or feet and for full neck veins.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c8
+- id: heart-failure-F07
+  category: feature
+  table: false
+  text: Older children tire quickly, get breathless on exercise, lag behind playmates and sometimes cannot lie flat.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 51ab92c1a1aebfef
+    page: '535'
+  anchors:
+    card:
+    - c15
+- id: heart-failure-F08
+  category: feature
+  table: false
+  text: Infants grow poorly, and weight suffers more than length or head size.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 18806c64cbb391a6
+    page: '560'
+  - source: nelson-essentials
+    section_key: 51ab92c1a1aebfef
+    page: '535'
+  anchors:
+    card:
+    - c17
+    - c98
+- id: heart-failure-F09
+  category: feature
+  table: false
+  text: It can be mistaken for repeated chest infections, asthma or other wheezy illness.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 51ab92c1a1aebfef
+    page: '535'
+  anchors:
+    card:
+    - c44
+- id: heart-failure-F10
+  category: feature
+  table: false
+  text: Causes to search for include inborn heart defects, rheumatic fever, myocarditis, rhythm disorders, endocarditis,
+    nephritis, marked anaemia, bad pneumonia and severe malnutrition.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: a69b1a04052f1086
+    page: '120'
+  anchors:
+    card:
+    - c102
+    - c103
+    - c104
+    - c105
+    - c41
+    - c42
+- id: heart-failure-F11
+  category: red_flag
+  table: false
+  text: Giving intravenous fluid, particularly in big volumes, can trigger or aggravate the failure.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: a69b1a04052f1086
+    page: '120'
+  anchors:
+    card:
+    - c94
+- id: heart-failure-F12
+  category: red_flag
+  table: false
+  text: Cold limbs, slow capillary refill, feeble pulse, low blood pressure or blueness signal compromised circulation.
+  values: []
+  source:
+  - source: mollah
+    section_key: e18eb06a800d0140
+    page: '131'
+  anchors:
+    card:
+    - c18
+    - c92
+- id: heart-failure-F13
+  category: red_flag
+  table: false
+  text: A young child who cannot drink, vomits all intake, has had fits or is unusually sleepy or unconscious needs
+    pre-referral care and urgent hospital referral.
+  values:
+  - 2 months up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c82
+    - c84
+    - c86
+    - c87
+    - c88
+    - c89
+- id: heart-failure-F14
+  category: red_flag
+  table: false
+  text: The usual drug-and-oxygen plan is meant for children without severe malnutrition; do not apply it unchanged
+    to a severely wasted or oedematous child.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 55e67505b20f276e
+    page: '121'
+  anchors:
+    card:
+    - c95
+- id: heart-failure-F15
+  category: exam
+  table: false
+  text: A murmur points toward rheumatic or inborn heart disease or endocarditis, while marked palmar pallor suggests
+    anaemia as the cause.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c10
+    - c11
+    - c26
+- id: heart-failure-F16
+  category: exam
+  table: false
+  text: Check blood pressure; a high reading should raise suspicion of acute glomerulonephritis.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: '3289271706011330'
+    page: '121'
+  anchors:
+    card:
+    - c25
+    - c91
+    - c42
+- id: heart-failure-F17
+  category: investigation
+  table: false
+  text: On chest film a heart of normal size almost excludes failure, but a big heart alone does not prove it.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 18806c64cbb391a6
+    page: '560'
+  - source: nelson-essentials
+    section_key: 961bfddc43778465
+    page: '554'
+  anchors:
+    card:
+    - c29
+- id: heart-failure-F18
+  category: investigation
+  table: false
+  text: Echocardiography shows chamber size, pumping function and any structural defect.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 961bfddc43778465
+    page: '554'
+  anchors:
+    card:
+    - c31
+- id: heart-failure-F19
+  category: investigation
+  table: false
+  text: Order a blood count to detect low haemoglobin; an ECG helps with primary cardiac defects but cannot diagnose
+    failure itself.
+  values: []
+  source:
+  - source: mollah
+    section_key: d9dd9d272bf79f40
+    page: '131'
+  anchors:
+    card:
+    - c32
+    - c30
+- id: heart-failure-F20
+  category: management
+  table: false
+  text: Start oxygen for respiratory rate 70 or more, distress, central blueness or low saturation, targeting saturation
+    above 90 percent.
+  values:
+  - ≥ 70/min
+  - '> 90%'
+  source:
+  - source: who-pocket-book
+    section_key: 55e67505b20f276e
+    page: '121'
+  anchors:
+    card:
+    - c50
+    - c51
+- id: heart-failure-F21
+  category: management
+  table: false
+  text: Deliver oxygen preferably by nasal prongs at 1–2 litres/min, lower for young infants; headboxes are advised
+    against.
+  values:
+  - 1–2 litres/min
+  - 0.5 litre/min
+  source:
+  - source: who-pocket-book
+    section_key: ad5bc04dec038743
+    page: '314'
+  - source: who-pocket-book
+    section_key: ad5bc04dec038743
+    page: '313'
+  anchors:
+    card:
+    - c52
+    - c116
+    - c108
+    - d17
+- id: heart-failure-F22
+  category: dose
+  table: false
+  text: First-line diuretic is furosemide 1 mg/kg, IV when speed matters; urine output should rise within two hours.
+  values:
+  - 1 mg/kg
+  - 2 h
+  source:
+  - source: who-pocket-book
+    section_key: 55e67505b20f276e
+    page: '121'
+  anchors:
+    card:
+    - c63
+    - c64
+    - d1
+- id: heart-failure-F23
+  category: dose
+  table: false
+  text: If the first furosemide dose fails, use 2 mg/kg with a repeat after 12 hours if needed; maintenance is usually
+    once daily by mouth.
+  values:
+  - 2 mg/kg
+  - 12 h
+  - 1–2 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 55e67505b20f276e
+    page: '121'
+  anchors:
+    card:
+    - c65
+    - c66
+    - c112
+    - d2
+    - d3
+- id: heart-failure-F24
+  category: dose
+  table: true
+  text: Oral digoxin, when chosen, begins with a single loading dose of 15 micrograms per kg.
+  values:
+  - 15 µg/kg
+  - once only
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '362'
+  anchors:
+    card:
+    - c106
+    - d5
+- id: heart-failure-F25
+  category: dose
+  table: true
+  text: Digoxin maintenance is 5 micrograms per kg twelve-hourly, first given six hours after loading, capped at
+    250 micrograms a dose.
+  values:
+  - 5 µg/kg
+  - every 12 h
+  - 6 h
+  - 250 µg
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '362'
+  anchors:
+    card:
+    - c74
+    - c106
+    - d6
+- id: heart-failure-F26
+  category: dose
+  table: false
+  text: Add oral potassium if digoxin accompanies furosemide, or the diuretic continues beyond five days; a short
+    course of diuretic alone needs none.
+  values:
+  - 3–5 mmol/kg per day
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 55e67505b20f276e
+    page: '122'
+  anchors:
+    card:
+    - c71
+    - c72
+    - c110
+    - d4
+- id: heart-failure-F27
+  category: management
+  table: false
+  text: Where it can be managed, withhold intravenous fluids.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: dce6c2ac9ed8666b
+    page: '122'
+  anchors:
+    card:
+    - c58
+- id: heart-failure-F28
+  category: management
+  table: false
+  text: Nurse the child propped half upright, head and shoulders raised with legs hanging lower.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: dce6c2ac9ed8666b
+    page: '122'
+  anchors:
+    card:
+    - c53
+- id: heart-failure-F29
+  category: management
+  table: false
+  text: Treat fever with paracetamol to ease the heart's work, and think about transfusion when anaemia is severe.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: dce6c2ac9ed8666b
+    page: '122'
+  anchors:
+    card:
+    - c59
+    - c60
+- id: heart-failure-F30
+  category: management
+  table: false
+  text: Restrict fluid by about a quarter to a third, and cut out added salt and salty foods.
+  values:
+  - 25-30%
+  source:
+  - source: mollah
+    section_key: 98e082baf91f6f49
+    page: '131'
+  anchors:
+    card:
+    - c56
+    - c57
+- id: heart-failure-F31
+  category: management
+  table: false
+  text: Nursing review is six-hourly, three-hourly while on oxygen, with a daily doctor review.
+  values:
+  - 6 h
+  - 3 h
+  source:
+  - source: who-pocket-book
+    section_key: 8df07bdd6ccc194a
+    page: '122'
+  anchors:
+    card:
+    - c99
+- id: heart-failure-F32
+  category: management
+  table: false
+  text: Judge response by breathing rate, pulse, liver size and weight, and keep treating until rates settle and
+    the liver shrinks back.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 8df07bdd6ccc194a
+    page: '122'
+  anchors:
+    card:
+    - c22
+    - c100
+- id: heart-failure-F33
+  category: management
+  table: false
+  text: Longer-term therapy is generally a diuretic, then an afterload reducer such as captopril or enalapril, usually
+    with spironolactone.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d70d1d6707d8d2aa
+    page: '554'
+  - source: nelson-essentials
+    section_key: d70d1d6707d8d2aa
+    page: '555'
+  anchors:
+    card:
+    - c69
+    - c79

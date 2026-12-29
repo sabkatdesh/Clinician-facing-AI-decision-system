@@ -1,0 +1,473 @@
+version: 1
+disease: cholera
+status: draft
+card_hash: 8df0c6ee65a695ca0ebded802eb41954c8d0f1f7a1641566e5282e7ff472e74a
+facts:
+- id: cholera-F01
+  category: criteria
+  table: false
+  text: Think of cholera when a child older than 2 years has watery diarrhoea of recent onset plus severe dehydration
+    or shock, and the organism is circulating locally.
+  values:
+  - 2 years
+  source:
+  - source: who-pocket-book
+    section_key: 66678a0cf460a89e
+    page: '130'
+  anchors:
+    card:
+    - c21
+    - c93
+    - c64
+- id: cholera-F02
+  category: criteria
+  table: false
+  text: 'Severe dehydration needs at least two of these: drowsy or unresponsive, eyes sunken, drinks badly or cannot
+    drink, abdominal skin fold taking over 2 seconds to flatten.'
+  values:
+  - 2 seconds
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c61
+- id: cholera-F03
+  category: criteria
+  table: false
+  text: 'Some dehydration is graded when two or more are found: irritability or restlessness, sunken eyes, eager
+    thirsty drinking, slow return of the pinched skin.'
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c62
+- id: cholera-F04
+  category: feature
+  table: false
+  text: In the severe form, very large and frequent watery stools start abruptly; they look pale grey like rice
+    water and carry mucus without pus.
+  source:
+  - source: mollah
+    section_key: 9d86cd7666a8801c
+    page: '106'
+  anchors:
+    card:
+    - c6
+- id: cholera-F05
+  category: red_flag
+  table: false
+  text: Fluid loss can be so fast that within 2-3 hours a child develops dangerous dehydration, low potassium and
+    chloride, great weakness and circulatory collapse.
+  values:
+  - 2-3 hours
+  source:
+  - source: mollah
+    section_key: 9d86cd7666a8801c
+    page: '106'
+  anchors:
+    card:
+    - c7
+    - c8
+- id: cholera-F06
+  category: feature
+  table: false
+  text: Symptoms appear from a few hours up to 5 days after swallowing the organism.
+  values:
+  - 5 days
+  source:
+  - source: mollah
+    section_key: 21315685da085e27
+    page: '106'
+  anchors:
+    card:
+    - c4
+- id: cholera-F07
+  category: feature
+  table: false
+  text: History taking should cover any local outbreak, stool frequency, how many days of illness, blood in stool
+    and drugs already taken.
+  source:
+  - source: who-pocket-book
+    section_key: de55e1eca2bacf97
+    page: '126'
+  anchors:
+    card:
+    - c11
+    - c24
+- id: cholera-F08
+  category: exam
+  table: false
+  text: Grade hydration by checking alertness, looking at the eyes, pinching abdominal skin and watching how the
+    child takes an offered drink.
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c13
+- id: cholera-F09
+  category: exam
+  table: false
+  text: Examine the belly for swelling, a sign of marked potassium depletion, and check whether the child is severely
+    malnourished.
+  source:
+  - source: mollah
+    section_key: 6790ef3acce83048
+    page: '106'
+  anchors:
+    card:
+    - c9
+    - c14
+    - c72
+- id: cholera-F10
+  category: investigation
+  table: false
+  text: Confirmation comes from growing Vibrio cholerae serogroup O1 or O139 from a stool sample.
+  source:
+  - source: who-pocket-book
+    section_key: efc5d9be3ce399b0
+    page: '127'
+  anchors:
+    card:
+    - c23
+- id: cholera-F11
+  category: investigation
+  table: false
+  text: Blood chemistry may show low sodium, potassium, chloride and bicarbonate; creatinine can be added when indicated.
+  source:
+  - source: mollah
+    section_key: c509e9b266d49fa8
+    page: '107'
+  anchors:
+    card:
+    - c18
+    - c19
+- id: cholera-F12
+  category: red_flag
+  table: false
+  text: 'Convulsions, lethargy, unconsciousness, inability to drink or vomiting everything mark very severe illness:
+    give pre-referral care and send to hospital urgently.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c55
+- id: cholera-F13
+  category: dose
+  table: false
+  text: For severe dehydration, the total intravenous volume is 100 ml/kg, using cholera saline or Ringer's lactate,
+    with normal saline only when neither is available.
+  values:
+  - 100 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c51
+    - c112
+    - d5
+- id: cholera-F14
+  category: dose
+  table: false
+  text: Below 12 months of age, run 30 ml/kg over 1 hour and follow with 70 ml/kg across the next 5 hours.
+  values:
+  - 12 months
+  - 30 ml/kg
+  - 1 hour
+  - 70 ml/kg
+  - 5 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c109
+    - c122
+    - d3
+    - d4
+- id: cholera-F15
+  category: dose
+  table: false
+  text: From 12 months to 5 years, the first 30 ml/kg goes in over 30 minutes and the remaining 70 ml/kg over 2
+    1/2 hours.
+  values:
+  - 12 months
+  - 30 ml/kg
+  - 30 minutes
+  - 70 ml/kg
+  - 2 1/2 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c109
+    - c123
+    - d3
+    - d4
+- id: cholera-F16
+  category: management
+  table: false
+  text: Check the child every 1/2 - 1 hour during the drip and give the initial bolus again once if the wrist pulse
+    stays barely palpable or absent.
+  values:
+  - 1/2 - 1 hour
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c37
+    - c110
+    - c124
+- id: cholera-F17
+  category: dose
+  table: false
+  text: Once drinking is possible, add oral rehydration solution at about 5 ml/kg/hour alongside the intravenous
+    fluid.
+  values:
+  - 5 ml/kg/hour
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c126
+    - d21
+- id: cholera-F18
+  category: dose
+  table: false
+  text: Where IV therapy is not available within 30 minutes, a trained worker can give ORS by nasogastric tube or
+    mouth at 20 ml/kg/hour for 6 hours.
+  values:
+  - 30 minutes
+  - 20 ml/kg/hour
+  - 6 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c131
+    - d20
+- id: cholera-F19
+  category: dose
+  table: false
+  text: Shock without severe wasting calls for an isotonic bolus (Ringer's lactate or saline) of 20 ml/kg,
+    given very fast and followed by a repeat check.
+  values:
+  - 20 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: 18bbcf775afd9c0d
+    page: '13'
+  anchors:
+    card:
+    - c79
+    - c80
+    - d15
+- id: cholera-F20
+  category: red_flag
+  table: false
+  text: Glucose 5% or 0.18% saline in dextrose must not be used for rehydration because low sodium and brain swelling
+    can follow.
+  values:
+  - 5%
+  - 0.18%
+  source:
+  - source: who-pocket-book
+    section_key: 66678a0cf460a89e
+    page: '129'
+  anchors:
+    card:
+    - c67
+    - c73
+- id: cholera-F21
+  category: management
+  table: false
+  text: If another severe condition coexists with severe dehydration, refer at once, with ORS sipped during the
+    journey and breastfeeding maintained.
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c57
+    - c46
+- id: cholera-F22
+  category: management
+  table: false
+  text: An antibiotic against cholera is indicated in severe dehydration when the child is at least 2 years old
+    and the disease is present locally.
+  values:
+  - 2 years
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c47
+    - c92
+    - d1
+- id: cholera-F23
+  category: dose
+  table: true
+  text: 'National first-line antibiotic: tetracycline 250 mg capsule, one per dose, four times a day for 3 days,
+    at ages 2 to 5 years.'
+  values:
+  - 250 mg
+  - four times daily
+  - 3 days
+  - 2 years up to 5 years
+  - 10 - 19 kg
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - c49
+    - c90
+    - c104
+    - d1
+- id: cholera-F24
+  category: dose
+  table: true
+  text: The national second-line choice is erythromycin using a 250 mg tablet, taken four times each day over 3
+    days.
+  values:
+  - 250 mg
+  - four times daily
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - c49
+    - c90
+    - d2
+- id: cholera-F25
+  category: dose
+  table: true
+  text: Weight-based tetracycline is 12.5 mg/kg per dose, four doses daily for 3 days; it stains teeth for good,
+    so in children it is reserved for cholera.
+  values:
+  - 12.5 mg/kg
+  - 3 days
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '369'
+  anchors:
+    card:
+    - c80b
+    - d11
+- id: cholera-F26
+  category: dose
+  table: true
+  text: Erythromycin by weight is 12.5 mg/kg per dose, four doses a day for 3 days, and it should never be combined
+    with theophylline or aminophylline.
+  values:
+  - 12.5 mg/kg
+  - 3 days
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '362'
+  anchors:
+    card:
+    - c81b
+    - d12
+- id: cholera-F27
+  category: dose
+  table: true
+  text: 'Zinc is given daily for 10-14 days: 10 mg/day under 6 months and 20 mg/day from 6 months onward.'
+  values:
+  - 10-14 days
+  - 10 mg/day
+  - < 6 months
+  - 20 mg/day
+  - ≥ 6 months
+  source:
+  - source: mollah
+    section_key: 28019e796c34fd23
+    page: '108'
+  anchors:
+    card:
+    - c78
+    - d16
+    - d17
+- id: cholera-F28
+  category: management
+  table: false
+  text: Begin zinc when the vomiting has settled.
+  source:
+  - source: who-pocket-book
+    section_key: 66678a0cf460a89e
+    page: '130'
+  anchors:
+    card:
+    - c45
+- id: cholera-F29
+  category: red_flag
+  table: false
+  text: Do not prescribe anti-motility or anti-vomiting medicines to young children with diarrhoea; they do not
+    help and some can kill.
+  source:
+  - source: who-pocket-book
+    section_key: 28fab311b23760db
+    page: '126'
+  anchors:
+    card:
+    - c70
+- id: cholera-F30
+  category: dose
+  table: false
+  text: Some dehydration is treated with oral rehydration solution, 75 ml/kg over 4 hours, followed by reassessment.
+  values:
+  - 75 ml/kg
+  - 4 hours
+  source:
+  - source: mollah
+    section_key: 56719710760163e8
+    page: '108'
+  anchors:
+    card:
+    - c40
+    - c76
+    - d7
+- id: cholera-F31
+  category: management
+  table: false
+  text: A child kept at the facility should be watched for 6 hours or more after rehydration, confirming the mother
+    can keep up ORS, with ongoing stool losses replaced.
+  values:
+  - 6 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c137
+    - c138

@@ -1,0 +1,35 @@
+version: 1
+status: draft
+vignettes:
+  - id: croup-v1
+    expected: croup
+    lang: en
+    findings:
+      age_months: 18
+      sex: M
+      complaint: "Harsh cough like a dog since last night, noisy breathing when crying"
+      positives: ["runny nose and mild fever for two days", "cough sounds like a seal or dog, worse at night", "voice has become rough", "high-pitched noise on breathing in when upset, gone when quiet", "drinking well"]
+      negatives: ["no drooling", "no choking episode", "no chest indrawing at rest", "no bluish lips"]
+      vitals: {temp_c: 38.1, rr: 34, hr: 124, spo2_pct: 98}
+
+  - id: croup-v2
+    expected: croup
+    lang: banglish
+    findings:
+      age_months: 8
+      sex: F
+      complaint: "2 din dhore sordi, ajke raat theke gola bosha ar kemon odvut kashi"
+      positives: ["nak diye pani porche", "halka jor", "kanna korle awaj fasfashe shonay", "kashi ta kukurer daker moto ghong ghong", "khub jore kadle shash tanar somoy ekbar chi chi shobdo hoyeche"]
+      negatives: ["shanto thakle shashe kono shobdo nai", "buker nich debe jay na", "lala porche na", "khete parche", "khichuni hoy nai"]
+      vitals: {temp_c: 37.8, rr: 40, hr: 132, spo2_pct: 97}
+
+  - id: croup-v3
+    expected: croup
+    lang: bn
+    findings:
+      age_months: 24
+      sex: M
+      complaint: "শ্বাস নিতে খুব কষ্ট, চুপ করে থাকলেও শ্বাসের সাথে শব্দ হচ্ছে"
+      positives: ["তিন দিন ধরে সর্দি ও অল্প জ্বর", "কুকুরের ডাকের মতো খকখকে কাশি", "গলার স্বর বসে গেছে", "বিশ্রামে থাকা অবস্থায়ও শ্বাস টানার সময় শোঁ শোঁ শব্দ", "বুকের নিচের অংশ ভেতরে দেবে যাচ্ছে", "বাচ্চা অস্থির", "ঠোঁট নীলচে দেখাচ্ছে"]
+      negatives: ["মুখ দিয়ে লালা পড়ছে না", "হঠাৎ কিছু গলায় আটকানোর ইতিহাস নেই", "গলা বা ঘাড় ফোলা নেই", "খিঁচুনি হয়নি"]
+      vitals: {temp_c: 38.4, rr: 54, hr: 168, spo2_pct: 88}

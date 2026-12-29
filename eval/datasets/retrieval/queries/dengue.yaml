@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "dengue-q1", disease: "dengue", text: "dengue warning signs in child, when to admit?", lang: "en", fact_ids: [dengue-F06, dengue-F07, dengue-F16, dengue-F17, dengue-F18, dengue-F36]}
+  - {id: "dengue-q2", disease: "dengue", text: "IV fluid rate for dengue shock in a child, compensated and hypotensive", lang: "en", fact_ids: [dengue-F08, dengue-F09, dengue-F25, dengue-F26, dengue-F27, dengue-F28, dengue-F29, dengue-F34, dengue-F35, dengue-F23, dengue-F24]}
+  - {id: "dengue-q3", disease: "dengue", text: "which test on which day of fever for dengue, how to confirm", lang: "en", fact_ids: [dengue-F01, dengue-F03, dengue-F12, dengue-F13, dengue-F14, dengue-F15, dengue-F02, dengue-F04, dengue-F05, dengue-F11]}
+  - {id: "dengue-q4", disease: "dengue", text: "ডেঙ্গু জ্বরে শিশুকে প্যারাসিটামল কত ডোজ, কোন ওষুধ দেওয়া যাবে না, দিনে কতটা তরল?", lang: "bn", fact_ids: [dengue-F19, dengue-F20, dengue-F21, dengue-F22, dengue-F31]}
+  - {id: "dengue-q5", disease: "dengue", text: "dengue bacchar fluid overload ba bleeding hole ki korbo?", lang: "banglish", fact_ids: [dengue-F10, dengue-F28, dengue-F30, dengue-F32, dengue-F33]}

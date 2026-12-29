@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "febrile-seizure-q1", disease: "febrile-seizure", text: "child fitting with fever now, diazepam dose and what next?", lang: "en", fact_ids: ["febrile-seizure-F08", "febrile-seizure-F10", "febrile-seizure-F17", "febrile-seizure-F18", "febrile-seizure-F19", "febrile-seizure-F20", "febrile-seizure-F21", "febrile-seizure-F22", "febrile-seizure-F23"]}
+  - {id: "febrile-seizure-q2", disease: "febrile-seizure", text: "simple vs complex febrile seizure criteria", lang: "en", fact_ids: ["febrile-seizure-F01", "febrile-seizure-F02", "febrile-seizure-F03", "febrile-seizure-F04", "febrile-seizure-F05", "febrile-seizure-F06"]}
+  - {id: "febrile-seizure-q3", disease: "febrile-seizure", text: "when to do LP in febrile convulsion? other tests?", lang: "en", fact_ids: ["febrile-seizure-F09", "febrile-seizure-F11", "febrile-seizure-F13", "febrile-seizure-F14", "febrile-seizure-F15", "febrile-seizure-F16"]}
+  - {id: "febrile-seizure-q4", disease: "febrile-seizure", text: "জ্বরের খিঁচুনি আবার হওয়া ঠেকাতে কী ওষুধ দেব, কত ডোজে?", lang: "bn", fact_ids: ["febrile-seizure-F24", "febrile-seizure-F25", "febrile-seizure-F26", "febrile-seizure-F27", "febrile-seizure-F28", "febrile-seizure-F31"]}
+  - {id: "febrile-seizure-q5", disease: "febrile-seizure", text: "jor er khichuni hole pore epilepsy hoar risk koto? history exam e ki dekhbo?", lang: "banglish", fact_ids: ["febrile-seizure-F07", "febrile-seizure-F12", "febrile-seizure-F29", "febrile-seizure-F30"]}

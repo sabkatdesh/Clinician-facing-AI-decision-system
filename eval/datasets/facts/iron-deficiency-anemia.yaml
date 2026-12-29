@@ -1,0 +1,494 @@
+version: 1
+disease: iron-deficiency-anemia
+status: draft
+card_hash: 0a6d5cec9cc6e62bec030f9d0a1730a532de87bc32ac59bec7bdd06b21357c57
+facts:
+- id: iron-deficiency-anemia-F01
+  category: criteria
+  table: false
+  text: Below 6 years of age, a haemoglobin under 9.3 g/dl counts as anaemia.
+  values:
+  - 6 years
+  - 9.3 g/dl
+  source:
+  - source: who-pocket-book
+    section_key: 74459850f4155211
+    page: '307'
+  anchors:
+    card:
+    - c27
+    - c230
+- id: iron-deficiency-anemia-F02
+  category: criteria
+  table: false
+  text: Iron lack is confirmed by small pale red cells with low ferritin, low iron, low saturation and raised binding
+    capacity.
+  source:
+  - source: nelson-essentials
+    section_key: f493ad876d0e6641
+    page: '120'
+  anchors:
+    card:
+    - c21
+    - c22
+    - c63
+    - c65
+    - c67
+- id: iron-deficiency-anemia-F03
+  category: criteria
+  table: false
+  text: In an otherwise well child, trying oral iron and rechecking for a documented response is the best diagnostic
+    test.
+  source:
+  - source: nelson-essentials
+    section_key: 40db0b20ade2a7d1
+    page: '571'
+  anchors:
+    card:
+    - c69
+- id: iron-deficiency-anemia-F04
+  category: feature
+  table: false
+  text: Usual complaints are tiredness, dizziness, reduced activity, irritability and very poor appetite.
+  source:
+  - source: mollah
+    section_key: ca4e1f40b68eedfb
+    page: '180'
+  anchors:
+    card:
+    - c40
+- id: iron-deficiency-anemia-F05
+  category: feature
+  table: false
+  text: Eating clay, dirt, paint or other non-food items (pica) suggests lack of iron.
+  source:
+  - source: mollah
+    section_key: ca4e1f40b68eedfb
+    page: '180'
+  anchors:
+    card:
+    - c46
+    - c32
+- id: iron-deficiency-anemia-F06
+  category: feature
+  table: false
+  text: Poor attention, low alertness, weak school work, frequent infections and breath-holding spells can accompany
+    iron lack.
+  source:
+  - source: mollah
+    section_key: ca4e1f40b68eedfb
+    page: '180'
+  anchors:
+    card:
+    - c47
+    - c48
+    - c49
+    - c124
+- id: iron-deficiency-anemia-F07
+  category: feature
+  table: false
+  text: Damage to brain development may be permanent when the deficiency starts within the first 2 years.
+  values:
+  - 2 years
+  source:
+  - source: nelson-essentials
+    section_key: f493ad876d0e6641
+    page: '120'
+  anchors:
+    card:
+    - c122
+- id: iron-deficiency-anemia-F08
+  category: feature
+  table: false
+  text: Major dietary risks are cow's milk before 1 year and toddlers drinking it in large amounts with little iron-rich
+    food.
+  values:
+  - 1 year
+  source:
+  - source: nelson-essentials
+    section_key: 7a72952fce8f2324
+    page: '570'
+  anchors:
+    card:
+    - c9
+- id: iron-deficiency-anemia-F09
+  category: feature
+  table: false
+  text: 'Other causes to ask about: prematurity or low birth weight, rapid growth, hookworm, persistent diarrhoea
+    and hidden gut bleeding.'
+  source:
+  - source: mollah
+    section_key: 0286083dc19f5b93
+    page: '180'
+  anchors:
+    card:
+    - c3
+    - c11
+    - c12
+    - c13
+    - c14
+- id: iron-deficiency-anemia-F10
+  category: exam
+  table: false
+  text: Check the palms of every sick young child and grade paleness as severe, some or none.
+  source:
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card: []
+- id: iron-deficiency-anemia-F11
+  category: exam
+  table: false
+  text: Mouth and nail signs include angular cracks, a smooth shiny tongue and spoon-shaped thin nails.
+  source:
+  - source: mollah
+    section_key: ca4e1f40b68eedfb
+    page: '180'
+  anchors:
+    card:
+    - c42
+    - c43
+    - c44
+- id: iron-deficiency-anemia-F12
+  category: red_flag
+  table: false
+  text: Severe anaemia with gallop rhythm, big liver, fast breathing or basal crackles points to heart failure.
+  source:
+  - source: who-pocket-book
+    section_key: 61907a76e432e7a2
+    page: '160'
+  anchors:
+    card: []
+- id: iron-deficiency-anemia-F13
+  category: red_flag
+  table: false
+  text: A child with severe paleness of the palms must be referred to hospital urgently.
+  source:
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card:
+    - c111
+- id: iron-deficiency-anemia-F14
+  category: red_flag
+  table: false
+  text: Inability to drink, vomiting everything, convulsions, lethargy or unconsciousness demand pre-referral treatment
+    and urgent transfer.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c100
+    - c101
+    - c104
+    - c110
+- id: iron-deficiency-anemia-F15
+  category: investigation
+  table: false
+  text: Blood count and film show microcytosis and hypochromia, low MCV and MCH, and a high RDW.
+  source:
+  - source: mollah
+    section_key: 6dfd119b8ce5fdf9
+    page: '181'
+  anchors:
+    card:
+    - c63
+    - c64
+- id: iron-deficiency-anemia-F16
+  category: investigation
+  table: true
+  text: In the staging of iron deficiency, serum ferritin falls to <12 once haemoglobin is reduced.
+  values:
+  - <12
+  source:
+  - source: nelson-essentials
+    section_key: 4fecf2fe090dcd40
+    page: '570'
+  anchors:
+    card:
+    - c26
+- id: iron-deficiency-anemia-F17
+  category: investigation
+  table: false
+  text: A similar blood film occurs in thalassaemia trait, haemoglobin E, lead poisoning, chronic disease and sideroblastic
+    anaemia.
+  source:
+  - source: mollah
+    section_key: 6dfd119b8ce5fdf9
+    page: '181'
+  anchors:
+    card:
+    - c75
+    - c76
+    - c77
+    - c79
+    - c80
+- id: iron-deficiency-anemia-F18
+  category: investigation
+  table: false
+  text: To find the cause, examine stool for worm eggs and occult blood.
+  source:
+  - source: mollah
+    section_key: 6dfd119b8ce5fdf9
+    page: '181'
+  anchors:
+    card:
+    - c66
+- id: iron-deficiency-anemia-F19
+  category: dose
+  table: false
+  text: 'Infant iron syrup, once daily for 14 days: 1.0 ml at 2 to 4 months, 1.25 ml from 4 to 12 months.'
+  values:
+  - 14 days
+  - 1.0 ml
+  - 2 months up to 4 months
+  - 4 - <6 kg
+  - 1.25 ml
+  - 4 months up to 12 months
+  - 6 - <10 kg
+  - 20 mg elemental iron per ml
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d1
+    - d2
+- id: iron-deficiency-anemia-F20
+  category: dose
+  table: false
+  text: Ages 1 to 5 years get half an iron-folate tablet daily, or syrup 2.0 ml (younger band) or 2.5 ml (older
+    band).
+  values:
+  - 12 months up to 3 years
+  - 10 - <14 kg
+  - 2.0 ml
+  - 3 years up to 5 years
+  - 14 - 19 kg
+  - 2.5 ml
+  - 60 mg elemental iron
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d3
+    - d4
+- id: iron-deficiency-anemia-F21
+  category: dose
+  table: true
+  text: A child weighing 20 to 29 kg takes one iron-folate tablet or 4 ml syrup each day for 14 days.
+  values:
+  - 20–29 kg
+  - 4 ml
+  - 14 days
+  - 60 mg elemental iron
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '364'
+  anchors:
+    card: []
+- id: iron-deficiency-anemia-F22
+  category: management
+  table: false
+  text: Review every 14 days, resupplying iron each time, for a total course of 2 months.
+  values:
+  - 14 days
+  - 2 months
+  source:
+  - source: bd-imci-2019
+    section_key: 9cb2296449f505e8
+    page: '20'
+  anchors:
+    card:
+    - c149
+    - c150
+    - c200
+    - d1
+    - d2
+    - d3
+    - d4
+- id: iron-deficiency-anemia-F23
+  category: red_flag
+  table: false
+  text: Refer if the palms are still pale after 2 months of iron treatment.
+  values:
+  - 2 months
+  source:
+  - source: bd-imci-2019
+    section_key: 9cb2296449f505e8
+    page: '20'
+  anchors:
+    card:
+    - c151
+- id: iron-deficiency-anemia-F24
+  category: management
+  table: false
+  text: Haemoglobin not rising after 2 weeks of iron calls for checking blood loss, infection, adherence, malabsorption
+    and other diagnoses.
+  values:
+  - 2 weeks
+  source:
+  - source: nelson-essentials
+    section_key: 40db0b20ade2a7d1
+    page: '571'
+  anchors:
+    card:
+    - c106
+    - c107
+    - c108
+- id: iron-deficiency-anemia-F25
+  category: management
+  table: false
+  text: Do not add iron for a severely malnourished child in stabilization or one receiving ready-to-use therapeutic
+    food.
+  source:
+  - source: who-pocket-book
+    section_key: 9807459a91c4ca33
+    page: '209'
+  - source: bd-imci-2019
+    section_key: b62a446607108bd9
+    page: '9'
+  anchors:
+    card:
+    - c126
+    - c127
+    - c128
+- id: iron-deficiency-anemia-F26
+  category: dose
+  table: false
+  text: In severe acute malnutrition, begin iron at 3 mg/kg daily only after 2 days of catch-up F-100.
+  values:
+  - 3 mg/kg per day
+  - 2 days
+  source:
+  - source: who-pocket-book
+    section_key: 9807459a91c4ca33
+    page: '209'
+  anchors:
+    card: []
+- id: iron-deficiency-anemia-F27
+  category: dose
+  table: false
+  text: 'Deworm from 1 year if none in 6 months: mebendazole 500 mg, or albendazole 200 mg (1-2 years) or 400 mg
+    (2-5 years).'
+  values:
+  - 1 year
+  - 6 months
+  - 500 mg
+  - 200 mg
+  - 400 mg
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c94
+    - c95
+    - c240
+    - c241
+    - d7
+    - d8
+    - d9
+- id: iron-deficiency-anemia-F28
+  category: management
+  table: false
+  text: Transfuse promptly any child whose Hb is 4 g/dl or less, or EVF 12% or less.
+  values:
+  - ≤ 4 g/dl
+  - ≤ 12%
+  source:
+  - source: who-pocket-book
+    section_key: 81a2e2111dee5512
+    page: '308'
+  anchors:
+    card:
+    - c113
+    - c270
+    - c271
+    - d10
+- id: iron-deficiency-anemia-F29
+  category: management
+  table: false
+  text: With Hb 4-6 g/dl, transfuse if there is dehydration, shock, reduced consciousness, heart failure, deep breathing
+    or heavy malaria parasitaemia.
+  values:
+  - 4–6 g/dl
+  source:
+  - source: who-pocket-book
+    section_key: 81a2e2111dee5512
+    page: '308'
+  anchors:
+    card:
+    - c114
+    - d10
+- id: iron-deficiency-anemia-F30
+  category: dose
+  table: false
+  text: Transfusion volume is packed cells 10 ml/kg, preferred, or fresh whole blood 20 ml/kg, run over 3-4 hours.
+  values:
+  - 10 ml/kg
+  - 20 ml/kg
+  - 3–4 h
+  source:
+  - source: who-pocket-book
+    section_key: 81a2e2111dee5512
+    page: '308'
+  anchors:
+    card:
+    - c154
+    - c155
+    - d10
+    - d11
+- id: iron-deficiency-anemia-F31
+  category: red_flag
+  table: false
+  text: During transfusion count pulse and breathing every 15 min; slow down if rising and treat overload with IV
+    furosemide.
+  values:
+  - 15 min
+  - 1–2 mg/kg
+  - 20 mg
+  source:
+  - source: who-pocket-book
+    section_key: 81a2e2111dee5512
+    page: '308'
+  anchors:
+    card: []
+- id: iron-deficiency-anemia-F32
+  category: management
+  table: false
+  text: Counsel iron-rich foods and avoiding tea and coffee, which block absorption, and treat the underlying cause.
+  source:
+  - source: mollah
+    section_key: b64f8ca2bbc73016
+    page: '181'
+  anchors:
+    card:
+    - c86
+    - c89
+    - c91
+    - c92
+    - c147
+- id: iron-deficiency-anemia-F33
+  category: management
+  table: false
+  text: Injectable iron is only for those unable to take it orally; anaphylaxis risk requires a test dose and strict
+    protocol.
+  source:
+  - source: nelson-essentials
+    section_key: f493ad876d0e6641
+    page: '120'
+  anchors:
+    card:
+    - c109
+    - c115
+    - c116

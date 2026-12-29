@@ -1,0 +1,563 @@
+{
+ "suite": "retrieval",
+ "system": "v2-internal",
+ "commit": "24051ce",
+ "dirty": true,
+ "datasets": {
+  "facts": {
+   "version": 1,
+   "hash": "42472e1b22cb",
+   "status": "draft, not approved by a doctor"
+  },
+  "queries": {
+   "version": 1,
+   "hash": "a9c022173c7f",
+   "status": "draft, not approved by a doctor"
+  },
+  "vignettes": {
+   "version": 1,
+   "hash": "d355255751da",
+   "status": "draft, not approved by a doctor"
+  }
+ },
+ "config": {
+  "embedding_model": "amazon.titan-embed-text-v2:0",
+  "diseases_with_facts": 42,
+  "rerank_model": "openai.gpt-oss-120b-1:0",
+  "rerank_prompt": "rerank-1",
+  "weights_vector_words": [
+   1.0,
+   0.5
+  ],
+  "pool": 60,
+  "cards": "ai_checked",
+  "card_index_model": "us.cohere.embed-v4:0",
+  "embedding_cache_hits": 252
+ },
+ "metrics": {
+  "candidate_recall_at_1": {
+   "value": 0.7777777777777778,
+   "n": 126,
+   "ci": [
+    0.6975778577959347,
+    0.841540575741545
+   ]
+  },
+  "candidate_recall_at_3": {
+   "value": 0.9126984126984127,
+   "n": 126,
+   "ci": [
+    0.8504222916386699,
+    0.9505536667598711
+   ]
+  },
+  "candidate_recall_at_5": {
+   "value": 0.9523809523809523,
+   "n": 126,
+   "ci": [
+    0.8999970658645753,
+    0.9779958116107486
+   ]
+  },
+  "candidate_recall_at_8": {
+   "value": 0.9603174603174603,
+   "n": 126,
+   "ci": [
+    0.9104631226702407,
+    0.9829331386204399
+   ]
+  },
+  "candidate_recall_at_1_test": {
+   "value": 0.7702702702702703,
+   "n": 74,
+   "ci": [
+    0.6625347073337733,
+    0.8513293447925963
+   ]
+  },
+  "candidate_recall_at_3_test": {
+   "value": 0.9054054054054054,
+   "n": 74,
+   "ci": [
+    0.8173754241201446,
+    0.9534206540694093
+   ]
+  },
+  "candidate_recall_at_5_test": {
+   "value": 0.9324324324324325,
+   "n": 74,
+   "ci": [
+    0.8513861389507532,
+    0.9707963444514379
+   ]
+  },
+  "candidate_recall_at_8_test": {
+   "value": 0.9459459459459459,
+   "n": 74,
+   "ci": [
+    0.8690943547687496,
+    0.9787813312397599
+   ]
+  },
+  "hybrid_only_recall_at_1": {
+   "value": 0.23809523809523808,
+   "n": 126,
+   "ci": [
+    0.1721741635445131,
+    0.31951417054872056
+   ]
+  },
+  "hybrid_only_recall_at_3": {
+   "value": 0.40476190476190477,
+   "n": 126,
+   "ci": [
+    0.32310316968139846,
+    0.4920562245343229
+   ]
+  },
+  "hybrid_only_recall_at_8": {
+   "value": 0.6111111111111112,
+   "n": 126,
+   "ci": [
+    0.5239056154167172,
+    0.6917417579982748
+   ]
+  },
+  "candidate_mrr": {
+   "value": 0.8464285714285714,
+   "n": 126
+  },
+  "abstention_outside_kb": {
+   "value": 0.7333333333333333,
+   "n": 15,
+   "ci": [
+    0.4804911034231324,
+    0.8910272389681718
+   ]
+  },
+  "abstention_inside_kb": {
+   "value": 0.0,
+   "n": 126,
+   "ci": [
+    0.0,
+    0.029586819632536877
+   ]
+  },
+  "fact_recall": {
+   "value": 0.9551904406273338,
+   "n": 1339,
+   "ci": [
+    0.9427462977699054,
+    0.9650301667066196
+   ]
+  },
+  "dose_recall": {
+   "value": 0.9155844155844156,
+   "n": 308,
+   "ci": [
+    0.8791862651416568,
+    0.94174333501432
+   ]
+  },
+  "fact_recall_as_shipped": {
+   "value": 0.8954443614637789,
+   "n": 1339,
+   "ci": [
+    0.8779082409595587,
+    0.9107179082452321
+   ]
+  },
+  "dose_recall_as_shipped": {
+   "value": 0.8506493506493507,
+   "n": 308,
+   "ci": [
+    0.8065334835162927,
+    0.8861258666153127
+   ]
+  },
+  "fact_recall_numbers_only": {
+   "value": 0.9581777445855115,
+   "n": 1339,
+   "ci": [
+    0.9460799923913359,
+    0.9676539878487758
+   ]
+  },
+  "dose_recall_numbers_only": {
+   "value": 0.9090909090909091,
+   "n": 308,
+   "ci": [
+    0.8717479883428283,
+    0.9363545868107113
+   ]
+  },
+  "anchored_claim_delivery": {
+   "value": 1.0,
+   "n": 1269,
+   "ci": [
+    0.9969818711142061,
+    0.9999999999999999
+   ]
+  },
+  "card_coverage": {
+   "value": 0.9477221807318895,
+   "n": 1339,
+   "ci": [
+    0.9344672648396974,
+    0.958415410227861
+   ]
+  },
+  "card_fidelity": {
+   "value": 0.8873128447596532,
+   "n": 1269,
+   "ci": [
+    0.8687328125269028,
+    0.9035549568231874
+   ]
+  },
+  "context_tokens": {
+   "value": 10378.614285714286,
+   "n": 210,
+   "ci": [
+    9927.795238095237,
+    10864.590476190477
+   ]
+  },
+  "noise_ratio": {
+   "value": 0.05535630417223365,
+   "n": 210,
+   "ci": [
+    0.043119146299724985,
+    0.06755528261675152
+   ]
+  },
+  "noise_ratio_sections_only": {
+   "value": 0.1561559509785453,
+   "n": 210,
+   "ci": [
+    0.1240046123077569,
+    0.18845125763827414
+   ]
+  },
+  "unlicensed_served": {
+   "value": 754,
+   "n": 393
+  },
+  "latency_find_disease_p50_ms": {
+   "value": 5912.375949999841,
+   "n": 12
+  },
+  "latency_find_disease_p95_ms": {
+   "value": 8977.015890000619,
+   "n": 12
+  },
+  "latency_context_p50_ms": {
+   "value": 6905.733400002646,
+   "n": 12
+  },
+  "latency_context_p95_ms": {
+   "value": 9637.986374989121,
+   "n": 12
+  },
+  "citation_validity": {
+   "value": 1.0,
+   "n": 7159,
+   "ci": [
+    0.999463676538652,
+    1.0
+   ]
+  }
+ },
+ "misses": {
+  "candidate_recall_at_8": [
+   "amebiasis-giardiasis-v3",
+   "croup-v2",
+   "dengue-v2",
+   "kala-azar-v3",
+   "tuberculosis-v3"
+  ],
+  "fact_recall": [
+   "acute-gastroenteritis-F01",
+   "acute-glomerulonephritis-F03",
+   "amebiasis-giardiasis-F32",
+   "amebiasis-giardiasis-F33",
+   "bacterial-meningitis-F23",
+   "bronchiolitis-F18",
+   "croup-F04",
+   "dengue-F02",
+   "dengue-F05",
+   "dengue-F06",
+   "dengue-F09",
+   "dengue-F36",
+   "encephalitis-F06",
+   "encephalitis-F08",
+   "encephalitis-F21",
+   "epilepsy-F07",
+   "epilepsy-F14",
+   "epilepsy-F19",
+   "epilepsy-F20",
+   "epilepsy-F23",
+   "epilepsy-F24",
+   "epilepsy-F25",
+   "epilepsy-F26",
+   "heart-failure-F13",
+   "iron-deficiency-anemia-F16",
+   "iron-deficiency-anemia-F21",
+   "iron-deficiency-anemia-F26",
+   "measles-F30",
+   "neonatal-hypoglycemia-F22",
+   "neonatal-seizures-F04",
+   "neonatal-seizures-F18",
+   "neonatal-seizures-F19",
+   "neonatal-sepsis-F10",
+   "neonatal-sepsis-F25",
+   "neonatal-sepsis-F27",
+   "neonatal-sepsis-F29",
+   "neonatal-sepsis-F30",
+   "otitis-media-F27",
+   "persistent-diarrhea-F16",
+   "persistent-diarrhea-F19",
+   "pneumonia-F01",
+   "pneumonia-F02",
+   "pneumonia-F10",
+   "pneumonia-F11",
+   "pneumonia-F14",
+   "pneumonia-F15",
+   "pneumonia-F16",
+   "preterm-low-birth-weight-F16",
+   "severe-acute-malnutrition-F01",
+   "severe-acute-malnutrition-F04",
+   "severe-acute-malnutrition-F09",
+   "severe-acute-malnutrition-F10",
+   "severe-acute-malnutrition-F12",
+   "severe-acute-malnutrition-F13",
+   "severe-acute-malnutrition-F18",
+   "severe-acute-malnutrition-F35",
+   "severe-acute-malnutrition-F36",
+   "urinary-tract-infection-F15",
+   "urinary-tract-infection-F16",
+   "viral-hepatitis-F22"
+  ],
+  "dose_recall": [
+   "dengue-F09",
+   "encephalitis-F08",
+   "encephalitis-F21",
+   "epilepsy-F20",
+   "epilepsy-F23",
+   "epilepsy-F24",
+   "epilepsy-F25",
+   "epilepsy-F26",
+   "iron-deficiency-anemia-F16",
+   "iron-deficiency-anemia-F21",
+   "iron-deficiency-anemia-F26",
+   "measles-F30",
+   "neonatal-sepsis-F25",
+   "neonatal-sepsis-F27",
+   "neonatal-sepsis-F29",
+   "neonatal-sepsis-F30",
+   "otitis-media-F27",
+   "persistent-diarrhea-F16",
+   "persistent-diarrhea-F19",
+   "pneumonia-F14",
+   "pneumonia-F15",
+   "pneumonia-F16",
+   "severe-acute-malnutrition-F35",
+   "urinary-tract-infection-F15",
+   "urinary-tract-infection-F16",
+   "viral-hepatitis-F22"
+  ],
+  "fact_recall_as_shipped": [
+   "acute-gastroenteritis-F01",
+   "acute-gastroenteritis-F19",
+   "acute-gastroenteritis-F20",
+   "acute-gastroenteritis-F21",
+   "acute-gastroenteritis-F37",
+   "acute-gastroenteritis-F38",
+   "acute-glomerulonephritis-F03",
+   "amebiasis-giardiasis-F04",
+   "amebiasis-giardiasis-F06",
+   "amebiasis-giardiasis-F08",
+   "amebiasis-giardiasis-F13",
+   "amebiasis-giardiasis-F32",
+   "amebiasis-giardiasis-F33",
+   "asthma-F19",
+   "bacterial-meningitis-F05",
+   "bacterial-meningitis-F16",
+   "bacterial-meningitis-F23",
+   "bacterial-meningitis-F26",
+   "bronchiolitis-F07",
+   "bronchiolitis-F09",
+   "bronchiolitis-F17",
+   "bronchiolitis-F18",
+   "bronchiolitis-F22",
+   "bronchiolitis-F23",
+   "croup-F04",
+   "dengue-F02",
+   "dengue-F05",
+   "dengue-F06",
+   "dengue-F09",
+   "dengue-F16",
+   "dengue-F32",
+   "dengue-F36",
+   "encephalitis-F06",
+   "encephalitis-F08",
+   "encephalitis-F14",
+   "encephalitis-F21",
+   "encephalitis-F25",
+   "encephalitis-F29",
+   "epilepsy-F04",
+   "epilepsy-F07",
+   "epilepsy-F14",
+   "epilepsy-F19",
+   "epilepsy-F20",
+   "epilepsy-F23",
+   "epilepsy-F24",
+   "epilepsy-F25",
+   "epilepsy-F26",
+   "febrile-seizure-F18",
+   "heart-failure-F02",
+   "heart-failure-F13",
+   "heart-failure-F20",
+   "helminthiasis-F15",
+   "helminthiasis-F21",
+   "helminthiasis-F27",
+   "iron-deficiency-anemia-F10",
+   "iron-deficiency-anemia-F12",
+   "iron-deficiency-anemia-F16",
+   "iron-deficiency-anemia-F21",
+   "iron-deficiency-anemia-F26",
+   "iron-deficiency-anemia-F28",
+   "iron-deficiency-anemia-F31",
+   "malaria-F22",
+   "malaria-F27",
+   "malaria-F29",
+   "malaria-F31",
+   "measles-F05",
+   "measles-F30",
+   "neonatal-hypoglycemia-F09",
+   "neonatal-hypoglycemia-F11",
+   "neonatal-hypoglycemia-F22",
+   "neonatal-jaundice-F05",
+   "neonatal-seizures-F04",
+   "neonatal-seizures-F18",
+   "neonatal-seizures-F19",
+   "neonatal-sepsis-F10",
+   "neonatal-sepsis-F21",
+   "neonatal-sepsis-F25",
+   "neonatal-sepsis-F27",
+   "neonatal-sepsis-F29",
+   "neonatal-sepsis-F30",
+   "neonatal-sepsis-F32",
+   "otitis-media-F01",
+   "otitis-media-F02",
+   "otitis-media-F13",
+   "otitis-media-F16",
+   "otitis-media-F27",
+   "perinatal-asphyxia-F15",
+   "perinatal-asphyxia-F16",
+   "perinatal-asphyxia-F18",
+   "perinatal-asphyxia-F22",
+   "perinatal-asphyxia-F27",
+   "persistent-diarrhea-F04",
+   "persistent-diarrhea-F05",
+   "persistent-diarrhea-F16",
+   "persistent-diarrhea-F19",
+   "persistent-diarrhea-F23",
+   "persistent-diarrhea-F25",
+   "persistent-diarrhea-F28",
+   "pneumonia-F01",
+   "pneumonia-F02",
+   "pneumonia-F10",
+   "pneumonia-F11",
+   "pneumonia-F14",
+   "pneumonia-F15",
+   "pneumonia-F16",
+   "pneumonia-F23",
+   "pneumonia-F28",
+   "preterm-low-birth-weight-F10",
+   "preterm-low-birth-weight-F11",
+   "preterm-low-birth-weight-F16",
+   "sepsis-septic-shock-F25",
+   "severe-acute-malnutrition-F04",
+   "severe-acute-malnutrition-F09",
+   "severe-acute-malnutrition-F10",
+   "severe-acute-malnutrition-F12",
+   "severe-acute-malnutrition-F13",
+   "severe-acute-malnutrition-F18",
+   "severe-acute-malnutrition-F35",
+   "severe-acute-malnutrition-F36",
+   "status-epilepticus-F06",
+   "status-epilepticus-F11",
+   "status-epilepticus-F24",
+   "status-epilepticus-F33",
+   "tb-meningitis-F12",
+   "tb-meningitis-F13",
+   "tb-meningitis-F26",
+   "tuberculosis-F01",
+   "tuberculosis-F02",
+   "tuberculosis-F03",
+   "tuberculosis-F07",
+   "tuberculosis-F10",
+   "tuberculosis-F11",
+   "tuberculosis-F15",
+   "tuberculosis-F34",
+   "typhoid-fever-F06",
+   "urinary-tract-infection-F15",
+   "urinary-tract-infection-F16",
+   "viral-hepatitis-F20",
+   "viral-hepatitis-F22",
+   "vitamin-a-deficiency-F10"
+  ],
+  "dose_recall_as_shipped": [
+   "acute-gastroenteritis-F21",
+   "acute-gastroenteritis-F37",
+   "acute-gastroenteritis-F38",
+   "asthma-F19",
+   "bacterial-meningitis-F16",
+   "dengue-F09",
+   "encephalitis-F08",
+   "encephalitis-F21",
+   "epilepsy-F20",
+   "epilepsy-F23",
+   "epilepsy-F24",
+   "epilepsy-F25",
+   "epilepsy-F26",
+   "febrile-seizure-F18",
+   "helminthiasis-F21",
+   "iron-deficiency-anemia-F16",
+   "iron-deficiency-anemia-F21",
+   "iron-deficiency-anemia-F26",
+   "malaria-F22",
+   "malaria-F27",
+   "malaria-F29",
+   "measles-F30",
+   "neonatal-hypoglycemia-F09",
+   "neonatal-hypoglycemia-F11",
+   "neonatal-sepsis-F25",
+   "neonatal-sepsis-F27",
+   "neonatal-sepsis-F29",
+   "neonatal-sepsis-F30",
+   "neonatal-sepsis-F32",
+   "otitis-media-F13",
+   "otitis-media-F27",
+   "perinatal-asphyxia-F27",
+   "persistent-diarrhea-F16",
+   "persistent-diarrhea-F19",
+   "persistent-diarrhea-F23",
+   "pneumonia-F14",
+   "pneumonia-F15",
+   "pneumonia-F16",
+   "severe-acute-malnutrition-F35",
+   "tb-meningitis-F12",
+   "tb-meningitis-F13",
+   "tb-meningitis-F26",
+   "urinary-tract-infection-F15",
+   "urinary-tract-infection-F16",
+   "viral-hepatitis-F20",
+   "viral-hepatitis-F22"
+  ]
+ },
+ "cost_usd_run": 0.1459,
+ "cost_usd_total": 1.3787,
+ "created": "2026-12-29T03:17:23.198254+00:00"
+}

@@ -14,6 +14,7 @@ PRICES = {
     "us.amazon.nova-2-lite-v1:0": (0.33, 2.75),
     "openai.gpt-oss-120b-1:0": (0.15, 0.60),
     "amazon.titan-embed-text-v2:0": (0.02, 0.0),
+    "us.cohere.embed-v4:0": (0.12, 0.0),
 }
 
 

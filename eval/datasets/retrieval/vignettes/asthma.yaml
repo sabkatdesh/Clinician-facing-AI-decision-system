@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: asthma-v1
+    expected: asthma
+    lang: en
+    findings:
+      age_months: 66
+      sex: M
+      complaint: "Whistling breathing and cough since last night"
+      positives: ["fourth such spell this year", "worse in the early hours", "started after playing in a dusty yard", "a breathing mist at a clinic eased it quickly last time", "itchy dry skin patches since infancy", "mother has similar breathing trouble", "breathing out takes long, whistling heard on both sides", "chest looks puffed up"]
+      negatives: ["no fever", "no sudden choking episode", "no weight loss", "no bluish lips"]
+      vitals: {temp_c: 37.0, rr: 40, hr: 122, spo2: 94}
+  - id: asthma-v2
+    expected: asthma
+    lang: banglish
+    findings:
+      age_months: 40
+      sex: F
+      complaint: "Onek din dhore raate kashi, majhe majhe bondho hoy abar shuru hoy"
+      positives: ["raat 3-4 tar dike kashte kashte ghum bhenge jay", "douraduri korle kashi ar hapiye jay", "thanda lagle buke shoshi shabdo hoy, thanda chharao duibar hoyeche", "baba-r dhulay hachi ar nak diye pani porar somossya ache", "ghore lakrir chular dhoya hoy", "ekhon buke halka shabdo, shash chharte ektu beshi somoy lage"]
+      negatives: ["jor nai", "ojon kome nai", "barite karo lomba somoyer kashi ba jokkha nai", "buk debe jay na"]
+      vitals: {temp_c: 36.8, rr: 30, hr: 104, spo2: 97}
+  - id: asthma-v3
+    expected: asthma
+    lang: bn
+    findings:
+      age_months: 96
+      sex: M
+      complaint: "খুব শ্বাসকষ্ট, কথা বলতে পারছে না"
+      positives: ["আগেও কয়েকবার বুকে বাঁশির মতো শব্দ সহ শ্বাসকষ্টে হাসপাতালে ভর্তি হয়েছিল", "দুই দিন আগে সর্দি লেগেছিল", "সামনে ঝুঁকে বসে আছে", "ঘাড়ের পেশি ব্যবহার করে শ্বাস নিচ্ছে, বুকের নিচের অংশ দেবে যাচ্ছে", "বুকে বাতাস ঢোকার শব্দ খুব কম, প্রায় কোনো আওয়াজ নেই", "ঠোঁট নীলচে", "ঝিমিয়ে পড়ছে ও এলোমেলো আচরণ করছে", "ঘেমে যাচ্ছে"]
+      negatives: ["জ্বর নেই", "হঠাৎ কিছু গলায় আটকানোর ঘটনা নেই", "শ্বাস টানার সময় কর্কশ শব্দ নেই", "ঠোঁট বা মুখ ফোলা ও চামড়ায় চাকা নেই"]
+      vitals: {temp_c: 37.2, rr: 48, hr: 156, spo2: 86}

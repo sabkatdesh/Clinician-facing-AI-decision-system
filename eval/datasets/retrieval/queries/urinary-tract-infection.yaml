@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: urinary-tract-infection-q1, disease: urinary-tract-infection, text: "When to suspect UTI in a young child, what signs?", lang: en, fact_ids: [urinary-tract-infection-F01, urinary-tract-infection-F02, urinary-tract-infection-F03, urinary-tract-infection-F04, urinary-tract-infection-F05, urinary-tract-infection-F06]}
+  - {id: urinary-tract-infection-q2, disease: urinary-tract-infection, text: "UTI urine sample collection and diagnosis cut-offs?", lang: en, fact_ids: [urinary-tract-infection-F07, urinary-tract-infection-F08, urinary-tract-infection-F09, urinary-tract-infection-F10, urinary-tract-infection-F11, urinary-tract-infection-F12]}
+  - {id: urinary-tract-infection-q3, disease: urinary-tract-infection, text: "Oral antibiotic and dose for child UTI at OPD?", lang: en, fact_ids: [urinary-tract-infection-F13, urinary-tract-infection-F14, urinary-tract-infection-F15, urinary-tract-infection-F16, urinary-tract-infection-F23, urinary-tract-infection-F24, urinary-tract-infection-F25]}
+  - {id: urinary-tract-infection-q4, disease: urinary-tract-infection, text: "প্রস্রাবের ইনফেকশনে কখন ভর্তি বা রেফার করব, আর কোন ইনজেকশন কত ডোজে দেব?", lang: bn, fact_ids: [urinary-tract-infection-F17, urinary-tract-infection-F18, urinary-tract-infection-F19, urinary-tract-infection-F20, urinary-tract-infection-F21, urinary-tract-infection-F22]}
+  - {id: urinary-tract-infection-q5, disease: urinary-tract-infection, text: "baccar bar bar UTI hole ki test lagbe ar kivabe prevent korbo?", lang: banglish, fact_ids: [urinary-tract-infection-F26, urinary-tract-infection-F27, urinary-tract-infection-F28]}

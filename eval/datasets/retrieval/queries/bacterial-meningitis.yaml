@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: bacterial-meningitis-q1, disease: bacterial-meningitis, text: "meningitis antibiotic choice and dose in child, steroid?", lang: en, fact_ids: [bacterial-meningitis-F12, bacterial-meningitis-F13, bacterial-meningitis-F14, bacterial-meningitis-F15, bacterial-meningitis-F16, bacterial-meningitis-F17, bacterial-meningitis-F18]}
+  - {id: bacterial-meningitis-q2, disease: bacterial-meningitis, text: "when not to do LP, what CSF findings confirm meningitis", lang: en, fact_ids: [bacterial-meningitis-F06, bacterial-meningitis-F09, bacterial-meningitis-F10, bacterial-meningitis-F11, bacterial-meningitis-F23]}
+  - {id: bacterial-meningitis-q3, disease: bacterial-meningitis, text: "meningitis supportive care: convulsion, sugar, IV fluid, monitoring, poor response", lang: en, fact_ids: [bacterial-meningitis-F19, bacterial-meningitis-F20, bacterial-meningitis-F21, bacterial-meningitis-F22, bacterial-meningitis-F26]}
+  - {id: bacterial-meningitis-q4, disease: bacterial-meningitis, text: "শিশুর মেনিনজাইটিস কী কী লক্ষণে সন্দেহ করব, আর কখন জরুরি রেফার করব?", lang: bn, fact_ids: [bacterial-meningitis-F01, bacterial-meningitis-F02, bacterial-meningitis-F03, bacterial-meningitis-F04, bacterial-meningitis-F05, bacterial-meningitis-F07, bacterial-meningitis-F08]}
+  - {id: bacterial-meningitis-q5, disease: bacterial-meningitis, text: "meningitis er por follow up ar contact der prophylaxis ki dibo?", lang: banglish, fact_ids: [bacterial-meningitis-F24, bacterial-meningitis-F25]}

@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "amebiasis-giardiasis-v1"
+    expected: "amebiasis-giardiasis"
+    lang: "en"
+    findings:
+      age_months: 84
+      sex: "M"
+      complaint: "Blood and slime in the stool with tummy cramps, slowly getting worse over 8 days"
+      positives: ["passes small stools about 7 times a day with blood and a lot of mucus", "strains painfully each time he goes", "crampy belly pain that started mildly", "mild tenderness over the lower belly", "low fever", "family drinks untreated pond water", "two different antibiotics from the local pharmacy did not help"]
+      negatives: ["no vomiting", "no fits", "not drowsy", "belly not rigid or swollen"]
+      vitals: {temp_c: 37.9, rr: 24, hr: 104}
+  - id: "amebiasis-giardiasis-v2"
+    expected: "amebiasis-giardiasis"
+    lang: "banglish"
+    findings:
+      age_months: 30
+      sex: "F"
+      complaint: "Koyek soptah dhore majhe majhe patla paykhana ar pet fula"
+      positives: ["patla paykhana kichudin bhalo thake abar fire ashe", "pet e onek gas, pet fule thake", "khete chay na, majhe majhe bomi bomi bhab", "ojon age theke kome geche", "dudh khele paykhana bare", "dekhte ektu shukna ar durbol"]
+      negatives: ["jor nai", "paykhanay rokto ba am nai", "paye pani nai", "panishunnotar lokkhon nai"]
+      vitals: {temp_c: 36.8, rr: 28, hr: 110}
+  - id: "amebiasis-giardiasis-v3"
+    expected: "amebiasis-giardiasis"
+    lang: "bn"
+    findings:
+      age_months: 60
+      sex: "M"
+      complaint: "পাঁচ দিন ধরে খুব বেশি জ্বর আর পেটের ডান দিকে উপরে ব্যথা"
+      positives: ["ডান পাঁজরের নিচে সারাক্ষণ ভোঁতা ব্যথা", "ওই জায়গায় চাপ দিলে খুব ব্যথা পায়, কলিজা হাতে লাগে", "ডান বুকের নিচের দিকে শ্বাসের শব্দ কম", "বমি বমি ভাব, খেতে চায় না", "মাসখানেক আগে আম আর রক্ত মেশানো পায়খানা হয়েছিল", "খুব অসুস্থ ও নিস্তেজ দেখাচ্ছে"]
+      negatives: ["চোখ হলুদ নয়", "খিঁচুনি হয়নি", "ঘাড় শক্ত নয়", "প্রস্রাবে জ্বালাপোড়া নেই"]
+      vitals: {temp_c: 39.6, rr: 40, hr: 138}

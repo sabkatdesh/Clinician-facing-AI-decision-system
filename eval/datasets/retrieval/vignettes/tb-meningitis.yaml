@@ -1,0 +1,35 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "tb-meningitis-v1"
+    expected: "tb-meningitis"
+    lang: "en"
+    findings:
+      age_months: 40
+      sex: "M"
+      complaint: "Fever for almost three weeks, now very sleepy"
+      positives: ["low to moderate fever every day for 19 days", "headache and repeated vomiting for the past week", "drowsy and slow to answer since yesterday", "neck is stiff on bending forward", "left eye does not turn outward", "lost weight and stopped playing over the last month", "grandfather in the same room has coughed for months, sometimes with blood"]
+      negatives: ["no rash", "no ear discharge", "no fast breathing or chest indrawing", "no head injury"]
+      vitals: {temp_c: 38.4, rr: 28, hr: 118}
+
+  - id: "tb-meningitis-v2"
+    expected: "tb-meningitis"
+    lang: "banglish"
+    findings:
+      age_months: 14
+      sex: "F"
+      complaint: "10 din dhore jor, khitkhite ar khete chay na"
+      positives: ["10 din dhore halka jor ase jay", "majhe majhe bomi", "age hashi khushi chilo, ekhon khelte chay na ar beshi ghumay", "alo te chokh bondho kore fele", "2 mash age ham hoyechilo", "ojon onek kom, haat pa shukna", "choto ghore onek manush, chacha onek din dhore kashche"]
+      negatives: ["khichuni hoy nai", "ghar shokto bojha jay na", "patla paykhana nai", "shash koshto nai"]
+      vitals: {temp_c: 38.0, rr: 34, hr: 130}
+
+  - id: "tb-meningitis-v3"
+    expected: "tb-meningitis"
+    lang: "bn"
+    findings:
+      age_months: 28
+      sex: "M"
+      complaint: "খিঁচুনি হয়েছে, এখন ডাকলে সাড়া দেয় না"
+      positives: ["দুই সপ্তাহের বেশি সময় ধরে জ্বর", "আজ সকালে দুইবার খিঁচুনি", "অজ্ঞান, ব্যথা দিলে সামান্য নড়ে", "ঘাড় শক্ত", "ডান চোখের পাতা পড়ে আছে এবং দুই চোখের মণি সমান নয়", "কিছুই খেতে বা পান করতে পারছে না", "অন্য ক্লিনিকে ছয় দিন ইনজেকশন অ্যান্টিবায়োটিক দেওয়ার পরও উন্নতি হয়নি", "মা অনেক দিন ধরে কাশছেন এবং শুকিয়ে যাচ্ছেন"]
+      negatives: ["গায়ে কোনো র‍্যাশ নেই", "মাথায় আঘাতের ইতিহাস নেই", "পাতলা পায়খানা নেই", "কোনো বিষ বা ওষুধ খেয়ে ফেলার ইতিহাস নেই"]
+      vitals: {temp_c: 38.8, rr: 40, hr: 100}

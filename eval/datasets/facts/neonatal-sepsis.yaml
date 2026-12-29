@@ -1,0 +1,507 @@
+version: 1
+disease: neonatal-sepsis
+status: draft
+card_hash: ef34237b39b2319ce3220041580d049842682bf11ca923e2ffa6f25beac2befb
+facts:
+- id: neonatal-sepsis-F01
+  category: criteria
+  table: false
+  text: Under 2 months, critical illness is classified if there is reduced consciousness, fits, inability to feed,
+    repeated vomiting, a tense fontanelle, apnoea, central blueness or major bleeding.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c8
+    - c9
+- id: neonatal-sepsis-F02
+  category: criteria
+  table: false
+  text: 'Clinical severe infection in a young infant needs only one of: deep lower chest indrawing, abnormal temperature
+    (high or low), poor feeding, or moving only on stimulation or not at all.'
+  values:
+  - 37.5 °C
+  - 35.5 °C
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c11
+    - c12
+    - c13
+- id: neonatal-sepsis-F03
+  category: criteria
+  table: false
+  text: A very small baby (below the stated weight), a major birth defect or a surgical problem also places the
+    young infant in the critical illness group.
+  values:
+  - 1500 gm
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c10
+- id: neonatal-sepsis-F04
+  category: criteria
+  table: false
+  text: Sepsis is called early onset when it appears within the first three days of life, and late onset when it
+    shows up after that.
+  values:
+  - 72 hours
+  source:
+  - source: mollah
+    section_key: 34c3dba09993baaa
+    page: '60'
+  anchors:
+    card:
+    - c2
+    - c3
+    - c100
+- id: neonatal-sepsis-F05
+  category: feature
+  table: false
+  text: 'Illness in newborns is often non-specific: refusing feeds, weak cry, reduced alertness, floppiness, weak
+    or absent primitive reflexes, and temperature that is too high or too low.'
+  values: []
+  source:
+  - source: mollah
+    section_key: ee1829a3d45ba571
+    page: '60'
+  anchors:
+    card:
+    - c15
+    - c16
+- id: neonatal-sepsis-F06
+  category: feature
+  table: false
+  text: Severe jaundice and marked abdominal distension can be signs of serious bacterial infection in a neonate.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 52ec1994297afcf1
+    page: '54'
+  anchors:
+    card:
+    - c21
+- id: neonatal-sepsis-F07
+  category: feature
+  table: false
+  text: Maternal and birth risk factors include maternal fever with infection near delivery, foul or meconium-stained
+    liquor, long rupture of membranes and prolonged labour.
+  values:
+  - 18 hours
+  - 24 hours
+  source:
+  - source: mollah
+    section_key: 3ca39df0e8633638
+    page: '60'
+  anchors:
+    card:
+    - c26
+    - c27
+    - c102
+- id: neonatal-sepsis-F08
+  category: feature
+  table: false
+  text: Baby-related risk factors include being born early or small, birth asphyxia, invasive procedures, poor cord
+    care and prelacteal or bottle feeding.
+  values:
+  - 37 weeks
+  - 2500 grams
+  source:
+  - source: mollah
+    section_key: 3ca39df0e8633638
+    page: '60'
+  anchors:
+    card:
+    - c25
+    - c28
+- id: neonatal-sepsis-F09
+  category: exam
+  table: false
+  text: 'Look for localising foci: many skin pustules, redness spreading from the cord to the surrounding abdominal
+    wall, pus from the umbilicus, and painful or swollen joints with less movement.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 52ec1994297afcf1
+    page: '54'
+  anchors:
+    card:
+    - c22
+    - c23
+- id: neonatal-sepsis-F10
+  category: exam
+  table: false
+  text: Count the respiratory rate over a full minute in a calm infant and recount if high; a high rate is fast
+    breathing.
+  values:
+  - 60 breaths per minute
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c30
+    - c55
+- id: neonatal-sepsis-F11
+  category: red_flag
+  table: false
+  text: Think of meningitis when an infant with serious infection signs is drowsy, fitting, irritable, crying in
+    a high pitch or has a bulging fontanelle.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 59f638a3cd11bc99
+    page: '55'
+  anchors:
+    card:
+    - c106
+- id: neonatal-sepsis-F12
+  category: investigation
+  table: false
+  text: Where feasible, collect blood for culture and perform LP ahead of the first antibiotic dose.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '54'
+  anchors:
+    card:
+    - c36
+- id: neonatal-sepsis-F13
+  category: investigation
+  table: false
+  text: A sepsis screen looks for low total white count, low neutrophil count, raised immature-to-total neutrophil
+    ratio, positive CRP and raised micro-ESR.
+  values:
+  - 5,000/cmm
+  - '0.2'
+  - 15 mm
+  source:
+  - source: mollah
+    section_key: 44bd195fdc8fa5db
+    page: '61'
+  anchors:
+    card:
+    - c38
+    - c39
+    - c40
+- id: neonatal-sepsis-F14
+  category: investigation
+  table: false
+  text: Depending on the picture, add urine microscopy and culture, chest film for pneumonia and abdominal film
+    for necrotising enterocolitis.
+  values: []
+  source:
+  - source: mollah
+    section_key: a07efc8d4ef3dab1
+    page: '61'
+  anchors:
+    card:
+    - c45
+    - c46
+    - c47
+- id: neonatal-sepsis-F15
+  category: management
+  table: false
+  text: Before urgent referral of a critically ill or severely infected young infant, give one IM gentamicin dose
+    and one oral amoxicillin dose, protect against hypoglycaemia and keep the baby warm.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c63
+    - c72
+    - c73
+- id: neonatal-sepsis-F16
+  category: management
+  table: false
+  text: If a family refuses or cannot manage referral for clinical severe infection, continue injectable gentamicin
+    and oral amoxicillin as outpatient care and review on day four.
+  values:
+  - 2 days
+  - 7 days
+  - 4 days
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c64
+    - c88
+- id: neonatal-sepsis-F17
+  category: management
+  table: false
+  text: Inpatient first-line therapy for suspected neonatal sepsis is ampicillin (penicillin is an alternative)
+    plus gentamicin, after admission.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '55'
+  anchors:
+    card:
+    - c56
+    - c57
+    - c96
+- id: neonatal-sepsis-F18
+  category: management
+  table: false
+  text: 'With extensive pustules, abscess or omphalitis plus sepsis signs, staphylococcal cover is needed: cloxacillin
+    with gentamicin intravenously.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '55'
+  anchors:
+    card:
+    - c58
+- id: neonatal-sepsis-F19
+  category: management
+  table: false
+  text: Treat serious neonatal infection for at least a week or longer; no improvement after a few days means switching
+    antibiotics or referring.
+  values:
+  - 7–10 days
+  - 2–3 days
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '55'
+  anchors:
+    card:
+    - c59
+    - c74
+    - c93
+- id: neonatal-sepsis-F20
+  category: management
+  table: false
+  text: Meningitis needs a much longer antibiotic course, with ampicillin and gentamicin as first choice.
+  values:
+  - 3 weeks
+  source:
+  - source: who-pocket-book
+    section_key: d2cd98dd32a28409
+    page: '56'
+  anchors:
+    card:
+    - c125
+    - c143
+- id: neonatal-sepsis-F21
+  category: management
+  table: false
+  text: Start oxygen for central cyanosis, gasping, grunting, severe indrawing, head nodding or low saturation.
+  values:
+  - ≤ 90%
+  source:
+  - source: who-pocket-book
+    section_key: 151c425cadd27ee3
+    page: '58'
+  anchors:
+    card:
+    - c111
+- id: neonatal-sepsis-F22
+  category: management
+  table: false
+  text: Fever in a young infant is handled by undressing and adjusting the environment; paracetamol and other antipyretics
+    should be avoided.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 5c8435187e789611
+    page: '58'
+  anchors:
+    card:
+    - c142
+- id: neonatal-sepsis-F23
+  category: management
+  table: false
+  text: Cap intravenous fluid volume in sick neonates to avoid overload, counting oral intake, unless dehydrated
+    or under phototherapy or a warmer.
+  values:
+  - 100 ml/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: d8613fcbe55288e0
+    page: '57'
+  anchors:
+    card:
+    - c133
+- id: neonatal-sepsis-F24
+  category: management
+  table: false
+  text: A baby unable to feed but able to swallow gets expressed breast milk before leaving for hospital; if unable
+    to swallow, give it by nasogastric tube.
+  values:
+  - 10 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: 3ccb3eb526729668
+    page: '34'
+  anchors:
+    card:
+    - c72
+    - d16
+- id: neonatal-sepsis-F25
+  category: dose
+  table: true
+  text: Pre-referral gentamicin volume from the 80 mg strength ampoule for an infant in the middle weight band.
+  values:
+  - 80 mg/2 ml
+  - 2.5-3.9 kg 0.4 ml
+  source:
+  - source: bd-imci-2019
+    section_key: e75b76420fd1cbd3
+    page: '38'
+  anchors:
+    card:
+    - d2
+- id: neonatal-sepsis-F26
+  category: dose
+  table: true
+  text: 'Amoxicillin for a young infant of middle weight band: half of the larger dispersible tablet, or one of
+    the smaller.'
+  values:
+  - 2.5-3.9 kg
+  - 250 mg
+  - 1/2
+  - 125 mg
+  source:
+  - source: bd-imci-2019
+    section_key: e75b76420fd1cbd3
+    page: '38'
+  anchors:
+    card:
+    - d8
+    - d11
+- id: neonatal-sepsis-F27
+  category: dose
+  table: true
+  text: Gentamicin in the first week of life for a normal birth weight baby is given IM or IV once daily; low birth
+    weight babies get a lower per-kg amount.
+  values:
+  - 'IM/IV: 5'
+  - 'IM/IV: 3'
+  - once a day
+  source:
+  - source: who-pocket-book
+    section_key: 80bf3894c706b0d3
+    page: '71'
+  anchors:
+    card:
+    - d21
+    - d22
+- id: neonatal-sepsis-F28
+  category: dose
+  table: true
+  text: From the second to fourth week of life the once-daily gentamicin amount per kg goes up.
+  values:
+  - 7.5 mg/kg
+  - once a day
+  source:
+  - source: who-pocket-book
+    section_key: 80bf3894c706b0d3
+    page: '71'
+  anchors:
+    card:
+    - d23
+- id: neonatal-sepsis-F29
+  category: dose
+  table: true
+  text: Ampicillin per-kg dose by IM or IV route is spaced twelve-hourly in week one and eight-hourly in weeks two
+    to four.
+  values:
+  - 'IM/IV: 50 mg/'
+  - every 12 h
+  - every 8 h
+  source:
+  - source: who-pocket-book
+    section_key: 80bf3894c706b0d3
+    page: '69'
+  anchors:
+    card:
+    - d19
+    - d20
+- id: neonatal-sepsis-F30
+  category: dose
+  table: false
+  text: Ceftriaxone is an alternative for neonatal meningitis, combined with gentamicin, at a higher per-kg amount
+    once the baby is over one week old.
+  values:
+  - 50 mg/kg every 12 h
+  - 75 mg/kg
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: d2cd98dd32a28409
+    page: '56'
+  anchors:
+    card:
+    - c76
+    - c143
+    - d35
+    - d36
+- id: neonatal-sepsis-F31
+  category: dose
+  table: false
+  text: For neonatal fits, load phenobarbital intravenously, repeat smaller doses up to a ceiling if they continue,
+    and keep a bag and mask ready for apnoea.
+  values:
+  - 20 mg/kg
+  - 10 mg/kg
+  - 40 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c66
+    - d31
+    - d32
+- id: neonatal-sepsis-F32
+  category: dose
+  table: false
+  text: In a drowsy or convulsing infant, check sugar and correct a low level with an intravenous glucose bolus,
+    then continue an infusion.
+  values:
+  - 2.2 mmol/l
+  - 10% glucose at 2 ml/kg
+  - 5 ml/kg per h
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c65
+    - c109
+    - d17
+    - d34
+- id: neonatal-sepsis-F33
+  category: red_flag
+  table: false
+  text: During home treatment, urgent referral is needed if the infant worsens or develops any new sign of severe
+    disease.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 3a6cfc89784a7346
+    page: '41'
+  anchors:
+    card:
+    - c121
