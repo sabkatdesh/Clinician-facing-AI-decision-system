@@ -22,7 +22,7 @@ Version 1 is built as a sequence of milestones. **One milestone per session, or 
 | [M05a](M05a-eval-baseline.md) | Eval harness, datasets, baseline ([shared design](M05-retrieval-eval.md)) | M04a | verifying |
 | [M05b](M05b-retrieval-v2.md) | Retrieval v2, embedding benchmark, judge: reach Tier T1 | M05a | verifying |
 | [M06a](M06a-diagnosis-graph.md) | Diagnosis 1: new graph, card-grounded differential, citation verifier, out-of-KB ([shared design](M06-diagnosis-flow.md)) | M05b, M01 | verifying |
-| [M06b](M06b-confidence-eval.md) | Diagnosis 2: confidence, targeted HITL 3b, diagnosis eval | M06a | planned |
+| [M06b](M06b-confidence-eval.md) | Diagnosis 2: confidence, targeted HITL 3b, diagnosis eval | M06a | verifying |
 | [M07](M07-input-ux.md) | Input UX: pediatric exam fields, structured labs, "awaiting report" | M06b | planned |
 | [M08](M08-clinical-eval.md) | Offline clinical evaluation on 50 gold cases: Tier T2 gate | M06b, M07 | planned |
 

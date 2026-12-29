@@ -82,3 +82,17 @@ def test_retrieval_findings():
     assert out.negatives == ["rash", "RS: Wheeze"]
     assert out.vitals == {"temperature_c": 39.1, "respiratory_rate": 52}
     assert (out.age_months, out.sex) == (8, "F")
+
+
+def test_answers_to_questions_become_findings():
+    log = [{"claim": "green spots", "status": "present"}, {"claim": "purple nails", "status": "absent"},
+           {"claim": "a count", "status": "value", "value": "7"}, {"claim": "a culture", "status": "awaiting"},
+           {"claim": "a film", "status": "not_available"}]  # fmt: skip
+
+    out = build_findings({"complaints": ["cough"]}, None, "", "", log)
+
+    assert [(i["text"], i["status"]) for i in out["items"]] == [
+        ("cough", "present"), ("green spots", "present"), ("purple nails", "absent"), ("a count: 7", "value"),
+    ]  # fmt: skip
+    asked = retrieval_findings(out)
+    assert asked.positives == ["green spots", "a count: 7"] and asked.negatives == ["purple nails"]

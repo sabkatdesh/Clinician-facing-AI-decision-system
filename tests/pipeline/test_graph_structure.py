@@ -14,8 +14,10 @@ ORDER = [
     "candidate_node",
     "differential_node",
     "verify_node",
+    "confidence_node",
     "hitl_diagnosis_node",
 ]
+LOOP = "hitl_missing_data_node"  # asks, then sends the case back to findings_node
 
 
 def _tree() -> ast.Module:
@@ -34,8 +36,21 @@ def _edges() -> list[tuple[str, str]]:
     ]
 
 
+def _routes() -> dict[str, set[str]]:
+    return {
+        call.args[0].value: {a.value for a in call.args[2].elts}
+        for call in _calls(_tree())
+        if isinstance(call.func, ast.Attribute) and call.func.attr == "add_conditional_edges"
+    }
+
+
 def test_order():
-    assert _edges() == list(zip(["START", *ORDER], [*ORDER, "END"], strict=True))
+    straight = list(zip(["START", *ORDER], [*ORDER, "END"], strict=True))
+    straight.remove(("confidence_node", "hitl_diagnosis_node"))
+
+    loop = (LOOP, "findings_node")
+    assert [e for e in _edges() if e != loop] == straight and loop in _edges()
+    assert _routes() == {"confidence_node": {LOOP, "hitl_diagnosis_node"}}
 
 
 def test_node_names():
@@ -47,7 +62,7 @@ def test_node_names():
         and call.args
         and isinstance(call.args[0], ast.Constant)
     }
-    assert names == set(ORDER)
+    assert names == {*ORDER, LOOP}
 
 
 def test_every_app_stream_call_uses_a_traced_config():
@@ -59,7 +74,7 @@ def test_every_app_stream_call_uses_a_traced_config():
         and isinstance(c.func.value, ast.Name)
         and c.func.value.id == "app"
     ]
-    assert len(stream_calls) == 4  # run_pipeline + 3 resume_after_*
+    assert len(stream_calls) == 5  # run_pipeline + 4 resume_after_*
     for call in stream_calls:
         config_arg = call.args[1]
         assert isinstance(config_arg, ast.Call) and getattr(config_arg.func, "id", "") == "_traced_config", (

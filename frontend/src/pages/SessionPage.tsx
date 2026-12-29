@@ -9,6 +9,7 @@ import FinalReportView from '@/components/pipeline/FinalReportView'
 import HITL1ExamApproval from '@/components/pipeline/hitl/HITL1ExamApproval'
 import HITL2ExamFindings from '@/components/pipeline/hitl/HITL2ExamFindings'
 import HITL3DiagnosisReview from '@/components/pipeline/hitl/HITL3DiagnosisReview'
+import HITL3bMissingData from '@/components/pipeline/hitl/HITL3bMissingData'
 
 export default function SessionPage() {
   const { threadId } = useParams<{ threadId: string }>()
@@ -145,6 +146,8 @@ function pipelineScreen(data: PipelineStateResponse) {
         return <HITL1ExamApproval state={data} />
       case 'hitl_2_exam_input':
         return <HITL2ExamFindings state={data} />
+      case 'hitl_3b_missing_data':
+        return <HITL3bMissingData state={data} />
       case 'hitl_3_diagnosis_approval':
         return <HITL3DiagnosisReview state={data} />
       default:

@@ -100,3 +100,37 @@ def test_internal_state_stays_on_the_server(backend, client):
     backend.graph["values"] = {"cards": {"x": 1}, "differential_samples": [1], "differential": {}}
 
     assert client.get("/pipeline/state/thread-1").json()["values"] == {"differential": {}}
+
+
+HITL_3B = "hitl_3b_missing_data"
+ASKED = {"item_id": "fooitis:c2", "claim": "cough"}
+
+
+def _waiting_for_answers(backend):
+    backend.session.update(paused_at=HITL_3B)
+    backend.graph.update(paused_at=HITL_3B, values={"missing_items": [ASKED]})
+
+
+def test_3b_answers_accepted(backend, client):
+    _waiting_for_answers(backend)
+
+    response = _resume(client, HITL_3B, {"answers": [{"item_id": "fooitis:c2", "status": "awaiting"}]})
+
+    assert response.status_code == 202 and backend.enqueued[0]["payload"]["answers"][0]["status"] == "awaiting"
+
+
+@pytest.mark.parametrize(
+    "answers",
+    [
+        [{"item_id": "baritis:c9", "status": "present"}],
+        [{"item_id": "fooitis:c2", "status": "value"}],
+        [{"item_id": "fooitis:c2", "status": "present"}, {"item_id": "fooitis:c2", "status": "absent"}],
+        [{"item_id": "fooitis:c2", "status": "probably"}],
+        [],
+    ],
+)
+def test_3b_unknown_item_422(backend, client, answers):
+    _waiting_for_answers(backend)
+
+    assert _resume(client, HITL_3B, {"answers": answers}).status_code == 422
+    assert backend.enqueued == []

@@ -158,6 +158,8 @@ function OutOfSources({ diff }: { diff: Differential }) {
   )
 }
 
+const BANDS = { high: 'High', moderate: 'Moderate', low: 'Low' }
+
 type Choice = { kind: 'confirm'; slug: string } | { kind: 'other' } | { kind: 'undetermined' } | null
 
 export default function HITL3DiagnosisReview({ state }: { state: PipelineStateResponse }) {
@@ -205,8 +207,14 @@ export default function HITL3DiagnosisReview({ state }: { state: PipelineStateRe
       <div>
         <h1 className="text-lg font-semibold text-slate-800 mb-1">Choose the diagnosis</h1>
         <p className="text-sm text-slate-500">
-          A draft from the disease cards ({diff.label}). Confidence is not measured yet. You decide.
+          A draft from the disease cards ({diff.label}). You decide.
         </p>
+        {state.values.confidence && diff.ranked.length > 0 && (
+          <p className="mt-1 text-sm text-slate-600">
+            Confidence in the first one: <span className="font-semibold">{BANDS[state.values.confidence.band]}</span>
+            {state.values.confidence.provisional && ' (not yet validated by a doctor)'}
+          </p>
+        )}
       </div>
 
       {(diff.status === 'not_in_kb' || diff.ranked.length === 0) && (

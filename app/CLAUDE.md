@@ -8,7 +8,7 @@
 | `api/server.py` | FastAPI routes, Supabase JWT auth, serves the built frontend. |
 | `worker/celery_app.py` | Celery tasks: start and resume the pipeline. |
 | `pipeline/graph.py` | LangGraph `PipelineState`, all nodes, routing, `run_pipeline`, `resume_after_*`. |
-| `pipeline/diagnosis/` | findings, age filter, candidates, differential, verifier, report, resume-payload checks (M06a). |
+| `pipeline/diagnosis/` | findings, age filter, candidates, differential, verifier, confidence bands, questions, dose filter, report, resume-payload checks (M06). |
 | `llm/clients.py` | the one Bedrock client (ADR 0013), built on first call. Every model alias points to it. |
 | `llm/structured.py`, `llm/stage_rules.py` | parse, check and repair LLM JSON. |
 | `errors.py`, `deadline.py` | typed errors, the retry rule, safe messages; the per-task time limit. |

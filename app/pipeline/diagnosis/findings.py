@@ -48,7 +48,24 @@ def _from_text(exam_text: str) -> list[tuple[str, str]]:
     return out
 
 
-def build_findings(intake: dict, exam_findings: list[dict] | None, exam_text: str, intake_text: str) -> dict:
+def _from_answers(answers: list[dict]) -> list[tuple[str, str, str]]:
+    """Answers to the targeted questions. "Not available" and "awaiting" say nothing about the child."""
+    rows = []
+    for a in answers:
+        if a["status"] in ("present", "absent"):
+            rows.append((a["claim"], a["status"], "answer"))
+        elif a["status"] == "value":
+            rows.append((f"{a['claim']}: {a['value']}", "value", "answer"))
+    return rows
+
+
+def build_findings(
+    intake: dict,
+    exam_findings: list[dict] | None,
+    exam_text: str,
+    intake_text: str,
+    answers: list[dict] | None = None,
+) -> dict:
     rows: list[tuple[str, str, str]] = []  # text, status, origin
     complaints = [c.strip() for c in intake.get("complaints") or [] if c.strip()]
     rows += [(c, "present", "complaint") for c in complaints]
@@ -61,6 +78,7 @@ def build_findings(intake: dict, exam_findings: list[dict] | None, exam_text: st
             rows.append((f"{f['system']}: {f['label']}{value}", f["status"], "exam"))
     else:
         rows += [(text, status, "exam") for text, status in _from_text(exam_text or "")]
+    rows += _from_answers(answers or [])  # last, so earlier ids stay the same from round to round
     if not rows:
         raise NoFindings("no finding to work from")
     seen: set[tuple[str, str]] = set()
@@ -86,7 +104,7 @@ def retrieval_findings(findings: dict) -> Findings:
         complaint=findings["complaint"],
         age_months=findings["age_months"],
         sex=findings["sex"],
-        positives=[i["text"] for i in rest if i["status"] == "present"],
+        positives=[i["text"] for i in rest if i["status"] in ("present", "value")],
         negatives=[i["text"] for i in rest if i["status"] == "absent"],
         vitals=findings["vitals"],
     )

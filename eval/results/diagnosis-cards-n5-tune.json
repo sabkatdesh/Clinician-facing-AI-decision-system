@@ -1,0 +1,64 @@
+{
+ "cases": 59,
+ "top1": [
+  42,
+  52
+ ],
+ "top3": [
+  49,
+  52
+ ],
+ "candidate_recall": [
+  50,
+  52
+ ],
+ "must_not_miss": [
+  21,
+  22
+ ],
+ "abstain_inside": [
+  0,
+  52
+ ],
+ "abstain_outside": [
+  4,
+  7
+ ],
+ "dangerous_outside_named": [
+  6,
+  6
+ ],
+ "outside_rated_high": 1,
+ "bands": {
+  "high": [
+   34,
+   37
+  ],
+  "moderate": [
+   8,
+   14
+  ],
+  "low": [
+   0,
+   8
+  ]
+ },
+ "uncited": 0,
+ "dose_text": 0,
+ "dropped": {
+  "finding_not_usable": 50,
+  "unknown_claim": 6,
+  "wrong_field": 9,
+  "unknown_finding": 2,
+  "not_a_candidate": 3
+ },
+ "seconds_p50": 44.0,
+ "seconds_p95": 56.8,
+ "ece": null,
+ "system": "cards",
+ "samples": 5,
+ "split": "tune",
+ "commit": "29c594e",
+ "errors": [],
+ "spent_m06_usd": 1.5
+}

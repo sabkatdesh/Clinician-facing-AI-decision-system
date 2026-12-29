@@ -77,3 +77,4 @@ through the existing test stack, which deletes them afterwards.
   test` 6/6; `-m integration tests/knowledge` on dev 67 passed, 1 skipped; `doctor.py` all PASS except Upstash (expected);
   A1-A16 named tests pass. Docs: overview, env, app/CLAUDE.md, ADR 0019 (proposed). The model was not re-run after the
   age filter. Next: owner review, then M06b.
+- 2026-12-29: the M06b verification re-ran the offline, dev-database and live tests; A1-A16 are in the offline suite (pass).

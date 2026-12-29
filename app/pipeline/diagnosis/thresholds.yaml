@@ -1,0 +1,10 @@
+# Confidence bands (M06b). Tuned on the tune split only; see docs/evaluation/reports/M06-diagnosis.md.
+# They hold for one differential model and one sample count. provisional: no doctor has approved the eval set.
+provisional: true
+model: openai.gpt-oss-120b-1:0
+samples: 3
+dataset_hash: d709770d129e4d14
+high: {share: 1.0, margin: 0.8, criteria: 3}
+moderate: {share: 0.6}
+# from 59 tune cases (32 high, 20 moderate, 7 low), so optimistic; the test split is the check
+accuracy: {high: 0.938, moderate: 0.6, low: 0.0}

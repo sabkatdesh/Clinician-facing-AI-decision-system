@@ -1,12 +1,15 @@
 """
-graph.py — the LangGraph pipeline, checkpointed in Supabase Postgres (M06a).
+graph.py — the LangGraph pipeline, checkpointed in Supabase Postgres (M06).
 
-    1A -> 1B -> HITL 1 -> HITL 2 -> findings -> candidate cards -> differential -> verify -> HITL 3 -> report
+    1A -> 1B -> HITL 1 -> HITL 2 -> findings -> candidate cards -> differential -> verify -> confidence
+      -> HITL 3 -> report
+    confidence -> HITL 3b (targeted questions, at most 2 rounds) -> findings, when it is not high
 
 The model writes the exam advice (1B) and, at the differential, only ids that point at card claims. Retrieval,
 citation checks and the report are code (app/pipeline/diagnosis/). Every node logs to Supabase.
 """
 
+import logging
 import functools
 import time
 from typing import Optional, TypedDict
@@ -21,7 +24,7 @@ from app.errors import LegacySession
 from app.llm.prompts import structured_chief_complaints, systemic_examination_recommendation
 from app.observability.tracing import run_config
 from app.pipeline.checkpoint import get_checkpointer
-from app.pipeline.diagnosis import candidates, differential, report, verifier
+from app.pipeline.diagnosis import candidates, confidence, differential, missing, report, verifier
 from app.pipeline.diagnosis.findings import age_in_months, build_findings
 from app.retrieval.v2.service import get_retriever
 from app.validation.validators import validate_ai_integration_output, handle_incomplete_output
@@ -31,6 +34,9 @@ FLOW_VERSION = 2  # a thread without it was started on the graph before M06 and 
 # ─────────────────────────────────────────────
 # STATE
 # ─────────────────────────────────────────────
+
+logger = logging.getLogger(__name__)
+
 
 class PipelineState(TypedDict):
     # ── Input ──
@@ -60,6 +66,13 @@ class PipelineState(TypedDict):
     cards: Optional[dict]
     differential_samples: Optional[list]
     differential: Optional[dict]
+    confidence: Optional[dict]
+
+    # ── HITL #3b ──
+    missing_items: Optional[list]
+    missing_round: Optional[int]
+    pending_answers: Optional[dict]
+    answer_log: Optional[list]
 
     # ── HITL #3 ──
     doctor_decision: Optional[dict]
@@ -124,10 +137,6 @@ def stage_1a(state: PipelineState) -> dict:
 
 
 def stage_1b(state: PipelineState) -> dict:
-    print("\n" + "=" * 60)
-    print("STAGE 1B: Generating systemic examination recommendation...")
-    print("=" * 60)
-
     session_id, doctor_id, _ = _ids(state)
     t0 = time.time()
 
@@ -137,12 +146,8 @@ def stage_1b(state: PipelineState) -> dict:
 
     is_valid, errors = validate_ai_integration_output(recommendation)
     if not is_valid:
-        print("❌ Validation failed:")
-        for e in errors:
-            print(f"  - {e}")
+        logger.warning("stage_1b: the exam advice is incomplete (%d problems)", len(errors))
         recommendation = handle_incomplete_output(recommendation, errors)
-    else:
-        print("✅ Validation passed")
 
     if session_id:
         db.log_stage(
@@ -239,14 +244,25 @@ def hitl_exam_input_node(state: PipelineState) -> dict:
 
 def findings_node(state: PipelineState) -> dict:
     t0 = _begin(state, "findings_node")
+    out, log = {}, state.get("answer_log") or []
+    pending = state.get("pending_answers")
+    if pending:  # a round of answers just came in
+        asked = {x["item_id"]: x for x in state.get("missing_items") or []}
+        round_number = (state.get("missing_round") or 0) + 1
+        log = log + [
+            {**a, "claim": asked[a["item_id"]]["claim"], "round": round_number, "note": pending.get("note")}
+            for a in pending["answers"]
+        ]
+        out = {"answer_log": log, "missing_round": round_number, "pending_answers": None}
     findings = build_findings(
         state["patient_info"],
         state.get("exam_findings"),
         state.get("systemic_examination_text") or "",
         state["chief_complain"],
+        log,
     )
     _log(state, "findings_node", {"systemic_examination_text": state.get("systemic_examination_text")}, findings, t0)
-    return {"findings": findings}
+    return {**out, "findings": findings}
 
 
 def candidate_node(state: PipelineState) -> dict:
@@ -272,16 +288,54 @@ def verify_node(state: PipelineState) -> dict:
     return {"differential": result}
 
 
+def confidence_node(state: PipelineState) -> dict:
+    t0 = _begin(state, "confidence_node")
+    result = confidence.assess(state["differential"], state["retrieval"], confidence.load_thresholds())
+    items = []
+    if result["band"] != "high" and (state.get("missing_round") or 0) < missing.MAX_ROUNDS:
+        items = missing.select(state["differential"], state.get("answer_log") or [])
+    _log(state, "confidence_node", None, {"confidence": result, "missing_items": items}, t0)
+    return {"confidence": result, "missing_items": items}
+
+
+def _after_confidence(state: PipelineState) -> str:
+    return "hitl_missing_data_node" if state.get("missing_items") else "hitl_diagnosis_node"
+
+
+def hitl_missing_data_node(state: PipelineState) -> dict:
+    """HITL #3b — targeted questions. The doctor may answer "not available" to any of them."""
+    if state.get("pending_answers"):
+        return {}
+
+    interrupt({
+        "type": "missing_data",
+        "items": state["missing_items"],
+        "round": (state.get("missing_round") or 0) + 1,
+        "confidence": state["confidence"],
+    })
+    return {}
+
+
 def hitl_diagnosis_node(state: PipelineState) -> dict:
     """HITL #3 — the doctor names the diagnosis. This is the last step; the report is written from the answer."""
     decision = state.get("doctor_decision")
     if decision:
         session_id, doctor_id, patient_id = _ids(state)
         if session_id:  # an upsert, so a redelivered task writes the same row
-            db.save_final_report(session_id, patient_id, doctor_id, report.to_report(state["differential"], decision))
+            row = report.to_report(
+                state["differential"],
+                decision,
+                rounds=state.get("missing_round") or 0,
+                confidence=state.get("confidence"),
+            )
+            db.save_final_report(session_id, patient_id, doctor_id, row)
         return {}
 
-    interrupt({"type": "diagnosis_approval", "differential": state["differential"]})
+    interrupt({
+        "type": "diagnosis_approval",
+        "differential": state["differential"],
+        "confidence": state.get("confidence"),
+    })
     return {}
 
 
@@ -310,6 +364,8 @@ workflow.add_node("findings_node",        _guarded(findings_node))
 workflow.add_node("candidate_node",       _guarded(candidate_node))
 workflow.add_node("differential_node",    _guarded(differential_node))
 workflow.add_node("verify_node",          _guarded(verify_node))
+workflow.add_node("confidence_node",      _guarded(confidence_node))
+workflow.add_node("hitl_missing_data_node", _guarded(hitl_missing_data_node))
 workflow.add_node("hitl_diagnosis_node",  _guarded(hitl_diagnosis_node))
 
 workflow.add_edge(START,                  "stage_1a")
@@ -320,7 +376,11 @@ workflow.add_edge("hitl_exam_input_node", "findings_node")
 workflow.add_edge("findings_node",        "candidate_node")
 workflow.add_edge("candidate_node",       "differential_node")
 workflow.add_edge("differential_node",    "verify_node")
-workflow.add_edge("verify_node",          "hitl_diagnosis_node")
+workflow.add_edge("verify_node",          "confidence_node")
+workflow.add_conditional_edges(
+    "confidence_node", _after_confidence, ["hitl_missing_data_node", "hitl_diagnosis_node"]
+)
+workflow.add_edge("hitl_missing_data_node", "findings_node")
 workflow.add_edge("hitl_diagnosis_node",  END)
 
 
@@ -389,6 +449,7 @@ def get_pipeline_state(thread_id: str) -> dict:
     paused_at = None
     if   "hitl_approval_node"   in next_nodes: paused_at = "hitl_1_recommendation_approval"
     elif "hitl_exam_input_node" in next_nodes: paused_at = "hitl_2_exam_input"
+    elif "hitl_missing_data_node" in next_nodes: paused_at = "hitl_3b_missing_data"
     elif "hitl_diagnosis_node"  in next_nodes: paused_at = "hitl_3_diagnosis_approval"
 
     return {
@@ -437,6 +498,16 @@ def resume_after_exam_input(
     return get_pipeline_state(thread_id)
 
 
+def resume_after_missing_data(
+    thread_id: str, answers: list, note: str = "", expected_checkpoint_id: Optional[str] = None
+) -> dict:
+    app = get_app()
+    config = {"configurable": {"thread_id": thread_id}}
+    _apply_answer(app, config, {"pending_answers": {"answers": answers, "note": note}}, expected_checkpoint_id)
+    for event in app.stream(None, _traced_config(thread_id)): pass
+    return get_pipeline_state(thread_id)
+
+
 def resume_after_diagnosis_approval(
     thread_id: str, decision: dict, expected_checkpoint_id: Optional[str] = None
 ) -> dict:
@@ -473,6 +544,13 @@ if __name__ == "__main__":
         resume_after_approval(thread_id, approved=False, modified_recommendation=input("Modified:\n> ").strip())
 
     state = resume_after_exam_input(thread_id, _read_block("Systemic examination findings"))
+    while state["paused_at"] == "hitl_3b_missing_data":
+        answers = []
+        for item in state["values"]["missing_items"]:
+            reply = input(f"\n{item['question']} [y/n/skip]: ").strip().lower()
+            status = {"y": "present", "n": "absent"}.get(reply, "not_available")
+            answers.append({"item_id": item["item_id"], "status": status})
+        state = resume_after_missing_data(thread_id, answers)
     print(json.dumps(state["values"]["differential"], indent=2))
 
     name = input("\nYour diagnosis (empty = undetermined):\n> ").strip()

@@ -272,12 +272,14 @@ async def resume_pipeline(
     req.resume_type — which HITL is being answered:
         "hitl_1_recommendation_approval"
         "hitl_2_exam_input"
+        "hitl_3b_missing_data"
         "hitl_3_diagnosis_approval"
 
     req.payload — HITL-specific fields (app/pipeline/diagnosis/answers.py), e.g.:
         hitl_1: {"approved": true}
         hitl_1 modified: {"approved": false, "modified_recommendation": "..."}
         hitl_2: {"exam_text": "...", "exam_findings": [{"system", "label", "status", "value"}]}
+        hitl_3b: {"answers": [{"item_id", "status": present|absent|value|not_available|awaiting, "value"}], "note"}
         hitl_3: {"decision": "confirm", "slug": "..."} | {"decision": "other", "diagnosis_text": "..."}
                 | {"decision": "undetermined"}, each with an optional "note"
         retry_failed: {}  — run a failed session again from where it stopped
@@ -296,6 +298,7 @@ async def resume_pipeline(
     hitl_label_map = {
         "hitl_1_recommendation_approval": "hitl_1",
         "hitl_2_exam_input":              "hitl_2",
+        "hitl_3b_missing_data":           "hitl_3b",
         "hitl_3_diagnosis_approval":      "hitl_3",
     }
     if req.resume_type == RETRY_FAILED:

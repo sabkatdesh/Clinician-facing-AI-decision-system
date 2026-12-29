@@ -27,3 +27,4 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0017](0017-card-format-and-copy-rule.md) | Card format, source priority and the 10-word copy rule | accepted |
 | [0018](0018-retrieval-v2.md) | Retrieval v2 reads whole cards and finds diseases from a claim index | proposed |
 | [0019](0019-differential-citations-out-of-kb.md) | Differential returns ids, code checks them; unsourced names kept apart | proposed |
+| [0020](0020-confidence-from-samples-and-cards.md) | Confidence from sample agreement and card claims; targeted questions | proposed |

@@ -89,7 +89,7 @@ def differential_model_id() -> str:
 
 def differential_samples() -> int:
     """How many times the differential is asked. M06b picks 3 or 5 from the eval."""
-    return max(1, int(os.environ.get("DIFFERENTIAL_SAMPLES") or 5))
+    return max(1, int(os.environ.get("DIFFERENTIAL_SAMPLES") or 3))
 
 
 def rerank_model_id() -> str:

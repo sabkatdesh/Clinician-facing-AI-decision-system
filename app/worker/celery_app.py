@@ -203,6 +203,7 @@ def resume_pipeline_task(
     resume_type matches the HITL node:
         "hitl_1_recommendation_approval"
         "hitl_2_exam_input"
+        "hitl_3b_missing_data"
         "hitl_3_diagnosis_approval"
     or "retry_failed", which runs a failed session again from its last checkpoint.
 
@@ -222,6 +223,7 @@ def resume_pipeline_task(
         run_pipeline,
         resume_after_approval,
         resume_after_exam_input,
+        resume_after_missing_data,
         resume_after_diagnosis_approval,
     )
     from app.db.supabase_db import get_patient, log_hitl_resume
@@ -257,6 +259,14 @@ def resume_pipeline_task(
                     thread_id = thread_id,
                     exam_text = payload["exam_text"],
                     exam_findings = payload.get("exam_findings"),
+                    expected_checkpoint_id = seen,
+                )
+
+            elif resume_type == "hitl_3b_missing_data":
+                result = resume_after_missing_data(
+                    thread_id = thread_id,
+                    answers   = payload["answers"],
+                    note      = payload.get("note", ""),
                     expected_checkpoint_id = seen,
                 )
 

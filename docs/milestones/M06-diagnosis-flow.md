@@ -1,6 +1,6 @@
 # M06: Diagnosis flow redesign (retrieval before diagnosis)
 
-- **Status:** in progress (split into [M06a](M06a-diagnosis-graph.md) and [M06b](M06b-confidence-eval.md), 2026-12-29)
+- **Status:** verifying (split into [M06a](M06a-diagnosis-graph.md) and [M06b](M06b-confidence-eval.md), 2026-12-29)
 - **Version / stage:** V1 · Stage 1
 - **Branch:** `m06-diagnosis-flow`
 - **Depends on:** M05 (M01 required)
@@ -204,3 +204,4 @@ changes to 1B (its advice still carries no source: log it in known-issues).
 ## Progress log
 - 2026-12-22: milestone defined (high-level plan).
 - 2026-12-29: detailed plan approved; split into M06a and M06b.
+- 2026-12-29: M06b built and verified; both parts are `verifying`. See [M06b](M06b-confidence-eval.md).

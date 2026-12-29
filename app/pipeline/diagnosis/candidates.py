@@ -4,12 +4,18 @@ from __future__ import annotations
 
 from app.errors import ConfigError
 from app.pipeline.diagnosis.ages import for_age
+from app.pipeline.diagnosis.doses import without_doses
 from app.pipeline.diagnosis.findings import retrieval_findings
 from app.retrieval.v2.cards import fetch_cards
 from app.retrieval.v2.service import Retriever
 
 TOP = 8
 CLOSEST = 3  # cards still read when the search judged that none explains the findings
+
+
+def for_diagnosis(card: dict, age_months: int | None) -> dict:
+    """What the diagnosis step may read: claims for this age, with no treatment amount in them."""
+    return without_doses(for_age(card, age_months))
 
 
 def find(findings: dict, retriever: Retriever) -> tuple[dict, dict]:
@@ -29,7 +35,7 @@ def find(findings: dict, retriever: Retriever) -> tuple[dict, dict]:
     read = found.hybrid_order[:CLOSEST] if not_in_kb else chosen
     # every later step (prompt, verifier, danger signs, report) reads these copies
     age = findings.get("age_months")
-    cards = {slug: for_age(c, age) for slug, c in fetch_cards(read, retriever.store, beta=retriever.beta)}
+    cards = {slug: for_diagnosis(c, age) for slug, c in fetch_cards(read, retriever.store, beta=retriever.beta)}
     retrieval = {
         "status": "not_in_kb" if not_in_kb else "ok",
         "abstentions": abstentions,

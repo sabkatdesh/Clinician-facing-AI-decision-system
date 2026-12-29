@@ -1,5 +1,6 @@
 """The M06a graph from the complaint to the doctor's decision. Fake models and database, synthetic data."""
 
+import io
 from unittest.mock import MagicMock
 
 import pytest
@@ -101,3 +102,70 @@ def test_unsourced_names_stay_apart(flow):
 
     assert [x["name"] for x in out["outside_kb"]] == ["Quux fever"]
     assert "Quux fever" not in [d["name"] for d in out["ranked"]]
+
+
+MISSING = {
+    "ranked": [
+        {"slug": "fooitis", "links": [{"finding_id": "f2", "claim_id": "c1", "relation": "supports"}],
+         "missing": ["c2"]},
+        {"slug": "baritis", "links": [], "missing": ["c1"]},
+    ],
+    "outside_kb": [], "none_fits": False,
+}  # fmt: skip
+LOOP_PAUSE = "hitl_3b_missing_data"
+
+
+def _answers(state, status="present"):
+    return [{"item_id": x["item_id"], "status": status} for x in state["values"]["missing_items"]]
+
+
+def test_low_confidence_asks(flow):
+    state = flow.run(replies=[MISSING])
+
+    assert state["paused_at"] == LOOP_PAUSE and state["values"]["confidence"]["band"] != "high"
+    items = state["values"]["missing_items"]
+    assert [x["item_id"] for x in items] == ["baritis:c1", "fooitis:c2"]
+    assert state["interrupt"]["items"] == items and state["interrupt"]["round"] == 1
+    assert not flow.db.save_final_report.called
+
+    after = graph.resume_after_missing_data("t1", _answers(state), expected_checkpoint_id=state["checkpoint_id"])
+
+    assert "green spots" in [i["text"] for i in after["values"]["findings"]["items"]]
+    assert after["values"]["missing_round"] == 1
+
+
+def test_two_rounds_at_most(flow):
+    greedy = {**MISSING, "ranked": [{"slug": "fooitis", "links": [], "missing": ["c1", "c2", "c3"]},
+                                    {"slug": "baritis", "links": [], "missing": ["c1", "c2"]}]}  # fmt: skip
+    state = flow.run(replies=[greedy])
+    rounds = 0
+    while state["paused_at"] == LOOP_PAUSE:
+        one = _answers(state, "not_available")[:1]  # leaves plenty still to ask
+        state = graph.resume_after_missing_data("t1", one, expected_checkpoint_id=state["checkpoint_id"])
+        rounds += 1
+        assert rounds <= 2
+
+    assert rounds == 2 and state["paused_at"] == "hitl_3_diagnosis_approval"
+    assert not state["values"]["missing_items"]
+    graph.resume_after_diagnosis_approval("t1", {"decision": "undetermined"})
+    assert flow.db.save_final_report.call_args.args[3]["total_crag_attempts"] == 3
+
+
+def test_redelivered_answers_are_counted_once(flow):
+    first = flow.run(replies=[MISSING])
+
+    for _ in range(2):
+        state = graph.resume_after_missing_data("t1", _answers(first), expected_checkpoint_id=first["checkpoint_id"])
+
+    assert state["values"]["missing_round"] == 1 and len(state["values"]["answer_log"]) == 2
+
+
+@pytest.mark.parametrize("problems", [[], ["a required part is missing"]])
+def test_exam_advice_survives_a_cp1252_stdout(monkeypatch, problems):
+    """A Windows worker with redirected output cannot print an emoji."""
+    monkeypatch.setattr("sys.stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp1252"))
+    monkeypatch.setattr(graph, "systemic_examination_recommendation", MagicMock())
+    monkeypatch.setattr(graph, "validate_ai_integration_output", lambda _: (not problems, problems))
+    monkeypatch.setattr(graph, "handle_incomplete_output", lambda recommendation, errors: recommendation)
+
+    assert "exam_recommendation" in graph.stage_1b({"patient_info": {}})

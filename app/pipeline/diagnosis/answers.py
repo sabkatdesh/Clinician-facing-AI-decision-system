@@ -43,10 +43,28 @@ class Decision(_Answer):
         return self
 
 
+class MissingAnswer(_Answer):
+    item_id: str = Field(min_length=1)
+    status: Literal["present", "absent", "value", "not_available", "awaiting"]
+    value: str | None = None
+
+    @model_validator(mode="after")
+    def _complete(self):
+        if self.status == "value" and not self.value:
+            raise ValueError("type the value")
+        return self
+
+
+class MissingAnswers(_Answer):
+    answers: list[MissingAnswer] = Field(min_length=1)
+    note: str | None = None
+
+
 ANSWERS = {
     "hitl_1_recommendation_approval": Approval,
     "hitl_2_exam_input": ExamInput,
     "hitl_3_diagnosis_approval": Decision,
+    "hitl_3b_missing_data": MissingAnswers,
 }
 
 
@@ -62,4 +80,9 @@ def check(resume_type: str, payload: dict, values: dict) -> dict:
         listed = [d["slug"] for d in (values.get("differential") or {}).get("ranked", [])]
         if answer.slug not in listed:
             raise ValueError("that condition is not in this case's list")
+    if isinstance(answer, MissingAnswers):
+        asked = {x["item_id"] for x in values.get("missing_items") or []}
+        given = [a.item_id for a in answer.answers]
+        if len(given) != len(set(given)) or not set(given) <= asked:
+            raise ValueError("those answers do not match the open questions")
     return answer.model_dump(exclude_none=True)

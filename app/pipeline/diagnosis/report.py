@@ -7,7 +7,7 @@ def _evidence(links: list[dict]) -> list[str]:
     return [f"{x['finding']} — {x['claim']} ({'; '.join(x['sources'])})" for x in links]
 
 
-def to_report(differential: dict, decision: dict, *, rounds: int = 0) -> dict:
+def to_report(differential: dict, decision: dict, *, rounds: int = 0, confidence: dict | None = None) -> dict:
     ranked = differential.get("ranked") or []
     kind = decision["decision"]
     chosen = next((d for d in ranked if d["slug"] == decision.get("slug")), None) if kind == "confirm" else None
@@ -25,7 +25,8 @@ def to_report(differential: dict, decision: dict, *, rounds: int = 0) -> dict:
     return {
         "verdict": verdict,
         "final_diagnosis": name,
-        "final_diagnosis_confidence": 0.0,  # not measured until M06b; the column is NOT NULL
+        # how often this band was right in tuning, for the system's top; the column is NOT NULL
+        "final_diagnosis_confidence": (confidence or {}).get("accuracy") or 0.0,
         "validated_primary_diagnosis": ranked[0]["name"] if ranked else None,
         "corrected_diagnosis": name if verdict == "incorrect" else None,
         "clinical_reasoning_summary": None,

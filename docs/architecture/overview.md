@@ -17,7 +17,7 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 - **Status:** the API takes `running | paused | complete | failed` from the session row, not from the graph.
 - **LLM output:** `app/llm/structured.py` extracts, checks and repairs once; then the session fails with `llm_output_invalid`.
 
-## Pipeline (flow version 2, M06a)
+## Pipeline (flow version 2, M06)
 | # | Node | Kind | Output |
 |---|---|---|---|
 | 1 | `stage_1a` | LLM | `IntakeSummary` (age in months, findings present/absent, vitals); updates the patient row |
@@ -28,14 +28,21 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 | 6 | `candidate_node` | retrieval v2 | up to 8 candidate cards; two abstentions mean `not_in_kb` |
 | 7 | `differential_node` | LLM, n samples | ids only: ranked diseases, finding-claim links, unsourced names |
 | 8 | `verify_node` | code | drops links it cannot stand behind, merges samples |
-| 9 | `hitl_diagnosis_node` | HITL 3 | the doctor picks; code writes `final_reports`; END |
+| 9 | `confidence_node` | code | High, Moderate or Low, and the questions to ask (`confidence.py`, `missing.py`) |
+| 10 | `hitl_missing_data_node` | HITL 3b | only when not High: answers go back to 5; at most 2 rounds |
+| 11 | `hitl_diagnosis_node` | HITL 3 | the doctor picks; code writes `final_reports`; END |
 
 - **Ages (R34):** `candidate_node` removes claims that state another age group before anything reads the card
   (`ages.py`). Danger signs written for under-fives stay for older children.
 - **Verifier limit:** it proves the claim is on the card and has a source, not that the finding matches it (R33).
 - **Out of the knowledge base:** coverage list, cited names from card claims, and the model's own names in a box marked
   as unsourced (ADR 0019).
-- **No confidence yet:** the screen says so. Confidence and the missing-data loop are M06b.
+- **Confidence (ADR 0020):** sample agreement, margin and supported card criteria, never a percentage. Thresholds are
+  in `pipeline/diagnosis/thresholds.yaml`, provisional. The report stores how often that band was right in tuning.
+- **Questions:** card claims of the top two diseases that no finding answers. "Cannot check" and "awaiting" are never
+  asked again and never read as absent.
+- **No treatment amounts before the diagnosis:** claims that carry one are left out of the cards the step reads
+  (`doses.py`).
 - **Payloads** are checked before the session is claimed (`pipeline/diagnosis/answers.py`): 422. A case from the graph
   before M06 is neither resumed nor closed: 409 `legacy_session`.
 - **Needed to run:** `KNOWLEDGE_DB_URL` pointing at a database with cards and `CARDS_BETA=true` (the main database has
@@ -83,7 +90,7 @@ celery -A app.worker.celery_app worker -P solo -l info
 
 ## Models
 - 1A and 1B use the one Claude Sonnet 4.6 client on Amazon Bedrock (`app/llm/clients.py`, ADR 0013), built on first call.
-- The differential uses `DIFFERENTIAL_MODEL_ID` (default gpt-oss-120b, `DIFFERENTIAL_SAMPLES` = 5); the rerank uses
+- The differential uses `DIFFERENTIAL_MODEL_ID` (default gpt-oss-120b, `DIFFERENTIAL_SAMPLES` = 3); the rerank uses
   `RERANK_MODEL_ID`.
 
 ## Observability and CI (M00)

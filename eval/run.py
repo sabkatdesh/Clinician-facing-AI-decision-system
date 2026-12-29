@@ -2,6 +2,7 @@
 
 `python -m eval.run ingestion-tables [--parser rules] [--split all]` (M03a)
 `python -m eval.run validate-datasets | apply-anchors [slug ...] | retrieval --system baseline|v2 [--audience product|internal]` (M05)
+`python -m eval.run diagnosis --system cards|no-rag --samples 5 --split tune|test|all` (M06b, paid)
 """
 
 from __future__ import annotations
@@ -45,12 +46,16 @@ def main(argv: list[str] | None = None) -> int:
             "validate-datasets",
             "apply-anchors",
             "retrieval",
+            "diagnosis",
             "judge-calibration",
             "embedding-benchmark",
         ),
     )
     parser.add_argument("slugs", nargs="*", help="apply-anchors: which diseases (default: all)")
-    parser.add_argument("--system", choices=("baseline", "v2"), default="baseline", help="retrieval: what is measured")
+    parser.add_argument(
+        "--system", choices=("baseline", "v2", "cards", "no-rag"), default="baseline", help="what is measured"
+    )
+    parser.add_argument("--samples", type=int, default=5, help="diagnosis: model samples per case")
     parser.add_argument("--audience", choices=("product", "internal"), default="product", help="retrieval v2")
     parser.add_argument("--weights", nargs=2, type=float, default=(1.0, 0.5), help="retrieval v2: vector and words")
     parser.add_argument("--judge", type=int, default=0, help="retrieval: also judge this many queries")
@@ -59,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--split", choices=("tune", "test", "all"), default="all")
     parser.add_argument("--unchecked", action="store_true", help="also score drafts nobody checked; never a gate")
     args = parser.parse_args(argv)
+    if args.suite == "diagnosis":
+        from eval.diagnosis import run as diagnosis
+
+        return diagnosis.main(args.system, args.samples, args.split)
     if args.suite != "ingestion-tables":
         from eval.retrieval import cli
 

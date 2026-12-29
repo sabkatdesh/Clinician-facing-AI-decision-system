@@ -74,6 +74,19 @@ export interface Differential {
   coverage: string[]
 }
 
+export interface Confidence {
+  band: 'high' | 'moderate' | 'low'
+  provisional: boolean
+}
+
+export type AnswerStatus = 'present' | 'absent' | 'value' | 'not_available' | 'awaiting'
+
+export interface MissingItem extends CitedClaim {
+  item_id: string
+  name: string
+  question: string
+}
+
 export interface DoctorDecision {
   decision: 'confirm' | 'other' | 'undetermined'
   slug?: string
@@ -88,6 +101,9 @@ export interface PipelineValues {
   doctor_modified_recommendation: string | null
   systemic_examination_text: string | null
   differential?: Differential | null
+  confidence?: Confidence | null
+  missing_items?: MissingItem[] | null
+  missing_round?: number | null
   doctor_decision?: DoctorDecision | null
 }
 

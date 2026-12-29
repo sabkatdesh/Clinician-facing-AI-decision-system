@@ -1,0 +1,164 @@
+{
+ "1": {
+  "thresholds": {
+   "high": {
+    "share": 1.0,
+    "margin": 0.8,
+    "criteria": 5
+   },
+   "moderate": {
+    "share": 0.6
+   },
+   "accuracy": {
+    "high": 0.824,
+    "moderate": 0.784,
+    "low": 0.0
+   },
+   "counts": {
+    "high": 17,
+    "moderate": 37,
+    "low": 5
+   }
+  },
+  "top1": [
+   43,
+   52
+  ],
+  "top3": [
+   47,
+   52
+  ],
+  "must_not_miss": [
+   20,
+   22
+  ],
+  "abstain_outside": [
+   5,
+   7
+  ],
+  "outside_rated_high": 0,
+  "bands": {
+   "high": [
+    14,
+    17
+   ],
+   "moderate": [
+    29,
+    37
+   ],
+   "low": [
+    0,
+    5
+   ]
+  },
+  "dose_text": 0
+ },
+ "3": {
+  "thresholds": {
+   "high": {
+    "share": 1.0,
+    "margin": 0.8,
+    "criteria": 3
+   },
+   "moderate": {
+    "share": 0.6
+   },
+   "accuracy": {
+    "high": 0.938,
+    "moderate": 0.6,
+    "low": 0.0
+   },
+   "counts": {
+    "high": 32,
+    "moderate": 20,
+    "low": 7
+   }
+  },
+  "top1": [
+   42,
+   52
+  ],
+  "top3": [
+   49,
+   52
+  ],
+  "must_not_miss": [
+   21,
+   22
+  ],
+  "abstain_outside": [
+   5,
+   7
+  ],
+  "outside_rated_high": 0,
+  "bands": {
+   "high": [
+    30,
+    32
+   ],
+   "moderate": [
+    12,
+    20
+   ],
+   "low": [
+    0,
+    7
+   ]
+  },
+  "dose_text": 0
+ },
+ "5": {
+  "thresholds": {
+   "high": {
+    "share": 1.0,
+    "margin": 0.8,
+    "criteria": 4
+   },
+   "moderate": {
+    "share": 0.6
+   },
+   "accuracy": {
+    "high": 0.913,
+    "moderate": 0.75,
+    "low": 0.0
+   },
+   "counts": {
+    "high": 23,
+    "moderate": 28,
+    "low": 8
+   }
+  },
+  "top1": [
+   42,
+   52
+  ],
+  "top3": [
+   49,
+   52
+  ],
+  "must_not_miss": [
+   21,
+   22
+  ],
+  "abstain_outside": [
+   4,
+   7
+  ],
+  "outside_rated_high": 0,
+  "bands": {
+   "high": [
+    21,
+    23
+   ],
+   "moderate": [
+    21,
+    28
+   ],
+   "low": [
+    0,
+    8
+   ]
+  },
+  "dose_text": 0
+ }
+}

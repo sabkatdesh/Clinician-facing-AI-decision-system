@@ -8,6 +8,7 @@ const STAGE_LABELS: Record<string, string> = {
   candidate_node:    'Searching the disease cards',
   differential_node: 'Comparing the findings with the cards',
   verify_node:       'Checking every claim against its source',
+  confidence_node:   'Weighing how sure this is',
 }
 
 const STAGE_ORDER = Object.keys(STAGE_LABELS)
