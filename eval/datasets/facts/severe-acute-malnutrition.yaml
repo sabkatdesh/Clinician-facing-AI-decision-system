@@ -1,0 +1,561 @@
+version: 1
+disease: severe-acute-malnutrition
+status: draft
+card_hash: a382b2e2fca214cf5b6d27d0a9cd735aa84730f9c99f1c2a00cba3932fb2e55d
+facts:
+- id: severe-acute-malnutrition-F01
+  category: criteria
+  table: false
+  text: 'Any one of these is enough to diagnose: very low weight for height, a very small mid-arm circumference,
+    or pitting swelling in both feet.'
+  values:
+  - <-3SD
+  - < 115 mm
+  source:
+  - source: who-pocket-book
+    section_key: f50f2800195211eb
+    page: '198'
+  anchors:
+    card:
+    - c1
+- id: severe-acute-malnutrition-F02
+  category: criteria
+  table: false
+  text: The case counts as complicated when a general danger sign, another severe classification, chest-indrawing
+    pneumonia, failure to complete therapeutic food or a breastfeeding difficulty is present.
+  values:
+  - -3 z-scores
+  - 115 mm
+  source:
+  - source: bd-imci-2019
+    section_key: f568945abeedbf9d
+    page: '8'
+  anchors:
+    card:
+    - c3
+    - c4
+    - c6
+    - c7
+- id: severe-acute-malnutrition-F03
+  category: criteria
+  table: false
+  text: Mid-arm circumference is used as a measure only from six months of age upward.
+  values:
+  - 6 months
+  source:
+  - source: bd-imci-2019
+    section_key: f568945abeedbf9d
+    page: '8'
+  anchors:
+    card:
+    - c4
+- id: severe-acute-malnutrition-F04
+  category: criteria
+  table: false
+  text: A young infant needs admission if weight is falling or static, breastfeeding is ineffective, both feet are
+    swollen, or there is a medical or social concern.
+  values:
+  - 6 months
+  source:
+  - source: who-pocket-book
+    section_key: 72028b1ae59b40ac
+    page: '216'
+  anchors:
+    card:
+    - c103
+    - c104
+    - c105
+- id: severe-acute-malnutrition-F05
+  category: criteria
+  table: false
+  text: Inpatient care is required for +++ oedema, a failed appetite test, any general danger sign or a condition
+    that itself needs admission.
+  values:
+  - +++
+  source:
+  - source: who-pocket-book
+    section_key: dc0de8bf07c72a82
+    page: '200'
+  anchors:
+    card:
+    - c102
+- id: severe-acute-malnutrition-F06
+  category: feature
+  table: false
+  text: The dry wasted form shows lost muscle and fat, thin dry skin, sparse hair that pulls out easily, and apathy
+    or irritability; swelling is usually not seen.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 459905c938f16055
+    page: '110'
+  anchors:
+    card:
+    - c13
+    - c14
+- id: severe-acute-malnutrition-F07
+  category: feature
+  table: false
+  text: In the oedematous form, swelling begins in the legs and can spread, hair turns dull and reddish or pale,
+    and weight may look almost normal.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: b0b9999be8ca0ce2
+    page: '110'
+  anchors:
+    card:
+    - c15
+    - c16
+- id: severe-acute-malnutrition-F08
+  category: feature
+  table: false
+  text: Oedematous children may have dark or pale patches, peeling, ulcers and weeping burn-like areas that often
+    become infected, including with Candida.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1362aea2fe8bb604
+    page: '200'
+  anchors:
+    card:
+    - c17
+- id: severe-acute-malnutrition-F09
+  category: exam
+  table: false
+  text: Test for oedema by pressing on the top of the foot briefly and seeing whether a dent stays.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1362aea2fe8bb604
+    page: '199'
+  anchors:
+    card: []
+- id: severe-acute-malnutrition-F10
+  category: exam
+  table: false
+  text: Appetite test passes only if the child takes a third of a therapeutic food packet, or three spoonfuls from
+    a pot, in half an hour.
+  values:
+  - 30 minutes
+  - 92 g
+  - 3 teaspoons
+  source:
+  - source: bd-imci-2019
+    section_key: 6f8c7b95850b9818
+    page: '22'
+  anchors:
+    card:
+    - c10
+- id: severe-acute-malnutrition-F11
+  category: exam
+  table: false
+  text: Look for dry eyes, Bitot spots and corneal ulcer or softening, handling the lids very gently so the cornea
+    does not rupture.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1362aea2fe8bb604
+    page: '199'
+  anchors:
+    card:
+    - c23
+- id: severe-acute-malnutrition-F12
+  category: exam
+  table: false
+  text: History must cover prolonged cough, tuberculosis contact, recent measles exposure and possible HIV.
+  values:
+  - '> 2 weeks'
+  source:
+  - source: who-pocket-book
+    section_key: 1362aea2fe8bb604
+    page: '199'
+  anchors:
+    card:
+    - c26
+- id: severe-acute-malnutrition-F13
+  category: investigation
+  table: false
+  text: Treat as low blood sugar when glucose is under the cut-off, and presume it in every such child if no measurement
+    is possible.
+  values:
+  - < 3 mmol/litre
+  - < 54 mg/ dl
+  source:
+  - source: who-pocket-book
+    section_key: f6bdfd371cc225c3
+    page: '201'
+  anchors:
+    card:
+    - c27
+    - c28
+- id: severe-acute-malnutrition-F14
+  category: investigation
+  table: false
+  text: Check haemoglobin or packed cell volume, above all in a very pale child.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1362aea2fe8bb604
+    page: '200'
+  anchors:
+    card:
+    - c29
+- id: severe-acute-malnutrition-F15
+  category: investigation
+  table: false
+  text: Work-up includes blood count, sugar, albumin, electrolytes, urine and blood cultures, and a chest film for
+    pneumonia or TB.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1949d2c05f70d70e
+    page: '76'
+  anchors:
+    card:
+    - c31
+    - c32
+- id: severe-acute-malnutrition-F16
+  category: red_flag
+  table: false
+  text: 'Danger signs: cannot drink or feed, vomits all intake, convulsions, or lethargy or unconsciousness; these
+    call for urgent referral.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c20
+    - c111
+- id: severe-acute-malnutrition-F17
+  category: red_flag
+  table: false
+  text: Fever and other usual infection signs are often missing, so presume infection and start antibiotics at once
+    on arrival.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: c23633d3329c96c9
+    page: '207'
+  anchors:
+    card:
+    - c59
+- id: severe-acute-malnutrition-F18
+  category: red_flag
+  table: false
+  text: A low armpit or rectal temperature means hypothermia, a marker of possible serious infection or low sugar.
+  values:
+  - < 35 °C
+  - < 35.5 °C
+  source:
+  - source: who-pocket-book
+    section_key: 58c5a9da6792949f
+    page: '202'
+  anchors:
+    card:
+    - c30
+    - c113
+- id: severe-acute-malnutrition-F19
+  category: red_flag
+  table: false
+  text: 'During oral rehydration, a rise in breathing and pulse rates signals fluid overload: stop the solution
+    and review after an hour.'
+  values:
+  - 5/min
+  - 25/min
+  - 1 h
+  source:
+  - source: who-pocket-book
+    section_key: 17f211b85d366c5b
+    page: '206'
+  anchors:
+    card:
+    - c115
+- id: severe-acute-malnutrition-F20
+  category: dose
+  table: false
+  text: On admission with low sugar, a conscious child gets a measured drink of glucose or sucrose by mouth or tube,
+    then a feed quickly.
+  values:
+  - 50 ml
+  - 10%
+  source:
+  - source: who-pocket-book
+    section_key: 2d9ee6285ecc7d90
+    page: '201'
+  anchors:
+    card:
+    - c46
+    - d13
+- id: severe-acute-malnutrition-F21
+  category: dose
+  table: false
+  text: An unconscious hypoglycaemic child needs intravenous glucose.
+  values:
+  - 10%
+  - 5 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: 2d9ee6285ecc7d90
+    page: '202'
+  anchors:
+    card:
+    - c47
+    - d14
+- id: severe-acute-malnutrition-F22
+  category: management
+  table: false
+  text: Avoid the drip for rehydration unless shocked; use the special low-sodium ReSoMal slowly by mouth or tube,
+    not ordinary ORS.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 20573bb7da37c669
+    page: '204'
+  anchors:
+    card:
+    - c52
+    - c122
+    - c123
+- id: severe-acute-malnutrition-F23
+  category: dose
+  table: false
+  text: ReSoMal is given half-hourly at first, then hourly on alternate hours with starter milk.
+  values:
+  - 5 ml/kg
+  - 30 min
+  - 2 h
+  - 5–10 ml/kg
+  - 4–10 h
+  source:
+  - source: who-pocket-book
+    section_key: 20573bb7da37c669
+    page: '204'
+  anchors:
+    card:
+    - c236
+    - d18
+    - d19
+- id: severe-acute-malnutrition-F24
+  category: dose
+  table: false
+  text: For shock, infuse a glucose-containing fluid at a smaller, slower bolus than for well-nourished children,
+    watching pulse and breathing.
+  values:
+  - 15 ml/kg
+  - 1 h
+  source:
+  - source: who-pocket-book
+    section_key: d2e5d9d86864f9d3
+    page: '14'
+  anchors:
+    card:
+    - c153
+    - c154
+    - c160
+    - d54
+- id: severe-acute-malnutrition-F25
+  category: management
+  table: false
+  text: Diuretics are contraindicated for the swelling, and sodium loading can be fatal.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 8d3d82808462b821
+    page: '206'
+  anchors:
+    card:
+    - c124
+    - c125
+- id: severe-acute-malnutrition-F26
+  category: dose
+  table: false
+  text: Supplement potassium and magnesium daily, mixed into the feeds.
+  values:
+  - 3–4 mmol/kg
+  - 0.4–0.6 mmol/kg
+  source:
+  - source: who-pocket-book
+    section_key: 88a22c79c0bc9121
+    page: '206'
+  anchors:
+    card:
+    - c58
+    - d21
+    - d22
+- id: severe-acute-malnutrition-F27
+  category: dose
+  table: true
+  text: Uncomplicated cases get oral amoxicillin twice daily; ages 2 to 12 months take one dispersible tablet per
+    dose.
+  values:
+  - 250 mg
+  - 5 days
+  - 2 months
+  - 12 months
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d1
+- id: severe-acute-malnutrition-F28
+  category: dose
+  table: false
+  text: With complications, start injectable ampicillin (or benzylpenicillin), then step down to oral amoxicillin.
+  values:
+  - 50 mg/ kg
+  - every 6 h
+  - 2 days
+  - 25–40 mg/kg
+  - every 8 h
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 60ce8bd45b3fc953
+    page: '207'
+  anchors:
+    card:
+    - c203
+    - d7
+    - d8
+    - d9
+- id: severe-acute-malnutrition-F29
+  category: dose
+  table: false
+  text: Complicated cases also need once-daily injectable gentamicin.
+  values:
+  - 7.5 mg/kg
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: 60ce8bd45b3fc953
+    page: '207'
+  anchors:
+    card:
+    - d10
+- id: severe-acute-malnutrition-F30
+  category: dose
+  table: false
+  text: Eye signs of vitamin A lack call for oral doses on days 1, 2 and 14, sized by age.
+  values:
+  - < 6 months
+  - 50 000 IU
+  - 6–12 months
+  - 100 000 IU
+  - 200 000 IU
+  source:
+  - source: who-pocket-book
+    section_key: 4164d521ad952a11
+    page: '217'
+  anchors:
+    card:
+    - c81
+    - d24
+    - d25
+    - d26
+- id: severe-acute-malnutrition-F31
+  category: dose
+  table: false
+  text: Hold iron during stabilisation; begin it only after some days of catch-up milk, and never alongside ready-to-use
+    therapeutic food.
+  values:
+  - 3 mg/kg
+  - 2 days
+  source:
+  - source: who-pocket-book
+    section_key: 9807459a91c4ca33
+    page: '209'
+  anchors:
+    card:
+    - c126
+    - c127
+    - c215
+    - d27
+- id: severe-acute-malnutrition-F32
+  category: dose
+  table: false
+  text: Starter feeding is small and frequent, with limited energy and fluid; fluid is cut further if oedema is
+    severe.
+  values:
+  - 2–3 h
+  - 100 kcal/kg
+  - 1–1.5 g/kg
+  - 130 ml/kg
+  - 100 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: c3c3258c74445583
+    page: '209'
+  anchors:
+    card:
+    - c66
+    - c67
+    - c68
+- id: severe-acute-malnutrition-F33
+  category: management
+  table: false
+  text: Move gradually from F-75 to F-100 or ready-to-use food once the child can tolerate it.
+  values:
+  - 2–3 days
+  source:
+  - source: who-pocket-book
+    section_key: cc9a2db96255eebf
+    page: '213'
+  anchors:
+    card:
+    - c75
+- id: severe-acute-malnutrition-F34
+  category: management
+  table: false
+  text: Before urgent referral of a complicated case, give a first antibiotic dose, guard against low sugar and
+    keep the child warm.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: f568945abeedbf9d
+    page: '8'
+  anchors:
+    card:
+    - c41
+- id: severe-acute-malnutrition-F35
+  category: dose
+  table: false
+  text: Transfuse in the first day only for very low haemoglobin, or moderately low with breathing difficulty, slowly
+    and with furosemide.
+  values:
+  - < 4 g/dl
+  - 4–6 g/dl
+  - 10 ml/kg
+  - 3 h
+  - 1 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: ed5860b88dbe0309
+    page: '218'
+  anchors:
+    card:
+    - c86
+    - c87
+    - c88
+    - d33
+    - d35
+- id: severe-acute-malnutrition-F36
+  category: management
+  table: false
+  text: Programme discharge needs recovery on the admission measure plus a sustained oedema-free period.
+  values:
+  - -2 z
+  - ≥ 125 mm
+  - 2 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 9a0d9a3b09d8a1ad
+    page: '220'
+  anchors:
+    card:
+    - c143
+    - c144

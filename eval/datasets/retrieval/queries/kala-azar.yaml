@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "kala-azar-q1", disease: "kala-azar", text: "kala-azar first line drug and dose in children, alternatives?", lang: "en", fact_ids: ["kala-azar-F21", "kala-azar-F22", "kala-azar-F23", "kala-azar-F24", "kala-azar-F25", "kala-azar-F26"]}
+  - {id: "kala-azar-q2", disease: "kala-azar", text: "how to confirm visceral leishmaniasis, which tests and what CBC shows", lang: "en", fact_ids: ["kala-azar-F02", "kala-azar-F12", "kala-azar-F13", "kala-azar-F14", "kala-azar-F15", "kala-azar-F16"]}
+  - {id: "kala-azar-q3", disease: "kala-azar", text: "kala-azar danger signs, complications, when to refer urgently", lang: "en", fact_ids: ["kala-azar-F17", "kala-azar-F18", "kala-azar-F19", "kala-azar-F20", "kala-azar-F29"]}
+  - {id: "kala-azar-q4", disease: "kala-azar", text: "বাচ্চার অনেকদিন ধরে জ্বর আর প্লীহা বড়, কালাজ্বর কখন সন্দেহ করব?", lang: "bn", fact_ids: ["kala-azar-F01", "kala-azar-F02", "kala-azar-F03", "kala-azar-F05", "kala-azar-F06", "kala-azar-F07", "kala-azar-F08", "kala-azar-F09", "kala-azar-F10", "kala-azar-F11"]}
+  - {id: "kala-azar-q5", disease: "kala-azar", text: "kala-azar treatment er por skin e daag, PKDL kivabe bujhbo ar ki dibo?", lang: "banglish", fact_ids: ["kala-azar-F27", "kala-azar-F28", "kala-azar-F30", "kala-azar-F31", "kala-azar-F32"]}

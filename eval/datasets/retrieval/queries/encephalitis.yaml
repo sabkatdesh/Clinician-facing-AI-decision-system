@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "encephalitis-q1", disease: "encephalitis", text: "fever, fits and altered behaviour in a child - how to diagnose viral encephalitis?", lang: "en", fact_ids: ["encephalitis-F01", "encephalitis-F02", "encephalitis-F03", "encephalitis-F04", "encephalitis-F05", "encephalitis-F06"]}
+  - {id: "encephalitis-q2", disease: "encephalitis", text: "encephalitis workup: CSF findings, imaging, when not to do LP?", lang: "en", fact_ids: ["encephalitis-F07", "encephalitis-F08", "encephalitis-F09", "encephalitis-F10", "encephalitis-F11", "encephalitis-F12", "encephalitis-F13"]}
+  - {id: "encephalitis-q3", disease: "encephalitis", text: "acyclovir dose in herpes encephalitis, child and neonate?", lang: "en", fact_ids: ["encephalitis-F17", "encephalitis-F18", "encephalitis-F19"]}
+  - {id: "encephalitis-q4", disease: "encephalitis", text: "এনসেফালাইটিসে খিঁচুনি, জ্বর আর স্যালাইন কীভাবে ম্যানেজ করব?", lang: "bn", fact_ids: ["encephalitis-F16", "encephalitis-F20", "encephalitis-F21", "encephalitis-F22", "encephalitis-F23", "encephalitis-F24", "encephalitis-F25"]}
+  - {id: "encephalitis-q5", disease: "encephalitis", text: "encephalitis baccha ke kokhon refer korbo, ICP barar danger sign ki?", lang: "banglish", fact_ids: ["encephalitis-F14", "encephalitis-F15", "encephalitis-F26", "encephalitis-F27", "encephalitis-F28", "encephalitis-F29"]}

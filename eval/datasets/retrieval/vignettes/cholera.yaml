@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: cholera-v1
+    expected: cholera
+    lang: en
+    findings:
+      age_months: 48
+      sex: M
+      complaint: "Passing huge amounts of watery stool since early this morning"
+      positives: ["more than ten motions in six hours, one after another", "stool is thin and whitish-grey, like cloudy water with small flecks", "vomited several times after the loose motions began", "very thirsty, grabs the cup and gulps", "eyes look deep set", "pinched belly skin goes flat slowly", "restless and cross", "two neighbours in the same slum lane had a similar illness this week"]
+      negatives: ["no blood in stool", "no fever", "no crying spells with pallor", "no recent medicine", "not visibly wasted"]
+      vitals: {temp_c: 36.8, rr: 32, hr: 142}
+  - id: cholera-v2
+    expected: cholera
+    lang: banglish
+    findings:
+      age_months: 96
+      sex: F
+      complaint: "aj sokal theke bomi, tarpor pani-r moto paykhana"
+      positives: ["prothome 3 bar bomi, pore 4 bar onek beshi porimane patla paykhana", "paykhana ghola shada pani-r moto, mach dhowa pani-r gondho", "pani khete chacche bar bar", "pa-er peshi te tan dhorche", "barir aro dui jon er gotokal theke patla paykhana", "bonna-r por theke pukur er pani khacche"]
+      negatives: ["jor nei", "paykhanay rokto nei", "pet betha temon nei", "chokh ekhono boshe jay ni", "chamra tanle sathe sathe fire jay"]
+      vitals: {temp_c: 37.0, rr: 24, hr: 112}
+  - id: cholera-v3
+    expected: cholera
+    lang: bn
+    findings:
+      age_months: 36
+      sex: M
+      complaint: "গত রাত থেকে অনবরত পানির মতো পায়খানা, এখন নেতিয়ে পড়েছে"
+      positives: ["কয়েক ঘণ্টায় অসংখ্যবার প্রচুর পরিমাণে পাতলা পায়খানা", "পায়খানা ঘোলা সাদাটে পানির মতো", "বারবার বমি", "ডাকলে ঠিকমতো সাড়া দেয় না", "মুখে পানি দিলে গিলতে পারছে না", "চোখ গর্তে বসে গেছে", "পেটের চামড়া টেনে ছাড়লে অনেকক্ষণ উঁচু হয়ে থাকে", "হাত-পা ঠান্ডা, কবজিতে নাড়ি খুব দুর্বল", "গতকাল সন্ধ্যা থেকে প্রস্রাব হয়নি", "গ্রামে আরও অনেকের একই রকম অসুখ হচ্ছে"]
+      negatives: ["পায়খানায় রক্ত নেই", "জ্বর নেই", "ঘাড় শক্ত নয়", "খিঁচুনি হয়নি", "আগে থেকে অপুষ্টি নেই"]
+      vitals: {temp_c: 36.2, rr: 44, hr: 170}

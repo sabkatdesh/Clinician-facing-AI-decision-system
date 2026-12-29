@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "acute-glomerulonephritis-v1"
+    expected: "acute-glomerulonephritis"
+    lang: "en"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "Swollen face and dark urine for 3 days"
+      positives: ["eyes look swollen, worst on waking", "urine is brown like strong tea", "passing much less urine than usual", "had infected itchy sores on hands and legs about 3 weeks ago, healing marks seen", "mild swelling over both shins", "blood pressure high for age"]
+      negatives: ["no burning while passing urine", "no rash on buttocks or joint pain", "no loose or bloody stool", "no breathing difficulty"]
+      vitals: {temp_c: 37.2, rr: 24, hr: 92, bp: "136/92"}
+  - id: "acute-glomerulonephritis-v2"
+    expected: "acute-glomerulonephritis"
+    lang: "banglish"
+    findings:
+      age_months: 66
+      sex: "F"
+      complaint: "2 din dhore matha betha ar bomi"
+      positives: ["matha betha kortese", "koekbar bomi hoyeche", "sokale chokher pata ektu fula lage, ma vabsilo ghum theke uthar jonno", "kal theke prosrab kom ar rong ektu gaaro", "2 sopta age gola betha ar jor hoyechilo", "pressure boyosh er tulonay beshi"]
+      negatives: ["ghar shokto na", "prosrab e jala nai", "khichuni hoyni", "pet kharap nai", "pa ba pet fula nai"]
+      vitals: {temp_c: 37.4, rr: 26, hr: 96, bp: "128/86"}
+  - id: "acute-glomerulonephritis-v3"
+    expected: "acute-glomerulonephritis"
+    lang: "bn"
+    findings:
+      age_months: 108
+      sex: "M"
+      complaint: "হঠাৎ খুব শ্বাসকষ্ট আর একবার খিঁচুনি"
+      positives: ["শুয়ে থাকতে পারছে না, বসে শ্বাস নিচ্ছে", "আজ সকালে একবার খিঁচুনি হয়েছে, এখন ঝিমিয়ে আছে", "চোখে ঝাপসা দেখছে বলছিল", "মুখ আর পা ফুলে গেছে ৪ দিন ধরে", "গতকাল থেকে প্রায় প্রস্রাব হয়নি, শেষবার লালচে কালো ছিল", "বুকের নিচের দিকে দুই পাশে ঘড়ঘড় শব্দ", "গলার শিরা ফুলে আছে", "লিভার বড় ও চাপ দিলে ব্যথা", "রক্তচাপ অনেক বেশি", "মাসখানেক আগে পায়ে পাকা খোসপাঁচড়া ছিল"]
+      negatives: ["ঘাড় শক্ত নয়", "আগে কোনো হার্টের রোগ ধরা পড়েনি", "পাতলা পায়খানা নেই", "গায়ে কোনো রক্তবিন্দুর মতো দাগ নেই"]
+      vitals: {temp_c: 37.3, rr: 48, hr: 138, bp: "170/115"}

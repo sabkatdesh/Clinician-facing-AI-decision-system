@@ -1,0 +1,485 @@
+version: 1
+disease: rickets
+status: draft
+card_hash: 34decfd0b2691d939e0324c6b61c8190256d24a03746b57fd8cb84a1364554da
+facts:
+- id: rickets-F01
+  category: criteria
+  table: false
+  text: Diagnosis rests on a compatible clinical picture backed by laboratory findings.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4f8af14a47059fff
+    page: '82'
+  anchors:
+    card:
+    - c7
+- id: rickets-F02
+  category: criteria
+  table: false
+  text: A history of little dietary vitamin D plus scant direct sunlight on the skin supports the diagnosis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c9
+- id: rickets-F03
+  category: criteria
+  table: false
+  text: A 25-hydroxyvitamin D level under the cut-off of 8 ng/mL points to a nutritional deficiency cause.
+  values:
+  - <8 ng/mL
+  source:
+  - source: nelson-essentials
+    section_key: 1190a46c2e0af38e
+    page: '670'
+  anchors:
+    card:
+    - c8
+- id: rickets-F04
+  category: feature
+  table: false
+  text: Risk rises with too little sun, a diet poor in vitamin D, exclusive breastfeeding (especially with dark
+    skin), malabsorption, and anticonvulsants such as phenobarbital or phenytoin.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  - source: mollah
+    section_key: 64a5964c8d26d32d
+    page: '81'
+  anchors:
+    card:
+    - c4
+    - c5
+    - c41
+    - c44
+- id: rickets-F05
+  category: feature
+  table: false
+  text: Non-nutritional causes to consider include chronic kidney disease, renal tubular acidosis, Fanconi syndrome,
+    X-linked hypophosphataemia, vitamin D dependent forms and liver or gut malabsorption.
+  values: []
+  source:
+  - source: mollah
+    section_key: 64a5964c8d26d32d
+    page: '81'
+  - source: nelson-essentials
+    section_key: 1190a46c2e0af38e
+    page: '670'
+  anchors:
+    card:
+    - c38
+    - c39
+    - c40
+    - c41
+    - c42
+- id: rickets-F06
+  category: feature
+  table: false
+  text: Clinical signs show up mostly in the first 2 years of life, sometimes only after months on a deficient diet.
+  values:
+  - 2 years
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c14
+- id: rickets-F07
+  category: feature
+  table: false
+  text: General complaints can be poor height gain, listlessness, weak muscles and a protruding belly.
+  values: []
+  source:
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  anchors:
+    card:
+    - c15
+- id: rickets-F08
+  category: exam
+  table: false
+  text: 'Craniotabes: a thinned, soft skull that gives under finger pressure and springs back like a ping-pong ball.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  anchors:
+    card:
+    - c16
+- id: rickets-F09
+  category: exam
+  table: false
+  text: 'Head and teeth: large anterior fontanelle closing late, box-shaped skull, delayed tooth eruption, caries
+    and poor enamel.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c16
+    - c17
+    - c18
+    - c63
+- id: rickets-F10
+  category: exam
+  table: false
+  text: Chest signs are beading at the costochondral junctions, Harrison sulcus and pigeon-shaped chest.
+  values: []
+  source:
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  anchors:
+    card:
+    - c19
+- id: rickets-F11
+  category: exam
+  table: false
+  text: Limbs show broadened wrists and ankles, bow legs or knock knees in older infants, and sometimes greenstick
+    fractures.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  anchors:
+    card:
+    - c21
+    - c22
+    - c23
+- id: rickets-F12
+  category: exam
+  table: false
+  text: Limb deformity that dominates over head and chest signs suggests familial hypophosphataemic disease rather
+    than a nutritional cause.
+  values: []
+  source:
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '82'
+  anchors:
+    card: []
+- id: rickets-F13
+  category: investigation
+  table: false
+  text: 'Typical nutritional biochemistry: calcium normal or sometimes low, phosphate low, alkaline phosphatase
+    raised and parathyroid hormone raised.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 4902b2e2d7a4e7f8
+    page: '82'
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c28
+    - c29
+    - c30
+    - c31
+- id: rickets-F14
+  category: investigation
+  table: false
+  text: 'The calcium times inorganic phosphorus product helps: below 30 makes the disease likely, above 40 unlikely,
+    and between them doubtful.'
+  values:
+  - <30
+  - '>40'
+  - 30-40
+  source:
+  - source: mollah
+    section_key: 4902b2e2d7a4e7f8
+    page: '82'
+  anchors:
+    card:
+    - c10
+- id: rickets-F15
+  category: investigation
+  table: false
+  text: X-ray of wrist, knee, ankle or elbow shows cupped, frayed, widened metaphyses, a broad gap to the epiphysis
+    and osteopenia.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4902b2e2d7a4e7f8
+    page: '82'
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c11
+    - c13
+- id: rickets-F16
+  category: investigation
+  table: false
+  text: Check serum creatinine, electrolytes, blood gas and urine (glucose, amino acids, phosphate) to pick up kidney
+    disease, tubular acidosis or Fanconi syndrome.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4902b2e2d7a4e7f8
+    page: '82'
+  anchors:
+    card:
+    - c33
+    - c34
+    - c35
+- id: rickets-F17
+  category: red_flag
+  table: false
+  text: Low calcium can present as tetany, fits, stridor or laryngeal spasm, and these need emergency action.
+  values: []
+  source:
+  - source: mollah
+    section_key: 380e18b6b75a0add
+    page: '81'
+  - source: nelson-essentials
+    section_key: 60dce8f254424ab5
+    page: '669'
+  anchors:
+    card:
+    - c24
+    - c58
+- id: rickets-F18
+  category: red_flag
+  table: false
+  text: Tetany becomes a risk once total serum calcium falls below 7.5 mg/dL.
+  values:
+  - 7.5 mg/dL
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c59
+- id: rickets-F19
+  category: red_flag
+  table: false
+  text: A child aged 2 months to 5 years who is convulsing, lethargic, unable to drink or vomiting all feeds needs
+    diazepam for an ongoing fit, prevention of low sugar, warmth and urgent referral.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c54
+    - c60
+- id: rickets-F20
+  category: dose
+  table: false
+  text: 'Severe tetany or hypocalcaemic seizure: intravenous 10% calcium gluconate 1-2 mL/kg, infused slowly across
+    10 minutes.'
+  values:
+  - 1-2 mL/kg
+  - 10%
+  - 10 minutes
+  source:
+  - source: nelson-essentials
+    section_key: 60dce8f254424ab5
+    page: '670'
+  anchors:
+    card:
+    - d7
+- id: rickets-F21
+  category: red_flag
+  table: false
+  text: Watch the ECG during intravenous calcium because slowing of the heart can be fatal.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60dce8f254424ab5
+    page: '670'
+  anchors:
+    card:
+    - c74
+    - d7
+- id: rickets-F22
+  category: dose
+  table: false
+  text: 'Acute symptomatic hypocalcaemia: add calcitriol 0.05 microgm/kg/day for a few days, orally or IV, alongside
+    intravenous calcium.'
+  values:
+  - 0.05 microgm/kg/day
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - d6
+- id: rickets-F23
+  category: dose
+  table: false
+  text: 'Nutritional disease, gradual regimen: cholecalciferol 2000-5000 IU/day for 4-6 weeks.'
+  values:
+  - 2000-5000 IU/day
+  - 4-6
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - d2
+    - c69
+- id: rickets-F24
+  category: dose
+  table: false
+  text: 'Stoss alternative: a total of 300,000-600,000 IU vitamin D3, oral or IM, split into 2-4 doses within 1
+    day.'
+  values:
+  - 300,000-600,000 IU
+  - 2-4 doses
+  - 1 day
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - d1
+- id: rickets-F25
+  category: dose
+  table: false
+  text: After either treatment course, maintenance vitamin D is 400 IU/day in infancy and 600 IU/day beyond the
+    first birthday.
+  values:
+  - 400 IU/day
+  - 600 IU/day
+  - 1 year
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - d3
+    - d4
+    - c49
+    - c75
+- id: rickets-F26
+  category: dose
+  table: false
+  text: Give calcium 350-1000 mg/day with a calcium-rich diet as part of treatment.
+  values:
+  - 350-1000 mg/day
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - c47
+    - d5
+- id: rickets-F27
+  category: management
+  table: false
+  text: Re-image after 6-8 weeks of therapy and repeat the high-dose course if the films show it is needed.
+  values:
+  - 6-8 weeks
+  source:
+  - source: mollah
+    section_key: b922de318ad6aa51
+    page: '83'
+  anchors:
+    card:
+    - c66
+    - d1
+- id: rickets-F28
+  category: management
+  table: false
+  text: Hypophosphataemic disease needs phosphate supplements together with active vitamin D; calcium supplementation
+    is not the companion drug.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 1190a46c2e0af38e
+    page: '670'
+  anchors:
+    card: []
+- id: rickets-F29
+  category: dose
+  table: false
+  text: 'Familial hypophosphataemic form: lifelong elemental phosphorus 1-3 gm, divided 4-5 times daily, plus oral
+    calcitriol 30-70 ngm/kg/day in two portions.'
+  values:
+  - 1-3 gm
+  - 4-5 times a day
+  - 30-70 ngm/kg/day
+  source:
+  - source: mollah
+    section_key: 9996d8d4b63506e3
+    page: '83'
+  anchors:
+    card: []
+- id: rickets-F30
+  category: management
+  table: false
+  text: Refer severe limb deformity for an orthopaedic surgical opinion.
+  values: []
+  source:
+  - source: mollah
+    section_key: a27615afb6a749bb
+    page: '83'
+  anchors:
+    card:
+    - c56
+- id: rickets-F31
+  category: management
+  table: false
+  text: Prevent with sunlight and foods such as egg yolk, liver, milk products and butter that supply vitamin D
+    and calcium.
+  values: []
+  source:
+  - source: mollah
+    section_key: aff2b8fc3db59cd1
+    page: '83'
+  anchors:
+    card:
+    - c51
+- id: rickets-F32
+  category: dose
+  table: false
+  text: Breastfed babies should get 400 IU/day of vitamin D from soon after birth until they take over 1,000 mL/day
+    of fortified milk or formula.
+  values:
+  - 400 IU/day
+  - 1,000 mL/day
+  source:
+  - source: nelson-essentials
+    section_key: 34582e335cc5b651
+    page: '118'
+  anchors:
+    card:
+    - c68
+    - c76

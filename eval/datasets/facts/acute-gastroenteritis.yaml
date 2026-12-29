@@ -1,0 +1,562 @@
+version: 1
+disease: acute-gastroenteritis
+status: draft
+card_hash: f20fdf8c64bea797abe6c91d14ec11b3cb4514cfa7ae0ed283513446ed643165
+facts:
+- id: acute-gastroenteritis-F01
+  category: criteria
+  table: false
+  text: 'Acute watery type: loose non-bloody stools ≥ 3 times a day, with the illness shorter than 14 days.'
+  values:
+  - ≥ 3 times
+  - 14 days
+  source:
+  - source: mollah
+    section_key: 6429efbba170f108
+    page: '105'
+  anchors:
+    card:
+    - c121
+    - c2
+- id: acute-gastroenteritis-F02
+  category: criteria
+  table: false
+  text: 'Grade as severe dehydration when any 2 are found: lethargy or unconsciousness, sunken eyes, drinking badly
+    or unable, very slow skin pinch (over 2 seconds).'
+  values:
+  - 2 seconds
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c7
+    - c8
+    - c144
+- id: acute-gastroenteritis-F03
+  category: criteria
+  table: false
+  text: 'Some dehydration needs a pair of these: restlessness or irritability, sunken eyes, eager thirsty drinking,
+    slow return of pinched skin.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c9
+- id: acute-gastroenteritis-F04
+  category: criteria
+  table: false
+  text: A child lacking enough signs for the some or severe grades counts as not dehydrated and is managed at home
+    with Plan A.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c11
+    - c37
+- id: acute-gastroenteritis-F05
+  category: criteria
+  table: false
+  text: Once loose stools reach 14 days the illness is classed as persistent; if dehydrated it is the severe persistent
+    form and needs hospital referral.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c29
+    - c68
+- id: acute-gastroenteritis-F06
+  category: criteria
+  table: false
+  text: Visible blood mixed into frequent loose stools indicates dysentery, mostly caused by Shigella, and usually
+    needs an antibiotic.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: f6c7c7e7bc23385e
+    page: '143'
+  anchors:
+    card:
+    - c28
+    - c80
+- id: acute-gastroenteritis-F07
+  category: exam
+  table: false
+  text: 'Hydration check has four parts: overall alertness and behaviour, eyes for sinking, abdominal skin pinch,
+    and response when fluid is offered.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c20
+- id: acute-gastroenteritis-F08
+  category: exam
+  table: false
+  text: Besides hydration, examine for severe malnutrition, a mass in the abdomen and abdominal swelling.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: efc5d9be3ce399b0
+    page: '126'
+  anchors:
+    card:
+    - c21
+- id: acute-gastroenteritis-F09
+  category: feature
+  table: false
+  text: History should cover stool frequency, duration, blood, local cholera outbreak, recent antibiotics or drugs,
+    and in infants bouts of crying with paleness.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: de55e1eca2bacf97
+    page: '126'
+  anchors:
+    card:
+    - c18
+    - c17
+- id: acute-gastroenteritis-F10
+  category: feature
+  table: false
+  text: Viral illness typically gives watery stool free of blood and mucus, sometimes vomiting, and only mild fever;
+    small children may dry out markedly.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: c1079f05951c5de6
+    page: '412'
+  anchors:
+    card:
+    - c13
+    - c12
+    - c14
+- id: acute-gastroenteritis-F11
+  category: feature
+  table: false
+  text: Severe cholera starts abruptly with huge rice-water stools and can cause life-threatening fluid loss and
+    circulatory collapse within hours.
+  values: []
+  source:
+  - source: mollah
+    section_key: 9d86cd7666a8801c
+    page: '106'
+  anchors:
+    card:
+    - c15
+    - c16
+- id: acute-gastroenteritis-F12
+  category: feature
+  table: false
+  text: Think of intussusception rather than simple gut infection with blood and mucus in stool, an abdominal mass,
+    or episodes of crying with pallor.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: efc5d9be3ce399b0
+    page: '127'
+  anchors:
+    card:
+    - c30
+- id: acute-gastroenteritis-F13
+  category: exam
+  table: false
+  text: In a young infant, the usual frequent or semi-formed stool of breastfeeding should not be counted as diarrhoea;
+    look for a change to many watery stools.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: d8951cb5bc2755d5
+    page: '31'
+  anchors:
+    card:
+    - c148
+    - c147
+- id: acute-gastroenteritis-F14
+  category: investigation
+  table: false
+  text: Stool microscopy and culture are not needed routinely when the stool has no blood.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: efc5d9be3ce399b0
+    page: '126'
+  anchors:
+    card:
+    - c22
+    - c116
+- id: acute-gastroenteritis-F15
+  category: investigation
+  table: false
+  text: A restless or irritable child who convulses during rehydration should have glucose or electrolytes checked
+    for low sugar or high sodium.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4818727e341d949d
+    page: '133'
+  anchors:
+    card:
+    - c23
+- id: acute-gastroenteritis-F16
+  category: investigation
+  table: false
+  text: In moderate to severe cases, initial tests are serum electrolytes, urea nitrogen, creatinine and urine specific
+    gravity.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 25a8b1aa8c956573
+    page: '412'
+  anchors:
+    card:
+    - c118
+- id: acute-gastroenteritis-F17
+  category: red_flag
+  table: false
+  text: General danger signs (cannot drink or feed, vomits all intake, convulsions, lethargy or unconsciousness)
+    require urgent referral after pre-referral treatment.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c134
+    - c136
+    - c137
+- id: acute-gastroenteritis-F18
+  category: red_flag
+  table: false
+  text: Caregivers must come back at once for worsening illness, poor or no drinking or breastfeeding, new fever,
+    or blood in stool.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 33c664fc5c88c88d
+    page: '137'
+  anchors:
+    card:
+    - c73
+    - c74
+- id: acute-gastroenteritis-F19
+  category: red_flag
+  table: false
+  text: With bloody stool, easy bruising, pallor, altered consciousness or little or no urine suggest haemolytic
+    uraemic syndrome.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card: []
+- id: acute-gastroenteritis-F20
+  category: management
+  table: false
+  text: Admit dysentery if the baby is younger than 2 months, or the child is lethargic, has a tender distended
+    abdomen, convulses, or has another condition needing admission.
+  values:
+  - 2 months
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card: []
+- id: acute-gastroenteritis-F21
+  category: dose
+  table: false
+  text: Plan C total is 100 ml/kg IV of cholera saline or Ringer's lactate, with normal saline as the fallback.
+  values:
+  - 100 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - d8
+    - d9
+    - d10
+    - d11
+    - c106
+- id: acute-gastroenteritis-F22
+  category: dose
+  table: false
+  text: 'Infant under 12 months on Plan C: 30 ml/kg during the first 1 hour, followed by 70 ml/kg across 5 hours.'
+  values:
+  - 12 months
+  - 30 ml/kg
+  - 1 hour
+  - 70 ml/kg
+  - 5 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - d8
+    - d9
+    - c109
+- id: acute-gastroenteritis-F23
+  category: dose
+  table: false
+  text: 'From 12 months to 5 years on Plan C: 30 ml/kg in 30 minutes and then 70 ml/kg in 2 1/2 hours.'
+  values:
+  - 12 months
+  - 5 years
+  - 30 ml/kg
+  - 30 minutes
+  - 70 ml/kg
+  - 2 1/2 hours
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - d10
+    - d11
+    - c109
+- id: acute-gastroenteritis-F24
+  category: dose
+  table: false
+  text: Without IV access, rehydrate by NG tube or mouth using ORS at 20 ml/kg/hour over 6 hours, 120 ml/kg in all.
+  values:
+  - 20 ml/kg/hour
+  - 6 hours
+  - 120 ml/kg
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - d13
+- id: acute-gastroenteritis-F25
+  category: management
+  table: false
+  text: During IV therapy recheck every 1/2 - 1 hour, and add ORS about 5 ml/kg/hour once the child is able to drink.
+  values:
+  - 1/2 - 1 hour
+  - 5 ml/kg/hour
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - c49
+    - c130
+    - d12
+- id: acute-gastroenteritis-F26
+  category: dose
+  table: false
+  text: Plan B gives ORS in clinic for 4 hours; estimate the millilitres as body weight in kg multiplied by 75,
+    then reassess.
+  values:
+  - 4 hours
+  - '75'
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - c43
+    - c133
+    - c46
+- id: acute-gastroenteritis-F27
+  category: dose
+  table: false
+  text: 'Plan A extra fluid per loose stool: 50 to 100 ml below 2 years, 100 to 200 ml from 2 years upward.'
+  values:
+  - 50 to 100 ml
+  - 100 to 200 ml
+  - 2 years
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - d1
+    - d2
+    - c101
+- id: acute-gastroenteritis-F28
+  category: dose
+  table: false
+  text: 'Zinc 20 mg tablet: a whole one daily for age 6 months up to 5 years, half for 2 months up to 6 months,
+    each over 10 days.'
+  values:
+  - 20 mg
+  - 6 months
+  - 5 years
+  - 2 months
+  - 10 days
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - d14
+    - d15
+- id: acute-gastroenteritis-F29
+  category: management
+  table: false
+  text: Feeding and breastfeeding carry on through the illness; babies younger than 6 months stay on exclusive breast
+    milk.
+  values:
+  - 6 months
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - c36
+    - c38
+    - c123
+- id: acute-gastroenteritis-F30
+  category: management
+  table: false
+  text: If ORS is vomited, pause for 10 minutes and restart at a slower pace.
+  values:
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - c42
+- id: acute-gastroenteritis-F31
+  category: management
+  table: false
+  text: 'Antidiarrhoeal and anti-vomiting medicines are contraindicated in young children: no benefit and possibly
+    fatal harm.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 28fab311b23760db
+    page: '126'
+  anchors:
+    card:
+    - c78
+    - c79
+    - c114
+- id: acute-gastroenteritis-F32
+  category: management
+  table: false
+  text: Reserve antibiotics for bloody stool, suspected cholera with severe dehydration, or a serious infection
+    outside the gut such as pneumonia or UTI.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 28fab311b23760db
+    page: '126'
+  anchors:
+    card:
+    - c80
+    - c142
+- id: acute-gastroenteritis-F33
+  category: management
+  table: false
+  text: A severely dehydrated child who also has another severe classification goes urgently to hospital, sipping
+    ORS and breastfeeding on the way.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c62
+    - c63
+- id: acute-gastroenteritis-F34
+  category: management
+  table: false
+  text: Do not rehydrate with 5% glucose or 0.18% saline in 5% dextrose, because low sodium and brain swelling may
+    follow.
+  values:
+  - 5%
+  - 0.18%
+  source:
+  - source: who-pocket-book
+    section_key: 66678a0cf460a89e
+    page: '129'
+  anchors:
+    card:
+    - c82
+- id: acute-gastroenteritis-F35
+  category: management
+  table: false
+  text: Severe dehydration at age 2 years or above in an area with cholera calls for an anti-cholera antibiotic.
+  values:
+  - 2 years
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c60
+    - c111
+- id: acute-gastroenteritis-F36
+  category: dose
+  table: false
+  text: One cholera option is azithromycin 10 mg/kg/day, once daily, for 5 days.
+  values:
+  - 10 mg/kg/day
+  - 5 days
+  source:
+  - source: mollah
+    section_key: 624a3d3b83029c4a
+    page: '108'
+  anchors:
+    card:
+    - d17
+- id: acute-gastroenteritis-F37
+  category: dose
+  table: false
+  text: 'Dysentery with unknown sensitivity: oral ciprofloxacin 15 mg/kg two times daily, 3 days.'
+  values:
+  - 15 mg/kg
+  - 3 days
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card: []
+- id: acute-gastroenteritis-F38
+  category: dose
+  table: false
+  text: Ceftriaxone IV/IM 50–80 mg/kg daily for 3 days is for severely ill dysentery patients or as the second-line
+    drug.
+  values:
+  - 50–80 mg/kg
+  - 3 days
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card: []

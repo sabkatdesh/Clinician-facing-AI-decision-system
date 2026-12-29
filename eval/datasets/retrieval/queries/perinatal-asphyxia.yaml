@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "perinatal-asphyxia-q1", disease: "perinatal-asphyxia", text: "newborn not breathing at birth, resuscitation steps and when to stop?", lang: "en", fact_ids: ["perinatal-asphyxia-F05", "perinatal-asphyxia-F14", "perinatal-asphyxia-F15", "perinatal-asphyxia-F16", "perinatal-asphyxia-F17", "perinatal-asphyxia-F18"]}
+  - {id: "perinatal-asphyxia-q2", disease: "perinatal-asphyxia", text: "neonatal seizure after birth asphyxia - phenobarbitone dose, glucose, tests?", lang: "en", fact_ids: ["perinatal-asphyxia-F07", "perinatal-asphyxia-F08", "perinatal-asphyxia-F10", "perinatal-asphyxia-F12", "perinatal-asphyxia-F25", "perinatal-asphyxia-F26", "perinatal-asphyxia-F27"]}
+  - {id: "perinatal-asphyxia-q3", disease: "perinatal-asphyxia", text: "HIE staging and prognosis in term baby", lang: "en", fact_ids: ["perinatal-asphyxia-F01", "perinatal-asphyxia-F02", "perinatal-asphyxia-F03", "perinatal-asphyxia-F04", "perinatal-asphyxia-F24"]}
+  - {id: "perinatal-asphyxia-q4", disease: "perinatal-asphyxia", text: "জন্মের সময় শ্বাসকষ্টে ভোগা নবজাতকের রিসাসিটেশনের পর কী কী যত্ন, ফ্লুইড ও মনিটরিং লাগবে?", lang: "bn", fact_ids: ["perinatal-asphyxia-F11", "perinatal-asphyxia-F13", "perinatal-asphyxia-F19", "perinatal-asphyxia-F20", "perinatal-asphyxia-F22", "perinatal-asphyxia-F23", "perinatal-asphyxia-F28"]}
+  - {id: "perinatal-asphyxia-q5", disease: "perinatal-asphyxia", text: "baby jonmer por kade nai, ekhon nistej, dudh tante parche na - ki dekhbo ar ki dibo?", lang: "banglish", fact_ids: ["perinatal-asphyxia-F06", "perinatal-asphyxia-F09", "perinatal-asphyxia-F19", "perinatal-asphyxia-F21", "perinatal-asphyxia-F27"]}

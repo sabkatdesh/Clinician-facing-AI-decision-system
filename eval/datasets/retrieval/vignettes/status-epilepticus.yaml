@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "status-epilepticus-v1"
+    expected: "status-epilepticus"
+    lang: "en"
+    findings:
+      age_months: 54
+      sex: "M"
+      complaint: "Jerking of the whole body for the last 40 minutes, not stopping"
+      positives: ["both arms and legs jerking rhythmically on arrival", "does not respond to voice or pinch", "eyes rolled upward, frothy saliva at the mouth", "has had fits before and takes a daily medicine for them", "medicine ran out five days ago", "wet himself during the episode"]
+      negatives: ["no fever", "no injury to the head", "no rash", "neck is not stiff", "no chance of swallowing poison or other drugs"]
+      vitals: {temp_c: 37.2, rr: 34, hr: 148}
+  - id: "status-epilepticus-v2"
+    expected: "status-epilepticus"
+    lang: "banglish"
+    findings:
+      age_months: 16
+      sex: "F"
+      complaint: "bar bar choto choto khichuni hocche, majhkhane bacchar gyan fire ashche na"
+      positives: ["prai ek ghonta dhore 4 bar haat pa kape, proti bar 2-3 minute", "duto khichunir majhe chokh khole na, maa ke chine na", "ekhon shudhu chokher pata ar mukher kon halka kapche", "kal theke jor ar shordi", "aage kokhono khichuni hoy nai"]
+      negatives: ["ghar shokto na", "mathar chadi fula na", "gaye kono lal dana nai", "mathay aghat lage nai"]
+      vitals: {temp_c: 38.6, rr: 40, hr: 156}
+  - id: "status-epilepticus-v3"
+    expected: "status-epilepticus"
+    lang: "bn"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "প্রায় এক ঘণ্টা ধরে খিঁচুনি চলছে, ঠোঁট নীল হয়ে গেছে"
+      positives: ["পায়ুপথে দুইবার খিঁচুনির ওষুধ দেওয়ার পরও হাত-পা কাঁপা থামেনি", "কোনো ডাকে বা ব্যথায় সাড়া নেই", "মুখে লালা ও বমি জমে গড়গড় শব্দ হচ্ছে", "শ্বাস অনিয়মিত, মাঝে মাঝে থেমে যাচ্ছে", "হাত-পা ঠান্ডা, আঙুল চাপ দিলে রং ফিরতে ৪ সেকেন্ড লাগছে", "দুই দিন ধরে জ্বর"]
+      negatives: ["শরীরে কোনো আঘাতের চিহ্ন নেই", "ত্বকে লাল দানা নেই", "আগে কখনো খিঁচুনি হয়নি", "বিষ বা ওষুধ খাওয়ার কোনো ইতিহাস নেই"]
+      vitals: {temp_c: 39.4, rr: 18, hr: 172}

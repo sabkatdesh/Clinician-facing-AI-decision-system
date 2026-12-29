@@ -1,0 +1,542 @@
+version: 1
+disease: nephrotic-syndrome
+status: draft
+card_hash: 4a3825c126c0b7fabca70a55e79a1a2f82d92bdad9b7b5b3359fafd545f0a0e1
+facts:
+- id: nephrotic-syndrome-F01
+  category: criteria
+  table: false
+  text: 'Diagnosis rests on four things together: oedema all over, heavy protein loss in urine, low blood albumin
+    and raised blood lipids.'
+  values:
+  - 1 gm/m2/day
+  - 2.5 gm/dl
+  - 200 mg/dl
+  source:
+  - source: mollah
+    section_key: 9b28196aa21fec18
+    page: '208'
+  anchors:
+    card:
+    - c13
+    - c14
+    - c15
+    - c16
+    - c129
+    - c131
+    - c133
+    - c136
+- id: nephrotic-syndrome-F02
+  category: criteria
+  table: false
+  text: A single urine sample with protein to creatinine ratio above 2 points to nephrotic-range loss.
+  values: []
+  source:
+  - source: mollah
+    section_key: f8c3dc01448a44c9
+    page: '210'
+  anchors:
+    card:
+    - c17
+    - c20
+    - c38
+- id: nephrotic-syndrome-F03
+  category: criteria
+  table: false
+  text: Relapse means dipstick 3+ protein, or a protein to creatinine ratio over 2, sustained across three days
+    in a row.
+  values:
+  - 3 consecutive
+  source:
+  - source: mollah
+    section_key: ea6ee0fb029bf485
+    page: '211'
+  anchors:
+    card:
+    - c118
+- id: nephrotic-syndrome-F04
+  category: criteria
+  table: false
+  text: Remission is declared when the dipstick shows under 1+ (or ratio below 2) for three days running.
+  values:
+  - 3 consecutive
+  source:
+  - source: mollah
+    section_key: ea6ee0fb029bf485
+    page: '211'
+  anchors:
+    card:
+    - c117
+- id: nephrotic-syndrome-F05
+  category: criteria
+  table: false
+  text: Label a child a frequent relapser with at least two relapses in the first half year, or more than three
+    within one year.
+  values:
+  - 6 months
+  - 12 months
+  source:
+  - source: mollah
+    section_key: ea6ee0fb029bf485
+    page: '211'
+  anchors:
+    card:
+    - c119
+- id: nephrotic-syndrome-F06
+  category: criteria
+  table: false
+  text: 'Steroid dependence: back-to-back relapses during alternate-day therapy or soon after the drug is stopped.'
+  values:
+  - 4 weeks
+  source:
+  - source: mollah
+    section_key: ea6ee0fb029bf485
+    page: '211'
+  anchors:
+    card:
+    - c121
+- id: nephrotic-syndrome-F07
+  category: criteria
+  table: false
+  text: Call it steroid resistant if the child has still not remitted after eight weeks of treatment.
+  values:
+  - 8 week
+  source:
+  - source: mollah
+    section_key: ea6ee0fb029bf485
+    page: '211'
+  anchors:
+    card:
+    - c122
+- id: nephrotic-syndrome-F08
+  category: feature
+  table: false
+  text: Usual picture is a young child with puffy eyes and face, swelling of the whole body and reduced urine that
+    keeps its normal colour.
+  values:
+  - 2 to 8 years
+  source:
+  - source: mollah
+    section_key: b71598ac46d8095f
+    page: '208'
+  anchors:
+    card:
+    - c22
+    - c23
+- id: nephrotic-syndrome-F09
+  category: feature
+  table: false
+  text: The minimal change type typically lacks visible blood in urine, high blood pressure, kidney failure and
+    low complement.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5e1173f3406fdbf9
+    page: '621'
+  anchors:
+    card:
+    - c11
+    - c28
+- id: nephrotic-syndrome-F10
+  category: feature
+  table: false
+  text: Think of acute glomerulonephritis instead when urine is reddish, blood pressure is up, swelling stays mostly
+    facial and C3 is low.
+  values: []
+  source:
+  - source: mollah
+    section_key: 91602f193be5342e
+    page: '211'
+  anchors:
+    card:
+    - c48
+    - c49
+- id: nephrotic-syndrome-F11
+  category: exam
+  table: false
+  text: 'Look for fluid beyond the face: belly, chest (raised breathing rate), scrotum and penis, scalp, sacrum
+    and ankles.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 9ec0e338c8b2a291
+    page: '209'
+  anchors:
+    card:
+    - c29
+    - c30
+- id: nephrotic-syndrome-F12
+  category: red_flag
+  table: false
+  text: Depleted circulating volume shows as thready pulse, cool limbs, low BP and slow capillary refill, despite
+    a swollen body.
+  values:
+  - 3 seconds
+  source:
+  - source: mollah
+    section_key: 9ec0e338c8b2a291
+    page: '209'
+  anchors:
+    card:
+    - c31
+    - c32
+    - c33
+    - c95
+- id: nephrotic-syndrome-F13
+  category: red_flag
+  table: false
+  text: Tense tender abdomen with silent bowel in a swollen child suggests peritonitis, classically pneumococcal.
+  values: []
+  source:
+  - source: mollah
+    section_key: 9ec0e338c8b2a291
+    page: '209'
+  anchors:
+    card:
+    - c98
+- id: nephrotic-syndrome-F14
+  category: red_flag
+  table: false
+  text: 'Clots are a danger: new weakness of one side or altered consciousness suggests stroke, while a palpable
+    kidney with haematuria suggests renal vein thrombosis.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 9ec0e338c8b2a291
+    page: '209'
+  anchors:
+    card:
+    - c99
+    - c100
+- id: nephrotic-syndrome-F15
+  category: red_flag
+  table: false
+  text: Watch for serious infection (pneumonia, peritonitis, cellulitis, UTI, bacteraemia), since immunoglobulins
+    and complement are lost in urine.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: abf200eedf9ffe56
+    page: '621'
+  - source: mollah
+    section_key: b71598ac46d8095f
+    page: '209'
+  anchors:
+    card:
+    - c106
+- id: nephrotic-syndrome-F16
+  category: red_flag
+  table: false
+  text: Any general danger sign (cannot drink, vomits all, convulsion, lethargy or unconsciousness) calls for pre-referral
+    care and urgent transfer to hospital.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c81
+    - c82
+    - c85
+    - c93
+    - c94
+- id: nephrotic-syndrome-F17
+  category: investigation
+  table: false
+  text: Test urine for albumin (dipstick or heat coagulation) and do microscopy; red cells and red cell casts are
+    usually not seen in minimal change disease.
+  values: []
+  source:
+  - source: mollah
+    section_key: f8c3dc01448a44c9
+    page: '210'
+  anchors:
+    card:
+    - c35
+    - c36
+- id: nephrotic-syndrome-F18
+  category: investigation
+  table: false
+  text: 'Blood work: albumin, total protein, cholesterol, C3, urea, creatinine, electrolytes and a full blood count.'
+  values: []
+  source:
+  - source: mollah
+    section_key: f8c3dc01448a44c9
+    page: '210'
+  anchors:
+    card:
+    - c39
+    - c40
+    - c41
+    - c42
+- id: nephrotic-syndrome-F19
+  category: investigation
+  table: false
+  text: Search for a cause and complications with hepatitis B and C serology, urine culture if infection is suspected,
+    chest film and ultrasound.
+  values: []
+  source:
+  - source: mollah
+    section_key: f8c3dc01448a44c9
+    page: '210'
+  anchors:
+    card:
+    - c43
+    - c44
+    - c45
+- id: nephrotic-syndrome-F20
+  category: management
+  table: false
+  text: Refer for kidney biopsy at the outset for unusual age, visible or persistent microscopic haematuria, low
+    C3, sustained hypertension, unexplained renal failure or a suspected secondary cause.
+  values:
+  - 1 year
+  - 12 years
+  source:
+  - source: mollah
+    section_key: da156cf288fe9a40
+    page: '210'
+  anchors:
+    card:
+    - c87
+    - c88
+- id: nephrotic-syndrome-F21
+  category: management
+  table: false
+  text: Biopsy is also needed when protein loss continues despite a month of daily steroid, and before ciclosporin
+    or tacrolimus.
+  values:
+  - 4-weeks
+  source:
+  - source: mollah
+    section_key: da156cf288fe9a40
+    page: '210'
+  anchors:
+    card:
+    - c89
+    - c90
+- id: nephrotic-syndrome-F22
+  category: management
+  table: false
+  text: Do not start a steroid trial when C3 is low; this argues against minimal change disease and needs biopsy
+    first.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: bf19ca2da2eff323
+    page: '621'
+  anchors:
+    card:
+    - c105
+- id: nephrotic-syndrome-F23
+  category: dose
+  table: false
+  text: 'First episode: prednisolone once each morning, daily for six weeks.'
+  values:
+  - 60 mg/m2/day
+  - 6 weeks
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '210'
+  anchors:
+    card:
+    - d1
+    - c63
+    - c127
+    - c138
+- id: nephrotic-syndrome-F24
+  category: dose
+  table: false
+  text: After the daily phase of a first episode, switch to alternate-day morning prednisolone for six more weeks,
+    then wean off.
+  values:
+  - 40 mg/m2
+  - 6 weeks
+  - 4-8 weeks
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '210'
+  anchors:
+    card:
+    - d2
+    - c63
+    - c138
+- id: nephrotic-syndrome-F25
+  category: dose
+  table: false
+  text: Weight-based prednisolone alternative, with a ceiling on the daily amount.
+  values:
+  - 2 mg/kg per day
+  - 60 mg/day
+  source:
+  - source: nelson-essentials
+    section_key: 4e415cc8e6df2a40
+    page: '621'
+  anchors:
+    card:
+    - c128
+- id: nephrotic-syndrome-F26
+  category: dose
+  table: false
+  text: 'Relapse: daily prednisolone until urine stays protein-free three days, then alternate days for four weeks
+    followed by gradual taper.'
+  values:
+  - 60 mg/m2/day
+  - 3 consecutive days
+  - 40 mg/m2
+  - 4 weeks
+  - 4-8 weeks
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '210'
+  anchors:
+    card:
+    - d3
+    - d4
+    - c64
+- id: nephrotic-syndrome-F27
+  category: dose
+  table: false
+  text: Give prophylactic oral penicillin while gross oedema lasts.
+  values:
+  - 50 mg/kg/day
+  - 10-14 days
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - d7
+    - c75
+- id: nephrotic-syndrome-F28
+  category: management
+  table: false
+  text: 'A febrile, ill or infected child may be started on injectable antibiotics: ampicillin plus gentamicin (renally
+    adjusted) or ceftriaxone.'
+  values: []
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - c76
+- id: nephrotic-syndrome-F29
+  category: dose
+  table: false
+  text: For marked oedema that does not settle, use oral frusemide together with spironolactone.
+  values:
+  - 1-2 mg/kg/day
+  - 3 mg/kg/day
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - d5
+    - d6
+    - c70
+- id: nephrotic-syndrome-F30
+  category: management
+  table: false
+  text: Avoid diuretics for mild swelling, and correct hypovolaemia with saline and/or albumin before any diuretic.
+  values: []
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - c71
+    - c103
+    - c104
+- id: nephrotic-syndrome-F31
+  category: dose
+  table: false
+  text: 'Refractory severe oedema: cautious infusion of 25% albumin with an intravenous loop diuretic.'
+  values:
+  - 25%
+  - 0.5-1.0 g/kg
+  - 1-2 hours
+  source:
+  - source: nelson-essentials
+    section_key: 4e415cc8e6df2a40
+    page: '621'
+  anchors:
+    card:
+    - d8
+    - c72
+- id: nephrotic-syndrome-F32
+  category: management
+  table: false
+  text: Feed the usual family food with enough protein and limited fat; not adding salt is generally enough.
+  values: []
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '210'
+  anchors:
+    card:
+    - c65
+    - c66
+- id: nephrotic-syndrome-F33
+  category: management
+  table: false
+  text: Fluids are free in mild oedema but restricted in severe oedema to insensible allowance plus yesterday's
+    urine output.
+  values:
+  - 400 ml/m2
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '210'
+  anchors:
+    card:
+    - c68
+    - c69
+- id: nephrotic-syndrome-F34
+  category: management
+  table: false
+  text: Inpatient monitoring covers pulse, BP, breathing rate, weight, swelling, girth, fluid balance and bedside
+    urine albumin.
+  values: []
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - c34
+- id: nephrotic-syndrome-F35
+  category: management
+  table: false
+  text: Review after discharge for urine protein, steroid side effects, infections and kidney function.
+  values:
+  - 2-4 weekly
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - c115
+    - c116
+- id: nephrotic-syndrome-F36
+  category: management
+  table: false
+  text: Add a calcium supplement when steroid treatment runs long.
+  values:
+  - 3 months
+  source:
+  - source: mollah
+    section_key: df085c5a22081ede
+    page: '211'
+  anchors:
+    card:
+    - c79

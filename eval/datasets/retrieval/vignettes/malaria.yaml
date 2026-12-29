@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: malaria-v1
+    expected: malaria
+    lang: en
+    findings:
+      age_months: 54
+      sex: M
+      complaint: "Fever off and on for 5 days"
+      positives: ["lives in a hill village in Rangamati", "bouts of high fever with strong shivering, then heavy sweating", "plays almost normally between the bouts", "headache and body ache", "mild paleness of palms", "spleen can be felt below the left ribs"]
+      negatives: ["no rash", "no cough or fast breathing", "no neck stiffness", "drinking well, no fits"]
+      vitals: {temp_c: 39.4, rr: 30, hr: 128}
+  - id: malaria-v2
+    expected: malaria
+    lang: banglish
+    findings:
+      age_months: 9
+      sex: F
+      complaint: "3 din dhore gaye jor ar khete chay na"
+      positives: ["2 soptah age Cox's Bazar er gramer bari theke ferot esheche", "khub khitkhite, kanna kore", "buker dudh kom tanche", "din e 2-3 bar bomi", "chokh halka holud", "pet er bam dike chaka moto hate lage"]
+      negatives: ["kono rash nai", "khichuni hoy nai", "shash kosto nai", "talu fule nai"]
+      vitals: {temp_c: 38.3, rr: 38, hr: 142}
+  - id: malaria-v3
+    expected: malaria
+    lang: bn
+    findings:
+      age_months: 36
+      sex: M
+      complaint: "জ্বরের পর আজ সকাল থেকে বারবার খিঁচুনি, ডাকলে সাড়া দিচ্ছে না"
+      positives: ["বাড়ি খাগড়াছড়ির পাহাড়ি এলাকায়", "২ দিন ধরে জ্বর ও বমি", "গত ২৪ ঘণ্টায় ৩ বার সারা শরীরে খিঁচুনি", "অচেতন, ব্যথা দিলেও ঠিকমতো সাড়া নেই", "গভীর ও কষ্টকর শ্বাস", "হাতের তালু একেবারে ফ্যাকাশে", "প্রস্রাবের রং কালচে"]
+      negatives: ["ঘাড় শক্ত নয়", "শরীরে কোনো দানা বা রক্তের ছোপ নেই", "বুকে কোনো অস্বাভাবিক শব্দ নেই"]
+      vitals: {temp_c: 39.8, rr: 52, hr: 164}

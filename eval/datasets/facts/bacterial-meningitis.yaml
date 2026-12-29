@@ -1,0 +1,411 @@
+version: 1
+disease: bacterial-meningitis
+status: draft
+card_hash: d0eb5a1b1e9222e3e6d1e2d0b865075b54c3881ec36f9de1dc7852b90eb48d95
+facts:
+- id: bacterial-meningitis-F01
+  category: feature
+  table: false
+  text: In a child past early infancy, ask about fits, vomiting, refusal to drink, headache or neck pain, irritability
+    and any recent blow to the head.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 92ffd770ba4e00ad
+    page: '167'
+  anchors:
+    card:
+    - c25
+    - c26
+- id: bacterial-meningitis-F02
+  category: feature
+  table: false
+  text: A young infant with features of serious bacterial infection who is drowsy, fitting, irritable, crying in
+    a high pitch or has a full fontanelle should be suspected of having meningitis.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 59f638a3cd11bc99
+    page: '55'
+  anchors:
+    card:
+    - c122
+    - c29
+- id: bacterial-meningitis-F03
+  category: feature
+  table: false
+  text: Small infants can have very little meningeal signs; poor feeding, low mood or irritability may be all that
+    shows.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: f925001e2cdc9ffa
+    page: '387'
+  anchors:
+    card:
+    - c34
+- id: bacterial-meningitis-F04
+  category: exam
+  table: false
+  text: Examine for neck stiffness, conscious level, a tense fontanelle in babies and a purple or pinpoint rash
+    that does not fade on pressure.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 92ffd770ba4e00ad
+    page: '167'
+  anchors:
+    card:
+    - c27
+    - c28
+    - c44
+- id: bacterial-meningitis-F05
+  category: exam
+  table: false
+  text: Kernig sign can be absent below a certain age, so a negative result in an infant does not exclude the disease.
+  values:
+  - <18 months
+  source:
+  - source: mollah
+    section_key: 95109a3d726a445b
+    page: '241'
+  anchors:
+    card:
+    - c45
+- id: bacterial-meningitis-F06
+  category: red_flag
+  table: false
+  text: Unequal pupils, posturing, weakness of one limb or irregular breathing point to raised pressure inside the
+    skull.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 92ffd770ba4e00ad
+    page: '168'
+  anchors:
+    card:
+    - c123
+- id: bacterial-meningitis-F07
+  category: red_flag
+  table: false
+  text: 'Fever with a stiff neck or any general danger sign is classed as very severe febrile disease: give a first
+    antibiotic dose and send urgently to hospital.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c75
+    - c110
+- id: bacterial-meningitis-F08
+  category: red_flag
+  table: false
+  text: Under 2 months, drowsiness, fits, inability to feed, persistent vomiting or bulging fontanelle mean critical
+    illness needing intramuscular gentamicin plus oral amoxicillin and urgent referral.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 69b766a338ada1c3
+    page: '29'
+  anchors:
+    card:
+    - c202
+    - c203
+    - c205
+    - c209
+- id: bacterial-meningitis-F09
+  category: investigation
+  table: false
+  text: Lumbar puncture with CSF examination confirms the diagnosis; turbid fluid should be treated as meningitis
+    without waiting for the laboratory.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4bc06fd25c13f248
+    page: '168'
+  anchors:
+    card:
+    - c12
+    - c13
+    - c79
+- id: bacterial-meningitis-F10
+  category: criteria
+  table: false
+  text: CSF supporting the diagnosis shows low sugar (absolute value or ratio to serum) and raised protein, with
+    Gram stain and culture where available.
+  values:
+  - < 1.5 mmol/litre
+  - ≤ 0.4
+  - '> 0.4 g/litre'
+  source:
+  - source: who-pocket-book
+    section_key: 4bc06fd25c13f248
+    page: '168'
+  anchors:
+    card:
+    - c15
+    - c16
+    - c17
+    - p25
+- id: bacterial-meningitis-F11
+  category: investigation
+  table: false
+  text: Do not do a lumbar puncture if there are signs of high intracranial pressure or infected skin over the puncture
+    site; when unsure, treat first and tap later.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4931aa78edb0232e
+    page: '346'
+  anchors:
+    card:
+    - c130
+    - c186
+    - c131
+- id: bacterial-meningitis-F12
+  category: management
+  table: false
+  text: Begin antibiotics at once on clinical suspicion, including when a spinal tap cannot be done; never hold
+    treatment for CSF results.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '169'
+  anchors:
+    card:
+    - c79
+    - c80
+- id: bacterial-meningitis-F13
+  category: dose
+  table: false
+  text: First-line ceftriaxone beyond early infancy is given IM or IV either twice daily or as a single daily dose.
+  values:
+  - 50 mg/kg
+  - 12 h
+  - 100 mg/kg
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '169'
+  anchors:
+    card:
+    - c81
+    - d1
+    - d2
+- id: bacterial-meningitis-F14
+  category: dose
+  table: false
+  text: Cefotaxime is the alternative third-generation cephalosporin for older infants and children.
+  values:
+  - 50 mg/kg
+  - 6 h
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '169'
+  anchors:
+    card:
+    - c81
+    - d3
+    - p9
+- id: bacterial-meningitis-F15
+  category: dose
+  table: false
+  text: Where resistance is not a significant problem, chloramphenicol combined with ampicillin is an accepted regimen.
+  values:
+  - 25 mg/kg
+  - 50 mg/ kg
+  - 6 h
+  - 10 days
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '169'
+  anchors:
+    card:
+    - c82
+    - d4
+    - d5
+    - p11
+- id: bacterial-meningitis-F16
+  category: dose
+  table: false
+  text: 'Young infant meningitis: ampicillin with gentamicin is first choice; ceftriaxone plus gentamicin is an
+    option, with ceftriaxone dosed by age.'
+  values:
+  - 3 weeks
+  - 50 mg/kg
+  - 12 h
+  - < 7 days
+  - 75 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: d2cd98dd32a28409
+    page: '56'
+  anchors:
+    card:
+    - c85
+    - c86
+    - d8
+    - d9
+    - p4
+    - p41
+- id: bacterial-meningitis-F17
+  category: dose
+  table: false
+  text: Dexamethasone adjunct should be given just before or with the antibiotic.
+  values:
+  - 0.15 mg/kg
+  - 6 h
+  - 2–4 days
+  - 10–20 min
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '170'
+  anchors:
+    card:
+    - c92
+    - d7
+    - p18
+    - p20
+- id: bacterial-meningitis-F18
+  category: management
+  table: false
+  text: Avoid steroids in newborns and when cerebral malaria or viral encephalitis is suspected.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '170'
+  anchors:
+    card:
+    - c135
+    - c136
+    - d7
+- id: bacterial-meningitis-F19
+  category: dose
+  table: false
+  text: For a convulsing child, diazepam goes into the rectum and is repeated if the fit continues.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d37
+- id: bacterial-meningitis-F20
+  category: dose
+  table: false
+  text: Correct hypoglycaemia in an older infant or child with 10% dextrose IV or intraosseous, then recheck sugar.
+  values:
+  - 5 ml/kg
+  - 10%
+  - 30 min
+  source:
+  - source: who-pocket-book
+    section_key: f1f7c830222b69ca
+    page: '173'
+  - source: who-pocket-book
+    section_key: f1f7c830222b69ca
+    page: '172'
+  anchors:
+    card:
+    - d13
+- id: bacterial-meningitis-F21
+  category: management
+  table: false
+  text: 'Guard against fluid overload: some children need less than full maintenance IV fluid early on, but dehydration
+    must still be corrected.'
+  values:
+  - 50–75%
+  - 2 days
+  source:
+  - source: who-pocket-book
+    section_key: f1f7c830222b69ca
+    page: '173'
+  anchors:
+    card:
+    - c98
+    - c99
+    - c100
+    - p23
+- id: bacterial-meningitis-F22
+  category: management
+  table: false
+  text: If response is poor, think of subdural effusion or brain abscess and send the child to a specialised centre.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4c1d7c701a731252
+    page: '170'
+  anchors:
+    card:
+    - c112
+- id: bacterial-meningitis-F23
+  category: criteria
+  table: false
+  text: Think of tuberculous meningitis with prolonged fever, TB in the household, HIV exposure, or coma persisting
+    despite treatment for bacterial disease.
+  values:
+  - 14 days
+  - '> 7 days'
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c68
+    - c69
+- id: bacterial-meningitis-F24
+  category: management
+  table: false
+  text: Every child needs a hearing test after going home, because sensorineural deafness is a frequent sequel.
+  values:
+  - 1 month
+  source:
+  - source: who-pocket-book
+    section_key: d8a1237e7ccf3161
+    page: '174'
+  anchors:
+    card:
+    - c151
+- id: bacterial-meningitis-F25
+  category: dose
+  table: false
+  text: Close contacts of a meningococcal case can be given oral rifampicin as prophylaxis.
+  values:
+  - 10 mg/kg
+  - 12 hours
+  - 48 hours
+  source:
+  - source: mollah
+    section_key: 01434ce6d86e0870
+    page: '244'
+  anchors:
+    card:
+    - d31
+- id: bacterial-meningitis-F26
+  category: exam
+  table: false
+  text: A nurse checks consciousness, pupils, breathing and pulse frequently during the first day, less often afterwards.
+  values:
+  - 3 h
+  - 24 h
+  - 6 h
+  source:
+  - source: who-pocket-book
+    section_key: 29b39262cc943601
+    page: '174'
+  anchors:
+    card:
+    - c103

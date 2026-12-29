@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: helminthiasis-q1, disease: helminthiasis, text: "albendazole mebendazole deworming dose by age child", lang: en, fact_ids: [helminthiasis-F13, helminthiasis-F14, helminthiasis-F15, helminthiasis-F16, helminthiasis-F17, helminthiasis-F28]}
+  - {id: helminthiasis-q2, disease: helminthiasis, text: "roundworm complications, when to refer urgently?", lang: en, fact_ids: [helminthiasis-F22, helminthiasis-F23, helminthiasis-F24, helminthiasis-F25]}
+  - {id: helminthiasis-q3, disease: helminthiasis, text: "worm infestation diagnosis which tests in child with recurrent tummy pain", lang: en, fact_ids: [helminthiasis-F01, helminthiasis-F02, helminthiasis-F05, helminthiasis-F10, helminthiasis-F11]}
+  - {id: helminthiasis-q4, disease: helminthiasis, text: "কৃমির কারণে বাচ্চার রক্তস্বল্পতা হলে কী দেখব আর কী চিকিৎসা দেব?", lang: bn, fact_ids: [helminthiasis-F06, helminthiasis-F07, helminthiasis-F09, helminthiasis-F19, helminthiasis-F21, helminthiasis-F22, helminthiasis-F27]}
+  - {id: helminthiasis-q5, disease: helminthiasis, text: "bacchar rate paikhanar rastay chulkani, gura krimi hole ki test ar ki osudh?", lang: banglish, fact_ids: [helminthiasis-F08, helminthiasis-F12, helminthiasis-F18, helminthiasis-F20]}

@@ -1,0 +1,480 @@
+version: 1
+disease: neonatal-jaundice
+status: draft
+card_hash: 7c54de053b5030f658a008754fa0a5e12f482a2d6c04f577f68023a36d5924b9
+facts:
+- id: neonatal-jaundice-F01
+  category: criteria
+  table: false
+  text: A young infant who turns yellow before completing the first day of life is classed as having severe disease
+    from jaundice.
+  values:
+  - 24 hours
+  source:
+  - source: bd-imci-2019
+    section_key: 23e58823c4ac02c2
+    page: '30'
+  anchors:
+    card:
+    - c24
+    - c107
+- id: neonatal-jaundice-F02
+  category: criteria
+  table: false
+  text: Yellow discolouration reaching the palms and soles means severe jaundice, whatever the infant's age.
+  source:
+  - source: bd-imci-2019
+    section_key: 23e58823c4ac02c2
+    page: '30'
+  anchors:
+    card:
+    - c95
+- id: neonatal-jaundice-F03
+  category: management
+  table: false
+  text: 'For severe jaundice in a young infant: urgent hospital referral, with warmth and protection against hypoglycaemia
+    in the meantime.'
+  source:
+  - source: bd-imci-2019
+    section_key: 23e58823c4ac02c2
+    page: '30'
+  anchors:
+    card:
+    - c81
+- id: neonatal-jaundice-F04
+  category: management
+  table: false
+  text: Jaundice that began after the first day, sparing palms and soles, can be managed at home with review the
+    next day; the family returns at once if palms or soles turn yellow.
+  values:
+  - 24 hours
+  - 1 day
+  source:
+  - source: bd-imci-2019
+    section_key: 23e58823c4ac02c2
+    page: '30'
+  anchors:
+    card:
+    - c79
+- id: neonatal-jaundice-F05
+  category: red_flag
+  table: false
+  text: Refer for assessment any infant still jaundiced past three weeks of age.
+  values:
+  - three weeks
+  source:
+  - source: bd-imci-2019
+    section_key: a8508ade605f230e
+    page: '42'
+  anchors:
+    card:
+    - c97
+    - c131
+- id: neonatal-jaundice-F06
+  category: red_flag
+  table: false
+  text: Fever in a jaundiced newborn marks the jaundice as abnormal, and serious bacterial infection is one cause
+    to consider.
+  source:
+  - source: who-pocket-book
+    section_key: 02c3a85c4693817d
+    page: '64'
+  anchors:
+    card:
+    - c6
+    - c108
+- id: neonatal-jaundice-F07
+  category: feature
+  table: false
+  text: Pale stool together with dark urine points to liver disease, for example biliary atresia or hepatitis.
+  source:
+  - source: who-pocket-book
+    section_key: 02c3a85c4693817d
+    page: '64'
+  anchors:
+    card:
+    - c111
+    - c155
+- id: neonatal-jaundice-F08
+  category: feature
+  table: false
+  text: Causes of pathological jaundice include sepsis, blood group incompatibility, G6PD deficiency, congenital
+    syphilis or other intrauterine infection, and hypothyroidism.
+  source:
+  - source: who-pocket-book
+    section_key: 02c3a85c4693817d
+    page: '64'
+  anchors:
+    card:
+    - c63
+    - c64
+    - c65
+    - c67
+    - c68
+    - c70
+- id: neonatal-jaundice-F09
+  category: criteria
+  table: false
+  text: A bilirubin climbing faster than half a milligram per decilitre each hour is not physiological.
+  values:
+  - 0.5 mg/dL/hr
+  source:
+  - source: nelson-essentials
+    section_key: 30ace6610c3ae27c
+    page: '250'
+  anchors:
+    card:
+    - c10
+- id: neonatal-jaundice-F10
+  category: criteria
+  table: false
+  text: A raised direct fraction (above the absolute or percentage cut-off) is always pathological and needs a full
+    work-up for cholestasis or liver cell injury.
+  values:
+  - 2 mg/dL
+  - 20%
+  source:
+  - source: nelson-essentials
+    section_key: d3cb322e300557f0
+    page: '251'
+  anchors:
+    card:
+    - c17
+    - c18
+    - c106
+- id: neonatal-jaundice-F11
+  category: feature
+  table: false
+  text: Physiological jaundice typically shows up on day two or three and is at its highest around day five or six.
+  values:
+  - 2nd-3rd day
+  - 5th-6th day
+  source:
+  - source: mollah
+    section_key: 5eaec42c153ac926
+    page: '63'
+  anchors:
+    card:
+    - c20
+    - c21
+    - c135
+- id: neonatal-jaundice-F12
+  category: exam
+  table: false
+  text: History should cover the age at onset, birth order, earlier siblings with jaundice or death from it, and
+    the blood group with Rh type of mother and baby.
+  source:
+  - source: mollah
+    section_key: 04b9068013ea2414
+    page: '64'
+  anchors:
+    card:
+    - c39
+    - c40
+- id: neonatal-jaundice-F13
+  category: exam
+  table: false
+  text: Examine for how far down the yellowness reaches, pallor, enlarged liver and spleen, sepsis, hidden bleeding,
+    primitive reflexes and abnormal neurological behaviour.
+  source:
+  - source: mollah
+    section_key: 04b9068013ea2414
+    page: '64'
+  anchors:
+    card:
+    - c29
+    - c30
+    - c31
+    - c32
+    - c33
+    - c34
+- id: neonatal-jaundice-F14
+  category: red_flag
+  table: false
+  text: Early bilirubin encephalopathy presents as a sleepy, floppy or irritable baby who sucks badly and has a
+    weak Moro reflex.
+  source:
+  - source: nelson-essentials
+    section_key: 84164c2969993c6a
+    page: '251'
+  anchors:
+    card:
+    - c113
+- id: neonatal-jaundice-F15
+  category: red_flag
+  table: false
+  text: Advanced kernicterus is signalled by arching of the body, increased tone, fits, a tense fontanelle, fever
+    and loss of upward gaze.
+  source:
+  - source: nelson-essentials
+    section_key: 84164c2969993c6a
+    page: '251'
+  anchors:
+    card:
+    - c115
+- id: neonatal-jaundice-F16
+  category: red_flag
+  table: false
+  text: Brain injury can occur at lower bilirubin levels if the baby is preterm or has sepsis, haemolysis, asphyxia,
+    hypoxia, cold stress or low glucose.
+  source:
+  - source: nelson-essentials
+    section_key: 84164c2969993c6a
+    page: '251'
+  anchors:
+    card:
+    - c116
+- id: neonatal-jaundice-F17
+  category: investigation
+  table: false
+  text: Confirm by bilirubin measurement when onset is on the first day, or on the second day in a preterm baby
+    under the stated gestation.
+  values:
+  - day 1
+  - < 35 weeks
+  - day 2
+  source:
+  - source: who-pocket-book
+    section_key: d56189ffa3f4d90c
+    page: '64'
+  anchors:
+    card:
+    - c44
+    - c45
+- id: neonatal-jaundice-F18
+  category: investigation
+  table: false
+  text: 'Work-up of abnormal jaundice, guided by the likely cause: haemoglobin, blood count, infant and maternal
+    blood groups, Coombs, syphilis serology, G6PD, thyroid tests and liver ultrasound.'
+  source:
+  - source: who-pocket-book
+    section_key: d56189ffa3f4d90c
+    page: '65'
+  anchors:
+    card:
+    - c47
+    - c48
+    - c49
+    - c50
+    - c54
+    - c55
+- id: neonatal-jaundice-F19
+  category: investigation
+  table: false
+  text: Draw blood for the split bilirubin, typing, Coombs, counts, smear and reticulocytes ahead of starting phototherapy
+    or exchange.
+  source:
+  - source: nelson-essentials
+    section_key: 30ace6610c3ae27c
+    page: '250'
+  anchors:
+    card:
+    - c57
+- id: neonatal-jaundice-F20
+  category: management
+  table: false
+  text: Start phototherapy for first-day jaundice, deep yellow palms and soles, any jaundice in a premature baby,
+    or jaundice from haemolysis.
+  values:
+  - day 1
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c84
+    - c139
+- id: neonatal-jaundice-F21
+  category: management
+  table: true
+  text: 'Healthy baby of at least 35 weeks on the second day of life: phototherapy threshold for serum bilirubin.'
+  values:
+  - ≥ 35 weeks
+  - 260 µmol/l
+  - 15 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c142
+- id: neonatal-jaundice-F22
+  category: management
+  table: true
+  text: 'Healthy baby of at least 35 weeks from the third day onward: light treatment begins at this bilirubin level.'
+  values:
+  - ≥ 35 weeks
+  - 310 µmol/l
+  - 18 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c146
+- id: neonatal-jaundice-F23
+  category: management
+  table: true
+  text: 'Preterm below 35 weeks or with risk factors, second day of life: phototherapy threshold.'
+  values:
+  - < 35 weeks
+  - 170 µmol/l
+  - 10 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c143
+- id: neonatal-jaundice-F24
+  category: management
+  table: true
+  text: 'Preterm below 35 weeks or with risk factors, third day or later: phototherapy threshold.'
+  values:
+  - < 35 weeks
+  - 250 µmol/l
+  - 15 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c147
+- id: neonatal-jaundice-F25
+  category: management
+  table: true
+  text: From the third day, exchange transfusion levels are higher for a healthy near-term or term baby than for
+    a preterm or at-risk one.
+  values:
+  - 425 µmol/l
+  - 25 mg/dl
+  - 340 µmol/l
+  - 20 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c148
+    - c149
+- id: neonatal-jaundice-F26
+  category: criteria
+  table: false
+  text: For the treatment chart, risk factors are low birth weight, birth before term, haemolysis and sepsis.
+  values:
+  - 2.5 kg
+  - 37 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  anchors:
+    card:
+    - c86
+- id: neonatal-jaundice-F27
+  category: management
+  table: false
+  text: Phototherapy may be stopped once bilirubin falls under the threshold, or when the baby is well with palms
+    and soles no longer yellow.
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '66'
+  anchors:
+    card:
+    - c93
+    - c137
+- id: neonatal-jaundice-F28
+  category: management
+  table: false
+  text: During phototherapy shield eyes and genitals, feed at the breast often, watch urine frequency, and check
+    temperature and weight regularly.
+  values:
+  - 6-8 times/day
+  - 4 hourly
+  - 24 hours
+  source:
+  - source: mollah
+    section_key: 07483f632ae1014f
+    page: '65'
+  anchors:
+    card:
+    - c89
+    - c90
+    - c128
+    - c153
+    - c154
+- id: neonatal-jaundice-F29
+  category: management
+  table: false
+  text: Suspected infection or syphilis alongside jaundice calls for antibiotic treatment as for serious bacterial
+    infection.
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '66'
+  anchors:
+    card:
+    - c91
+- id: neonatal-jaundice-F30
+  category: management
+  table: false
+  text: If the level is very high, consider exchange transfusion where it is safe, or rapid transfer to a centre
+    able to do it.
+  source:
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '65'
+  - source: who-pocket-book
+    section_key: 177173c6c1ab3fcc
+    page: '66'
+  anchors:
+    card:
+    - c99
+    - c100
+- id: neonatal-jaundice-F31
+  category: management
+  table: false
+  text: Direct (conjugated) hyperbilirubinaemia is not helped by light therapy or exchange; treat the underlying
+    disease.
+  source:
+  - source: nelson-essentials
+    section_key: d3cb322e300557f0
+    page: '251'
+  anchors:
+    card:
+    - c120
+- id: neonatal-jaundice-F32
+  category: management
+  table: false
+  text: Avoid sulfa drugs in a jaundiced newborn, since they push bilirubin off albumin and raise the free, neurotoxic
+    amount.
+  source:
+  - source: nelson-essentials
+    section_key: a9ef4f940b586820
+    page: '250'
+  - source: nelson-essentials
+    section_key: 84164c2969993c6a
+    page: '251'
+  anchors:
+    card:
+    - c118
+- id: neonatal-jaundice-F33
+  category: dose
+  table: false
+  text: Packed red cell volume usually enough to correct anaemia and remaining volume deficit in a symptomatic newborn.
+  values:
+  - 10-15 mL/kg
+  source:
+  - source: nelson-essentials
+    section_key: 3a45a59a65a18d39
+    page: '249'
+  anchors:
+    card:
+    - d1

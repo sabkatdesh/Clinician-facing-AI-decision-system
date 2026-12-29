@@ -1,0 +1,449 @@
+version: 1
+disease: otitis-media
+status: draft
+card_hash: 530df080889ae3c4a910cbc41eb758a186b4ae67ad36c59383ab75adf0d88946
+facts:
+- id: otitis-media-F01
+  category: criteria
+  table: false
+  text: IMCI labels a child as acute ear infection when there is earache, or visible pus with a discharge history
+    shorter than two weeks.
+  values:
+  - less than 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c11
+- id: otitis-media-F02
+  category: criteria
+  table: false
+  text: A draining ear is classed as chronic infection once the discharge has lasted two weeks or longer.
+  values:
+  - 14 days or more
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c12
+    - c13
+- id: otitis-media-F03
+  category: criteria
+  table: false
+  text: 'Diagnosing AOM needs three things together: abrupt onset, fluid in the middle ear, and evidence that the
+    middle ear is inflamed (a clearly red drum or definite earache that disturbs sleep or activity).'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d9da8b4167c8c5de
+    page: '396'
+  anchors:
+    card:
+    - c5
+    - c7
+- id: otitis-media-F04
+  category: feature
+  table: false
+  text: A young baby with AOM may show only vague signs such as raised temperature, fussiness and feeding poorly,
+    without any complaint pointing to the ear.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d9da8b4167c8c5de
+    page: '395'
+  anchors:
+    card:
+    - c15
+- id: otitis-media-F05
+  category: feature
+  table: false
+  text: The age at which acute middle ear infection is commonest is in later infancy and early toddlerhood.
+  values:
+  - 6 and 15 months
+  source:
+  - source: nelson-essentials
+    section_key: ba473062d104ae54
+    page: '395'
+  anchors:
+    card: []
+- id: otitis-media-F06
+  category: exam
+  table: false
+  text: Otoscopy supports the acute diagnosis when the drum looks red, swollen outward and not translucent, or has
+    a hole with pus coming through.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 57e2cbec74db616f
+    page: '183'
+  anchors:
+    card:
+    - c10
+- id: otitis-media-F07
+  category: exam
+  table: false
+  text: On pneumatic otoscopy, reduced or no movement of the drum is required before calling it otitis media.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d9da8b4167c8c5de
+    page: '396'
+  - source: nelson-essentials
+    section_key: e39bbf974afe549d
+    page: '463'
+  anchors:
+    card:
+    - c8
+- id: otitis-media-F08
+  category: exam
+  table: false
+  text: Every child who presents with an ear complaint should have the area behind the ear palpated for a painful
+    swelling, the sign that points to mastoiditis.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c26
+- id: otitis-media-F09
+  category: investigation
+  table: false
+  text: Blood count and ESR add nothing to the work-up of a middle ear infection and are not routinely needed.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 1ca8be9c50038f77
+    page: '396'
+  anchors:
+    card:
+    - c29
+- id: otitis-media-F10
+  category: investigation
+  table: false
+  text: Sampling middle ear fluid by tympanocentesis for culture is worth considering in newborns, immunocompromised
+    children and treatment failures.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 1ca8be9c50038f77
+    page: '396'
+  anchors:
+    card:
+    - c33
+- id: otitis-media-F11
+  category: criteria
+  table: false
+  text: Middle ear fluid without fever, pain or other acute illness is effusion (OME), not AOM, and telling them
+    apart avoids needless antibiotics.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: fed98e0c88eaefbb
+    page: '396'
+  anchors:
+    card:
+    - c34
+    - c36
+- id: otitis-media-F12
+  category: dose
+  table: false
+  text: First-line treatment of acute infection is oral amoxicillin, weight-based, given in two daily doses for
+    a minimum of five days.
+  values:
+  - 40 mg/kg
+  - at least 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 8a42376892e2d81f
+    page: '183'
+  anchors:
+    card:
+    - d7
+    - c202
+- id: otitis-media-F13
+  category: dose
+  table: false
+  text: 'IMCI amoxicillin with 250 mg tablets, twice a day for five days: one tablet for the youngest age band,
+    two for the middle and three for the oldest.'
+  values:
+  - 250 mg
+  - 5 days
+  - 2 months up to 12 months
+  - 12 months up to 3 years
+  - 3 years up to 5 years
+  - 4 - <10 kg
+  - 10 - <14 kg
+  - 14 - <19 kg
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d1
+    - d3
+    - d5
+- id: otitis-media-F14
+  category: dose
+  table: false
+  text: Amoxicillin syrup volumes per dose under IMCI rise with age band, from infants through to children just
+    under five.
+  values:
+  - 125 mg per 5 ml
+  - 6 - 15 ml
+  - 15 - 20 ml
+  - 20 - 30 ml
+  - 2 months up to 12 months
+  - 12 months up to 3 years
+  - 3 years up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d2
+    - d4
+    - d6
+- id: otitis-media-F15
+  category: dose
+  table: false
+  text: The IMCI second-line drug is cotrimoxazole twice daily; with 40/200 syrup the dose is smaller in infants
+    than in older under-fives.
+  values:
+  - 5 days
+  - 40 mg + 200 mg per 5 ml
+  - 5.0 ml
+  - 7.5 ml
+  - 2 to 12 months
+  - 12 months to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d16
+    - d19
+- id: otitis-media-F16
+  category: management
+  table: false
+  text: Alongside the antibiotic, an acute ear infection is managed with paracetamol, wicking to keep the canal
+    dry, and review in five days.
+  values:
+  - 5 days
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c50
+    - c57
+    - c73
+- id: otitis-media-F17
+  category: management
+  table: false
+  text: Caregivers should wick a discharging ear three times a day until dry, put nothing inside it in between,
+    and keep water out, including no swimming.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 8a42376892e2d81f
+    page: '183'
+  anchors:
+    card:
+    - c58
+    - c61
+    - c62
+- id: otitis-media-F18
+  category: management
+  table: false
+  text: At the day-five review, persisting earache or discharge calls for extending the same antibiotic by another
+    five days and continuing to wick.
+  values:
+  - 5 more days
+  source:
+  - source: bd-imci-2019
+    section_key: 9cb2296449f505e8
+    page: '20'
+  anchors:
+    card:
+    - c76
+    - c209
+    - c210
+- id: otitis-media-F19
+  category: management
+  table: false
+  text: Chronic discharging ear is treated with dry wicking plus quinolone drops in the ear for a fortnight.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c54
+    - d13
+- id: otitis-media-F20
+  category: dose
+  table: false
+  text: IMCI follow-up expects ciprofloxacin ear drops for chronic infection to be instilled three times daily.
+  values:
+  - three times a day
+  source:
+  - source: bd-imci-2019
+    section_key: 9cb2296449f505e8
+    page: '20'
+  anchors:
+    card:
+    - c78
+    - c207
+    - d13
+- id: otitis-media-F21
+  category: management
+  table: false
+  text: Repeated oral antibiotic courses should not be used for an ear that keeps draining; think of Pseudomonas
+    or tuberculosis instead.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: a3dfc731c6f58c47
+    page: '184'
+  anchors:
+    card:
+    - c37
+    - c60
+- id: otitis-media-F22
+  category: red_flag
+  table: false
+  text: 'A tender swelling behind the ear means mastoiditis: give initial doses of a suitable antibiotic and paracetamol,
+    then send to hospital as an emergency.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 5d35fc18b45b5249
+    page: '7'
+  anchors:
+    card:
+    - c59
+    - c82
+- id: otitis-media-F23
+  category: red_flag
+  table: false
+  text: At follow-up, high fever or new tenderness and swelling behind the ear requires urgent referral.
+  values:
+  - 38.5 °C
+  source:
+  - source: bd-imci-2019
+    section_key: 9cb2296449f505e8
+    page: '20'
+  anchors:
+    card:
+    - c83
+- id: otitis-media-F24
+  category: red_flag
+  table: false
+  text: Inability to drink, vomiting everything, convulsions, lethargy or unconsciousness mark very severe disease
+    needing pre-referral treatment and immediate hospital transfer.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c28
+    - c92
+    - c93
+    - c94
+    - c104
+    - c105
+- id: otitis-media-F25
+  category: red_flag
+  table: false
+  text: Serious complications to watch for include mastoiditis, where the pinna is pushed down and out, and spread
+    inside the skull such as brain abscess, subdural empyema or venous thrombosis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 1b3099cc194fcc02
+    page: '397'
+  anchors:
+    card:
+    - c65
+    - c67
+    - c84
+- id: otitis-media-F26
+  category: management
+  table: true
+  text: Antibiotics are indicated from six months to two years for otorrhea, severe symptoms or both ears; a one-sided
+    mild case may instead be observed with close review.
+  values:
+  - 6 months to 2 years
+  source:
+  - source: nelson-essentials
+    section_key: 2089251f14bcf9fe
+    page: '396'
+  anchors:
+    card:
+    - c98
+    - c99
+    - c100
+    - c102
+    - c103
+- id: otitis-media-F27
+  category: criteria
+  table: true
+  text: Severity markers for AOM are a toxic look, earache lasting beyond two days, high fever within the last two
+    days, or doubtful follow-up.
+  values:
+  - '>48 hours'
+  - ≥39°C
+  - 48 hours
+  source:
+  - source: nelson-essentials
+    section_key: 2089251f14bcf9fe
+    page: '396'
+  anchors:
+    card:
+    - c96
+    - c97
+- id: otitis-media-F28
+  category: dose
+  table: false
+  text: When amoxicillin has failed by day three, or the child vomits oral drugs, intramuscular ceftriaxone once
+    a day is an option.
+  values:
+  - 50 mg/kg
+  - 3 days
+  source:
+  - source: nelson-essentials
+    section_key: 2089251f14bcf9fe
+    page: '397'
+  anchors:
+    card:
+    - d11
+- id: otitis-media-F29
+  category: management
+  table: false
+  text: Persisting middle ear fluid causes conductive hearing loss that can affect speech; in high-risk children,
+    three months of effusion with marked loss in both ears justifies grommets.
+  values:
+  - 3 months
+  source:
+  - source: nelson-essentials
+    section_key: 1b3099cc194fcc02
+    page: '397'
+  anchors:
+    card:
+    - c69
+    - c71
+    - c81

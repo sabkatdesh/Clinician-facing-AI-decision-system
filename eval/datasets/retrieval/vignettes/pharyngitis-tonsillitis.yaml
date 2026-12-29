@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "pharyngitis-tonsillitis-v1"
+    expected: "pharyngitis-tonsillitis"
+    lang: "en"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "Fever and pain on swallowing since yesterday"
+      positives: ["fever came on all at once and is high", "says it hurts a lot to swallow, not eating", "back of mouth very red", "both tonsils big with white spots", "tender swollen glands at the front of the neck", "headache"]
+      negatives: ["no cough", "no runny nose", "no red eyes", "no noisy breathing", "no rash"]
+      vitals: {temp_c: 39.2, rr: 24, hr: 118}
+  - id: "pharyngitis-tonsillitis-v2"
+    expected: "pharyngitis-tonsillitis"
+    lang: "banglish"
+    findings:
+      age_months: 72
+      sex: "F"
+      complaint: "Ajke sokal theke pet betha ar jor, ekbar bomi hoyeche"
+      positives: ["hotath jor esheche", "pet betha ar matha betha", "jigges korle bole gola-o ektu betha kore", "golar vitorta halka lal", "golar samner dike choto gutli, chaap dile betha pay", "school er ek bondhur-o emon hoyechilo"]
+      negatives: ["tonsil e kono shada dag nai", "kashi nai", "sordi nai", "patla paikhana nai", "pet norom, chaap dile temon betha nai", "prosrabe jala nai"]
+      vitals: {temp_c: 38.4, rr: 24, hr: 110}
+  - id: "pharyngitis-tonsillitis-v3"
+    expected: "pharyngitis-tonsillitis"
+    lang: "bn"
+    findings:
+      age_months: 48
+      sex: "M"
+      complaint: "তীব্র জ্বর, কিছুই গিলতে পারছে না, আজ থেকে খুব নেতিয়ে পড়েছে"
+      positives: ["দুই দিন আগে হঠাৎ অনেক জ্বর শুরু হয়", "পানি বা খাবার কিছুই খেতে পারছে না", "মুখ দিয়ে লালা পড়ছে", "যা খাওয়ানো হয় সব বমি করে দেয়", "ডাকলে ঠিকমতো সাড়া দেয় না, ঝিমিয়ে আছে", "দুটো টনসিল ফোলা, টকটকে লাল, গায়ে পুঁজের মতো সাদা ফোঁটা", "ঘাড়ের সামনের দিকে ব্যথাযুক্ত ফোলা গুটি"]
+      negatives: ["কাশি নেই", "সর্দি নেই", "শ্বাস নেওয়ার সময় কোনো শব্দ হয় না", "গলায় ধূসর পর্দা নেই", "খিঁচুনি হয়নি", "টিকা সব দেওয়া আছে"]
+      vitals: {temp_c: 39.8, rr: 34, hr: 150}

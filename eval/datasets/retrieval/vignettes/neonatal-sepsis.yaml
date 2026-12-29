@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "neonatal-sepsis-v1"
+    expected: "neonatal-sepsis"
+    lang: "en"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "8 day old baby who has stopped sucking well since yesterday and feels hot"
+      positives: ["takes only a few sucks then stops", "sleepy, wakes and moves only when touched", "hot to touch", "weak cry", "belly looks a bit swollen", "born at home after the waters had broken more than a day earlier"]
+      negatives: ["no fits", "no blue lips", "no bleeding", "soft spot on the head is flat"]
+      vitals: {temp_c: 38.3, rr: 66, hr: 172}
+  - id: "neonatal-sepsis-v2"
+    expected: "neonatal-sepsis"
+    lang: "banglish"
+    findings:
+      age_months: 0
+      sex: "F"
+      complaint: "4 din er baccha, shokal theke gaa thanda ar dudh kom khacche"
+      positives: ["gaa haat pa thanda", "age cheye dudh tanche kom", "onek beshi ghumacche", "shorir dhila dhila", "somoyer age jonmo, ojon kom", "gaa e holdetey bhab"]
+      negatives: ["khichuni nai", "buk debe jacche na", "nabhi te puj nai", "chamra te phushkuri nai"]
+      vitals: {temp_c: 35.2, rr: 54, hr: 118}
+  - id: "neonatal-sepsis-v3"
+    expected: "neonatal-sepsis"
+    lang: "bn"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "৩ সপ্তাহের বাচ্চা, আজ খিঁচুনি হয়েছে আর একদম দুধ খাচ্ছে না"
+      positives: ["দুই বার খিঁচুনি", "ডাকলেও সাড়া দিচ্ছে না", "চড়া গলায় কান্না করছিল", "মাথার চাঁদি উঁচু হয়ে ফুলে আছে", "শ্বাস নিতে বুক গভীরভাবে দেবে যাচ্ছে", "মাঝে মাঝে শ্বাস বন্ধ হয়ে যাচ্ছে", "নাভির চারপাশ লাল, পুঁজ পড়ছে"]
+      negatives: ["মাথায় আঘাতের কোনো ইতিহাস নেই", "শরীরে রক্তক্ষরণ নেই"]
+      vitals: {temp_c: 38.9, rr: 72, hr: 188}

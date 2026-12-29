@@ -96,7 +96,7 @@ The final DDL is set in M02.
 | Lab-report photos | vision-capable hosted model | lab values always confirmed by a doctor |
 | Book figures | written notes, no model call in the pipeline (M03b) | a doctor checks every flowchart before its steps are used |
 | X-ray image interpretation | **not in V1** | regulated device risk; use the radiologist's report |
-| Embeddings | hosted embedding model | chosen by the M05 benchmark; dimension fixed in config |
+| Embeddings | hosted embedding model | Titan V2, 1024, for section chunks and the card index (ADR 0014, 0018) |
 | Eval judge | pinned LLM + prompt version | trusted only after calibration (framework) |
 
 ## 5. Observability

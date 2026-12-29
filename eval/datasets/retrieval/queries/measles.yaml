@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "measles-q1", disease: "measles", text: "measles vitamin A dose by age, how many doses?", lang: "en", fact_ids: ["measles-F19", "measles-F20", "measles-F21", "measles-F22", "measles-F23"]}
+  - {id: "measles-q2", disease: "measles", text: "measles danger signs, when to refer and what to give before referral", lang: "en", fact_ids: ["measles-F03", "measles-F04", "measles-F15", "measles-F16", "measles-F17", "measles-F18", "measles-F30"]}
+  - {id: "measles-q3", disease: "measles", text: "fever with rash child, how to diagnose measles clinically", lang: "en", fact_ids: ["measles-F01", "measles-F02", "measles-F06", "measles-F07", "measles-F08", "measles-F09", "measles-F10", "measles-F13", "measles-F14"]}
+  - {id: "measles-q4", disease: "measles", text: "হামের পর বাচ্চার চোখে পুঁজ আর মুখে ঘা, চিকিৎসা ও ফলোআপ কী?", lang: "bn", fact_ids: ["measles-F05", "measles-F11", "measles-F24", "measles-F25", "measles-F26", "measles-F27", "measles-F31", "measles-F32"]}
+  - {id: "measles-q5", disease: "measles", text: "ham er rogi ward e vorti, isolation koto din r onno bacchader ki korbo?", lang: "banglish", fact_ids: ["measles-F33", "measles-F34", "measles-F35"]}

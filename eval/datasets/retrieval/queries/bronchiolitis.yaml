@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: bronchiolitis-q1, disease: bronchiolitis, text: "how to diagnose bronchiolitis in an infant, and do I need any tests?", lang: en, fact_ids: [bronchiolitis-F01, bronchiolitis-F02, bronchiolitis-F03, bronchiolitis-F05, bronchiolitis-F06, bronchiolitis-F13, bronchiolitis-F16, bronchiolitis-F33]}
+  - {id: bronchiolitis-q2, disease: bronchiolitis, text: "bronchiolitis when to admit or refer, danger signs", lang: en, fact_ids: [bronchiolitis-F04, bronchiolitis-F07, bronchiolitis-F08, bronchiolitis-F09, bronchiolitis-F10, bronchiolitis-F11, bronchiolitis-F12]}
+  - {id: bronchiolitis-q3, disease: bronchiolitis, text: "antibiotic and salbutamol in bronchiolitis - give or not, dose?", lang: en, fact_ids: [bronchiolitis-F23, bronchiolitis-F24, bronchiolitis-F25, bronchiolitis-F26, bronchiolitis-F27, bronchiolitis-F28]}
+  - {id: bronchiolitis-q4, disease: bronchiolitis, text: "ব্রংকিওলাইটিসে ভর্তি শিশুর অক্সিজেন, ফ্লুইড ও খাওয়ানো কীভাবে করব?", lang: bn, fact_ids: [bronchiolitis-F14, bronchiolitis-F17, bronchiolitis-F18, bronchiolitis-F19, bronchiolitis-F20, bronchiolitis-F21, bronchiolitis-F22, bronchiolitis-F30]}
+  - {id: bronchiolitis-q5, disease: bronchiolitis, text: "bronchiolitis er baccha kokhon chuti dibo, ar ward e infection control kivabe?", lang: banglish, fact_ids: [bronchiolitis-F15, bronchiolitis-F26, bronchiolitis-F31, bronchiolitis-F32]}

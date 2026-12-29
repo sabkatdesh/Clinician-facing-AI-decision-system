@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "rickets-q1", disease: "rickets", text: "nutritional rickets vitamin D and calcium dose, maintenance, follow up x-ray", lang: "en", fact_ids: ["rickets-F23", "rickets-F24", "rickets-F25", "rickets-F26", "rickets-F27", "rickets-F30", "rickets-F31", "rickets-F32"]}
+  - {id: "rickets-q2", disease: "rickets", text: "rickets child with tetany or seizure, what to give urgently?", lang: "en", fact_ids: ["rickets-F17", "rickets-F18", "rickets-F19", "rickets-F20", "rickets-F21", "rickets-F22"]}
+  - {id: "rickets-q3", disease: "rickets", text: "rickets lab and x-ray findings, how to rule out renal cause", lang: "en", fact_ids: ["rickets-F01", "rickets-F03", "rickets-F05", "rickets-F13", "rickets-F14", "rickets-F15", "rickets-F16"]}
+  - {id: "rickets-q4", disease: "rickets", text: "বাচ্চার রিকেটস সন্দেহ হলে কী কী লক্ষণ ও পরীক্ষায় কী পাব, কারা ঝুঁকিতে?", lang: "bn", fact_ids: ["rickets-F02", "rickets-F04", "rickets-F06", "rickets-F07", "rickets-F08", "rickets-F09", "rickets-F10", "rickets-F11"]}
+  - {id: "rickets-q5", disease: "rickets", text: "familial hypophosphatemic rickets kivabe chinbo ar treatment ki?", lang: "banglish", fact_ids: ["rickets-F12", "rickets-F28", "rickets-F29"]}

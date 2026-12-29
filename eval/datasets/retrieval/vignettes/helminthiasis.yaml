@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: helminthiasis-v1
+    expected: helminthiasis
+    lang: en
+    findings:
+      age_months: 48
+      sex: M
+      complaint: "Tummy ache off and on for about two months"
+      positives: ["crampy pain around the middle of the belly that comes and goes", "belly looks swollen and feels full of gas", "feels sick at times, stools sometimes loose and sometimes normal", "mother once saw a long pale smooth moving thing in his stool", "has not gained weight for several months", "plays in the yard and often eats without washing hands"]
+      negatives: ["no fever", "no blood in stool", "passing stool and wind normally", "no burning when passing urine"]
+      vitals: {temp_c: 36.8, rr: 26, hr: 104}
+  - id: helminthiasis-v2
+    expected: helminthiasis
+    lang: banglish
+    findings:
+      age_months: 96
+      sex: F
+      complaint: "Kichu din dhore durbol lage, khelte giye taratari hapiye jay"
+      positives: ["haat er talu ar chokh fyakashe", "khali paye khet e jay", "mash duyek age payer angul er fake khub chulkani ar choto choto dana hoyechilo", "khawar ruchi kom", "majhe majhe halka pet betha ar pet bhar lage", "kokhono kokhono patla paikhana"]
+      negatives: ["jor nei", "kono jayga theke rokto pora nei", "jondis nei", "gland fola nei"]
+      vitals: {temp_c: 36.7, rr: 24, hr: 108}
+  - id: helminthiasis-v3
+    expected: helminthiasis
+    lang: bn
+    findings:
+      age_months: 36
+      sex: M
+      complaint: "কাল থেকে তীব্র পেট ব্যথা আর বারবার বমি"
+      positives: ["থেমে থেমে মোচড় দিয়ে পেট ব্যথা, বাচ্চা কুঁকড়ে কাঁদছে", "পেট ফুলে টানটান হয়ে আছে", "বমির সাথে একবার লম্বা, ফ্যাকাশে, নড়াচড়া করা সুতার মতো কিছু বের হয়েছে", "গতকাল থেকে পায়খানা ও বায়ু বন্ধ", "যা খাচ্ছে সবই বমি করে দিচ্ছে", "নেতিয়ে পড়েছে", "আগে থেকেই রোগা, মাঝে মাঝে পেট ব্যথা হতো"]
+      negatives: ["খিঁচুনি হয়নি", "পায়খানার সাথে রক্ত যায়নি", "কাশি বা শ্বাসকষ্ট নেই"]
+      vitals: {temp_c: 37.6, rr: 36, hr: 146}

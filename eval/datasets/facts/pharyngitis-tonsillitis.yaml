@@ -1,0 +1,420 @@
+version: 1
+disease: pharyngitis-tonsillitis
+status: draft
+card_hash: f6494819f2aea01a4de92f44d756f505e73f84d17e273bd10e2604315aac9fce
+facts:
+- id: pharyngitis-tonsillitis-F01
+  category: red_flag
+  table: false
+  text: 'In a child from 2 months to 5 years, check for danger signs: cannot drink or breastfeed, vomiting of all
+    intake, history of convulsions or convulsing at present, lethargy or unconsciousness.'
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c29
+    - c87
+    - c88
+    - c89
+    - c90
+    - c91
+- id: pharyngitis-tonsillitis-F02
+  category: management
+  table: false
+  text: A young child showing even one general danger sign needs urgent hospital referral after pre-referral treatment,
+    protection against hypoglycaemia and warmth; diazepam is given for an ongoing fit.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c81
+    - c82
+    - c83
+    - c84
+- id: pharyngitis-tonsillitis-F03
+  category: feature
+  table: false
+  text: 'Bacterial infection of throat and tonsils typically begins abruptly: marked fever, very painful swallowing,
+    feed refusal and dribbling, while cough is typically missing.'
+  values: []
+  source:
+  - source: mollah
+    section_key: f736a42a150ea778
+    page: '121'
+  anchors:
+    card:
+    - c10
+    - c11
+    - c12
+- id: pharyngitis-tonsillitis-F04
+  category: feature
+  table: false
+  text: Belly pain, headache and vomiting can accompany streptococcal sore throat.
+  values: []
+  source:
+  - source: mollah
+    section_key: f736a42a150ea778
+    page: '121'
+  - source: nelson-essentials
+    section_key: d4da70aafda31c3d
+    page: '393'
+  anchors:
+    card:
+    - c13
+    - c16
+- id: pharyngitis-tonsillitis-F05
+  category: exam
+  table: false
+  text: 'Findings favouring a bacterial cause: congested red throat, big tonsils with white pus spots in crypts,
+    and tender enlarged nodes at the front of the neck.'
+  values: []
+  source:
+  - source: mollah
+    section_key: e85a6f930d1308e4
+    page: '121'
+  anchors:
+    card:
+    - c14
+    - c19
+    - c25
+- id: pharyngitis-tonsillitis-F06
+  category: exam
+  table: false
+  text: Streptococcal disease may show only slight redness of the pharynx, with neither pus on the tonsils nor neck
+    node inflammation.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d4da70aafda31c3d
+    page: '393'
+  anchors:
+    card:
+    - c20
+- id: pharyngitis-tonsillitis-F07
+  category: feature
+  table: false
+  text: A viral cause is suggested by cold symptoms, cough, hoarse voice, red eyes and mild fever; the tonsils can
+    look red but carry no pus.
+  values: []
+  source:
+  - source: mollah
+    section_key: 5ada53d6f85e9ce1
+    page: '121'
+  anchors:
+    card:
+    - c22
+    - c23
+    - c24
+- id: pharyngitis-tonsillitis-F08
+  category: feature
+  table: false
+  text: Scarlet fever signs with sore throat include pallor around the mouth, strawberry-like tongue and a fine
+    widespread red rash.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: d4da70aafda31c3d
+    page: '393'
+  anchors:
+    card:
+    - c8
+- id: pharyngitis-tonsillitis-F09
+  category: criteria
+  table: false
+  text: Group A streptococcus as a cause of sore throat is not common in toddlers younger than about 2-3 years;
+    school-age children are most affected.
+  values:
+  - 2-3 years
+  source:
+  - source: nelson-essentials
+    section_key: 02f20679f82aef82
+    page: '392'
+  anchors:
+    card: []
+- id: pharyngitis-tonsillitis-F10
+  category: criteria
+  table: false
+  text: Symptoms and signs by themselves cannot confirm a streptococcal cause; rapid antigen testing and/or swab
+    culture is advised to choose who benefits from antibiotics.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5373b89bd49a752d
+    page: '393'
+  anchors:
+    card:
+    - c7
+    - c37
+- id: pharyngitis-tonsillitis-F11
+  category: investigation
+  table: false
+  text: A negative rapid strep test does not rule out infection, so follow it with a throat swab culture.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5373b89bd49a752d
+    page: '393'
+  anchors:
+    card:
+    - c34
+- id: pharyngitis-tonsillitis-F12
+  category: investigation
+  table: false
+  text: Supporting tests for bacterial tonsil infection are blood count showing neutrophil leukocytosis, a high
+    ASO titre and throat culture.
+  values: []
+  source:
+  - source: mollah
+    section_key: 24dc3c7bf722d2be
+    page: '122'
+  anchors:
+    card:
+    - c30
+    - c31
+    - c32
+    - c79
+- id: pharyngitis-tonsillitis-F13
+  category: dose
+  table: false
+  text: 'First-line oral option: phenoxymethyl penicillin, total daily amount split every six hours, continued for
+    a ten-day course.'
+  values:
+  - 50 mg/kg/day
+  - 6 hourly
+  - 10 days
+  source:
+  - source: mollah
+    section_key: a05f43beb49461d2
+    page: '122'
+  anchors:
+    card:
+    - c71
+    - d1
+- id: pharyngitis-tonsillitis-F14
+  category: dose
+  table: false
+  text: 'Alternative to oral penicillin: one deep intramuscular injection of benzathine penicillin, with the amount
+    chosen by body weight.'
+  values:
+  - 600,000 unit
+  - < 30 kg
+  - 1200,000 unit
+  - '> 30 kg'
+  source:
+  - source: mollah
+    section_key: a05f43beb49461d2
+    page: '122'
+  anchors:
+    card:
+    - c73
+    - d2
+    - d3
+- id: pharyngitis-tonsillitis-F15
+  category: dose
+  table: false
+  text: When the child is hypersensitive to penicillin, erythromycin can be used in four portions a day for ten
+    days.
+  values:
+  - 40-50 mg /kg/day
+  - 4 divided doses
+  - 10 days
+  source:
+  - source: mollah
+    section_key: a05f43beb49461d2
+    page: '122'
+  anchors:
+    card:
+    - d4
+- id: pharyngitis-tonsillitis-F16
+  category: dose
+  table: false
+  text: Other listed antibiotic choices are cefpodoxime given twice a day, or azithromycin, each as a short course.
+  values:
+  - 8 mg/kg/day
+  - 10 mg/kg/day
+  - 5 days
+  source:
+  - source: mollah
+    section_key: a05f43beb49461d2
+    page: '122'
+  anchors:
+    card:
+    - c75
+    - d5
+    - d6
+- id: pharyngitis-tonsillitis-F17
+  category: dose
+  table: true
+  text: For penicillin allergy, further options are cephalexin twice daily or clindamycin three times daily, each
+    for ten days and with a ceiling per dose.
+  values:
+  - 25 mg/kg/dose
+  - 500 mg/dose
+  - 7 mg/kg/dose
+  - 300 mg/dose
+  - 10 days
+  source:
+  - source: nelson-essentials
+    section_key: c7d2bdbc4150369e
+    page: '394'
+  anchors:
+    card:
+    - d7
+    - d8
+- id: pharyngitis-tonsillitis-F18
+  category: management
+  table: false
+  text: Start antibiotics without delay if strep testing is positive or scarlet fever is diagnosed.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: c7d2bdbc4150369e
+    page: '393'
+  anchors:
+    card:
+    - c50
+    - c51
+- id: pharyngitis-tonsillitis-F19
+  category: management
+  table: false
+  text: A sore throat also warrants antibiotic treatment when the child or a recent family member has had rheumatic
+    fever, or a brother or sister has proven strep.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: c7d2bdbc4150369e
+    page: '393'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c54
+- id: pharyngitis-tonsillitis-F20
+  category: management
+  table: false
+  text: Prevention of rheumatic fever is the main purpose of therapy, and it is almost fully effective if begun
+    no later than 9 days into the illness.
+  values:
+  - 9 days
+  source:
+  - source: nelson-essentials
+    section_key: c7d2bdbc4150369e
+    page: '393'
+  anchors:
+    card:
+    - c55
+- id: pharyngitis-tonsillitis-F21
+  category: management
+  table: false
+  text: 'Viral sore throat needs only supportive care: paracetamol for pain, salt water gargles, soothing lemon
+    tea and normal soft, bland food.'
+  values: []
+  source:
+  - source: mollah
+    section_key: fa53fe58dbc1c45f
+    page: '121'
+  anchors:
+    card:
+    - c63
+    - c64
+    - c65
+- id: pharyngitis-tonsillitis-F22
+  category: management
+  table: false
+  text: Alongside the antibiotic, give pain and fever relief, advise warm saltwater gargling and let the child eat
+    as usual according to preference.
+  values: []
+  source:
+  - source: mollah
+    section_key: 5598c1e5f1509fd3
+    page: '122'
+  anchors:
+    card:
+    - c66
+    - c67
+    - c68
+- id: pharyngitis-tonsillitis-F23
+  category: red_flag
+  table: false
+  text: Untreated or poorly treated streptococcal tonsil infection can lead to acute rheumatic fever or acute glomerulonephritis.
+  values: []
+  source:
+  - source: mollah
+    section_key: c8aa0c0515b22804
+    page: '122'
+  anchors:
+    card:
+    - c96
+- id: pharyngitis-tonsillitis-F24
+  category: red_flag
+  table: false
+  text: Watch for local pus-forming spread, such as a parapharyngeal abscess or infection in deep neck spaces.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: e3b80d9e00d699cf
+    page: '394'
+  anchors:
+    card:
+    - c97
+- id: pharyngitis-tonsillitis-F25
+  category: red_flag
+  table: false
+  text: Rapidly spreading cellulitis under the jaw and tongue (Ludwig angina) threatens the airway and demands immediate
+    intervention.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: e5cd8438f9f7208d
+    page: '393'
+  anchors:
+    card:
+    - c43
+    - c92
+- id: pharyngitis-tonsillitis-F26
+  category: criteria
+  table: false
+  text: 'White patches on the tonsil are not always streptococcal: consider faucial diphtheria, oral thrush, glandular
+    fever, scarlet fever and Vincent angina.'
+  values: []
+  source:
+  - source: mollah
+    section_key: d1de2bb159c4452d
+    page: '121'
+  anchors:
+    card:
+    - c41
+- id: pharyngitis-tonsillitis-F27
+  category: management
+  table: false
+  text: Caution with amoxicillin if glandular fever is possible, because most such patients develop a widespread
+    red rash on it.
+  values:
+  - 80%
+  source:
+  - source: nelson-essentials
+    section_key: 032095b4d39d7c06
+    page: '384'
+  anchors:
+    card:
+    - c114
+- id: pharyngitis-tonsillitis-F28
+  category: management
+  table: false
+  text: Children at risk of repeat rheumatic fever should take penicillin V every day as prophylaxis.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 28261514ea47553f
+    page: '394'
+  anchors:
+    card:
+    - c105

@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "epilepsy-q1", disease: "epilepsy", text: "child still fitting, drug doses step by step?", lang: "en", fact_ids: ["epilepsy-F02", "epilepsy-F19", "epilepsy-F20", "epilepsy-F21", "epilepsy-F22", "epilepsy-F23", "epilepsy-F24", "epilepsy-F25", "epilepsy-F26"]}
+  - {id: "epilepsy-q2", disease: "epilepsy", text: "which antiepileptic for which seizure type, when to start and stop?", lang: "en", fact_ids: ["epilepsy-F27", "epilepsy-F28", "epilepsy-F29", "epilepsy-F30", "epilepsy-F31", "epilepsy-F32", "epilepsy-F34"]}
+  - {id: "epilepsy-q3", disease: "epilepsy", text: "workup for child with first fit, EEG and imaging?", lang: "en", fact_ids: ["epilepsy-F08", "epilepsy-F09", "epilepsy-F10", "epilepsy-F11", "epilepsy-F12", "epilepsy-F13", "epilepsy-F14", "epilepsy-F15"]}
+  - {id: "epilepsy-q4", disease: "epilepsy", text: "বাচ্চার বারবার খিঁচুনি হলে কখন মৃগী বলব, আর কখন জরুরি রেফার করব?", lang: "bn", fact_ids: ["epilepsy-F01", "epilepsy-F03", "epilepsy-F07", "epilepsy-F16", "epilepsy-F17", "epilepsy-F33"]}
+  - {id: "epilepsy-q5", disease: "epilepsy", text: "baccha hotath takiye thake ba jhatka dey, kon dhoroner seizure?", lang: "banglish", fact_ids: ["epilepsy-F04", "epilepsy-F05", "epilepsy-F06", "epilepsy-F18"]}

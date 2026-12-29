@@ -1,0 +1,431 @@
+version: 1
+disease: acute-glomerulonephritis
+status: draft
+card_hash: 596702a36966f7984dcac05668cb3f86d3f178d38eb203d6b65d4333fa50b28a
+facts:
+- id: acute-glomerulonephritis-F01
+  category: criteria
+  table: false
+  text: Diagnosis rests on a compatible clinical picture backed by supporting laboratory results.
+  source:
+  - source: mollah
+    section_key: 2032c60122451079
+    page: '207'
+  anchors:
+    card:
+    - c4
+- id: acute-glomerulonephritis-F02
+  category: criteria
+  table: false
+  text: The nephritic picture combines blood in urine with protein leak, raised BP, swelling, low urine output and
+    impaired kidney function.
+  source:
+  - source: nelson-essentials
+    section_key: bb1d224da638404c
+    page: '622'
+  anchors:
+    card:
+    - c6
+- id: acute-glomerulonephritis-F03
+  category: criteria
+  table: false
+  text: Minimal change nephrotic syndrome, unlike this nephritis, is typically free of raised BP, blood in urine
+    and azotaemia.
+  source:
+  - source: mollah
+    section_key: 677040eb450d9026
+    page: '208'
+  anchors:
+    card: []
+- id: acute-glomerulonephritis-F04
+  category: feature
+  table: false
+  text: Usual patients are school-age; the illness is seldom seen in toddlers.
+  values:
+  - 5-12 years
+  - 3 years
+  source:
+  - source: mollah
+    section_key: 897b6cfafef82f62
+    page: '206'
+  anchors:
+    card:
+    - c8
+    - cf1a
+- id: acute-glomerulonephritis-F05
+  category: feature
+  table: false
+  text: Ask about a sore throat or skin infection in the preceding weeks.
+  values:
+  - 1-6 weeks
+  source:
+  - source: mollah
+    section_key: 897b6cfafef82f62
+    page: '206'
+  anchors:
+    card:
+    - c9
+    - c22
+    - cf2a
+- id: acute-glomerulonephritis-F06
+  category: feature
+  table: false
+  text: Typical complaints are a puffy face plus small amounts of dark urine, occasionally no urine at all.
+  source:
+  - source: mollah
+    section_key: 897b6cfafef82f62
+    page: '206'
+  anchors:
+    card:
+    - c10
+    - c11
+- id: acute-glomerulonephritis-F07
+  category: exam
+  table: false
+  text: Look for eyelid and facial swelling, slight pallor, oedema, and active or healed infected scabies on the
+    skin.
+  source:
+  - source: mollah
+    section_key: ec59c6cd4353a219
+    page: '207'
+  anchors:
+    card:
+    - c16
+    - c17
+    - c18
+    - c24
+    - c25
+    - c26
+- id: acute-glomerulonephritis-F08
+  category: exam
+  table: false
+  text: 'Always check blood pressure: it can rise high enough to cause cardiac failure, fits or brain dysfunction.'
+  source:
+  - source: nelson-essentials
+    section_key: bb1d224da638404c
+    page: '622'
+  anchors:
+    card:
+    - c26
+    - c73
+    - c80
+- id: acute-glomerulonephritis-F09
+  category: exam
+  table: false
+  text: Left heart failure is suggested by fast pulse, high JVP, gallop, basal crackles and a big tender liver.
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c20
+    - c21
+    - c27
+- id: acute-glomerulonephritis-F10
+  category: red_flag
+  table: false
+  text: Abrupt, marked breathing difficulty signals acute failure of the left ventricle.
+  source:
+  - source: mollah
+    section_key: 179b1eef32f17420
+    page: '207'
+  anchors:
+    card:
+    - c76
+- id: acute-glomerulonephritis-F11
+  category: red_flag
+  table: false
+  text: Headache, vomiting, blurred vision, restlessness, altered sensorium or fits point to hypertensive encephalopathy.
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c79
+- id: acute-glomerulonephritis-F12
+  category: red_flag
+  table: false
+  text: Total stoppage of urine indicates acute renal failure.
+  source:
+  - source: mollah
+    section_key: 179b1eef32f17420
+    page: '207'
+  anchors:
+    card:
+    - c78
+    - c94
+- id: acute-glomerulonephritis-F13
+  category: red_flag
+  table: false
+  text: A young child who cannot drink, vomits all feeds, has had fits, or is lethargic or unconscious needs urgent
+    hospital referral.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c70
+    - c74
+    - c75
+- id: acute-glomerulonephritis-F14
+  category: management
+  table: false
+  text: 'Before transferring a child with danger signs: diazepam for an ongoing fit, guard against hypoglycaemia,
+    and keep warm.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c66
+    - c68
+    - c69
+- id: acute-glomerulonephritis-F15
+  category: investigation
+  table: false
+  text: Urine routine microscopy shows red cells, red cell casts and only mild protein.
+  source:
+  - source: mollah
+    section_key: ec59c6cd4353a219
+    page: '207'
+  anchors:
+    card:
+    - c28
+- id: acute-glomerulonephritis-F16
+  category: investigation
+  table: false
+  text: Supporting serology is a raised ASO or anti-DNase B titre together with reduced C3.
+  source:
+  - source: mollah
+    section_key: ec59c6cd4353a219
+    page: '207'
+  anchors:
+    card:
+    - c32
+    - c33
+- id: acute-glomerulonephritis-F17
+  category: investigation
+  table: false
+  text: Check creatinine and electrolytes, watching for high potassium and acidosis.
+  source:
+  - source: mollah
+    section_key: ec59c6cd4353a219
+    page: '207'
+  anchors:
+    card:
+    - c34
+    - c35
+- id: acute-glomerulonephritis-F18
+  category: investigation
+  table: false
+  text: A chest film may reveal an enlarged heart and congested lung vessels from left-sided failure.
+  source:
+  - source: mollah
+    section_key: ec59c6cd4353a219
+    page: '207'
+  anchors:
+    card:
+    - c37
+- id: acute-glomerulonephritis-F19
+  category: management
+  table: false
+  text: Care is chiefly supportive, with bed rest and explanation to parents about the illness, complications and
+    outlook.
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c50
+    - c51
+    - c87
+- id: acute-glomerulonephritis-F20
+  category: management
+  table: false
+  text: Give no added salt, and limit potassium including potassium-rich fruits and foods.
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c52
+    - c53
+- id: acute-glomerulonephritis-F21
+  category: dose
+  table: false
+  text: Dietary protein is restricted to a set daily amount per kilogram.
+  values:
+  - 0.5 gm/kg/day
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c54
+- id: acute-glomerulonephritis-F22
+  category: dose
+  table: false
+  text: Daily fluid allowance equals a surface-area based volume added to yesterday's urine output.
+  values:
+  - 400 ml/m2
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c55
+- id: acute-glomerulonephritis-F23
+  category: dose
+  table: false
+  text: Furosemide is the diuretic used.
+  values:
+  - 1-2 mg/kg/day
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c56
+    - d2
+- id: acute-glomerulonephritis-F24
+  category: dose
+  table: false
+  text: Oral penicillin V, split into four doses a day, is the antibiotic course.
+  values:
+  - 50 mg/kg/day
+  - 10 days
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c60
+    - d1
+    - cf3a
+- id: acute-glomerulonephritis-F25
+  category: management
+  table: false
+  text: The antibiotic leaves the kidney illness unchanged; its purpose is to stop the nephritogenic streptococcus
+    reaching contacts.
+  source:
+  - source: mollah
+    section_key: 1c7fb26a9f44a9a0
+    page: '207'
+  anchors:
+    card:
+    - c61
+    - c62
+- id: acute-glomerulonephritis-F26
+  category: dose
+  table: false
+  text: To bring BP down quickly, nifedipine is given under the tongue.
+  values:
+  - 0.3-0.5 mg/kg
+  source:
+  - source: mollah
+    section_key: 2032c60122451079
+    page: '207'
+  anchors:
+    card:
+    - c58
+    - d3
+- id: acute-glomerulonephritis-F27
+  category: dose
+  table: false
+  text: Captopril is one option for keeping BP controlled afterwards.
+  values:
+  - 0.25-6 mg/kg/day
+  - 2-4 doses
+  source:
+  - source: mollah
+    section_key: 2032c60122451079
+    page: '207'
+  anchors:
+    card: []
+- id: acute-glomerulonephritis-F28
+  category: dose
+  table: false
+  text: Nifedipine may also serve as maintenance antihypertensive therapy.
+  values:
+  - 0.25-0.5 mg/kg/day
+  - 2-4 doses
+  source:
+  - source: mollah
+    section_key: 2032c60122451079
+    page: '207'
+  anchors:
+    card:
+    - c59
+    - d4
+- id: acute-glomerulonephritis-F29
+  category: management
+  table: false
+  text: Use ACE inhibitors carefully when there is acute kidney injury.
+  source:
+  - source: nelson-essentials
+    section_key: 5d826aa6159671da
+    page: '623'
+  anchors:
+    card:
+    - c82
+- id: acute-glomerulonephritis-F30
+  category: management
+  table: false
+  text: Review the child every day for clinical response and new complications.
+  source:
+  - source: mollah
+    section_key: 2032c60122451079
+    page: '207'
+  anchors:
+    card:
+    - c86
+- id: acute-glomerulonephritis-F31
+  category: red_flag
+  table: false
+  text: Kidney function that worsens fast and severely suggests rapidly progressive disease, which leads to end-stage
+    failure unless treated promptly.
+  source:
+  - source: nelson-essentials
+    section_key: bb1d224da638404c
+    page: '622'
+  anchors:
+    card:
+    - c48
+- id: acute-glomerulonephritis-F32
+  category: management
+  table: false
+  text: Outlook is good, with full recovery in the great majority and rare recurrence.
+  values:
+  - '> 95%'
+  source:
+  - source: mollah
+    section_key: b5fb7d320b5349fa
+    page: '208'
+  anchors:
+    card:
+    - c90
+    - c91
+- id: acute-glomerulonephritis-F33
+  category: management
+  table: false
+  text: Long-term review needs a urine test and BP reading each year to pick up progressive kidney disease.
+  source:
+  - source: nelson-essentials
+    section_key: b00ccc3ebd277b21
+    page: '624'
+  anchors:
+    card:
+    - c92

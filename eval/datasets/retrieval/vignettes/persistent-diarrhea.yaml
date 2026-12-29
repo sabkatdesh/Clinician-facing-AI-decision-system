@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "persistent-diarrhea-v1"
+    expected: "persistent-diarrhea"
+    lang: "en"
+    findings:
+      age_months: 10
+      sex: "M"
+      complaint: "Watery stools for 19 days"
+      positives: ["Started suddenly and has not settled on any day", "5 to 6 loose motions daily", "Tinned and cow milk feeds began about a month ago, little breast milk", "Has not put on weight since last month", "Awake, playful, drinks normally"]
+      negatives: ["No blood in stool", "Eyes not sunken", "Pinched belly skin goes back at once", "No swelling of feet", "No visible severe wasting", "No fast breathing"]
+      vitals: {temp_c: 37.0, rr: 34, hr: 118}
+  - id: "persistent-diarrhea-v2"
+    expected: "persistent-diarrhea"
+    lang: "banglish"
+    findings:
+      age_months: 5
+      sex: "F"
+      complaint: "15 din dhore majhe majhe patla paikhana"
+      positives: ["Hothat shuru hoyechilo, majhe ek din bhalo chilo tarpor abar", "Dine 4 bar er moto norom ar pani-pani paikhana", "Jonmer somoy ojon kom chilo", "Ma kaje jawar por theke gorur dudh khacche", "Mukher vitore sada sada dag"]
+      negatives: ["Paikhanay rokto nai", "Bomi nai", "Chokh bose jay nai", "Bhalo moto dudh tane", "Khichuni hoy nai"]
+      vitals: {temp_c: 37.2, rr: 40, hr: 132}
+  - id: "persistent-diarrhea-v3"
+    expected: "persistent-diarrhea"
+    lang: "bn"
+    findings:
+      age_months: 8
+      sex: "F"
+      complaint: "তিন সপ্তাহ ধরে পাতলা পায়খানা, দুই দিন ধরে খুব বেড়েছে"
+      positives: ["দিনে ৮-১০ বার পানির মতো পায়খানা", "খুব অস্থির ও খিটখিটে", "চোখ বসে গেছে", "পানি দিলে আগ্রহ করে তাড়াতাড়ি খায়", "পেটের চামড়া টেনে ছাড়লে ধীরে ফেরে", "আগে দুই দফা ওষুধের দোকান থেকে অ্যান্টিবায়োটিক খাওয়ানো হয়েছে", "ওজন কমে গেছে"]
+      negatives: ["পায়খানায় রক্ত নেই", "অজ্ঞান বা নেতিয়ে পড়া নয়", "খিঁচুনি নেই", "পায়ে পানি নেই"]
+      vitals: {temp_c: 37.8, rr: 44, hr: 150}

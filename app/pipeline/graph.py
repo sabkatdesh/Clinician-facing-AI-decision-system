@@ -35,6 +35,8 @@ from app.pipeline.checkpoint import get_checkpointer
 from app.pipeline.crag import apply_evidence_rule, crag_chain, CONFIDENCE_THRESHOLD, MAX_CRAG_ATTEMPTS
 from app.retrieval.query_builder import build_query
 from app.retrieval.search import search as rag_search
+from app.retrieval.v2.adapter import rag_results_for
+from app.config import retrieval_v2
 import app.db.supabase_db as db
 from app import deadline
 from app.observability.tracing import run_config
@@ -417,20 +419,15 @@ def rag_node(state: PipelineState) -> dict:
     if session_id:
         db.update_session_stage(session_id, "rag_node")
 
-    print("\n[RAG] Searching primary...")
-    primary_results = rag_search(query=build_query(primary, "diagnosis"))
-
-    print("[RAG] Searching alt 1...")
-    alt1_results = rag_search(query=build_query(alt1, "diagnosis"))
-
-    print("[RAG] Searching alt 2...")
-    alt2_results = rag_search(query=build_query(alt2, "diagnosis"))
-
-    rag_results = {
-        "primary_results": primary_results,
-        "alt1_results":    alt1_results,
-        "alt2_results":    alt2_results,
-    }
+    if retrieval_v2():
+        rag_results = rag_results_for([primary, alt1, alt2], state.get("chief_complain") or "")
+    else:
+        rag_results = {
+            key: rag_search(query=build_query(name, "diagnosis"))
+            for key, name in zip(
+                ("primary_results", "alt1_results", "alt2_results"), (primary, alt1, alt2), strict=True
+            )
+        }
 
     if session_id:
         db.log_stage(
@@ -439,9 +436,9 @@ def rag_node(state: PipelineState) -> dict:
             stage_name   = "rag_node",
             stage_input  = {"primary": primary, "alt1": alt1, "alt2": alt2},
             stage_output = {
-                "primary_count": len(primary_results),
-                "alt1_count":    len(alt1_results),
-                "alt2_count":    len(alt2_results),
+                "primary_count": len(rag_results["primary_results"]),
+                "alt1_count":    len(rag_results["alt1_results"]),
+                "alt2_count":    len(rag_results["alt2_results"]),
             },
             started_at   = t0,
         )

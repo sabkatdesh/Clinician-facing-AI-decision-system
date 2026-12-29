@@ -1,0 +1,35 @@
+version: 1
+status: draft
+vignettes:
+  - id: iron-deficiency-anemia-v1
+    expected: iron-deficiency-anemia
+    lang: en
+    findings:
+      age_months: 20
+      sex: M
+      complaint: "Looks washed out and has been cranky and off food for two months"
+      positives: ["Drinks about a litre of cow's milk from a bottle every day", "Takes very little rice, fish, meat or greens", "Often picks mud off the floor and eats it", "Palms and inner eyelids look pale", "Tires quickly while playing"]
+      negatives: ["No yellow eyes", "Liver and spleen not felt", "No bleeding spots on skin", "No fever", "No swollen glands"]
+      vitals: {temp_c: 36.8, rr: 30, hr: 128}
+
+  - id: iron-deficiency-anemia-v2
+    expected: iron-deficiency-anemia
+    lang: banglish
+    findings:
+      age_months: 14
+      sex: F
+      complaint: "Kanna korte korte dom atke nil hoye jay, maa khub bhoy peyeche"
+      positives: ["Time er age jonmeche, jonmer ojon kom chilo", "6 mash er por theke beshirbhag suji ar barley khay", "Ajkal khitkhite, khelay mon nei", "Bar bar shordi kashi hoy", "Haater talu ektu fyakashe"]
+      negatives: ["Jor chara khichuni hoy ni", "Haat pa shokto hoye jhakuni dey na", "Jondis nei", "Pet e chaka nei", "Boyosh onujayi hata chola thik ache"]
+      vitals: {temp_c: 36.7, rr: 32, hr: 132}
+
+  - id: iron-deficiency-anemia-v3
+    expected: iron-deficiency-anemia
+    lang: bn
+    findings:
+      age_months: 30
+      sex: M
+      complaint: "কয়েকদিন ধরে শ্বাস কষ্ট, খুব দুর্বল, একেবারে সাদা হয়ে গেছে"
+      positives: ["হাতের তালু একদম সাদা", "অনেক মাস ধরে দেয়ালের চুন আর মাটি খায়", "সারাদিন প্রধানত গরুর দুধ খায়, ভাত-তরকারি প্রায় খায় না", "গ্রামে খালি পায়ে ঘোরে", "নখ পাতলা আর চামচের মতো দেবে গেছে", "বুকের শব্দে বাড়তি একটা তাল, লিভার হাতে লাগে"]
+      negatives: ["জ্বর নেই", "চোখ হলুদ নয়", "প্লীহা বড় নয়", "শরীরে রক্তক্ষরণের দাগ নেই", "আগে কখনো রক্ত দিতে হয়নি"]
+      vitals: {temp_c: 36.9, rr: 52, hr: 164}

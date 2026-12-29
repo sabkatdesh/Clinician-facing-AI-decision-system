@@ -1,0 +1,460 @@
+version: 1
+disease: kala-azar
+status: draft
+card_hash: e3a302c441e8f2ecb2f3156253b5e1d6895191e57b6dfe86672d8284f60f8412
+facts:
+- id: kala-azar-F01
+  category: criteria
+  table: false
+  text: Suspect this illness when a child from, or visiting, an endemic area has been febrile beyond a fortnight.
+  values:
+  - 2 weeks
+  source:
+  - source: mollah
+    section_key: 927252d88b0ddbf6
+    page: '159'
+  anchors:
+    card:
+    - c10
+    - c11
+- id: kala-azar-F02
+  category: criteria
+  table: false
+  text: The case definition is met when the fever history comes with at least one of enlarged spleen, loss of weight
+    or anaemia, plus a reactive rK39 test.
+  values: []
+  source:
+  - source: mollah
+    section_key: 927252d88b0ddbf6
+    page: '159'
+  anchors:
+    card:
+    - c10
+    - c12
+    - c13
+- id: kala-azar-F03
+  category: criteria
+  table: false
+  text: 'Bangladeshi districts marked as endemic (alphabetically): Dinajpur, Gazipur, Jamalpur, Mymensingh, Naogaon,
+    Natore, Pabna, Rajshahi, Sirajgonj, Tangail, Thakurgaon.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 7849935d55835aaf
+    page: '158'
+  anchors:
+    card: []
+- id: kala-azar-F04
+  category: feature
+  table: false
+  text: Symptoms usually appear some months after infection, although the gap can be as short as days or as long
+    as years.
+  values:
+  - 10 days
+  - 2 years
+  - 3-6 months
+  source:
+  - source: mollah
+    section_key: 3fa738c36622a073
+    page: '158'
+  anchors:
+    card:
+    - c8
+- id: kala-azar-F05
+  category: feature
+  table: false
+  text: Fever is typically long-lasting and intermittent with two spikes a day, but it may instead begin insidiously
+    at low grade, or be abrupt, high, remittent and toxic.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1a27ad89070cade9
+    page: '158'
+  anchors:
+    card:
+    - c17
+    - c18
+- id: kala-azar-F06
+  category: feature
+  table: false
+  text: Despite prolonged fever, the child tends to keep a good appetite and normal digestion.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1a27ad89070cade9
+    page: '158'
+  anchors:
+    card:
+    - c19
+- id: kala-azar-F07
+  category: feature
+  table: false
+  text: Nose bleeds, bleeding gums and slowly darkening skin can be part of the presentation.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1a27ad89070cade9
+    page: '158'
+  anchors:
+    card:
+    - c20
+    - c21
+- id: kala-azar-F08
+  category: exam
+  table: false
+  text: A very large, soft, painless spleen is characteristic, and it is bigger than the enlarged liver.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6a28a6cad6ffa3e1
+    page: '158'
+  anchors:
+    card:
+    - c23
+- id: kala-azar-F09
+  category: exam
+  table: false
+  text: General look is ill and wasted with moderate or marked pallor, yet consciousness is usually clear.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6a28a6cad6ffa3e1
+    page: '158'
+  anchors:
+    card:
+    - c22
+    - c24
+- id: kala-azar-F10
+  category: exam
+  table: false
+  text: Skin is dry, rough and greyish, the tongue is not coated, and lymph nodes are generally not enlarged.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6a28a6cad6ffa3e1
+    page: '158'
+  anchors:
+    card:
+    - c26
+    - c27
+    - c28
+- id: kala-azar-F11
+  category: criteria
+  table: false
+  text: Conditions to separate from it include malaria, typhoid, tuberculosis, leukaemia and lymphoma.
+  values: []
+  source:
+  - source: mollah
+    section_key: 15ee43b73deaf6a8
+    page: '159'
+  anchors:
+    card:
+    - c44
+- id: kala-azar-F12
+  category: investigation
+  table: false
+  text: Blood count shows low haemoglobin, white cells and platelets, relative lymphocytosis with some rise in monocytes,
+    no eosinophils and a raised ESR.
+  values:
+  - 5-8 gm/dl
+  source:
+  - source: mollah
+    section_key: b8b941fa03092e28
+    page: '159'
+  anchors:
+    card:
+    - c32
+    - c33
+    - c34
+- id: kala-azar-F13
+  category: investigation
+  table: false
+  text: Serum proteins show reduced albumin together with raised globulin, chiefly IgG.
+  values: []
+  source:
+  - source: mollah
+    section_key: b8b941fa03092e28
+    page: '159'
+  anchors:
+    card:
+    - c35
+- id: kala-azar-F14
+  category: investigation
+  table: false
+  text: The rK39 rapid strip test is the most sensitive and specific test; it turns positive early and stays so
+    long afterwards, so a positive result alone cannot prove current disease.
+  values:
+  - 2 weeks
+  - 2 years
+  source:
+  - source: mollah
+    section_key: b8b941fa03092e28
+    page: '159'
+  anchors:
+    card:
+    - c38
+    - c39
+- id: kala-azar-F15
+  category: investigation
+  table: false
+  text: A direct agglutination test at or above the cut-off titre supports the diagnosis but remains positive for
+    years, even after therapy.
+  values:
+  - 1:3200
+  - 2 weeks
+  source:
+  - source: mollah
+    section_key: b8b941fa03092e28
+    page: '159'
+  anchors:
+    card:
+    - c36
+    - c37
+- id: kala-azar-F16
+  category: investigation
+  table: false
+  text: Parasite confirmation comes from amastigotes in marrow, spleen or node aspirate, with the spleen sample
+    giving the best yield.
+  values: []
+  source:
+  - source: mollah
+    section_key: b8b941fa03092e28
+    page: '159'
+  anchors:
+    card:
+    - c41
+    - c42
+- id: kala-azar-F17
+  category: red_flag
+  table: false
+  text: Advanced disease is signalled by profound anaemia, cardiac failure, jaundice, swelling, ascites, sepsis
+    or bleeding.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6a28a6cad6ffa3e1
+    page: '158'
+  anchors:
+    card:
+    - c58
+- id: kala-azar-F18
+  category: red_flag
+  table: false
+  text: Watch for superadded infections such as pneumonia, dysentery, TB or measles, as well as haemorrhage and
+    cancrum oris.
+  values: []
+  source:
+  - source: mollah
+    section_key: 6c78e1e923334bf4
+    page: '159'
+  anchors:
+    card:
+    - c62
+    - c63
+    - c64
+- id: kala-azar-F19
+  category: red_flag
+  table: false
+  text: In a young child, inability to drink or breastfeed, persistent vomiting of all intake, convulsions, lethargy
+    or unconsciousness calls for urgent hospital referral.
+  values:
+  - 2 months
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c55
+    - c59
+    - c60
+- id: kala-azar-F20
+  category: management
+  table: false
+  text: Before transferring a child with a danger sign, stop any fit with diazepam, prevent hypoglycaemia, keep
+    warm and give other urgent pre-referral care without delaying departure.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c54
+- id: kala-azar-F21
+  category: dose
+  table: false
+  text: First choice therapy is liposomal amphotericin B given once only as a very slow intravenous drip.
+  values:
+  - 10 mg/kg
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c46
+    - d1
+- id: kala-azar-F22
+  category: dose
+  table: false
+  text: An alternative first-line option is oral miltefosine, split into two daily doses taken after food.
+  values:
+  - 2.5 mg/kg/day
+  - 28 days
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c47
+    - d2
+- id: kala-azar-F23
+  category: dose
+  table: false
+  text: Paromomycin, another first-line alternative, is injected intramuscularly once a day.
+  values:
+  - 15 mg/kg/day
+  - 21 days
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c47
+    - d3
+- id: kala-azar-F24
+  category: management
+  table: false
+  text: Among combination regimens, miltefosine with paromomycin is preferred; liposomal amphotericin B paired with
+    either one of them is the fallback.
+  values: []
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c48
+    - c49
+- id: kala-azar-F25
+  category: dose
+  table: false
+  text: 'Second line: conventional amphotericin B deoxycholate infused in dextrose, daily or every other day.'
+  values:
+  - 1 mg/kg
+  - 15 doses
+  - 500 ml
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c50
+    - d4
+- id: kala-azar-F26
+  category: dose
+  table: false
+  text: 'Second line: sodium stibogluconate as a daily intramuscular injection.'
+  values:
+  - 20 mg/kg
+  - 30 days
+  source:
+  - source: mollah
+    section_key: ef7fa726f1f23b65
+    page: '159'
+  anchors:
+    card:
+    - c50
+    - d5
+- id: kala-azar-F27
+  category: criteria
+  table: false
+  text: Call it treatment failure when a fully treated case has symptoms again inside a year and parasites are shown
+    in marrow or splenic aspirate.
+  values:
+  - 1 year
+  source:
+  - source: mollah
+    section_key: 7be19acb562fbcb1
+    page: '159'
+  anchors:
+    card:
+    - c57
+- id: kala-azar-F28
+  category: management
+  table: false
+  text: Follow up to catch relapse, suggested by the spleen growing again, fever coming back, falling blood counts
+    or weight loss.
+  values:
+  - 6-12 months
+  source:
+  - source: mollah
+    section_key: ec71fc5c825b10b0
+    page: '160'
+  anchors:
+    card:
+    - c66
+    - c68
+- id: kala-azar-F29
+  category: management
+  table: false
+  text: Supportive care covers good nutrition, treating secondary infection and correcting anaemia, with transfusion
+    when needed.
+  values: []
+  source:
+  - source: mollah
+    section_key: 83c720e072016d2c
+    page: '160'
+  anchors:
+    card:
+    - c51
+- id: kala-azar-F30
+  category: criteria
+  table: false
+  text: Think of post kala-azar dermal leishmaniasis for macules, papules, nodules or mixed lesions with intact
+    sensation in someone previously treated, after other skin diseases are ruled out.
+  values: []
+  source:
+  - source: mollah
+    section_key: 9d1bced27aa850be
+    page: '160'
+  anchors:
+    card:
+    - c70
+    - c71
+    - c72
+- id: kala-azar-F31
+  category: exam
+  table: false
+  text: Testing sensation over a patch helps tell the post-treatment skin form from leprosy, where feeling is lost.
+  values: []
+  source:
+  - source: mollah
+    section_key: 9d1bced27aa850be
+    page: '160'
+  anchors:
+    card:
+    - c71
+    - c74
+- id: kala-azar-F32
+  category: dose
+  table: false
+  text: For the post-treatment skin disease, first line is miltefosine in two split doses daily, with a ceiling
+    on the total daily amount.
+  values:
+  - 2.5 mg/kg
+  - 50 mg/day
+  - 12 weeks
+  source:
+  - source: mollah
+    section_key: 5209477c8e63c526
+    page: '160'
+  anchors:
+    card:
+    - d6

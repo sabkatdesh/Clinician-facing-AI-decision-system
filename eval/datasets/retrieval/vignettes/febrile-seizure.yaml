@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "febrile-seizure-v1"
+    expected: "febrile-seizure"
+    lang: "en"
+    findings:
+      age_months: 17
+      sex: "M"
+      complaint: "Whole body shaking this morning, hot since last night"
+      positives: ["both arms and legs jerked with eyes rolled up", "stopped on its own after about 3 minutes", "only one episode", "sleepy for a short while, now awake and recognises mother", "runny nose and red throat", "father had similar episodes when small"]
+      negatives: ["no stiff neck", "soft spot not swollen", "no weakness of any limb", "no earlier shaking episode without being hot", "walking and speaking as usual for age"]
+      vitals: {temp_c: 39.4, rr: 34, hr: 146}
+  - id: "febrile-seizure-v2"
+    expected: "febrile-seizure"
+    lang: "banglish"
+    findings:
+      age_months: 48
+      sex: "F"
+      complaint: "Khelte khelte hothat shorir shokto hoye kapuni"
+      positives: ["ager kono jor ba osustho bhab baba-ma bujhte pare nai", "ghotonar por gaye hat diye gorom paoa gese", "du hat du pa eksathe jhakuni dise", "2 minute er moto chilo", "ekhon uthe boshe kotha bolche", "dan kane betha, kaner porda lal"]
+      negatives: ["ghar shokto na", "bar bar hoy nai", "mathay aghat pay nai", "kono oshudh ba bish khay nai", "age kokhono emon hoy nai"]
+      vitals: {temp_c: 38.9, rr: 28, hr: 128}
+  - id: "febrile-seizure-v3"
+    expected: "febrile-seizure"
+    lang: "bn"
+    findings:
+      age_months: 9
+      sex: "M"
+      complaint: "জ্বরের সাথে অনেকক্ষণ ধরে খিঁচুনি"
+      positives: ["প্রায় ২০ মিনিট ধরে ঝাঁকুনি চলেছে", "শুধু ডান হাত ও ডান পা বেশি কাঁপছিল", "আজ সারাদিনে দুইবার হয়েছে", "এখনো ঝিমিয়ে আছে, ডাকলে অল্প সাড়া দেয়", "গতকাল থেকে জ্বর ও পাতলা সর্দি"]
+      negatives: ["মাথার চাঁদি ফোলা নয়", "ঘাড় শক্ত নয়", "গায়ে কোনো দানা নেই", "আগে জ্বর ছাড়া কখনো খিঁচুনি হয়নি", "বুক দেবে যাচ্ছে না"]
+      vitals: {temp_c: 39.6, rr: 44, hr: 164}

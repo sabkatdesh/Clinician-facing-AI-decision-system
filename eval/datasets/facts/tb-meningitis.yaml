@@ -1,0 +1,445 @@
+version: 1
+disease: tb-meningitis
+status: draft
+card_hash: abe0c5e3d5424c9c66854fafba102429437fa255cf33c7ee46f2c0275655a4d1
+facts:
+- id: tb-meningitis-F01
+  category: feature
+  table: false
+  text: Onset can be rapid or long drawn out, with symptom duration at presentation anywhere between a single day
+    and many months.
+  values:
+  - 1 day
+  - 9 months
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c2
+- id: tb-meningitis-F02
+  category: feature
+  table: false
+  text: 'Early complaints are vague: fever, headache, vomiting and dislike of light, so they do not point to a specific
+    cause.'
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c15
+- id: tb-meningitis-F03
+  category: exam
+  table: false
+  text: Look for palsy of any cranial nerve, which can be how the illness first shows itself.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c16
+- id: tb-meningitis-F04
+  category: exam
+  table: false
+  text: A slowly evolving picture of neck stiffness with a changed level of consciousness and ongoing headache should
+    raise this possibility.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c17
+- id: tb-meningitis-F05
+  category: criteria
+  table: false
+  text: Suspect it when a child's fever has lasted two weeks.
+  values:
+  - 14 days
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c4
+- id: tb-meningitis-F06
+  category: criteria
+  table: false
+  text: Fever beyond one week together with tuberculosis in someone in the household is enough to suspect it.
+  values:
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c5
+- id: tb-meningitis-F07
+  category: criteria
+  table: false
+  text: Suspect it in a comatose child who does not wake up although bacterial meningitis therapy is being given.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c7
+    - c29
+    - c58
+- id: tb-meningitis-F08
+  category: criteria
+  table: false
+  text: Either a chest radiograph pointing to tuberculosis, or HIV infection or exposure, is a reason to consider
+    tuberculous meningitis.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c6
+    - c8
+- id: tb-meningitis-F09
+  category: investigation
+  table: false
+  text: CSF usually shows a moderate rise in white cells, lymphocyte predominant, generally staying under five hundred.
+  values:
+  - < 500 white cells per ml
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c9
+- id: tb-meningitis-F10
+  category: investigation
+  table: false
+  text: CSF chemistry typically combines raised protein with a low sugar level.
+  values:
+  - 0.8–4 g/l
+  - < 1.5 mmol/litre
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c9
+- id: tb-meningitis-F11
+  category: criteria
+  table: false
+  text: An abnormal CSF picture that fails to clear after a proper course of therapy for bacterial infection points
+    towards tuberculosis.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c12
+- id: tb-meningitis-F12
+  category: feature
+  table: true
+  text: Childhood tuberculosis risk rises with a sputum-positive adult contact, young age, severe undernutrition,
+    crowded housing, or immune suppression such as after measles or whooping cough.
+  values:
+  - 5 years
+  source:
+  - source: mollah
+    section_key: ec87041355feb344
+    page: '35'
+  anchors:
+    card: []
+- id: tb-meningitis-F13
+  category: investigation
+  table: true
+  text: In children, acid-fast bacilli are rarely found and the Mantoux test is often falsely negative, so negative
+    results do not exclude tuberculosis.
+  values:
+  - <20%
+  source:
+  - source: mollah
+    section_key: ec87041355feb344
+    page: '35'
+  anchors:
+    card: []
+- id: tb-meningitis-F14
+  category: red_flag
+  table: false
+  text: Inability to drink or feed, vomiting everything, convulsions, lethargy or unconsciousness each mark a child
+    as very severely ill.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c52
+    - c53
+    - c54
+    - c55
+    - c56
+    - c57
+- id: tb-meningitis-F15
+  category: management
+  table: false
+  text: A child showing any general danger sign goes to hospital urgently, after pre-referral treatment that must
+    not hold up the transfer.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c43
+    - c44
+- id: tb-meningitis-F16
+  category: management
+  table: false
+  text: Before transfer, stop an ongoing fit with diazepam, protect against hypoglycaemia and keep the child from
+    getting cold.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c45
+    - c47
+    - c48
+- id: tb-meningitis-F17
+  category: management
+  table: false
+  text: If the diagnosis is uncertain, antituberculous therapy may be tried alongside the antibiotics for bacterial
+    meningitis.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c13
+- id: tb-meningitis-F18
+  category: management
+  table: false
+  text: 'Start with an intensive phase of four medicines: isoniazid, rifampicin, pyrazinamide and ethambutol.'
+  values:
+  - 2 months
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c31
+    - d1
+    - d2
+    - d3
+    - d4
+- id: tb-meningitis-F19
+  category: management
+  table: false
+  text: After the intensive phase, continue isoniazid with rifampicin so that the whole course lasts a year.
+  values:
+  - 10 months
+  - 12 months
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c32
+    - c33
+    - c79
+    - d1
+    - d2
+- id: tb-meningitis-F20
+  category: dose
+  table: false
+  text: Daily isoniazid is dosed by body weight, with a ceiling.
+  values:
+  - 10 mg/kg
+  - 10–15 mg/kg
+  - 300 mg/day
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c75
+    - d1
+- id: tb-meningitis-F21
+  category: dose
+  table: false
+  text: Rifampicin is given per kilogram each day and capped at an upper limit.
+  values:
+  - 15 mg/kg
+  - 10–20 mg/kg
+  - 600 mg
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c78
+    - d2
+- id: tb-meningitis-F22
+  category: dose
+  table: false
+  text: Pyrazinamide daily dosing for children is weight based.
+  values:
+  - 35 mg/kg
+  - 30–40 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - d3
+- id: tb-meningitis-F23
+  category: dose
+  table: false
+  text: Ethambutol daily dosing for children is weight based.
+  values:
+  - 20 mg/kg
+  - 15–25 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - d4
+- id: tb-meningitis-F24
+  category: dose
+  table: false
+  text: Give dexamethasone to every child with this disease, at full dose for a few weeks and then taper over a
+    few more.
+  values:
+  - 0.6 mg/kg per day
+  - 2–3 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c36
+    - d5
+- id: tb-meningitis-F25
+  category: dose
+  table: false
+  text: Absolute daily maximums apply to pyrazinamide and ethambutol.
+  values:
+  - 2000 mg
+  - 1200 mg
+  source:
+  - source: mollah
+    section_key: 574d4f4358c0dcd7
+    page: '36'
+  anchors:
+    card:
+    - d3
+    - d4
+- id: tb-meningitis-F26
+  category: dose
+  table: true
+  text: With the newer fixed-dose combinations, the number of tablets goes up by weight band from one to four, and
+    adult preparations are used for the heaviest children.
+  values:
+  - 4-7
+  - 8-11
+  - 12-15
+  - 16-24
+  - 25+
+  source:
+  - source: mollah
+    section_key: 4fe8c7e0f95b1e85
+    page: '36'
+  anchors:
+    card: []
+- id: tb-meningitis-F27
+  category: management
+  table: false
+  text: Avoid streptomycin in children because it can damage hearing and kidneys and the injections hurt.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c59
+- id: tb-meningitis-F28
+  category: management
+  table: false
+  text: Drug-resistant disease needs a second-line regimen including a fluoroquinolone, decided by a clinician experienced
+    in paediatric tuberculosis within a resistance programme.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c50
+    - c51
+- id: tb-meningitis-F29
+  category: management
+  table: false
+  text: Each dose should be watched being swallowed, while weight and temperature are charted to judge response.
+  source:
+  - source: who-pocket-book
+    section_key: c62f9436953ceb8d
+    page: '117'
+  anchors:
+    card:
+    - c61
+    - c62
+    - c63
+- id: tb-meningitis-F30
+  category: red_flag
+  table: false
+  text: No improvement on therapy for suspected tuberculosis calls for checking adherence, repeating investigations
+    and rethinking the diagnosis.
+  values:
+  - 1 month
+  source:
+  - source: who-pocket-book
+    section_key: c62f9436953ceb8d
+    page: '118'
+  anchors:
+    card:
+    - c66
+- id: tb-meningitis-F31
+  category: red_flag
+  table: false
+  text: Outcome is set largely by how advanced the meningitis is when treatment begins, so delay is dangerous.
+  source:
+  - source: nelson-essentials
+    section_key: 21c322447911d6bf
+    page: '457'
+  anchors:
+    card:
+    - c67
+- id: tb-meningitis-F32
+  category: management
+  table: false
+  text: Pyridoxine is not given to all, but is for children with severe malnutrition, HIV, long-standing liver disease
+    or kidney failure.
+  source:
+  - source: mollah
+    section_key: ec87041355feb344
+    page: '35'
+  anchors:
+    card:
+    - c41

@@ -1,0 +1,512 @@
+version: 1
+disease: tuberculosis
+status: draft
+card_hash: 6cb357c296f572fb51f7c9bdc87fdf627a2e5fd3b18d192aacb928e6cd6db232
+facts:
+- id: tuberculosis-F01
+  category: criteria
+  table: false
+  text: Suspect TB when cough has gone on beyond two weeks and ordinary antibiotics or bronchodilators have not
+    cleared it.
+  values:
+  - '>2 weeks'
+  source:
+  - source: mollah
+    section_key: c89548f518acc2dd
+    page: '31'
+  anchors:
+    card:
+    - c13
+- id: tuberculosis-F02
+  category: criteria
+  table: false
+  text: Unexplained fever lasting over a fortnight, once typhoid, malaria and pneumonia are ruled out, points towards
+    TB.
+  values:
+  - 38º C
+  - '> 2'
+  source:
+  - source: mollah
+    section_key: c89548f518acc2dd
+    page: '31'
+  anchors:
+    card:
+    - c14
+- id: tuberculosis-F03
+  category: criteria
+  table: false
+  text: A symptomatic child in close contact with a known TB case counts as presumptive TB and needs referral.
+  values:
+  - <15 years
+  source:
+  - source: mollah
+    section_key: c89548f518acc2dd
+    page: '31'
+  anchors:
+    card:
+    - c104
+- id: tuberculosis-F04
+  category: criteria
+  table: false
+  text: Germ proof is rarely obtained in children; diagnosis rests strongly on having at least three among contact,
+    suggestive signs, positive skin test, suggestive film and special lab results.
+  values: []
+  source:
+  - source: mollah
+    section_key: 83823dba63c86928
+    page: '32'
+  - source: mollah
+    section_key: d538cc8747ebdaba
+    page: '32'
+  anchors:
+    card:
+    - c17
+    - c18
+- id: tuberculosis-F05
+  category: feature
+  table: false
+  text: Often the only clues are faltering growth, losing weight or a long-running fever, so sputum-proven lung
+    disease is uncommon at this age.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 2109e93038ea4000
+    page: '115'
+  anchors:
+    card: []
+- id: tuberculosis-F06
+  category: feature
+  table: false
+  text: Risk rises with a smear-positive adult in the household, undernutrition, HIV, or measles during recent months.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: dd90a71e76cee7e4
+    page: '115'
+  anchors:
+    card:
+    - c8
+- id: tuberculosis-F07
+  category: exam
+  table: false
+  text: Neck nodes typical of TB are painless, firm and matted, may turn fluctuant and drain through a sinus, and
+    do not settle with antibiotics.
+  values:
+  - '>2×2 cm2'
+  source:
+  - source: mollah
+    section_key: ae0fa080eefb30eb
+    page: '32'
+  - source: mollah
+    section_key: 3037c67a0dc091bc
+    page: '174'
+  anchors:
+    card:
+    - c34
+    - c35
+- id: tuberculosis-F08
+  category: exam
+  table: false
+  text: 'Look for extrapulmonary signs: one-sided stony dull chest, abdominal distension or masses, and a swollen
+    or deformed joint, bone or spine.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: dd90a71e76cee7e4
+    page: '115'
+  anchors:
+    card:
+    - c19
+    - c22
+    - c23
+    - c39
+    - c119
+- id: tuberculosis-F09
+  category: red_flag
+  table: false
+  text: Think of TB meningitis when febrile illness with drowsiness, vomiting without loose stool, headache or fits
+    comes on over days and antibiotics do not help.
+  values: []
+  source:
+  - source: mollah
+    section_key: ae0fa080eefb30eb
+    page: '32'
+  anchors:
+    card:
+    - c114
+- id: tuberculosis-F10
+  category: criteria
+  table: false
+  text: TB meningitis should be considered with fever of two weeks, or over one week with an affected relative,
+    or coma persisting despite bacterial meningitis therapy.
+  values:
+  - 14 days
+  - '> 7 days'
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card:
+    - c24
+    - c25
+- id: tuberculosis-F11
+  category: investigation
+  table: false
+  text: In TB meningitis the spinal fluid typically shows mainly lymphocytes, raised protein and reduced sugar.
+  values:
+  - 0.8–4 g/l
+  - < 1.5 mmol/litre
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '171'
+  anchors:
+    card: []
+- id: tuberculosis-F12
+  category: investigation
+  table: false
+  text: Send early-morning fasting stomach washings on three successive days for acid-fast stain and culture, plus
+    other fluids as indicated.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '115'
+  anchors:
+    card:
+    - c51
+    - c52
+- id: tuberculosis-F13
+  category: investigation
+  table: false
+  text: A negative smear or culture cannot be used to rule the disease out in a child.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '116'
+  anchors:
+    card:
+    - c53
+- id: tuberculosis-F14
+  category: investigation
+  table: false
+  text: Supportive chest film findings are miliary shadows, lasting infiltrate or consolidation often with effusion,
+    or a primary complex.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '116'
+  anchors:
+    card:
+    - c57
+- id: tuberculosis-F15
+  category: investigation
+  table: false
+  text: Tuberculin induration above ten millimetres suggests TB; a smaller reaction in a BCG-vaccinated child is
+    inconclusive.
+  values:
+  - '> 10 mm'
+  - < 10 mm
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '116'
+  anchors:
+    card:
+    - c61
+    - c214
+- id: tuberculosis-F16
+  category: investigation
+  table: false
+  text: The skin test can be falsely negative with HIV, miliary spread, severe undernutrition or a recent attack
+    of measles.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '116'
+  anchors:
+    card:
+    - c30
+- id: tuberculosis-F17
+  category: investigation
+  table: false
+  text: Use Xpert MTB/RIF first when drug resistance or HIV co-infection is suspected, and offer HIV testing to
+    every suspected case.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 35ad52cae8f5bf5f
+    page: '116'
+  anchors:
+    card:
+    - c50
+    - c62
+    - c63
+    - c217
+- id: tuberculosis-F18
+  category: management
+  table: false
+  text: At outpatient level, a young child coughing for over a fortnight or wheezing repeatedly is referred to be
+    assessed for TB or asthma.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c159
+- id: tuberculosis-F19
+  category: management
+  table: false
+  text: Every child with acute malnutrition, severe without complications or moderate, should be checked for TB.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: f568945abeedbf9d
+    page: '8'
+  anchors:
+    card:
+    - c160
+- id: tuberculosis-F20
+  category: management
+  table: false
+  text: When suspicion is strong, or treatment for another presumed illness has failed, start a full anti-TB course
+    even without confirmation.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '116'
+  anchors:
+    card:
+    - c80
+    - c81
+- id: tuberculosis-F21
+  category: dose
+  table: false
+  text: 'First-line isoniazid: daily weight-based dosing with a ceiling.'
+  values:
+  - 10 mg/kg
+  - 10–15 mg/kg
+  - 300 mg/day
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '116'
+  anchors:
+    card:
+    - d1
+- id: tuberculosis-F22
+  category: dose
+  table: false
+  text: Rifampicin dose by body weight, capped for larger children.
+  values:
+  - 15 mg/kg
+  - 10–20 mg/kg
+  - 600 mg
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '116'
+  anchors:
+    card:
+    - d2
+- id: tuberculosis-F23
+  category: dose
+  table: false
+  text: 'Pyrazinamide and ethambutol are each given per kilogram: Z at the higher figure, E at the lower.'
+  values:
+  - 35 mg/kg
+  - 30–40 mg/kg
+  - 20 mg/kg
+  - 15–25 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '116'
+  anchors:
+    card:
+    - d3
+    - d4
+- id: tuberculosis-F24
+  category: management
+  table: false
+  text: 'Pulmonary or peripheral node TB where HIV and isoniazid resistance are low: HRZ intensive phase, then HR
+    continuation.'
+  values:
+  - 2 months
+  - 4 months
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '117'
+  anchors:
+    card:
+    - c85
+- id: tuberculosis-F25
+  category: management
+  table: false
+  text: Add ethambutol as a fourth intensive-phase drug for extensive lung disease, or in high HIV or isoniazid-resistance
+    settings.
+  values:
+  - 2 months
+  - 4 months
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '117'
+  anchors:
+    card:
+    - c84
+- id: tuberculosis-F26
+  category: management
+  table: false
+  text: Meningeal, bone or joint disease, and spinal disease with neurological deficit, need HRZE followed by a
+    long HR phase for a year in all.
+  values:
+  - 12 months
+  - 2 months
+  - 10 months
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '117'
+  anchors:
+    card:
+    - c86
+    - c205
+- id: tuberculosis-F27
+  category: dose
+  table: false
+  text: All children with TB meningitis also receive dexamethasone, later tapered off.
+  values:
+  - 0.6 mg/kg per day
+  - 2–3 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 5c8db4f75052c02d
+    page: '172'
+  anchors:
+    card:
+    - c89
+    - d5
+- id: tuberculosis-F28
+  category: dose
+  table: true
+  text: Child fixed-dose combination tablets (RHZ 75/50/150) go by weight band, from one tablet in the smallest
+    band up to four; heavier children get adult preparations.
+  values:
+  - 75/50/150
+  - 4-7
+  - 8-11
+  - 12-15
+  - 16-24
+  source:
+  - source: mollah
+    section_key: 4fe8c7e0f95b1e85
+    page: '36'
+  anchors:
+    card:
+    - d6
+    - d7
+    - d8
+    - d9
+- id: tuberculosis-F29
+  category: management
+  table: false
+  text: Streptomycin has no place in first-line therapy of childhood lung or node TB; keep it for resistant disease
+    known to be susceptible.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: d649fad080c1c2cc
+    page: '117'
+  anchors:
+    card:
+    - c122
+- id: tuberculosis-F30
+  category: red_flag
+  table: false
+  text: Proven or suspected multidrug-resistant disease needs second-line drugs, with the decision made by a clinician
+    experienced in childhood TB.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: ca810d993d7949fc
+    page: '117'
+  anchors:
+    card:
+    - c99
+    - c108
+- id: tuberculosis-F31
+  category: red_flag
+  table: false
+  text: If there is no improvement after a month of therapy for suspected TB, check adherence, investigate again
+    and rethink the diagnosis.
+  values:
+  - 1 month
+  source:
+  - source: who-pocket-book
+    section_key: c62f9436953ceb8d
+    page: '118'
+  anchors:
+    card:
+    - c141
+    - c142
+- id: tuberculosis-F32
+  category: management
+  table: false
+  text: Notify each case, watch doses being swallowed per the national programme, and screen the whole household
+    for further cases.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: c9c9192e336fd146
+    page: '118'
+  anchors:
+    card:
+    - c139
+    - c143
+    - c144
+- id: tuberculosis-F33
+  category: dose
+  table: false
+  text: Under-fives exposed at home or closely, with active disease excluded, get preventive isoniazid.
+  values:
+  - 6 months
+  - 10 mg/ kg/day
+  - 7–15 mg/kg
+  - 300 mg/day
+  source:
+  - source: who-pocket-book
+    section_key: c9c9192e336fd146
+    page: '118'
+  anchors:
+    card:
+    - c145
+    - c211
+    - d14
+- id: tuberculosis-F34
+  category: management
+  table: false
+  text: 'Newborn of a mother with active lung TB treated under two months or diagnosed postnatally: continue breastfeeding,
+    withhold BCG and give isoniazid prophylaxis.'
+  values:
+  - < 2 months
+  - 10 mg/kg
+  - 6 months
+  source:
+  - source: who-pocket-book
+    section_key: 0274bca644016797
+    page: '68'
+  anchors:
+    card:
+    - c124
+    - c127
+    - d15

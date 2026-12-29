@@ -45,6 +45,8 @@ TABLES: dict[str, frozenset[str]] = {
         "card_fields": "card_id field value conflict_flag",
         "card_citations": "card_field_id section_id page quote_hash claim_id kb_table_id figure_id page_label",
         "card_reviews": "card_id version reviewer decision notes signed_at reviewer_kind report",
+        "card_index": "card_id disease_id field item_id text embedding embedding_model content_hash",
+        "disease_sections": "disease_id section_id via",
     }.items()
 }
 JSON_COLUMNS = {("kb_tables", "content"), ("card_fields", "value"), ("card_reviews", "report")}
@@ -178,6 +180,66 @@ join sections s on s.id = ch.section_id
 join documents d on d.id = s.document_id
 join sources src on src.id = d.source_id
 where ch.id = any(%(ids)s)
+"""
+
+_INDEX_VECTOR_SQL = """
+select i.id, d.slug, i.field, i.item_id, i.text from knowledge.card_index i
+join knowledge.cards c on c.id = i.card_id and c.status = any(%(statuses)s)
+join knowledge.diseases d on d.id = i.disease_id
+where i.embedding_model = %(model)s
+order by i.embedding OPERATOR(extensions.<=>) %(vec)s::extensions.vector, i.id limit %(n)s
+"""
+
+_INDEX_TEXT_SQL = """
+with q as (select (
+    replace(plainto_tsquery('english', %(q)s)::text, '&', '|')::tsquery
+    || replace(plainto_tsquery('simple', %(q)s)::text, '&', '|')::tsquery) as tsq)
+select i.id, d.slug, i.field, i.item_id, i.text from q, knowledge.card_index i
+join knowledge.cards c on c.id = i.card_id and c.status = any(%(statuses)s)
+join knowledge.diseases d on d.id = i.disease_id
+where i.tsv @@ q.tsq and i.embedding_model = %(model)s
+order by ts_rank_cd(i.tsv, q.tsq) desc, i.id limit %(n)s
+"""
+
+_OF_DISEASE = """
+    join knowledge.sections s on s.id = ch.section_id
+    join knowledge.disease_sections ds on ds.section_id = s.id
+    join knowledge.diseases dis on dis.id = ds.disease_id and dis.slug = %(slug)s
+    join knowledge.documents d on d.id = s.document_id
+    join knowledge.sources src on src.id = d.source_id and (src.commercial_use or not %(licensed_only)s)
+"""
+
+# The disease's chunks are few, so they are ranked exactly: the HNSW index is not used.
+_SECTION_VECTOR_SQL = f"""
+with c as materialized (
+    select ch.id, ch.section_id, ch.embedding OPERATOR(extensions.<=>) %(vec)s::extensions.vector as distance
+    from knowledge.chunks ch {_OF_DISEASE}
+    where ch.embedding_model = %(model)s
+)
+select id, section_id from c order by distance, id limit %(n)s
+"""
+
+_SECTION_TEXT_SQL = f"""
+with q as (select replace(plainto_tsquery('english', %(q)s)::text, '&', '|')::tsquery as tsq)
+select ch.id, ch.section_id from q, knowledge.chunks ch {_OF_DISEASE}
+where ch.tsv @@ q.tsq and ch.embedding_model = %(model)s
+order by ts_rank_cd(ch.tsv, q.tsq) desc, ch.id limit %(n)s
+"""
+
+_SUBTREE_SQL = """
+with recursive top as (
+    select coalesce(parent_id, id) as id from knowledge.sections where id = %(id)s
+), tree as (
+    select s.id from knowledge.sections s join top on s.id = top.id
+    union all
+    select s.id from knowledge.sections s join tree on s.parent_id = tree.id
+)
+select s.id, s.parent_id, s.title, s.path, s.ordinal, s.text, s.page_start, s.page_end,
+       src.slug as source, src.title as source_title, src.commercial_use as licensed
+from tree join knowledge.sections s on s.id = tree.id
+join knowledge.documents d on d.id = s.document_id
+join knowledge.sources src on src.id = d.source_id
+order by s.seq nulls last, s.path, s.ordinal
 """
 
 _STATS_SQL = """
@@ -531,6 +593,152 @@ class KnowledgeStore:
                 params,
             ).fetchall()
         return {**stats, "section_types": dict(sorted((row["section_type"], row["n"]) for row in types))}
+
+    def section_refs(self, ids: Sequence[UUID]) -> dict[UUID, dict]:
+        """How each section is named across loads, and whether its source may be shown in a product."""
+        query = """select s.id, src.slug as source, s.path, s.ordinal, src.commercial_use as licensed
+                   from knowledge.sections s join knowledge.documents d on d.id = s.document_id
+                   join knowledge.sources src on src.id = d.source_id where s.id = any(%s)"""
+        with self._pool.connection() as conn, conn.transaction():
+            return {row.pop("id"): row for row in conn.execute(query, (list(ids),)).fetchall()}
+
+    def cited_section_diseases(self) -> dict[UUID, list[str]]:
+        """section id -> slugs of the diseases whose AI-checked or signed card cites it."""
+        query = """select c.section_id, array_agg(distinct d.slug) as slugs from knowledge.card_citations c
+                   join knowledge.card_fields f on f.id = c.card_field_id
+                   join knowledge.cards k on k.id = f.card_id and k.status in ('ai_checked', 'signed')
+                   join knowledge.diseases d on d.id = k.disease_id group by c.section_id"""
+        with self._pool.connection() as conn, conn.transaction():
+            return {row["section_id"]: row["slugs"] for row in conn.execute(query).fetchall()}
+
+    def card_hashes(self) -> dict[str, str]:
+        """disease slug -> content hash of its AI-checked card."""
+        query = """select d.slug, k.content_hash from knowledge.cards k
+                   join knowledge.diseases d on d.id = k.disease_id where k.status = 'ai_checked'"""
+        with self._pool.connection() as conn, conn.transaction():
+            return {row["slug"]: row["content_hash"] for row in conn.execute(query).fetchall()}
+
+    def current_cards(self, beta: bool = False) -> list[dict]:
+        """The served card of every disease: signed, or with `beta` the AI-checked one."""
+        statuses = ["signed", "ai_checked"] if beta else ["signed"]
+        query = """select distinct on (d.slug) c.id as card_id, c.disease_id, d.slug, c.status
+                   from knowledge.cards c join knowledge.diseases d on d.id = c.disease_id
+                   where c.status = any(%s) order by d.slug, (c.status = 'signed') desc, c.version desc"""
+        with self._pool.connection() as conn, conn.transaction():
+            return conn.execute(query, (statuses,)).fetchall()
+
+    def index_keys(self, card_id: UUID) -> set[tuple[str, str, str, str]]:
+        """(field, item_id, content_hash, embedding_model) of every indexed row of a card."""
+        query = "select field, item_id, content_hash, embedding_model from knowledge.card_index where card_id = %s"
+        with self._pool.connection() as conn, conn.transaction():
+            rows = conn.execute(query, (card_id,)).fetchall()
+        return {(r["field"], r["item_id"], r["content_hash"], r["embedding_model"]) for r in rows}
+
+    def card_index_all(self, embedding_model: str) -> list[dict]:
+        """Every indexed claim with its vector, for the offline embedding benchmark."""
+        query = (
+            "select i.id, d.slug, i.field, i.item_id, i.text, i.embedding::real[] as embedding "
+            "from knowledge.card_index i join knowledge.diseases d on d.id = i.disease_id "
+            "where i.embedding_model = %s order by d.slug, i.field, i.item_id"
+        )
+        with self._pool.connection() as conn:
+            return conn.execute(query, (embedding_model,)).fetchall()
+
+    def replace_card_index(self, card_id: UUID, disease_id: UUID, rows: Sequence[Mapping[str, Any]]) -> None:
+        """All index rows of a disease become these. Rows of an older card version go too."""
+        with self._pool.connection() as conn, conn.transaction():
+            conn.execute("delete from knowledge.card_index where disease_id = %s", (disease_id,))
+            for row in rows:
+                self._insert(conn, "card_index", {**row, "card_id": card_id, "disease_id": disease_id})
+
+    def card_index_search(
+        self,
+        query_text: str,
+        query_embedding: Sequence[float],
+        *,
+        embedding_model: str,
+        beta: bool = False,
+        limit: int = 50,
+    ) -> tuple[list[dict], list[dict]]:
+        """(by vector, by words): rows of the served cards' index, best first."""
+        params = {
+            "vec": _vector(query_embedding),
+            "q": query_text,
+            "model": embedding_model,
+            "statuses": ["signed", "ai_checked"] if beta else ["signed"],
+            "n": limit,
+        }
+        with self._pool.connection() as conn, conn.transaction():
+            conn.execute("set local statement_timeout = '10s'")
+            conn.execute("set local hnsw.ef_search = 200")
+            conn.execute("set local hnsw.iterative_scan = relaxed_order")
+            return tuple(conn.execute(q, params).fetchall() for q in (_INDEX_VECTOR_SQL, _INDEX_TEXT_SQL))
+
+    def replace_disease_sections(self, slug: str, rows: Sequence[tuple[str, str, int, str]]) -> int:
+        """rows: (source slug, section path, ordinal, via). The first `via` of a section wins."""
+        with self._pool.connection() as conn, conn.transaction():
+            disease = conn.execute("select id from knowledge.diseases where slug = %s", (slug,)).fetchone()
+            if disease is None:
+                raise ValueError(f"unknown disease: {slug}")
+            conn.execute("delete from knowledge.disease_sections where disease_id = %s", (disease["id"],))
+            written = 0
+            for source, path, ordinal, via in rows:
+                written += conn.execute(
+                    "insert into knowledge.disease_sections (disease_id, section_id, via) "
+                    "select %s, s.id, %s from knowledge.sections s "
+                    "join knowledge.documents d on d.id = s.document_id "
+                    "join knowledge.sources src on src.id = d.source_id "
+                    "where src.slug = %s and s.path = %s and s.ordinal = %s on conflict do nothing",
+                    (disease["id"], via, source, path, ordinal),
+                ).rowcount
+        return written
+
+    def section_search(
+        self,
+        query_text: str,
+        query_embedding: Sequence[float],
+        *,
+        embedding_model: str,
+        slug: str,
+        licensed_only: bool = True,
+        limit: int = 20,
+    ) -> list[UUID]:
+        """Sections of one disease that match, best first."""
+        params = {
+            "vec": _vector(query_embedding),
+            "q": query_text,
+            "model": embedding_model,
+            "slug": slug,
+            "licensed_only": licensed_only,
+            "n": limit,
+        }
+        with self._pool.connection() as conn, conn.transaction():
+            conn.execute("set local statement_timeout = '10s'")
+            rankings, section_of = [], {}
+            for q in (_SECTION_VECTOR_SQL, _SECTION_TEXT_SQL):
+                rows = conn.execute(q, params).fetchall()
+                section_of.update({r["id"]: r["section_id"] for r in rows})
+                rankings.append([r["id"] for r in rows])
+        return list(dict.fromkeys(section_of[chunk] for chunk, _ in rrf(rankings)))
+
+    def section_subtree(self, section_id: UUID) -> list[dict]:
+        """The section's parent with everything under it (or the section itself when it has no parent), in order."""
+        with self._pool.connection() as conn, conn.transaction():
+            return conn.execute(_SUBTREE_SQL, {"id": section_id}).fetchall()
+
+    def citation_rows(self, slug: str, beta: bool = False) -> list[dict]:
+        """Where each citation of the served card points: (source slug, path, ordinal, printed page)."""
+        query = """select src.slug as source, s.path, s.ordinal, c.page_label as page
+                   from knowledge.card_citations c
+                   join knowledge.card_fields f on f.id = c.card_field_id
+                   join knowledge.cards k on k.id = f.card_id and k.status = any(%s)
+                   join knowledge.diseases dis on dis.id = k.disease_id and dis.slug = %s
+                   join knowledge.sections s on s.id = c.section_id
+                   join knowledge.documents d on d.id = s.document_id
+                   join knowledge.sources src on src.id = d.source_id"""
+        statuses = ["signed", "ai_checked"] if beta else ["signed"]
+        with self._pool.connection() as conn, conn.transaction():
+            return conn.execute(query, (statuses, slug)).fetchall()
 
     def hybrid_search(
         self,

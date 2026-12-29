@@ -1,0 +1,414 @@
+version: 1
+disease: vitamin-a-deficiency
+status: draft
+card_hash: 6f19b4387a68ccf179c023ab0013a6a6035bd1a830eb23dc0ecd3d4fbb10b4e1
+facts:
+- id: vitamin-a-deficiency-F01
+  category: criteria
+  table: false
+  text: Xerophthalmia is the collective name for the eye signs produced by lack of vitamin A.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c1
+- id: vitamin-a-deficiency-F02
+  category: feature
+  table: false
+  text: Poor vision in the dark is usually the first symptom to appear.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c4
+- id: vitamin-a-deficiency-F03
+  category: exam
+  table: false
+  text: After the early visual complaint, look for dryness of the conjunctiva and then of the cornea.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c6
+- id: vitamin-a-deficiency-F04
+  category: red_flag
+  table: false
+  text: Without treatment the eye can progress to corneal ulcer, tissue death, keratomalacia and lasting scarring.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c40
+    - c41
+- id: vitamin-a-deficiency-F05
+  category: criteria
+  table: false
+  text: Early grades of eye disease are night blindness (XN), dry conjunctiva, Bitot spot and then dry cornea (X2).
+  values: []
+  source:
+  - source: mollah
+    section_key: 573244b259481beb
+    page: '79'
+  anchors:
+    card: []
+- id: vitamin-a-deficiency-F06
+  category: criteria
+  table: true
+  text: Corneal ulcer or keratomalacia is graded X3A or X3B according to whether a third of the cornea is reached;
+    XS means scar and XF fundus change.
+  values:
+  - <1/3
+  - ≥1/3
+  source:
+  - source: mollah
+    section_key: 573244b259481beb
+    page: '79'
+  anchors:
+    card: []
+- id: vitamin-a-deficiency-F07
+  category: exam
+  table: false
+  text: Outside the eye, check for rough scaly follicular skin (phrynoderma), mainly on the outer side of the limbs.
+  values: []
+  source:
+  - source: mollah
+    section_key: 573244b259481beb
+    page: '79'
+  anchors:
+    card: []
+- id: vitamin-a-deficiency-F08
+  category: feature
+  table: false
+  text: Deficiency, even when subclinical, weakens immunity and raises the chance of infection (notably measles)
+    and of death.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c42
+    - c43
+- id: vitamin-a-deficiency-F09
+  category: criteria
+  table: false
+  text: Suspect it in children with severe acute malnutrition, measles or other infections, worm infestation or
+    a poor diet.
+  values: []
+  source:
+  - source: mollah
+    section_key: ebcb814b56fc3212
+    page: '79'
+  anchors:
+    card:
+    - c10
+- id: vitamin-a-deficiency-F10
+  category: feature
+  table: false
+  text: Measles drains body stores and may be followed by night blindness, a dry cornea or corneal ulcer.
+  values: []
+  source:
+  - source: mollah
+    section_key: aaea6060bf41df58
+    page: '38'
+  anchors:
+    card: []
+- id: vitamin-a-deficiency-F11
+  category: management
+  table: false
+  text: Every grade of xerophthalmia needs vitamin A treatment, started at once and handled as urgent.
+  values: []
+  source:
+  - source: mollah
+    section_key: 88ee885ff05ad8d8
+    page: '79'
+  - source: mollah
+    section_key: b8847f52131940c6
+    page: '79'
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c11
+    - c12
+    - c13
+- id: vitamin-a-deficiency-F12
+  category: dose
+  table: false
+  text: Treatment dose of vitamin A for a child of one year or more with xerophthalmia.
+  values:
+  - ≥ 12 months
+  - 200,000 IU
+  source:
+  - source: mollah
+    section_key: 9d359280059242df
+    page: '79'
+  anchors:
+    card:
+    - d5
+- id: vitamin-a-deficiency-F13
+  category: dose
+  table: false
+  text: Infants in the second half of the first year with xerophthalmia get half the older child's amount per dose.
+  values:
+  - 6 < 12 months
+  - 100,000 IU
+  source:
+  - source: mollah
+    section_key: 9d359280059242df
+    page: '79'
+  anchors:
+    card:
+    - d4
+- id: vitamin-a-deficiency-F14
+  category: dose
+  table: false
+  text: Young infants below half a year with xerophthalmia receive the smallest treatment dose.
+  values:
+  - < 6 months
+  - 50,000 IU
+  source:
+  - source: mollah
+    section_key: 9d359280059242df
+    page: '79'
+  anchors:
+    card:
+    - d3
+- id: vitamin-a-deficiency-F15
+  category: dose
+  table: false
+  text: 'Treatment course is oral: one dose on each of two consecutive days, with a third after a gap of two weeks
+    or more.'
+  values:
+  - 2 successive days
+  - 2 weeks
+  source:
+  - source: mollah
+    section_key: 9d359280059242df
+    page: '79'
+  anchors:
+    card:
+    - c14
+    - d3
+    - d4
+    - d5
+- id: vitamin-a-deficiency-F16
+  category: dose
+  table: false
+  text: A severely malnourished child who has photophobia or xerophthalmia is dosed on days 1, 2 and 14.
+  values:
+  - days 1, 2 and 14
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c16
+    - c51
+- id: vitamin-a-deficiency-F17
+  category: dose
+  table: true
+  text: In severe acute malnutrition, give an age-banded vitamin A dose on the first day of treatment.
+  values:
+  - 0-5 months
+  - 50,000 IU
+  - 6-12 months
+  - 100,000 IU
+  - '>12 months'
+  - 200,000 IU
+  source:
+  - source: mollah
+    section_key: d5870b51610ffcab
+    page: '77'
+  anchors:
+    card: []
+- id: vitamin-a-deficiency-F18
+  category: management
+  table: false
+  text: For a clouded or ulcerated cornea, protect the eyes with saline-soaked pads held by a bandage.
+  values: []
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c17
+- id: vitamin-a-deficiency-F19
+  category: dose
+  table: false
+  text: Corneal involvement calls for chloramphenicol or tetracycline drops in both eyes.
+  values:
+  - 1 drop
+  - 2-3 hourly
+  - 7-10 days
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c19
+    - d6
+- id: vitamin-a-deficiency-F20
+  category: dose
+  table: false
+  text: Atropine drops, thrice a day for a short course, are added when the cornea is affected.
+  values:
+  - 1%
+  - 1 drop
+  - 3-5 days
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c20
+    - d7
+- id: vitamin-a-deficiency-F21
+  category: management
+  table: false
+  text: Lubricate both eyes with artificial tears when the cornea is involved.
+  values: []
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c18
+- id: vitamin-a-deficiency-F22
+  category: red_flag
+  table: false
+  text: 'Contraindicated in these damaged eyes: any steroid preparation, whether drop or ointment.'
+  values: []
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c38
+    - d7
+- id: vitamin-a-deficiency-F23
+  category: management
+  table: false
+  text: Small children may need their arms held back so that they do not harm the affected eyes.
+  values: []
+  source:
+  - source: mollah
+    section_key: bc75c7e2668fa1b1
+    page: '78'
+  anchors:
+    card:
+    - c21
+- id: vitamin-a-deficiency-F24
+  category: red_flag
+  table: false
+  text: General danger signs are inability to drink or feed, vomiting all intake, convulsions, lethargy and unconsciousness.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c30
+    - c31
+    - c32
+    - c33
+    - c34
+- id: vitamin-a-deficiency-F25
+  category: management
+  table: false
+  text: Any general danger sign means urgent hospital referral once pre-referral care is given, including preventing
+    low sugar and keeping warm.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c25
+    - c26
+    - c28
+- id: vitamin-a-deficiency-F26
+  category: dose
+  table: false
+  text: Measles or persistent diarrhoea earns an extra age-based vitamin A dose, withheld if one was received in
+    the previous month.
+  values:
+  - 6 months up to 12 months
+  - 100,000 IU
+  - 200,000 IU
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c22
+    - c37
+    - d1
+    - d2
+- id: vitamin-a-deficiency-F27
+  category: dose
+  table: false
+  text: 'Routine prevention: each child from half a year of age is supplemented twice yearly, dose by age.'
+  values:
+  - every 6 months
+  - 6 months up to 12 months
+  - 100,000 IU
+  - 200,000 IU
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c44
+    - d1
+    - d2
+- id: vitamin-a-deficiency-F28
+  category: management
+  table: false
+  text: Prevent recurrence with exclusive breastfeeding and foods such as dark leafy greens, coloured fruit, egg,
+    liver and small fish like mola.
+  values: []
+  source:
+  - source: mollah
+    section_key: 1405fb7fe3a5ef26
+    page: '80'
+  anchors:
+    card:
+    - c47
+    - c48
+- id: vitamin-a-deficiency-F29
+  category: red_flag
+  table: false
+  text: 'Too much vitamin A is harmful: headache, pseudotumor cerebri, liver injury and birth defects.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 39f10c7c83b1e62e
+    page: '117'
+  anchors:
+    card:
+    - c39

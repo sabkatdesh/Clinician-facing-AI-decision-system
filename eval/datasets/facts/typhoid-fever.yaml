@@ -1,0 +1,448 @@
+version: 1
+disease: typhoid-fever
+status: draft
+card_hash: c925ad21ecad74fa300c75166bc7a013592e8d5a02e9d285d2f4055a4e848aec
+facts:
+- id: typhoid-fever-F01
+  category: criteria
+  table: false
+  text: Suspect enteric fever in a febrile child who also has gut upset, headache, cough or a fleeting rash, more
+    so once malaria is ruled out and fever is long-standing.
+  values:
+  - ≥ 7 days
+  source:
+  - source: who-pocket-book
+    section_key: 70770393452a49ee
+    page: '180'
+  anchors:
+    card:
+    - c4
+    - c5
+- id: typhoid-fever-F02
+  category: criteria
+  table: false
+  text: A key diagnostic pointer is fever where examination reveals no clear source.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 50d8829513ffd319
+    page: '180'
+  anchors:
+    card:
+    - c6
+- id: typhoid-fever-F03
+  category: criteria
+  table: false
+  text: Meningitis should be excluded (no meningeal signs or a normal CSF tap), although a stiff neck is sometimes
+    present in enteric fever itself.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 50d8829513ffd319
+    page: '181'
+  anchors:
+    card:
+    - c31
+    - c17
+- id: typhoid-fever-F04
+  category: feature
+  table: false
+  text: 'Fever is the dominant complaint: high, long-lasting and building up slowly; a true step-ladder chart is
+    uncommon.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 013c67d13da4f783
+    page: '153'
+  anchors:
+    card:
+    - c8
+    - c9
+- id: typhoid-fever-F05
+  category: feature
+  table: false
+  text: Gut complaints vary and may be vomiting, loose stools, tummy pain or constipation, with diarrhoea early
+    and constipation later.
+  values: []
+  source:
+  - source: mollah
+    section_key: 013c67d13da4f783
+    page: '153'
+  anchors:
+    card:
+    - c10
+    - c11
+- id: typhoid-fever-F06
+  category: feature
+  table: false
+  text: Rose spots are macules or maculopapules on the lower chest and belly, seen in only a minority of patients.
+  values:
+  - 25%
+  - 7th-10th day
+  source:
+  - source: mollah
+    section_key: 013c67d13da4f783
+    page: '153'
+  anchors:
+    card:
+    - c13
+- id: typhoid-fever-F07
+  category: exam
+  table: false
+  text: Examine the abdomen for enlarged liver and spleen, distension and tenderness.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 50d8829513ffd319
+    page: '181'
+  anchors:
+    card:
+    - c18
+- id: typhoid-fever-F08
+  category: exam
+  table: false
+  text: Other supportive findings on examination are a coated tongue, pallor and sometimes jaundice.
+  values: []
+  source:
+  - source: mollah
+    section_key: 013c67d13da4f783
+    page: '153'
+  anchors:
+    card:
+    - c20
+- id: typhoid-fever-F09
+  category: feature
+  table: false
+  text: 'In young infants the illness may look unusual: sudden fever, circulatory collapse and a low body temperature.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 50d8829513ffd319
+    page: '181'
+  anchors:
+    card:
+    - c16
+- id: typhoid-fever-F10
+  category: investigation
+  table: false
+  text: Blood culture confirms the diagnosis in roughly half of cases and performs best in the first week.
+  values:
+  - 40-60%
+  - 1st week
+  source:
+  - source: mollah
+    section_key: 92136f0286284071
+    page: '154'
+  anchors:
+    card:
+    - c22
+- id: typhoid-fever-F11
+  category: investigation
+  table: false
+  text: Cultures of stool and urine turn positive later, after week one.
+  values:
+  - 1st week
+  source:
+  - source: mollah
+    section_key: 92136f0286284071
+    page: '154'
+  anchors:
+    card:
+    - c23
+- id: typhoid-fever-F12
+  category: investigation
+  table: false
+  text: White cell count is often low for the degree of fever with relative lymphocytosis, but younger children
+    may instead show a raised count.
+  values:
+  - 20,000-25,000/mm3
+  source:
+  - source: mollah
+    section_key: 92136f0286284071
+    page: '154'
+  anchors:
+    card:
+    - c25
+    - c26
+- id: typhoid-fever-F13
+  category: investigation
+  table: false
+  text: Widal antibodies appear after several days of fever; false results are common, so it cannot establish the
+    diagnosis on its own and titres count only with a matching clinical picture.
+  values:
+  - 5-7 days
+  - 1:160
+  - 1:320
+  source:
+  - source: mollah
+    section_key: 92136f0286284071
+    page: '154'
+  anchors:
+    card:
+    - c28
+    - c29
+    - c30
+- id: typhoid-fever-F14
+  category: investigation
+  table: false
+  text: Marrow culture is very sensitive and can still confirm infection late or after antibiotics have been given.
+  values: []
+  source:
+  - source: mollah
+    section_key: 92136f0286284071
+    page: '154'
+  anchors:
+    card:
+    - c24
+- id: typhoid-fever-F15
+  category: dose
+  table: false
+  text: First-line therapy is oral ciprofloxacin twice daily (another fluoroquinolone is an alternative).
+  values:
+  - 15 mg/kg
+  - 7–10 days
+  source:
+  - source: who-pocket-book
+    section_key: 1044ed5505873673
+    page: '181'
+  anchors:
+    card:
+    - d1
+    - c36
+    - c64
+    - c70
+- id: typhoid-fever-F16
+  category: management
+  table: false
+  text: A weak response to initial therapy should raise concern for a resistant organism and prompt a switch to
+    second-line drugs.
+  values:
+  - 48 h
+  source:
+  - source: who-pocket-book
+    section_key: 1044ed5505873673
+    page: '181'
+  anchors:
+    card:
+    - c43
+- id: typhoid-fever-F17
+  category: dose
+  table: false
+  text: 'Second-line option: ceftriaxone given intravenously.'
+  values:
+  - 80 mg/kg per day
+  - 5–7 days
+  source:
+  - source: who-pocket-book
+    section_key: 1044ed5505873673
+    page: '181'
+  anchors:
+    card:
+    - d2
+    - c44
+    - c66
+    - c70
+- id: typhoid-fever-F18
+  category: dose
+  table: false
+  text: 'Second-line oral option: azithromycin.'
+  values:
+  - 20 mg/kg per day
+  - 5–7 days
+  source:
+  - source: who-pocket-book
+    section_key: 1044ed5505873673
+    page: '181'
+  anchors:
+    card:
+    - d3
+    - c44
+    - c68
+    - c70
+- id: typhoid-fever-F19
+  category: management
+  table: false
+  text: Where local Salmonella resistance patterns are known, antibiotic choice should follow national susceptibility
+    guidance.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1044ed5505873673
+    page: '181'
+  anchors:
+    card:
+    - c38
+- id: typhoid-fever-F20
+  category: management
+  table: false
+  text: Multidrug-resistant disease means failure of the older first-line agents chloramphenicol, ampicillin and
+    co-trimoxazole.
+  values: []
+  source:
+  - source: mollah
+    section_key: 3cd53023bcffff49
+    page: '154'
+  anchors:
+    card:
+    - c73
+- id: typhoid-fever-F21
+  category: management
+  table: false
+  text: Give paracetamol when a high temperature is making the child distressed or uncomfortable.
+  values:
+  - ≥ 39 °C
+  source:
+  - source: who-pocket-book
+    section_key: f3ee76d85af3bf4b
+    page: '181'
+  anchors:
+    card:
+    - c39
+- id: typhoid-fever-F22
+  category: management
+  table: false
+  text: Supportive care includes extra fluids, correcting fluid and electrolyte disturbance, soft nourishing food
+    and explaining the illness to parents.
+  values: []
+  source:
+  - source: mollah
+    section_key: a6ac7cac1c21c108
+    page: '154'
+  anchors:
+    card:
+    - c40
+    - c41
+    - c42
+- id: typhoid-fever-F23
+  category: management
+  table: false
+  text: Admitted children need regular nursing observation plus medical review each day.
+  values:
+  - 3 h
+  - twice a day
+  source:
+  - source: who-pocket-book
+    section_key: 5c186e1a99921ee6
+    page: '181'
+  anchors:
+    card:
+    - c61
+- id: typhoid-fever-F24
+  category: red_flag
+  table: false
+  text: General danger signs are inability to drink or feed, vomiting all intake, convulsions, and lethargy or unconsciousness.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c49
+    - c50
+- id: typhoid-fever-F25
+  category: management
+  table: false
+  text: A child aged 2 months to 5 years showing a danger sign needs pre-referral treatment, prevention of low sugar,
+    warmth and urgent hospital transfer.
+  values:
+  - 2 months up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c47
+    - c48
+- id: typhoid-fever-F26
+  category: red_flag
+  table: false
+  text: Gut perforation typically shows as bad tummy pain with vomiting, a tender abdomen, marked paleness and shock.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1f144f86e9a96710
+    page: '181'
+  anchors:
+    card:
+    - c52
+- id: typhoid-fever-F27
+  category: management
+  table: false
+  text: 'Suspected perforation: IV access, a nasogastric tube, suitable fluids and an immediate surgical opinion.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1f144f86e9a96710
+    page: '182'
+  anchors:
+    card:
+    - c45
+- id: typhoid-fever-F28
+  category: red_flag
+  table: false
+  text: Encephalopathy may appear as irritability, confusion, delirium or stupor.
+  values: []
+  source:
+  - source: mollah
+    section_key: 013c67d13da4f783
+    page: '153'
+  anchors:
+    card:
+    - c51
+- id: typhoid-fever-F29
+  category: red_flag
+  table: false
+  text: Serious complications to watch for include intestinal bleeding, shock, heart failure, pneumonia, bone infection
+    and anaemia.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 1f144f86e9a96710
+    page: '181'
+  - source: mollah
+    section_key: db763287d68265b5
+    page: '154'
+  anchors:
+    card:
+    - c54
+    - c57
+    - c58
+    - c59
+    - c60
+- id: typhoid-fever-F30
+  category: dose
+  table: false
+  text: 'For shock or encephalopathy add dexamethasone to the antibiotic: a loading dose of 3 mg/kg, then 1 mg/kg
+    six-hourly.'
+  values:
+  - 3 mg/kg
+  - 1 mg/kg
+  - 6 hour
+  - 48 hours
+  source:
+  - source: mollah
+    section_key: 32a58975fc95a8f0
+    page: '154'
+  anchors:
+    card:
+    - c46
+    - d9
+    - d10
+- id: typhoid-fever-F31
+  category: feature
+  table: false
+  text: Relapse can follow a few weeks after illness in a minority of children, even though outlook with early antibiotics
+    is very good.
+  values:
+  - 1-3 weeks
+  - 10-20%
+  source:
+  - source: mollah
+    section_key: 364d419826d135d4
+    page: '154'
+  anchors:
+    card:
+    - c62
+    - c63

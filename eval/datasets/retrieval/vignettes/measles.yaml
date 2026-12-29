@@ -1,0 +1,35 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "measles-v1"
+    expected: "measles"
+    lang: "en"
+    findings:
+      age_months: 20
+      sex: "F"
+      complaint: "High fever for 5 days and spots all over since yesterday"
+      positives: ["spots began at the hairline and back of the ears, now on the chest and tummy", "flat and slightly raised red spots, some joined together", "dry cough", "blocked and dripping nose", "both eyes red and watering", "tiny white grains inside the cheek", "did not get the injection due at 9 months"]
+      negatives: ["no blisters", "no bleeding from gums or skin", "no neck stiffness", "drinking well", "no chest indrawing"]
+      vitals: {temp_c: 39.4, rr: 34, hr: 138}
+
+  - id: "measles-v2"
+    expected: "measles"
+    lang: "banglish"
+    findings:
+      age_months: 10
+      sex: "M"
+      complaint: "3 din dhore jor, sordi ar kashi"
+      positives: ["nak diye pani porche", "chokh lal, pani porche, alo te takate chay na", "galer vitorer dike chhoto chhoto sada dana", "10-12 din age pasher barir ek bacchar jor ar gaye lal dana chilo", "khawa ektu kome geche", "khitkhite"]
+      negatives: ["gaye ekhono kono dana ba rash nai", "shash koshto nai", "khichuni hoy nai", "kan diye kichu porche na", "ghar shokto na"]
+      vitals: {temp_c: 38.8, rr: 40, hr: 142}
+
+  - id: "measles-v3"
+    expected: "measles"
+    lang: "bn"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "জ্বর ও গায়ে দানার পর বাচ্চা নেতিয়ে পড়েছে, কিছু খেতে পারছে না"
+      positives: ["চার দিন জ্বরের পর কানের পেছন থেকে লাল দানা শুরু হয়ে সারা গায়ে ছড়িয়েছে", "কাশি ও নাক দিয়ে পানি", "চোখ লাল, পুঁজের মতো ময়লা জমে", "একটি চোখের কালো মণি ঘোলা দেখাচ্ছে", "মুখের ভেতরে গভীর ও দুর্গন্ধযুক্ত ঘা", "ডাকলে ঠিকমতো সাড়া দিচ্ছে না, ঝিমাচ্ছে", "শ্বাস দ্রুত, বুকের নিচের অংশ দেবে যাচ্ছে", "শরীর খুব শুকনো, বাহু চিকন", "কোনো টিকা কার্ড নেই, ৯ মাসের টিকা দেওয়া হয়নি"]
+      negatives: ["চামড়ায় রক্তক্ষরণের দাগ নেই", "ফোসকা নেই", "হাত-পা ফোলা নেই"]
+      vitals: {temp_c: 39.6, rr: 56, hr: 164}

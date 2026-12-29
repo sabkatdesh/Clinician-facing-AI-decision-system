@@ -50,18 +50,11 @@ def _crag(prompt: str) -> str:
     return json.dumps(reply)
 
 
-def _chapters() -> str:
-    match = {"disease_name": "synthetic", "matched_chapters": [{"chapter_number": 1, "chapter_title": "synthetic"}]}
-    return json.dumps(dict.fromkeys(("primary_disease", "alternative_disease_1", "alternative_disease_2"), match))
-
-
 def reply_for(prompt: str) -> str:
     if "step_1_summarize_rag" in prompt:
         if os.getenv("FAKE_CRAG_SLEEP"):
             time.sleep(float(os.environ["FAKE_CRAG_SLEEP"]))
         return _crag(prompt)
-    if "matched_chapters" in prompt:
-        return _chapters()
     if "step_6_generate_provisional_diagnosis" in prompt:
         return _fixture("exam_cot_valid.json")
     if "rs_examination" in prompt:

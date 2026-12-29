@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "dengue-v1"
+    expected: "dengue"
+    lang: "en"
+    findings:
+      age_months: 108
+      sex: "M"
+      complaint: "Very high fever for 3 days"
+      positives: ["fever started suddenly and stays high", "bad headache and pain behind both eyes", "aching legs, back and joints", "vomited twice", "face and chest look flushed", "a few tiny red dots on the forearm after BP cuff", "lives in a town where many neighbours had fever this month"]
+      negatives: ["no cough or runny nose", "no stiff neck", "no burning on passing urine", "no belly tenderness", "no bleeding from gums or nose"]
+      vitals: {temp_c: 39.6, rr: 24, hr: 112}
+  - id: "dengue-v2"
+    expected: "dengue"
+    lang: "banglish"
+    findings:
+      age_months: 8
+      sex: "F"
+      complaint: "2 din dhore jor, khete chay na"
+      positives: ["hotath beshi jor", "khub kannakati ar khitkhite", "buker dudh kom tanche", "4 bar patla paykhana", "2 bar bomi", "gaye halka lalche bhab", "bari te ar ekjoner o jor"]
+      negatives: ["kashi ba shash koshto nei", "kan theke pani porche na", "brommotalu fula na", "khichuni hoyni"]
+      vitals: {temp_c: 39.1, rr: 40, hr: 150}
+  - id: "dengue-v3"
+    expected: "dengue"
+    lang: "bn"
+    findings:
+      age_months: 84
+      sex: "F"
+      complaint: "৫ দিন আগে জ্বর শুরু, আজ জ্বর কমেছে কিন্তু বাচ্চা নেতিয়ে পড়েছে"
+      positives: ["তীব্র পেট ব্যথা", "বারবার বমি", "হাত-পা ঠান্ডা ও ভেজা ভেজা", "আঙুলে চাপ দিলে রং ফিরতে ৪ সেকেন্ড লাগে", "নাড়ি দুর্বল ও দ্রুত", "রক্তচাপ ৮৬/৭০", "মাড়ি থেকে রক্ত পড়ছে", "কালো পায়খানা", "পেট ফুলে আছে, ডান দিকের বুকে শ্বাসের শব্দ কম", "সকাল থেকে প্রায় প্রস্রাব হয়নি", "অস্থিরতা"]
+      negatives: ["ঘাড় শক্ত নয়", "খিঁচুনি হয়নি", "কাশি নেই"]
+      vitals: {temp_c: 36.8, rr: 40, hr: 146}

@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "thalassemia-q1", disease: "thalassemia", text: "pale child with big spleen, how to confirm thalassaemia major?", lang: "en", fact_ids: ["thalassemia-F02", "thalassemia-F03", "thalassemia-F04", "thalassemia-F05", "thalassemia-F08", "thalassemia-F09", "thalassemia-F10", "thalassemia-F11", "thalassemia-F12"]}
+  - {id: "thalassemia-q2", disease: "thalassemia", text: "thal major transfusion Hb target and when to start iron chelation", lang: "en", fact_ids: ["thalassemia-F14", "thalassemia-F15", "thalassemia-F16", "thalassemia-F17", "thalassemia-F18", "thalassemia-F19", "thalassemia-F20", "thalassemia-F21"]}
+  - {id: "thalassemia-q3", disease: "thalassemia", text: "splenectomy in thalassaemia: indication, vaccines, penicillin dose after", lang: "en", fact_ids: ["thalassemia-F22", "thalassemia-F23", "thalassemia-F24"]}
+  - {id: "thalassemia-q4", disease: "thalassemia", text: "থ্যালাসেমিয়ার বাচ্চার কোন কোন বিপদচিহ্ন বা জটিলতা খেয়াল করব?", lang: "bn", fact_ids: ["thalassemia-F01", "thalassemia-F06", "thalassemia-F07"]}
+  - {id: "thalassemia-q5", disease: "thalassemia", text: "thalassemia bacchar follow up ki ki, BMT kokhon, family ke ki counsel korbo?", lang: "banglish", fact_ids: ["thalassemia-F13", "thalassemia-F25", "thalassemia-F26", "thalassemia-F27"]}

@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "vitamin-a-deficiency-q1", disease: "vitamin-a-deficiency", text: "vitamin A dose for xerophthalmia by age and schedule", lang: "en", fact_ids: ["vitamin-a-deficiency-F11", "vitamin-a-deficiency-F12", "vitamin-a-deficiency-F13", "vitamin-a-deficiency-F14", "vitamin-a-deficiency-F15", "vitamin-a-deficiency-F16", "vitamin-a-deficiency-F29"]}
+  - {id: "vitamin-a-deficiency-q2", disease: "vitamin-a-deficiency", text: "corneal ulcer in SAM child, eye care? what to avoid", lang: "en", fact_ids: ["vitamin-a-deficiency-F04", "vitamin-a-deficiency-F16", "vitamin-a-deficiency-F17", "vitamin-a-deficiency-F18", "vitamin-a-deficiency-F19", "vitamin-a-deficiency-F20", "vitamin-a-deficiency-F21", "vitamin-a-deficiency-F22", "vitamin-a-deficiency-F23"]}
+  - {id: "vitamin-a-deficiency-q3", disease: "vitamin-a-deficiency", text: "eye signs and WHO staging of vitamin A deficiency", lang: "en", fact_ids: ["vitamin-a-deficiency-F01", "vitamin-a-deficiency-F02", "vitamin-a-deficiency-F03", "vitamin-a-deficiency-F05", "vitamin-a-deficiency-F06", "vitamin-a-deficiency-F07"]}
+  - {id: "vitamin-a-deficiency-q4", disease: "vitamin-a-deficiency", text: "হাম বা দীর্ঘদিনের ডায়রিয়ায় ভিটামিন এ কত দেব, আর রুটিন সাপ্লিমেন্ট কীভাবে?", lang: "bn", fact_ids: ["vitamin-a-deficiency-F10", "vitamin-a-deficiency-F26", "vitamin-a-deficiency-F27", "vitamin-a-deficiency-F28"]}
+  - {id: "vitamin-a-deficiency-q5", disease: "vitamin-a-deficiency", text: "baccha rate dekhte pay na, kader risk beshi ar kokhon urgent refer korbo?", lang: "banglish", fact_ids: ["vitamin-a-deficiency-F02", "vitamin-a-deficiency-F08", "vitamin-a-deficiency-F09", "vitamin-a-deficiency-F24", "vitamin-a-deficiency-F25"]}

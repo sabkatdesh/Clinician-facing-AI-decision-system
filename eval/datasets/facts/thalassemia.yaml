@@ -1,0 +1,387 @@
+version: 1
+disease: thalassemia
+status: draft
+card_hash: e2c17f0040a853802ff719badab4eaf6d75a5c79d84ffc06bf61408a603d7b93
+facts:
+- id: thalassemia-F01
+  category: red_flag
+  table: false
+  text: In a child under five, inability to drink, persistent vomiting of all intake, fits, or reduced consciousness
+    calls for urgent pre-referral care and immediate hospital transfer.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c80
+    - c96
+    - c97
+    - c82
+    - c83
+- id: thalassemia-F02
+  category: feature
+  table: false
+  text: A baby with the major beta form can look well at birth, with marked anaemia appearing before the first birthday.
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '183'
+  anchors:
+    card:
+    - c12
+- id: thalassemia-F03
+  category: feature
+  table: false
+  text: Usual complaints are worsening paleness, tiredness with exercise, poor weight and height gain, repeated
+    infections and a heavy uncomfortable belly.
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '183'
+  anchors:
+    card:
+    - c13
+    - c14
+    - c15
+- id: thalassemia-F04
+  category: exam
+  table: false
+  text: 'Marrow expansion changes the face: bulging forehead and parietal bones, flat nasal bridge, high cheekbones
+    and crowded or crooked jaws and teeth.'
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '184'
+  anchors:
+    card:
+    - c17
+- id: thalassemia-F05
+  category: exam
+  table: false
+  text: Examination typically shows pallor, slight icterus, a greenish-brown skin tone, stunting and very large
+    liver and spleen.
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '184'
+  anchors:
+    card:
+    - c16
+    - c18
+    - c19
+    - c25
+    - c26
+- id: thalassemia-F06
+  category: red_flag
+  table: false
+  text: Breathing difficulty in an affected child may signal heart failure from profound anaemia.
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '183'
+  anchors:
+    card:
+    - c87
+- id: thalassemia-F07
+  category: red_flag
+  table: false
+  text: Iron overload damages the heart, liver and endocrine glands, so look for cardiomyopathy or arrhythmia, chronic
+    liver disease, diabetes, low thyroid function and delayed puberty.
+  source:
+  - source: mollah
+    section_key: 1b109c769f2d9ef7
+    page: '183'
+  anchors:
+    card:
+    - c103
+    - c118
+    - c119
+- id: thalassemia-F08
+  category: investigation
+  table: false
+  text: The blood film in the major form is small-celled and pale, with great variation in size and shape, target
+    cells, teardrop forms, fragments and nucleated red cells.
+  source:
+  - source: mollah
+    section_key: 868643ece37ebef2
+    page: '184'
+  anchors:
+    card:
+    - c33
+- id: thalassemia-F09
+  category: investigation
+  table: false
+  text: Iron studies in the major form show raised serum iron, ferritin and transferrin saturation with a low binding
+    capacity, unlike iron lack.
+  source:
+  - source: mollah
+    section_key: 868643ece37ebef2
+    page: '184'
+  anchors:
+    card:
+    - c35
+    - c122
+- id: thalassemia-F10
+  category: criteria
+  table: false
+  text: Haemoglobin electrophoresis supporting beta major disease has little or no adult haemoglobin A, with increased
+    fetal and A2 fractions.
+  source:
+  - source: mollah
+    section_key: 868643ece37ebef2
+    page: '184'
+  anchors:
+    card:
+    - c11
+- id: thalassemia-F11
+  category: criteria
+  table: false
+  text: Compound HbE and beta thalassaemia inheritance can behave like the major form, with severe anaemia needing
+    lifelong regular blood.
+  source:
+  - source: mollah
+    section_key: cc7db4663153affb
+    page: '182'
+  anchors:
+    card:
+    - c7
+- id: thalassemia-F12
+  category: criteria
+  table: false
+  text: Trait carriers have mild microcytic anaemia with raised red cell count; an MCV to RBC ratio below the Mentzer
+    cut-off suggests trait.
+  values:
+  - '12.5'
+  source:
+  - source: nelson-essentials
+    section_key: 3157bdb6c7a5c91b
+    page: '571'
+  anchors:
+    card:
+    - c47
+    - c48
+- id: thalassemia-F13
+  category: management
+  table: false
+  text: A carrier child with the minor form needs no therapy.
+  source:
+  - source: nelson-essentials
+    section_key: 36ecee82fa1d1654
+    page: '571'
+  anchors:
+    card:
+    - c50
+- id: thalassemia-F14
+  category: management
+  table: false
+  text: Care of the major form is regular transfusion with joint input from paediatric, haematology, psychology
+    and transfusion staff, plus family and genetic counselling.
+  source:
+  - source: mollah
+    section_key: 3b29dd407e50ca62
+    page: '186'
+  anchors:
+    card:
+    - c54
+    - c78
+    - c74
+- id: thalassemia-F15
+  category: management
+  table: false
+  text: 'Transfusion targets: keep haemoglobin before each session above the lower threshold, reach about the upper
+    level afterwards, and average the middle figure.'
+  values:
+  - 9-10.5 gm/dl
+  - 15 gm/dl
+  - 12.5 gm/dl
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c56
+    - cf3
+- id: thalassemia-F16
+  category: management
+  table: false
+  text: Coexisting heart disease justifies a higher haemoglobin level before transfusing.
+  values:
+  - 11-12 gm/dl
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c57
+- id: thalassemia-F17
+  category: management
+  table: false
+  text: Preferred products are leucocyte-reduced packed cells, or washed, frozen or young red cells.
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c58
+- id: thalassemia-F18
+  category: management
+  table: false
+  text: Begin iron-removing therapy once the child has had a number of transfusions in this range, or when ferritin
+    passes the threshold.
+  values:
+  - 10-20 transfusions
+  - '>1000 ng/ml'
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c59
+    - cf1
+- id: thalassemia-F19
+  category: management
+  table: false
+  text: Chelator options are desferrioxamine, deferiprone and deferasirox, used singly or combined, with combinations
+    working better.
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c60
+    - c61
+- id: thalassemia-F20
+  category: dose
+  table: false
+  text: Vitamin C supplement is given alongside the desferrioxamine infusion to boost urinary iron removal.
+  values:
+  - 2-3 mg/kg/day
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - d1
+    - c64
+    - c65
+- id: thalassemia-F21
+  category: management
+  table: false
+  text: Never give iron supplements to a child with this disorder; limiting red meat and liver is also advised.
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '186'
+  anchors:
+    card:
+    - c98
+    - c62
+- id: thalassemia-F22
+  category: criteria
+  table: false
+  text: Consider spleen removal for high yearly packed cell need, or a huge spleen causing pain, early fullness
+    or risk of rupture.
+  values:
+  - 200 ml
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '187'
+  anchors:
+    card:
+    - c67
+    - c68
+- id: thalassemia-F23
+  category: management
+  table: false
+  text: Before splenectomy the child must be old enough and be immunised ahead of surgery against pneumococcus,
+    Hib and meningococcus.
+  values:
+  - 5 years
+  - Four weeks
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '187'
+  anchors:
+    card:
+    - c99
+    - c86
+- id: thalassemia-F24
+  category: dose
+  table: false
+  text: After splenectomy, oral penicillin V prophylaxis continues for life, with the amount set by whether the
+    child is under or over two.
+  values:
+  - <2 years
+  - 125 mg every 12 hours
+  - '>2 years'
+  - 250 mg every 12 hours
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '187'
+  anchors:
+    card:
+    - d2
+    - d3
+    - c69
+- id: thalassemia-F25
+  category: management
+  table: false
+  text: Follow-up includes monthly blood counts; ferritin, sugar, liver enzyme, albumin and creatinine quarterly;
+    and heart, viral infection and hormone screening at longer intervals.
+  values:
+  - Every 3
+  - Every 6
+  source:
+  - source: mollah
+    section_key: c0fa56c1f7d9ea1b
+    page: '187'
+  anchors:
+    card:
+    - c110
+    - c111
+    - c112
+    - c113
+    - c114
+- id: thalassemia-F26
+  category: management
+  table: false
+  text: Stem cell transplant from a matched sibling offers cure, with the best odds if done before the liver enlarges
+    or becomes fibrotic, so refer early.
+  values:
+  - '>90%'
+  source:
+  - source: mollah
+    section_key: 8a13d0bdae7ba5e7
+    page: '187'
+  anchors:
+    card:
+    - c71
+- id: thalassemia-F27
+  category: management
+  table: false
+  text: Prevention relies on finding carriers, counselling before marriage and fetal diagnosis by chorionic villus
+    DNA testing in early pregnancy.
+  values:
+  - 8-11th weeks
+  source:
+  - source: mollah
+    section_key: 221b10818f41e2eb
+    page: '187'
+  anchors:
+    card:
+    - c75
+    - c76
+    - c77

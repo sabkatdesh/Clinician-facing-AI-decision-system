@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: severe-acute-malnutrition-v1
+    expected: severe-acute-malnutrition
+    lang: en
+    findings:
+      age_months: 16
+      sex: M
+      complaint: "Getting thinner over three months, cries a lot"
+      positives: ["ribs and shoulder bones stick out", "loose folds of skin on buttocks and thighs", "face looks like an old man", "upper arm extremely thin", "stopped breast milk early, fed mostly thin rice water", "repeated loose stools in recent months"]
+      negatives: ["no swelling of feet", "no fast breathing", "no convulsion"]
+      vitals: {temp_c: 36.4, rr: 32, hr: 112}
+  - id: severe-acute-malnutrition-v2
+    expected: severe-acute-malnutrition
+    lang: banglish
+    findings:
+      age_months: 28
+      sex: F
+      complaint: "Dui pa fule gese, khete chay na"
+      positives: ["dui payer pata te chap dile gorto hoye thake", "gal gol-gal dekhay", "chul patla ar lalche, tan dile uthe ashe", "chupchap, khelte chay na", "mainly bhat ar suji khay, mach dim dud prai na"]
+      negatives: ["prosrab e fena ba rokto nai", "shash koshto nai", "jor nai"]
+      vitals: {temp_c: 36.6, rr: 28, hr: 108}
+  - id: severe-acute-malnutrition-v3
+    expected: severe-acute-malnutrition
+    lang: bn
+    findings:
+      age_months: 20
+      sex: M
+      complaint: "নেতিয়ে পড়েছে, কিছু খাচ্ছে না"
+      positives: ["ডাকলে ঠিকমতো সাড়া দেয় না", "হাত-পা ঠান্ডা", "দুই পা ও মুখ ফোলা", "উরু আর কুঁচকিতে চামড়া উঠে কাঁচা ঘা", "বুক ও বাহু খুব শুকনা", "চার দিন ধরে পাতলা পায়খানা", "চোখ শুকনা, আলোতে চোখ খুলতে চায় না"]
+      negatives: ["খিঁচুনি হয়নি", "ঘাড় শক্ত নয়"]
+      vitals: {temp_c: 34.8, rr: 46, hr: 156}

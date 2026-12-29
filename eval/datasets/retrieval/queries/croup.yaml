@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: croup-q1, disease: croup, text: "croup steroid and adrenaline neb dose? how long to observe after?", lang: en, fact_ids: [croup-F22, croup-F23, croup-F24, croup-F25, croup-F26, croup-F27, croup-F28]}
+  - {id: croup-q2, disease: croup, text: "barking cough with stridor, how to grade severity and when to admit or refer?", lang: en, fact_ids: [croup-F01, croup-F02, croup-F03, croup-F04, croup-F05, croup-F06, croup-F07, croup-F08, croup-F09, croup-F21]}
+  - {id: croup-q3, disease: croup, text: "stridor child, croup vs epiglottitis, foreign body, diphtheria? any test needed?", lang: en, fact_ids: [croup-F14, croup-F15, croup-F16, croup-F17, croup-F18, croup-F19, croup-F20]}
+  - {id: croup-q4, disease: croup, text: "ক্রুপে ভর্তি বাচ্চার supportive care কী? অ্যান্টিবায়োটিক, অক্সিজেন, স্যালাইন লাগবে?", lang: bn, fact_ids: [croup-F29, croup-F30, croup-F31, croup-F32, croup-F33, croup-F34, croup-F12]}
+  - {id: croup-q5, disease: croup, text: "croup kon boyoshe beshi hoy, ki ki sign dekhbo?", lang: banglish, fact_ids: [croup-F10, croup-F11, croup-F13, croup-F01]}

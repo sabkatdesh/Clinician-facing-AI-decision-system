@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: "preterm-low-birth-weight-v1"
+    expected: "preterm-low-birth-weight"
+    lang: "en"
+    findings:
+      age_months: 0
+      sex: "F"
+      complaint: "Born at home this morning, came about two months before the expected date, very tiny and not sucking well"
+      positives: ["looks much smaller than a usual newborn", "skin thin and shiny, veins easy to see", "ears very soft and stay folded", "almost no lines on the bottom of the feet", "arms and legs lie floppy", "weak suck at the breast", "hands and feet cold"]
+      negatives: ["no fits", "no visible birth defect", "no bluish lips", "no bad-smelling discharge from the cord"]
+      vitals: {temp_c: 35.8, rr: 52, hr: 148}
+  - id: "preterm-low-birth-weight-v2"
+    expected: "preterm-low-birth-weight"
+    lang: "banglish"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "5 din boyos, dudh tante tante ghumiye pore, ma bolche baby shomoyer mash khanek age hoyeche"
+      positives: ["onno notun bacchar cheye chhoto ar patla", "buker dudh olpo kichukkhon tene chhere dey", "kaporer vitore na rakhle haat paa thanda hoye jay", "kanna durbol", "buker boTa-r gota khub chhoto", "payer talay dag khub kom"]
+      negatives: ["khichuni nai", "bomi nai", "pet fula nai", "buk debe jay na", "nabhi lal na"]
+      vitals: {temp_c: 36.2, rr: 48, hr: 142}
+  - id: "preterm-low-birth-weight-v3"
+    expected: "preterm-low-birth-weight"
+    lang: "bn"
+    findings:
+      age_months: 0
+      sex: "M"
+      complaint: "সময়ের প্রায় আড়াই মাস আগে জন্ম, জন্মের কয়েক ঘণ্টার মধ্যে শ্বাসকষ্ট, মাঝে মাঝে দম বন্ধ হয়ে যাচ্ছে"
+      positives: ["খুবই ছোট আকারের শিশু", "দ্রুত শ্বাস নিচ্ছে", "প্রতি শ্বাসে কোঁকানোর শব্দ", "বুকের নিচের অংশ ভেতরে দেবে যাচ্ছে", "ঠোঁট ও জিভ নীলচে", "প্রায় আধা মিনিট শ্বাস বন্ধ থাকতে দেখা গেছে", "বুকের দুধ টানতে পারছে না", "শরীর ঠান্ডা ও নেতানো", "চামড়া পাতলা ও চকচকে"]
+      negatives: ["খিঁচুনি নেই", "পেট ফোলা নেই", "পায়খানায় রক্ত নেই"]
+      vitals: {temp_c: 35.0, rr: 76, hr: 168}

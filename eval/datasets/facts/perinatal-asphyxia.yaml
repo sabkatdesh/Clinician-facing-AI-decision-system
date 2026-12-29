@@ -1,0 +1,403 @@
+version: 1
+disease: perinatal-asphyxia
+status: draft
+card_hash: 3cd0e9c54bff34e8f0512c8409cdeb850347a59c446b65a08f47b8aa6ae6fafa
+facts:
+- id: perinatal-asphyxia-F01
+  category: criteria
+  table: false
+  text: The condition means fetal gas exchange was compromised, causing low oxygen, raised CO2 and acidosis, so
+    the baby cannot start or keep up breathing at birth.
+  source:
+  - source: mollah
+    section_key: e36b326e4a9475f0
+    page: '53'
+  anchors:
+    card:
+    - c1
+    - c2
+- id: perinatal-asphyxia-F02
+  category: criteria
+  table: false
+  text: 'Stage I encephalopathy: the newborn is over-alert and irritable, pupils are wide, Moro is brisk and tone
+    is normal, usually lasting under a day.'
+  values:
+  - <24 hours
+  source:
+  - source: mollah
+    section_key: e5272ef890acc910
+    page: '54'
+  anchors:
+    card:
+    - c9
+- id: perinatal-asphyxia-F03
+  category: criteria
+  table: false
+  text: Stage II encephalopathy is marked by fits, lethargy, a feeble Moro, mildly reduced tone and small pupils.
+  source:
+  - source: mollah
+    section_key: e5272ef890acc910
+    page: '54'
+  anchors:
+    card:
+    - c10
+- id: perinatal-asphyxia-F04
+  category: criteria
+  table: false
+  text: Stage III encephalopathy shows coma, flaccidity, no primitive reflexes, little or no spontaneous movement
+    and pupils of different size.
+  source:
+  - source: mollah
+    section_key: e5272ef890acc910
+    page: '54'
+  anchors:
+    card:
+    - c11
+- id: perinatal-asphyxia-F05
+  category: feature
+  table: false
+  text: At delivery an affected baby may not cry or breathe, may make only feeble efforts, or may gasp with long
+    gaps.
+  source:
+  - source: mollah
+    section_key: 61e2606d581965c0
+    page: '54'
+  anchors:
+    card:
+    - c13
+- id: perinatal-asphyxia-F06
+  category: feature
+  table: false
+  text: Risk rises with maternal illness such as hypertension, eclampsia or diabetes, obstructed or long labour,
+    uterine rupture, abruption, and cord prolapse or cord round the neck.
+  source:
+  - source: mollah
+    section_key: 37678d40e07f44f2
+    page: '53'
+  anchors:
+    card:
+    - c21
+    - c22
+- id: perinatal-asphyxia-F07
+  category: feature
+  table: false
+  text: Fits due to hypoxic brain injury typically begin about half a day to a day after birth and often respond
+    poorly to usual anticonvulsant doses.
+  values:
+  - 12-24 hours
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c19
+- id: perinatal-asphyxia-F08
+  category: feature
+  table: false
+  text: 'Newborn fits can be subtle: pauses in breathing, eye deviation, blinking, tongue thrusting or staring rather
+    than obvious tonic-clonic movements.'
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c20
+- id: perinatal-asphyxia-F09
+  category: exam
+  table: false
+  text: Examine for pallor, slow heart rate, slow capillary refill and low muscle tone in an affected newborn.
+  values:
+  - <100 beats/ min
+  - '> 3 sec'
+  source:
+  - source: mollah
+    section_key: 61e2606d581965c0
+    page: '54'
+  anchors:
+    card:
+    - c14
+    - c15
+    - c82
+- id: perinatal-asphyxia-F10
+  category: exam
+  table: false
+  text: Jitteriness is fine and rapid, set off by stimuli and stopped by holding the limb, which helps separate
+    it from a true fit.
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c37
+- id: perinatal-asphyxia-F11
+  category: exam
+  table: false
+  text: Look beyond the brain for injury to kidneys (low urine output), heart, lungs, gut, liver and adrenals.
+  source:
+  - source: mollah
+    section_key: 641b9f5ed509a1d3
+    page: '54'
+  anchors:
+    card:
+    - c92
+    - c16
+- id: perinatal-asphyxia-F12
+  category: investigation
+  table: false
+  text: In a fitting baby check capillary glucose at once, then sodium, calcium and bilirubin; culture blood and
+    CSF if infection is possible.
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  anchors:
+    card:
+    - c26
+    - c29
+    - c30
+- id: perinatal-asphyxia-F13
+  category: investigation
+  table: false
+  text: After resuscitation keep watching breathing, cyanosis, heart rate, BP, capillary refill, urine output, creatinine
+    and capillary glucose, with blood gas if required.
+  source:
+  - source: mollah
+    section_key: 88c5d4dd2f772e89
+    page: '55'
+  anchors:
+    card:
+    - c27
+    - c28
+- id: perinatal-asphyxia-F14
+  category: management
+  table: false
+  text: A newborn who is apnoeic or only gasping after drying and stimulation needs bag-and-mask positive pressure
+    ventilation started in the first minute of life.
+  values:
+  - 1 min
+  source:
+  - source: who-pocket-book
+    section_key: 27cebc6a07fdcd38
+    page: '47'
+  anchors:
+    card:
+    - c45
+- id: perinatal-asphyxia-F15
+  category: management
+  table: false
+  text: Begin ventilation with room air above 32 weeks of gestation; for very preterm babies 30% oxygen is preferred
+    where available.
+  values:
+  - '> 32 weeks'
+  - 30% oxygen
+  source:
+  - source: who-pocket-book
+    section_key: 27cebc6a07fdcd38
+    page: '47'
+  anchors:
+    card:
+    - c46
+    - d13
+- id: perinatal-asphyxia-F16
+  category: management
+  table: false
+  text: Add chest compressions when the heart rate stays under 60 despite effective ventilation, using three compressions
+    to each breath.
+  values:
+  - < 60/min
+  - 30–60 s
+  - 90 compressions
+  - 30 breaths/min
+  source:
+  - source: who-pocket-book
+    section_key: d2337e6dd2ce0bd4
+    page: '48'
+  anchors:
+    card:
+    - c48
+    - c104
+- id: perinatal-asphyxia-F17
+  category: management
+  table: false
+  text: Bag ventilation is given at a newborn rate with visible chest rise, keeping the head only slightly extended.
+  values:
+  - 40–60 breaths/min
+  source:
+  - source: who-pocket-book
+    section_key: d2337e6dd2ce0bd4
+    page: '48'
+  anchors:
+    card:
+    - c47
+    - c44
+    - d13
+- id: perinatal-asphyxia-F18
+  category: management
+  table: false
+  text: Stop resuscitation if no heartbeat or breathing persists past 10 minutes, or if breathing is absent and
+    heart rate stays low after 20 minutes of effective effort.
+  values:
+  - 10 min
+  - 20 min
+  - 60/min
+  source:
+  - source: who-pocket-book
+    section_key: 86e249d7e7bef46a
+    page: '50'
+  anchors:
+    card:
+    - c78
+    - cf2a
+- id: perinatal-asphyxia-F19
+  category: management
+  table: false
+  text: A baby who cannot suck should get the mother's expressed milk by nasogastric tube, watching for slow gastric
+    emptying and regurgitation.
+  source:
+  - source: who-pocket-book
+    section_key: dce953e4a70004ca
+    page: '52'
+  anchors:
+    card:
+    - c68
+- id: perinatal-asphyxia-F20
+  category: management
+  table: false
+  text: Post-resuscitation care includes warmth and restricting total daily intravenous fluid, while maintaining
+    electrolytes, calcium and glucose.
+  values:
+  - 10-20%
+  source:
+  - source: mollah
+    section_key: 88c5d4dd2f772e89
+    page: '55'
+  anchors:
+    card:
+    - c69
+    - c103
+- id: perinatal-asphyxia-F21
+  category: management
+  table: false
+  text: A young infant with danger signs is admitted and covered with ampicillin or penicillin plus gentamicin.
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c75
+    - c57
+- id: perinatal-asphyxia-F22
+  category: red_flag
+  table: false
+  text: Give nasal prong oxygen for cyanosis, severe breathing distress or low saturation.
+  values:
+  - ≤ 90%
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c54
+- id: perinatal-asphyxia-F23
+  category: red_flag
+  table: false
+  text: Apnoea is frequent after severe asphyxia, sometimes alongside fits; treat with bag-mask support and then
+    nasal prong oxygen.
+  source:
+  - source: who-pocket-book
+    section_key: dce953e4a70004ca
+    page: '52'
+  anchors:
+    card:
+    - c17
+    - c67
+- id: perinatal-asphyxia-F24
+  category: red_flag
+  table: false
+  text: A baby still limp or stiff, unresponsive and unable to suck by one week has severe brain damage and a poor
+    outlook.
+  values:
+  - within a week
+  source:
+  - source: who-pocket-book
+    section_key: dce953e4a70004ca
+    page: '52'
+  anchors:
+    card:
+    - c86
+- id: perinatal-asphyxia-F25
+  category: dose
+  table: false
+  text: First-line treatment of neonatal fits is an intravenous phenobarbital load, with a bag and mask ready because
+    breathing may stop.
+  values:
+  - 20 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - d1
+    - c63
+    - c64
+    - cf1a
+- id: perinatal-asphyxia-F26
+  category: dose
+  table: false
+  text: Ongoing fits get extra phenobarbital increments up to a cumulative ceiling; a daily maintenance dose follows
+    if needed.
+  values:
+  - 10 mg/kg
+  - 40 mg/kg
+  - 5 mg/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - d2
+    - d3
+    - cf1a
+- id: perinatal-asphyxia-F27
+  category: dose
+  table: false
+  text: For low blood sugar in a drowsy or fitting young infant, bolus 10% dextrose and then run a continuous infusion;
+    treat empirically if glucose cannot be measured.
+  values:
+  - < 2.2 mmol/l
+  - 2 ml/kg
+  - 10% glucose
+  - 5 ml/kg per h
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - d4
+    - d5
+    - c61
+- id: perinatal-asphyxia-F28
+  category: dose
+  table: false
+  text: Shock after birth asphyxia is treated with a normal saline bolus and an inotrope such as dopamine or dobutamine.
+  values:
+  - 10 ml/kg
+  - 30 min
+  - 5-10 µgm/kg/min
+  source:
+  - source: mollah
+    section_key: 88c5d4dd2f772e89
+    page: '55'
+  anchors:
+    card:
+    - c70
+    - d11
+    - d12

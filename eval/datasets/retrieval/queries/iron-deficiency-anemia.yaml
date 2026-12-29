@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: iron-deficiency-anemia-q1, disease: iron-deficiency-anemia, text: "iron syrup dose by age and weight for anaemic child, how long and when to follow up?", lang: en, fact_ids: [iron-deficiency-anemia-F19, iron-deficiency-anemia-F20, iron-deficiency-anemia-F21, iron-deficiency-anemia-F22, iron-deficiency-anemia-F23, iron-deficiency-anemia-F24, iron-deficiency-anemia-F27]}
+  - {id: iron-deficiency-anemia-q2, disease: iron-deficiency-anemia, text: "microcytic anaemia in toddler - which tests, how to tell iron lack from thalassaemia trait?", lang: en, fact_ids: [iron-deficiency-anemia-F01, iron-deficiency-anemia-F02, iron-deficiency-anemia-F03, iron-deficiency-anemia-F15, iron-deficiency-anemia-F16, iron-deficiency-anemia-F17, iron-deficiency-anemia-F18]}
+  - {id: iron-deficiency-anemia-q3, disease: iron-deficiency-anemia, text: "severe anaemia child: when to transfuse, how much blood, what to monitor?", lang: en, fact_ids: [iron-deficiency-anemia-F12, iron-deficiency-anemia-F13, iron-deficiency-anemia-F28, iron-deficiency-anemia-F29, iron-deficiency-anemia-F30, iron-deficiency-anemia-F31]}
+  - {id: iron-deficiency-anemia-q4, disease: iron-deficiency-anemia, text: "বাচ্চা ফ্যাকাশে, মাটি খায়, খেতে চায় না। আয়রনের অভাবে আর কী কী লক্ষণ থাকে আর কারণ কী?", lang: bn, fact_ids: [iron-deficiency-anemia-F04, iron-deficiency-anemia-F05, iron-deficiency-anemia-F06, iron-deficiency-anemia-F07, iron-deficiency-anemia-F08, iron-deficiency-anemia-F09, iron-deficiency-anemia-F10, iron-deficiency-anemia-F11]}
+  - {id: iron-deficiency-anemia-q5, disease: iron-deficiency-anemia, text: "SAM baccha te iron kokhon dibo, kokhon dibo na?", lang: banglish, fact_ids: [iron-deficiency-anemia-F25, iron-deficiency-anemia-F26]}

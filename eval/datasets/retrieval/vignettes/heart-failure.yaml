@@ -1,0 +1,65 @@
+version: 1
+status: draft
+vignettes:
+  - id: "heart-failure-v1"
+    expected: "heart-failure"
+    lang: "en"
+    findings:
+      age_months: 4
+      sex: "M"
+      complaint: "Breathing fast and struggling to finish feeds for two weeks"
+      positives:
+        - "Stops many times while breastfeeding and the forehead becomes wet with sweat"
+        - "Has gained very little weight since the last visit"
+        - "Chest drawing in mildly"
+        - "Liver edge felt well below the right ribs, baby cries when it is pressed"
+        - "Fast heartbeat with an added third sound"
+        - "Harsh whooshing sound over the lower left chest"
+        - "Fine crackles at both lung bases"
+      negatives:
+        - "No fever"
+        - "Lips and tongue not blue"
+        - "No fits"
+      vitals: {temp_c: 36.9, rr: 68, hr: 172}
+
+  - id: "heart-failure-v2"
+    expected: "heart-failure"
+    lang: "banglish"
+    findings:
+      age_months: 108
+      sex: "F"
+      complaint: "1 mash dhore khelte gele hapiye jay, rate kashi hoy"
+      positives:
+        - "School e onno bacchader sathe dourate pare na, taratari klanto hoye jay"
+        - "Rate duita balish chara shute pare na"
+        - "Age duibar hapani bole inhaler deya hoyeche, temon kaj hoy nai"
+        - "Pet er upor dike dan pashe majhe majhe betha"
+        - "Golar rog ektu phula dekha jay"
+        - "Buker bam dike ekta shoshosh awaj shona jay"
+      negatives:
+        - "Jor nai"
+        - "Hat pa ba gira phula betha nai"
+        - "Prosrab er rong shabhabik"
+      vitals: {temp_c: 36.8, rr: 32, hr: 118}
+
+  - id: "heart-failure-v3"
+    expected: "heart-failure"
+    lang: "bn"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "কয়েকদিন আগে জ্বর-সর্দি হয়েছিল, আজ খুব শ্বাসকষ্ট আর নেতিয়ে পড়েছে"
+      positives:
+        - "বাইরের ক্লিনিকে স্যালাইন দেওয়ার পর শ্বাসকষ্ট আরও বেড়েছে"
+        - "হাত-পা ঠান্ডা, নখ চেপে ছাড়লে রং ফিরতে দেরি হয়"
+        - "নাড়ি খুব দুর্বল ও দ্রুত"
+        - "ঠোঁট নীলচে, অক্সিজেন স্যাচুরেশন ৮৪%"
+        - "ডান পাঁজরের নিচে লিভার বড় ও চাপ দিলে ব্যথা"
+        - "বুকের দুই পাশের নিচে ঘড়ঘড় শব্দ"
+        - "হৃৎপিণ্ডের শব্দে বাড়তি একটি তৃতীয় আওয়াজ"
+        - "চোখের পাতা ও পা একটু ফোলা"
+      negatives:
+        - "খিঁচুনি হয়নি"
+        - "ঘাড় শক্ত নয়"
+        - "ডায়রিয়া বা পানিশূন্যতার লক্ষণ নেই"
+      vitals: {temp_c: 37.8, rr: 64, hr: 180}

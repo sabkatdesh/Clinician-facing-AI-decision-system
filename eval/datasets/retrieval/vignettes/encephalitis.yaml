@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "encephalitis-v1"
+    expected: "encephalitis"
+    lang: "en"
+    findings:
+      age_months: 78
+      sex: "M"
+      complaint: "Hot for 3 days, now confused and had a fit this morning"
+      positives: ["Sore throat and tummy ache at the start", "Headache getting worse, vomited twice", "Talking nonsense and not recognising his mother since last night", "One jerking episode of all four limbs", "Very sleepy, opens eyes only when called"]
+      negatives: ["Neck moves freely", "No rash", "No blow to the head", "No medicine or poison swallowed", "Blood sugar normal"]
+      vitals: {temp_c: 39.2, rr: 28, hr: 118}
+  - id: "encephalitis-v2"
+    expected: "encephalitis"
+    lang: "banglish"
+    findings:
+      age_months: 48
+      sex: "F"
+      complaint: "2 din dhore halka jor, ar ajke theke onno rokom behave korche"
+      positives: ["Agey sordi ar pet betha chilo", "Karon chara kanna ar rag kortese, ma bolche ager moto na", "Sara din ghumacche, dakle uthe abar ghumiye pore", "Hatar somoy ektu tolomolo"]
+      negatives: ["Khichuni hoy nai", "Ghar shokto na", "Gaye kono dana nai", "Mathay aghat nai", "Shash kosto nai"]
+      vitals: {temp_c: 38.1, rr: 26, hr: 112}
+  - id: "encephalitis-v3"
+    expected: "encephalitis"
+    lang: "bn"
+    findings:
+      age_months: 30
+      sex: "M"
+      complaint: "জ্বরের সাথে বারবার খিঁচুনি, এখন কোনো সাড়া দিচ্ছে না"
+      positives: ["চার দিন আগে জ্বর আর বমি শুরু", "সকাল থেকে তিনবার খিঁচুনি, মাঝে জ্ঞান ফেরেনি", "ব্যথা দিলেও চোখ খোলে না", "ব্যথা দিলে হাত-পা শক্ত হয়ে সোজা হয়ে যায়", "দুই চোখের মণি সমান না", "শ্বাস অনিয়মিত"]
+      negatives: ["গায়ে কোনো র‍্যাশ নেই", "মাথায় আঘাতের ইতিহাস নেই", "বিষ বা ওষুধ খাওয়ার ইতিহাস নেই", "রক্তে সুগার স্বাভাবিক"]
+      vitals: {temp_c: 39.8, rr: 18, hr: 68}

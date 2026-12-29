@@ -1,4 +1,8 @@
-"""Evaluation runs. `python -m eval.run ingestion-tables [--parser rules] [--split all]` (M03a)."""
+"""Evaluation runs.
+
+`python -m eval.run ingestion-tables [--parser rules] [--split all]` (M03a)
+`python -m eval.run validate-datasets | apply-anchors [slug ...] | retrieval --system baseline|v2 [--audience product|internal]` (M05)
+"""
 
 from __future__ import annotations
 
@@ -34,12 +38,39 @@ def predicted_tables(run: Ingestion, pages: set[int]) -> dict[str, list[list[str
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=("ingestion-tables",))
+    parser.add_argument(
+        "suite",
+        choices=(
+            "ingestion-tables",
+            "validate-datasets",
+            "apply-anchors",
+            "retrieval",
+            "judge-calibration",
+            "embedding-benchmark",
+        ),
+    )
+    parser.add_argument("slugs", nargs="*", help="apply-anchors: which diseases (default: all)")
+    parser.add_argument("--system", choices=("baseline", "v2"), default="baseline", help="retrieval: what is measured")
+    parser.add_argument("--audience", choices=("product", "internal"), default="product", help="retrieval v2")
+    parser.add_argument("--weights", nargs=2, type=float, default=(1.0, 0.5), help="retrieval v2: vector and words")
+    parser.add_argument("--judge", type=int, default=0, help="retrieval: also judge this many queries")
     parser.add_argument("--profile", default="nelson-essentials")
     parser.add_argument("--parser", help="default: the parser in the profile")
     parser.add_argument("--split", choices=("tune", "test", "all"), default="all")
     parser.add_argument("--unchecked", action="store_true", help="also score drafts nobody checked; never a gate")
     args = parser.parse_args(argv)
+    if args.suite != "ingestion-tables":
+        from eval.retrieval import cli
+
+        if args.suite == "retrieval":
+            return cli.retrieval(args.system, args.audience, tuple(args.weights), args.judge)
+        if args.suite == "judge-calibration":
+            return cli.judge_calibration()
+        if args.suite == "embedding-benchmark":
+            from eval import embedders
+
+            return embedders.benchmark()
+        return cli.validate_datasets() if args.suite == "validate-datasets" else cli.anchor(args.slugs)
     profile = load_profile(args.profile)
     run = Ingestion(profile, ROOT / profile.file, parser=args.parser)
     gold = load_gold(split=args.split, checked_only=not args.unchecked)

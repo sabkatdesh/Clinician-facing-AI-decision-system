@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "vitamin-a-deficiency-v1"
+    expected: "vitamin-a-deficiency"
+    lang: "en"
+    findings:
+      age_months: 42
+      sex: "M"
+      complaint: "Bumps into things after sunset for the last 3 weeks"
+      positives: ["Cannot find his plate or toys in a dimly lit room but manages well in daylight", "White of both eyes looks dull, wrinkled and not wet", "Greyish foamy triangular patch beside the coloured part of the right eye", "Diet is mostly rice and potato, rarely any greens, egg or fish"]
+      negatives: ["No eye redness or discharge", "Both corneas clear", "No head injury"]
+      vitals: {temp_c: 36.8, rr: 26, hr: 104}
+  - id: "vitamin-a-deficiency-v2"
+    expected: "vitamin-a-deficiency"
+    lang: "banglish"
+    findings:
+      age_months: 28
+      sex: "F"
+      complaint: "Sondhar por baccha hatte chay na, mayer kapor dhore boshe thake"
+      positives: ["2 mash dhore majhe majhe patla paykhana", "Ghon ghon shordi-kashi hoy", "Haat ar payer baire dike chamra khoskhose, choto choto dana", "Ojon boyosh onujayi kom", "6 mash age bukher dudh bondho, ekhon beshirbhag bhat ar chal-er gura khay"]
+      negatives: ["Chokh lal na", "Chokhe kono dag ba gha dekha jay na", "Khichuni nai", "Paye pani nai"]
+      vitals: {temp_c: 37.1, rr: 30, hr: 112}
+  - id: "vitamin-a-deficiency-v3"
+    expected: "vitamin-a-deficiency"
+    lang: "bn"
+    findings:
+      age_months: 14
+      sex: "M"
+      complaint: "চোখ খুলতে চায় না, বাম চোখের কালো অংশ ঘোলা হয়ে গেছে"
+      positives: ["তিন সপ্তাহ আগে জ্বর ও সারা শরীরে লাল দানা হয়েছিল", "আলোতে তাকাতে পারে না", "বাম চোখের মণির উপরের স্বচ্ছ অংশে ঘা, নরম ও গলে যাওয়ার মতো দেখায়", "দুই চোখের সাদা অংশ শুকনো ও খসখসে", "খুব শুকিয়ে গেছে, বাহুর মাপ ১০৮ মিমি", "খাওয়া অনেক কমে গেছে, নিস্তেজ"]
+      negatives: ["চোখে আঘাত বা রাসায়নিক লাগার ইতিহাস নেই", "খিঁচুনি হয়নি", "ঘাড় শক্ত নয়"]
+      vitals: {temp_c: 37.9, rr: 38, hr: 138}

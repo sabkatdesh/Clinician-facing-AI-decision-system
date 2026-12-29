@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: malaria-q1, disease: malaria, text: "severe malaria signs, which child needs urgent referral?", lang: en, fact_ids: [malaria-F05, malaria-F06, malaria-F07, malaria-F08, malaria-F09, malaria-F12, malaria-F17]}
+  - {id: malaria-q2, disease: malaria, text: "IV artesunate dose child, alternatives if not available", lang: en, fact_ids: [malaria-F18, malaria-F19, malaria-F20, malaria-F21]}
+  - {id: malaria-q3, disease: malaria, text: "cerebral malaria: hypoglycaemia, fits, anaemia, what to do and what to avoid", lang: en, fact_ids: [malaria-F15, malaria-F16, malaria-F27, malaria-F28, malaria-F29, malaria-F30, malaria-F31]}
+  - {id: malaria-q4, disease: malaria, text: "বাচ্চার জ্বর, ম্যালেরিয়া কখন সন্দেহ করব আর কী পরীক্ষা করব?", lang: bn, fact_ids: [malaria-F01, malaria-F02, malaria-F03, malaria-F04, malaria-F10, malaria-F11, malaria-F13, malaria-F14]}
+  - {id: malaria-q5, disease: malaria, text: "uncomplicated malaria te co-artemether ar vivax er dose koto?", lang: banglish, fact_ids: [malaria-F22, malaria-F23, malaria-F24, malaria-F25, malaria-F26, malaria-F32]}

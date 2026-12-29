@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "kala-azar-v1"
+    expected: "kala-azar"
+    lang: "en"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "Fever on and off for six weeks and a swelling belly"
+      positives: ["lives in a village in Mymensingh in a mud-floored house beside a cowshed", "temperature goes up twice most days", "still eats well but has become very thin", "looks quite pale", "hard to miss lump under the left ribs reaching below the navel, soft and not painful", "liver felt a little below the right ribs", "skin of face and hands has turned darker and dry"]
+      negatives: ["no swollen glands in neck, armpits or groin", "tongue is clean", "alert and talking normally", "no rash", "no yellow eyes"]
+      vitals: {temp_c: 38.6, rr: 26, hr: 112}
+  - id: "kala-azar-v2"
+    expected: "kala-azar"
+    lang: "banglish"
+    findings:
+      age_months: 42
+      sex: "F"
+      complaint: "Pray 3 soptaho dhore halka jor, durbol lage"
+      positives: ["Sirajgonj er gram e thake", "jor dhire dhire shuru hoyeche, beshi uthe na", "khabar ruchi thik ache", "ojon ektu kome geche", "chokh ar hater talu halka fyakashe", "bam pajorer niche pet e ektu shokto moto kichu hate lage, betha nai", "ekbar nak diye rokto porechilo"]
+      negatives: ["kashi ba shash koshto nai", "patla paykhana nai", "golay kono gota nai", "gaye rash nai", "khichuni hoyni"]
+      vitals: {temp_c: 37.9, rr: 28, hr: 118}
+  - id: "kala-azar-v3"
+    expected: "kala-azar"
+    lang: "bn"
+    findings:
+      age_months: 54
+      sex: "M"
+      complaint: "দুই মাসের বেশি জ্বর, এখন খুব দুর্বল, শ্বাস কষ্ট আর কিছু খেতে পারছে না"
+      positives: ["পাবনার গ্রামে বাড়ি", "হাড় জিরজিরে শরীর", "খুব বেশি ফ্যাকাশে", "পেট অনেক ফোলা, বাম দিকে বিশাল শক্তপোক্ত চাকা নাভি ছাড়িয়ে নেমেছে, চাপ দিলে ব্যথা নেই", "দুই পায়ে পানি জমেছে", "চোখ হলদে", "মাড়ি থেকে রক্ত পড়ছে", "গায়ের রং কালচে ও খসখসে হয়ে গেছে", "দ্রুত শ্বাস, বুকের নিচের অংশ দেবে যাচ্ছে", "নেতিয়ে পড়েছে, পানি গিলতে পারছে না"]
+      negatives: ["খিঁচুনি হয়নি", "ঘাড় শক্ত নয়", "শরীরে কোথাও গ্ল্যান্ড ফোলা পাওয়া যায়নি"]
+      vitals: {temp_c: 39.2, rr: 56, hr: 164}

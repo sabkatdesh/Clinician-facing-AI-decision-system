@@ -1,0 +1,483 @@
+version: 1
+disease: neonatal-seizures
+status: draft
+card_hash: e751eda9dcb465d806e9e528f322137d90ecf0cc0f03539a1d426ae062aa001a
+facts:
+- id: neonatal-seizures-F01
+  category: feature
+  table: false
+  text: 'In a newborn, fits often look slight: breathing pauses, deviated eyes, blinking, tongue thrusts, staring
+    or swings in vital signs.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c10
+- id: neonatal-seizures-F02
+  category: feature
+  table: false
+  text: Pedalling of the legs, rowing of the arms, or chewing and sucking mouth movements can each be a form of
+    neonatal fit.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  anchors:
+    card: []
+- id: neonatal-seizures-F03
+  category: criteria
+  table: false
+  text: Jitteriness, unlike a true fit, is set off by stimuli, stops when the limb is held or flexed, and has no
+    eye or autonomic changes.
+  values: []
+  source:
+  - source: mollah
+    section_key: 0226c024e275acff
+    page: '66'
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c6
+- id: neonatal-seizures-F04
+  category: criteria
+  table: false
+  text: Treat as low blood sugar in a drowsy or fitting young infant when glucose reads below 2.2 mmol/l.
+  values:
+  - < 2.2 mmol/l
+  - < 40 mg/100 ml
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c108
+    - d5
+- id: neonatal-seizures-F05
+  category: feature
+  table: false
+  text: Leading causes to think of are brain injury from birth asphyxia, CNS infection, low glucose and low calcium.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 6c0b5279d89e660d
+    page: '53'
+  anchors:
+    card:
+    - c44
+    - c45
+    - c49
+    - c50
+- id: neonatal-seizures-F06
+  category: feature
+  table: false
+  text: Fits due to asphyxia usually begin about half a day to a day after birth and often resist standard anticonvulsant
+    doses.
+  values:
+  - 12-24 hours
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c17
+    - c18
+- id: neonatal-seizures-F07
+  category: feature
+  table: false
+  text: A preterm baby fitting early in life, with tense fontanelle, pallor and reduced consciousness, suggests
+    bleeding into the ventricles.
+  values:
+  - 1 and 3 days
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c19
+    - c20
+- id: neonatal-seizures-F08
+  category: feature
+  table: false
+  text: Onset later than the fifth day points towards infection or withdrawal from a drug.
+  values:
+  - 5 days
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c22
+    - c56
+- id: neonatal-seizures-F09
+  category: red_flag
+  table: false
+  text: Unexplained lethargy or coma with acidosis or ketonuria, or earlier infant deaths in the family, calls for
+    work-up of a metabolic inborn error.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '255'
+  anchors:
+    card:
+    - c23
+    - c43
+- id: neonatal-seizures-F10
+  category: exam
+  table: false
+  text: Once the fit ends, examine for raised intracranial pressure, congenital malformations and signs of systemic
+    illness.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  anchors:
+    card:
+    - c31
+- id: neonatal-seizures-F11
+  category: exam
+  table: false
+  text: 'Look for sources of sepsis: red skin spreading around the umbilicus or pus from it, many pustules, bulging
+    fontanelle, tender or swollen joints.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 52ec1994297afcf1
+    page: '54'
+  anchors:
+    card:
+    - c97
+- id: neonatal-seizures-F12
+  category: investigation
+  table: false
+  text: Check a bedside capillary glucose immediately in every fitting newborn.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c28
+- id: neonatal-seizures-F13
+  category: investigation
+  table: false
+  text: Send serum calcium, magnesium and electrolytes, along with CBC, blood film and CRP.
+  values: []
+  source:
+  - source: mollah
+    section_key: 17fe0dde246eff5a
+    page: '66'
+  anchors:
+    card:
+    - c34
+    - c35
+- id: neonatal-seizures-F14
+  category: investigation
+  table: false
+  text: With suspected sepsis, take blood culture and CSF ahead of the first antibiotic dose where this can be done.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '54'
+  anchors:
+    card:
+    - c33
+- id: neonatal-seizures-F15
+  category: investigation
+  table: false
+  text: Lumbar puncture is for babies without signs of high intracranial pressure; hold it if such signs are present.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 281d89d262c49ea1
+    page: '256'
+  anchors:
+    card:
+    - c32
+- id: neonatal-seizures-F16
+  category: investigation
+  table: false
+  text: Cranial ultrasound looks for ventricular bleeding, CT or MRI for brain malformation, and EEG defines the
+    type of fit.
+  values: []
+  source:
+  - source: mollah
+    section_key: 17fe0dde246eff5a
+    page: '66'
+  anchors:
+    card:
+    - c37
+    - c38
+    - c41
+- id: neonatal-seizures-F17
+  category: management
+  table: false
+  text: First secure airway, breathing and circulatory access in any young infant who is fitting.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '53'
+  anchors:
+    card:
+    - c60
+- id: neonatal-seizures-F18
+  category: red_flag
+  table: false
+  text: Apnoea, gasping or very slow breathing needs immediate bag-and-mask ventilation.
+  values:
+  - < 20
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c68
+    - c94
+- id: neonatal-seizures-F19
+  category: management
+  table: false
+  text: Give nasal oxygen for cyanosis, severe respiratory distress or low saturation.
+  values:
+  - ≤ 90%
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c67
+    - d9
+- id: neonatal-seizures-F20
+  category: dose
+  table: false
+  text: For hypoglycaemia give a bolus of 10% dextrose IV (or by NG tube); if glucose cannot be measured, give it
+    empirically.
+  values:
+  - 2 ml/kg
+  - 10%
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '53'
+  anchors:
+    card:
+    - c65
+    - c66
+    - d5
+- id: neonatal-seizures-F21
+  category: dose
+  table: false
+  text: After the glucose bolus, run a continuous 10% dextrose drip for some days while feeding is increased.
+  values:
+  - 5 ml/kg per h
+  - 10%
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  anchors:
+    card:
+    - c102
+    - c110
+    - d6
+- id: neonatal-seizures-F22
+  category: dose
+  table: false
+  text: First-line anticonvulsant is phenobarbital, started with an IV loading dose.
+  values:
+  - 20 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c70
+    - d1
+- id: neonatal-seizures-F23
+  category: dose
+  table: false
+  text: For ongoing fits, repeat smaller phenobarbital doses without exceeding the total ceiling.
+  values:
+  - 10 mg/kg
+  - 40 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c72
+    - d2
+- id: neonatal-seizures-F24
+  category: dose
+  table: false
+  text: Where continued treatment is required, the daily maintenance amount of phenobarbital follows the loading.
+  values:
+  - 5 mg/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c74
+    - c104
+    - d3
+- id: neonatal-seizures-F25
+  category: red_flag
+  table: false
+  text: Phenobarbital can stop breathing, so watch closely and keep a bag and mask at the cot side.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c69
+    - d1
+- id: neonatal-seizures-F26
+  category: dose
+  table: false
+  text: For low calcium, infuse 10% calcium gluconate slowly into a vein, then continue calcium by mouth.
+  values:
+  - 2 ml/kg
+  - 10%
+  source:
+  - source: who-pocket-book
+    section_key: 54c672ae3edcb225
+    page: '54'
+  anchors:
+    card:
+    - c75
+    - c106
+    - d4
+- id: neonatal-seizures-F27
+  category: dose
+  table: false
+  text: Low magnesium is corrected with an intramuscular injection of 50% magnesium sulphate.
+  values:
+  - 0.2 ml/kg
+  - 50%
+  source:
+  - source: mollah
+    section_key: ac369056aded45fa
+    page: '66'
+  anchors:
+    card:
+    - c77
+    - d8
+- id: neonatal-seizures-F28
+  category: dose
+  table: false
+  text: A single IV or IM dose of pyridoxine addresses possible vitamin B6 dependency.
+  values:
+  - 50-100 mg
+  source:
+  - source: mollah
+    section_key: ac369056aded45fa
+    page: '66'
+  anchors:
+    card:
+    - c78
+    - d7
+- id: neonatal-seizures-F29
+  category: dose
+  table: false
+  text: For refractory fits, midazolam may be given as a bolus and then an hourly drip stepped up according to response.
+  values:
+  - 0.2 mg/kg
+  - 0.05 – 2 mg/kg/hour
+  source:
+  - source: mollah
+    section_key: 94eb738f425057ab
+    page: '67'
+  anchors:
+    card:
+    - c92
+    - d18
+    - d19
+- id: neonatal-seizures-F30
+  category: management
+  table: false
+  text: Admit, start ampicillin (or penicillin) plus gentamicin as first-line cover for possible sepsis or meningitis,
+    and monitor often.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: f50ff2136983871d
+    page: '53'
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '55'
+  anchors:
+    card:
+    - c80
+    - c81
+    - c101
+    - c114
+- id: neonatal-seizures-F31
+  category: dose
+  table: true
+  text: Ampicillin per kg IM or IV is given twice daily in the first week and three times daily in weeks two to
+    four.
+  values:
+  - 'IM/IV: 50 mg'
+  - every 12 h
+  - every 8 h
+  source:
+  - source: who-pocket-book
+    section_key: 80bf3894c706b0d3
+    page: '69'
+  anchors:
+    card:
+    - d10
+- id: neonatal-seizures-F32
+  category: dose
+  table: true
+  text: In week one, a normal birth weight baby gets gentamicin 5 per kg (milligrams) as a single daily dose.
+  values:
+  - 'IM/IV: 5'
+  - mg/kg per dose once a day
+  source:
+  - source: who-pocket-book
+    section_key: 80bf3894c706b0d3
+    page: '71'
+  anchors:
+    card:
+    - d11
+- id: neonatal-seizures-F33
+  category: management
+  table: false
+  text: A baby not getting better after a few days of antibiotics needs a change of drugs or referral.
+  values:
+  - 2–3 days
+  source:
+  - source: who-pocket-book
+    section_key: b2bd6453ad60545a
+    page: '55'
+  anchors:
+    card:
+    - c84

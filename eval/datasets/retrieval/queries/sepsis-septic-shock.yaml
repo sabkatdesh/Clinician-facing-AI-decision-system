@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "sepsis-septic-shock-q1", disease: "sepsis-septic-shock", text: "septicaemia child antibiotic choice and dose", lang: "en", fact_ids: ["sepsis-septic-shock-F15", "sepsis-septic-shock-F16", "sepsis-septic-shock-F17", "sepsis-septic-shock-F18"]}
+  - {id: "sepsis-septic-shock-q2", disease: "sepsis-septic-shock", text: "septic shock fluid bolus, inotrope if no response?", lang: "en", fact_ids: ["sepsis-septic-shock-F02", "sepsis-septic-shock-F19", "sepsis-septic-shock-F20", "sepsis-septic-shock-F21", "sepsis-septic-shock-F22", "sepsis-septic-shock-F23", "sepsis-septic-shock-F26", "sepsis-septic-shock-F31"]}
+  - {id: "sepsis-septic-shock-q3", disease: "sepsis-septic-shock", text: "how to diagnose sepsis in febrile child, what signs and tests", lang: "en", fact_ids: ["sepsis-septic-shock-F01", "sepsis-septic-shock-F03", "sepsis-septic-shock-F04", "sepsis-septic-shock-F05", "sepsis-septic-shock-F06", "sepsis-septic-shock-F07", "sepsis-septic-shock-F08", "sepsis-septic-shock-F09", "sepsis-septic-shock-F10", "sepsis-septic-shock-F11", "sepsis-septic-shock-F12"]}
+  - {id: "sepsis-septic-shock-q4", disease: "sepsis-septic-shock", text: "তীব্র অপুষ্টির শিশু শকে গেলে স্যালাইন কতটা দেব, কখন বন্ধ করব?", lang: "bn", fact_ids: ["sepsis-septic-shock-F24", "sepsis-septic-shock-F25"]}
+  - {id: "sepsis-septic-shock-q5", disease: "sepsis-septic-shock", text: "sepsis baccha ke kokhon refer korbo, ward e ki ki monitor korbo?", lang: "banglish", fact_ids: ["sepsis-septic-shock-F13", "sepsis-septic-shock-F14", "sepsis-septic-shock-F27", "sepsis-septic-shock-F28", "sepsis-septic-shock-F29", "sepsis-septic-shock-F30"]}

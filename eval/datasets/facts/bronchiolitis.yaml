@@ -1,0 +1,479 @@
+version: 1
+disease: bronchiolitis
+status: draft
+card_hash: 5d6ec191c00a1379d22e1672afe0e39b12637307f4be34c16d2b57b904d52b2d
+facts:
+- id: bronchiolitis-F01
+  category: criteria
+  table: false
+  text: Suspect it in a child younger than 2 years having a first wheezy illness, especially during its usual epidemic
+    season.
+  values:
+  - 2 years
+  source:
+  - source: who-pocket-book
+    section_key: c9c46e342adeadda
+    page: '93'
+  anchors:
+    card:
+    - c7
+- id: bronchiolitis-F02
+  category: criteria
+  table: false
+  text: Peak incidence falls in young infants of roughly 2-6 months.
+  values:
+  - 2-6 months
+  source:
+  - source: nelson-essentials
+    section_key: a667cf834d83f972
+    page: '401'
+  anchors:
+    card:
+    - c2
+- id: bronchiolitis-F03
+  category: feature
+  table: false
+  text: A cold-like start with cough and runny nose builds over some days into noisy breathing and wheeze.
+  values:
+  - 3-7 days
+  source:
+  - source: nelson-essentials
+    section_key: 22fa151ee1a4f05f
+    page: '402'
+  anchors:
+    card:
+    - c10
+- id: bronchiolitis-F04
+  category: red_flag
+  table: false
+  text: A very young infant may show no preceding cold, and pauses in breathing can be the very first sign.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 22fa151ee1a4f05f
+    page: '402'
+  anchors:
+    card:
+    - c14
+- id: bronchiolitis-F05
+  category: exam
+  table: false
+  text: 'Chest findings: over-inflated, hyper-resonant chest, lower wall indrawing, fine crackles plus wheeze.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 3cd037b3bce7d048
+    page: '94'
+  anchors:
+    card:
+    - c12
+- id: bronchiolitis-F06
+  category: feature
+  table: false
+  text: Wheeze that persists despite as many as three rapid bronchodilator doses points towards this diagnosis.
+  values:
+  - three doses
+  source:
+  - source: who-pocket-book
+    section_key: 3cd037b3bce7d048
+    page: '94'
+  anchors:
+    card:
+    - c9
+- id: bronchiolitis-F07
+  category: exam
+  table: false
+  text: Count respirations over a full minute in a settled child; fast means at least 50 from 2 to 11 months and
+    at least 40 from 12 months to 5 years.
+  values:
+  - 50 breaths per minute
+  - 40 breaths per minute
+  - 2 months
+  - 11 months
+  - 12 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c17
+    - c18
+    - c19
+- id: bronchiolitis-F08
+  category: red_flag
+  table: false
+  text: 'General danger signs: cannot drink or breastfeed, vomits all feeds, convulsions, or lethargy/unconsciousness.
+    Any one needs urgent referral.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c16
+    - c59
+- id: bronchiolitis-F09
+  category: red_flag
+  table: false
+  text: Stridor while calm or oxygen saturation under 90% puts the child in the severe class, to be referred at
+    once.
+  values:
+  - <90%
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c59
+- id: bronchiolitis-F10
+  category: red_flag
+  table: false
+  text: Admit for central cyanosis, apnoea now or by history, or grunting and gasping, particularly in small infants.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 3f9761bf8e0f0a79
+    page: '94'
+  anchors:
+    card:
+    - c54
+    - c55
+- id: bronchiolitis-F11
+  category: red_flag
+  table: false
+  text: 'Higher risk of severe or fatal illness: preterm birth, chronic lung disease, significant congenital heart
+    disease, neuromuscular weakness, immunodeficiency. Consider admitting these children.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: a667cf834d83f972
+    page: '401'
+  - source: nelson-essentials
+    section_key: a02152499ba559f6
+    page: '402'
+  anchors:
+    card:
+    - c5
+    - c58
+- id: bronchiolitis-F12
+  category: management
+  table: false
+  text: Home care suits most cases; hospital is for those showing features of severe pneumonia.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 3f9761bf8e0f0a79
+    page: '94'
+  anchors:
+    card:
+    - c36
+- id: bronchiolitis-F13
+  category: investigation
+  table: false
+  text: The diagnosis is clinical; neither routine blood tests nor viral identification are needed to confirm it.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: fa4334d98cb24e36
+    page: '402'
+  anchors:
+    card:
+    - c6
+    - c23
+- id: bronchiolitis-F14
+  category: investigation
+  table: false
+  text: Use pulse oximetry to find low oxygen levels and to decide when oxygen starts or stops.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 187c80832b314321
+    page: '77'
+  anchors:
+    card:
+    - c24
+- id: bronchiolitis-F15
+  category: investigation
+  table: false
+  text: If oxygen does not help or the child suddenly gets worse, take a chest film to look for pneumothorax.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 7239e4715d90c17b
+    page: '95'
+  anchors:
+    card:
+    - c26
+- id: bronchiolitis-F16
+  category: investigation
+  table: false
+  text: A chest film, if done, typically shows over-inflated lucent lungs with flat diaphragms; it is not always
+    required.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: fa4334d98cb24e36
+    page: '402'
+  anchors:
+    card:
+    - c25
+- id: bronchiolitis-F17
+  category: management
+  table: false
+  text: Oxygen by nasal prongs or catheter is indicated for severe distress or saturation of 90% or lower.
+  values:
+  - ≤ 90%
+  source:
+  - source: who-pocket-book
+    section_key: 3f9761bf8e0f0a79
+    page: '95'
+  anchors:
+    card:
+    - c42
+    - c43
+    - c95
+    - c117
+- id: bronchiolitis-F18
+  category: management
+  table: false
+  text: Without an oximeter, start oxygen for signs such as central cyanosis, distress preventing drinking, severe
+    indrawing, a rate of 70 or above, grunting each breath, or depressed consciousness.
+  values:
+  - ≥ 70/min
+  source:
+  - source: who-pocket-book
+    section_key: 10cda9b5d513b769
+    page: '313'
+  anchors:
+    card:
+    - c44
+    - c45
+- id: bronchiolitis-F19
+  category: management
+  table: false
+  text: Admitted children need age-appropriate maintenance fluid while taking care not to overload them; keep breastfeeding
+    going.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4486adac8bbe9fd6
+    page: '95'
+  anchors:
+    card:
+    - c46
+- id: bronchiolitis-F20
+  category: management
+  table: false
+  text: Feed by nasogastric tube, preferably expressed breast milk, when the child cannot keep up intake by mouth.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4486adac8bbe9fd6
+    page: '95'
+  anchors:
+    card:
+    - c47
+- id: bronchiolitis-F21
+  category: management
+  table: false
+  text: When a blocked nose seems to be adding to an infant's distress, suction it gently.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 4486adac8bbe9fd6
+    page: '95'
+  anchors:
+    card:
+    - c48
+- id: bronchiolitis-F22
+  category: management
+  table: false
+  text: Paracetamol is for fever of 39 °C or more that appears to distress the child.
+  values:
+  - ≥ 39 °C
+  source:
+  - source: who-pocket-book
+    section_key: 4486adac8bbe9fd6
+    page: '95'
+  anchors:
+    card:
+    - c49
+- id: bronchiolitis-F23
+  category: management
+  table: false
+  text: Where wheeze comes with fast breathing or indrawing, try inhaled salbutamol up to three times, then recount
+    and reclassify.
+  values:
+  - three times
+  - 20 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c40
+    - c102
+    - d5
+- id: bronchiolitis-F24
+  category: dose
+  table: false
+  text: 'Salbutamol inhaler trial: 2 puffs of 100 µg each through a spacer, repeatable up to 3 times at intervals
+    of 20 minutes.'
+  values:
+  - 100 µg/puff
+  - 2 puffs
+  - 20 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: 21b2b46a7c1ba194
+    page: '12'
+  anchors:
+    card:
+    - d5
+- id: bronchiolitis-F25
+  category: management
+  table: false
+  text: Steroids, chest physiotherapy, hypertonic saline and bronchodilators rarely help and are not advised routinely.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: a02152499ba559f6
+    page: '402'
+  anchors:
+    card:
+    - c74
+    - c90
+    - c92
+    - c94
+- id: bronchiolitis-F26
+  category: management
+  table: false
+  text: A well, feeding infant without distress, fever or apnoea needs no antibiotic, even though cough and wheeze
+    can last 3 weeks.
+  values:
+  - 3 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 58c796948d63e56b
+    page: '96'
+  anchors:
+    card:
+    - c75
+    - c83
+- id: bronchiolitis-F27
+  category: dose
+  table: true
+  text: 'Indrawing or rapid breathing counts as pneumonia under IMCI: oral amoxicillin, twice each day, 5 days;
+    an infant under one year takes a single 250 mg dispersible tablet per dose.'
+  values:
+  - 250 mg
+  - 5 days
+  - 2 months up to 12 months
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  - source: bd-imci-2019
+    section_key: 25649e74c998f471
+    page: '4'
+  anchors:
+    card:
+    - c39
+    - c113
+    - d1
+- id: bronchiolitis-F28
+  category: dose
+  table: false
+  text: 'With severe pneumonia signs: IM/IV ampicillin 50 mg/kg (or benzylpenicillin 50 000 U/kg) 6-hourly plus
+    gentamicin 7.5 mg/kg daily, minimum 5 days.'
+  values:
+  - 50 mg/kg
+  - 50 000 U/kg
+  - 6 h
+  - 7.5 mg/kg
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 3f9761bf8e0f0a79
+    page: '95'
+  anchors:
+    card:
+    - c61
+    - c120
+    - d2
+    - d3
+    - d4
+- id: bronchiolitis-F29
+  category: dose
+  table: false
+  text: For a convulsing child, rectal diazepam 0.5 mg/kg, given again if the fit continues after 10 minutes.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d15
+- id: bronchiolitis-F30
+  category: management
+  table: false
+  text: While in hospital, nursing review is 6-hourly (3-hourly if very ill) with a daily doctor visit, watching
+    for exhaustion and respiratory failure.
+  values:
+  - 6 h
+  - 3 h
+  source:
+  - source: who-pocket-book
+    section_key: f2196e121f1cb1eb
+    page: '95'
+  anchors:
+    card:
+    - c50
+    - c67
+- id: bronchiolitis-F31
+  category: management
+  table: false
+  text: 'It spreads easily on the ward: staff wash hands between patients and the child is ideally isolated but
+    closely watched.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 26ceea9caf07cb14
+    page: '96'
+  anchors:
+    card:
+    - c51
+- id: bronchiolitis-F32
+  category: management
+  table: false
+  text: Discharge once distress and low oxygen have settled, apnoea is absent and feeding is good; counsel against
+    household smoking.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 98b64045dae63a2f
+    page: '96'
+  anchors:
+    card:
+    - c82
+    - c84
+- id: bronchiolitis-F33
+  category: criteria
+  table: false
+  text: Asthma is favoured over it by older age, earlier wheezy episodes, no fever and a personal or family history
+    of asthma.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 2c5dd17105a6bff1
+    page: '402'
+  anchors:
+    card: []

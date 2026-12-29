@@ -1,0 +1,503 @@
+version: 1
+disease: measles
+status: draft
+card_hash: ef63488957a03b3e31243e2d1b68f38a8cb293069c05dbfb91ab950d72b8fbee
+facts:
+- id: measles-F01
+  category: criteria
+  table: false
+  text: 'Suspect measles when a febrile child has a rash over the whole body plus at least one catarrhal sign: coughing,
+    nasal discharge or conjunctival redness.'
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  - source: who-pocket-book
+    section_key: dbd79b6500fba4bc
+    page: '175'
+  anchors:
+    card:
+    - c5
+    - c6
+- id: measles-F02
+  category: criteria
+  table: false
+  text: A mother's clear account that her child had the measles eruption is enough to label it non-severe disease,
+    provided no severe feature exists.
+  source:
+  - source: who-pocket-book
+    section_key: ba6a2a5a676fd4de
+    page: '178'
+  anchors:
+    card:
+    - c7
+- id: measles-F03
+  category: criteria
+  table: false
+  text: IMCI grades a measles case as severe complicated if a danger sign, a hazy cornea, or mouth sores that are
+    deep or widespread are found.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c66
+    - c74
+    - c75
+- id: measles-F04
+  category: criteria
+  table: false
+  text: For inpatient grading, pneumonia, diarrhoeal dehydration, croup-type stridor or severe undernutrition also
+    make measles severe.
+  source:
+  - source: who-pocket-book
+    section_key: df782be0a717c792
+    page: '175'
+  anchors:
+    card:
+    - c76
+    - c128
+- id: measles-F05
+  category: criteria
+  table: false
+  text: Purulent eye discharge or oral ulceration, without any severe sign, places the child in the intermediate
+    (yellow) measles class with local complications.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card: []
+- id: measles-F06
+  category: feature
+  table: false
+  text: Before the eruption there is a prodrome of fever with cough, coryza and red eyes, usually for 3 to 4 days.
+  values:
+  - 3 to 4 days
+  source:
+  - source: mollah
+    section_key: 1b5857fe1b7c6402
+    page: '37'
+  anchors:
+    card:
+    - c10
+- id: measles-F07
+  category: feature
+  table: false
+  text: The maculopapular eruption typically appears on the 4th day of fever, first behind the ears, then travels
+    down to the limbs.
+  values:
+  - 4th day
+  source:
+  - source: mollah
+    section_key: 1b5857fe1b7c6402
+    page: '37'
+  anchors:
+    card:
+    - c12
+    - c13
+- id: measles-F08
+  category: feature
+  table: false
+  text: Recovery is marked by the rash clearing in the order it came, often with fine peeling of the skin.
+  source:
+  - source: mollah
+    section_key: 1b5857fe1b7c6402
+    page: '37'
+  anchors:
+    card:
+    - c14
+- id: measles-F09
+  category: feature
+  table: false
+  text: Ask about exposure to a known case roughly 7-14 days before the child became unwell.
+  values:
+  - 7-14 days
+  source:
+  - source: mollah
+    section_key: 460ce6755576fdce
+    page: '38'
+  anchors:
+    card:
+    - c9
+- id: measles-F10
+  category: exam
+  table: false
+  text: Koplik spots, tiny white papules on the inner cheek next to the upper molars, are an early sign to search
+    for.
+  source:
+  - source: mollah
+    section_key: 1b5857fe1b7c6402
+    page: '37'
+  anchors:
+    card:
+    - c11
+    - c119
+- id: measles-F11
+  category: exam
+  table: false
+  text: In any child with current measles, or an episode in the preceding 3 months, inspect the mouth for ulcers
+    and the eyes for pus and corneal haze.
+  values:
+  - 3 months
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c20
+- id: measles-F12
+  category: exam
+  table: false
+  text: Check nutritional state in a child with measles, for example by measuring mid upper arm circumference.
+  source:
+  - source: who-pocket-book
+    section_key: 3a47778ed754c3d5
+    page: '178'
+  anchors:
+    card:
+    - c23
+- id: measles-F13
+  category: investigation
+  table: false
+  text: Diagnosis rests on clinical grounds; laboratory work adds little, though a blood count may show low white
+    cells and lymphocytes.
+  source:
+  - source: mollah
+    section_key: 460ce6755576fdce
+    page: '38'
+  anchors:
+    card:
+    - c24
+    - c25
+- id: measles-F14
+  category: investigation
+  table: false
+  text: Where confirmation is needed, measles-specific IgM serology, detectable within 1-2 days of the eruption,
+    supports the clinical impression.
+  values:
+  - 1-2 days
+  source:
+  - source: nelson-essentials
+    section_key: 942fa3632be8978b
+    page: '374'
+  anchors:
+    card:
+    - c27
+- id: measles-F15
+  category: red_flag
+  table: false
+  text: 'Danger signs demanding urgent referral: cannot drink or feed at the breast, vomiting of all intake, fits,
+    lethargy or unconsciousness.'
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  - source: who-pocket-book
+    section_key: df782be0a717c792
+    page: '175'
+  anchors:
+    card:
+    - c66
+    - c74
+    - c75
+- id: measles-F16
+  category: red_flag
+  table: false
+  text: Drowsiness, excessive sleep, seizures or coma during measles may signal encephalitis or severe dehydration,
+    so assess hydration and treat.
+  source:
+  - source: who-pocket-book
+    section_key: 338a3171e4167115
+    page: '177'
+  anchors:
+    card:
+    - c77
+- id: measles-F17
+  category: red_flag
+  table: false
+  text: Risk of death is much higher with severe malnutrition, age under 5 years, cancer or immune compromise such
+    as HIV.
+  values:
+  - 5 years
+  source:
+  - source: nelson-essentials
+    section_key: 26dd65e66877a59a
+    page: '375'
+  anchors:
+    card:
+    - c78
+- id: measles-F18
+  category: management
+  table: false
+  text: For severe complicated measles give vitamin A and an initial antibiotic dose, add tetracycline ointment
+    for corneal haze or pus, and send to hospital at once.
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c66
+    - c67
+    - c68
+- id: measles-F19
+  category: dose
+  table: false
+  text: 'Vitamin A treatment dose for measles by age: 100,000 IU from 6 months to under 12 months, and 200,000 IU
+    from one year.'
+  values:
+  - 100,000 IU
+  - 200,000 IU
+  - 6 months
+  - 12 months
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d1
+    - d2
+- id: measles-F20
+  category: dose
+  table: false
+  text: An infant younger than six months with measles gets 50 000 IU of oral vitamin A.
+  values:
+  - 50 000 IU
+  - < 6 months
+  source:
+  - source: who-pocket-book
+    section_key: cde6249cfa87293a
+    page: '178'
+  anchors:
+    card:
+    - c134
+    - d3
+    - d11
+- id: measles-F21
+  category: dose
+  table: false
+  text: The WHO regimen repeats the age-based vitamin A dose daily, for a total of 2 days.
+  values:
+  - 2 days
+  source:
+  - source: who-pocket-book
+    section_key: ecf6644f78d96d72
+    page: '369'
+  - source: nelson-essentials
+    section_key: ffb5f2fff6562c72
+    page: '375'
+  anchors:
+    card:
+    - c101
+    - c103
+- id: measles-F22
+  category: dose
+  table: false
+  text: Eye signs of vitamin A lack call for an extra third dose, 2–4 weeks after the second.
+  values:
+  - 2–4 weeks
+  source:
+  - source: who-pocket-book
+    section_key: 9fd15e518c20d35a
+    page: '176'
+  anchors:
+    card:
+    - c98
+- id: measles-F23
+  category: management
+  table: false
+  text: Under IMCI, withhold the extra vitamin A if the child already received a dose during the previous month.
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c36
+    - c82
+    - c100
+    - d1
+    - d2
+- id: measles-F24
+  category: management
+  table: false
+  text: Treat a pus-draining eye by gentle cleaning and tetracycline ointment four times daily, continuing till
+    discharge stops.
+  values:
+  - four times daily
+  source:
+  - source: bd-imci-2019
+    section_key: 6eb11e1575300fc9
+    page: '14'
+  anchors:
+    card:
+    - c38
+    - c104
+- id: measles-F25
+  category: management
+  table: false
+  text: 'Steroids are contraindicated here: no steroid eye ointment, and no steroids for croup caused by measles.'
+  source:
+  - source: who-pocket-book
+    section_key: 338a3171e4167115
+    page: '176'
+  anchors:
+    card:
+    - c79
+    - c80
+- id: measles-F26
+  category: management
+  table: false
+  text: 'Mouth ulcer care is twice daily: clean with salt water, apply nystatin, and give riboflavin plus paracetamol.'
+  values:
+  - twice daily
+  source:
+  - source: bd-imci-2019
+    section_key: 6eb11e1575300fc9
+    page: '14'
+  anchors:
+    card:
+    - c43
+    - c142
+    - c106
+- id: measles-F27
+  category: dose
+  table: false
+  text: Severe or foul-smelling oral ulcers need parenteral benzylpenicillin 50 000 U/kg every 6 h with oral metronidazole
+    7.5 mg/kg thrice daily, for 5 days.
+  values:
+  - 50 000 U/kg
+  - every 6 h
+  - 7.5 mg/kg
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: 338a3171e4167115
+    page: '177'
+  anchors:
+    card:
+    - d9
+    - d10
+- id: measles-F28
+  category: management
+  table: false
+  text: Every child with measles who also has pneumonia should receive antibiotics, because bacterial superinfection
+    is common.
+  source:
+  - source: who-pocket-book
+    section_key: 338a3171e4167115
+    page: '176'
+  anchors:
+    card:
+    - c50
+- id: measles-F29
+  category: dose
+  table: false
+  text: Paracetamol is indicated from 38.5 °C; after the clinic dose, three further doses are given at home every
+    six hours.
+  values:
+  - 38.5 °C
+  - every six hours
+  source:
+  - source: bd-imci-2019
+    section_key: 6eb11e1575300fc9
+    page: '14'
+  anchors:
+    card:
+    - c46
+    - c108
+    - c136
+    - d4
+    - d5
+    - d6
+    - d7
+- id: measles-F30
+  category: dose
+  table: false
+  text: A convulsing child gets rectal diazepam 0.5 mg/kg, repeated if the fit persists after 10 minutes.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card: []
+- id: measles-F31
+  category: management
+  table: false
+  text: Measles with eye or mouth complications can be managed as an outpatient but must be reviewed after 3 days.
+  values:
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: 3a404109926b6693
+    page: '27'
+  anchors:
+    card:
+    - c94
+    - c111
+- id: measles-F32
+  category: management
+  table: false
+  text: At review, refer if mouth ulcers have worsened or smell very foul; otherwise complete 7 days of nystatin
+    and riboflavin.
+  values:
+  - 7 days
+  source:
+  - source: bd-imci-2019
+    section_key: bf2466bde053221c
+    page: '19'
+  anchors:
+    card:
+    - c72
+    - c96
+- id: measles-F33
+  category: management
+  table: false
+  text: Isolate an admitted case for at least 4 days from rash onset, and for the entire illness if malnourished
+    or immunocompromised.
+  values:
+  - 4 days
+  source:
+  - source: who-pocket-book
+    section_key: 74bf727d259f3984
+    page: '177'
+  anchors:
+    card:
+    - c55
+    - c56
+- id: measles-F34
+  category: management
+  table: false
+  text: When a case is on the ward, immunise the other children older than 6 months against measles.
+  values:
+  - 6 months
+  source:
+  - source: who-pocket-book
+    section_key: 74bf727d259f3984
+    page: '177'
+  anchors:
+    card:
+    - c57
+- id: measles-F35
+  category: management
+  table: false
+  text: The national programme protects with measles-rubella vaccine at 9 months and again at 15 months; check the
+    child's status.
+  values:
+  - 9 months
+  - 15 months
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - c61
+    - c113

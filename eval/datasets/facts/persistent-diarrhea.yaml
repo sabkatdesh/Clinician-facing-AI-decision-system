@@ -1,0 +1,453 @@
+version: 1
+disease: persistent-diarrhea
+status: draft
+card_hash: 0e8e09b73c914c30784f0bfa59474d8b979556bc378b5b64b3a16afbbc41d84f
+facts:
+- id: persistent-diarrhea-F01
+  category: criteria
+  table: false
+  text: Label loose stools as persistent when an episode with acute onset, bloody or not, has gone on for two weeks
+    or longer.
+  values:
+  - 14 days
+  source:
+  - source: who-pocket-book
+    section_key: 684b293b601682c6
+    page: '137'
+  anchors:
+    card:
+    - c1
+    - c203
+- id: persistent-diarrhea-F02
+  category: criteria
+  table: false
+  text: A child whose illness has reached the two-week mark and who also shows any dehydration falls in the severe
+    persistent class.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  - source: who-pocket-book
+    section_key: a89f51596b786b07
+    page: '137'
+  anchors:
+    card:
+    - c1
+    - c6
+    - c7
+    - c8
+- id: persistent-diarrhea-F03
+  category: criteria
+  table: false
+  text: Without dehydration, a long-running episode of two weeks or more is the non-severe form, which can be treated
+    as an outpatient.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  - source: who-pocket-book
+    section_key: 70947db44c331192
+    page: '142'
+  anchors:
+    card:
+    - c1
+    - c9
+    - c57
+    - c123
+- id: persistent-diarrhea-F04
+  category: feature
+  table: false
+  text: 'Predisposing host factors: infancy, low birth weight, undernutrition, no breastfeeding, newly started cow''s
+    milk, misuse of antibiotics or antimotility drugs, and earlier persistent episodes.'
+  values:
+  - <12 month
+  source:
+  - source: mollah
+    section_key: f4e806e2326ed380
+    page: '109'
+  anchors:
+    card:
+    - c16
+    - c17
+    - c18
+    - c19
+- id: persistent-diarrhea-F05
+  category: exam
+  table: false
+  text: Grade hydration from mental state, eye appearance, how the child takes offered fluid, and how fast a pinched
+    abdominal skin fold returns.
+  values:
+  - 2 seconds
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card: []
+- id: persistent-diarrhea-F06
+  category: exam
+  table: false
+  text: Search each affected child for infection outside the gut (chest, bloodstream, urine, mouth candidiasis,
+    middle ear) and treat whatever is found.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 70947db44c331192
+    page: '142'
+  anchors:
+    card:
+    - c27
+    - c82
+- id: persistent-diarrhea-F07
+  category: investigation
+  table: false
+  text: Examine stool under the microscope for protozoa such as Cryptosporidium and Isospora.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 684b293b601682c6
+    page: '137'
+  anchors:
+    card:
+    - c37
+- id: persistent-diarrhea-F08
+  category: investigation
+  table: false
+  text: Work-up can include stool routine and culture with pH and reducing substances, blood count, glucose, electrolytes,
+    albumin, and urine microscopy with culture.
+  values: []
+  source:
+  - source: mollah
+    section_key: e03475e61a40a6de
+    page: '109'
+  anchors:
+    card:
+    - c34
+    - c35
+    - c36
+- id: persistent-diarrhea-F09
+  category: investigation
+  table: false
+  text: Where HIV is common and other clinical clues point to it, assess the child and arrange an age-appropriate
+    HIV test.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 684b293b601682c6
+    page: '137'
+  anchors:
+    card:
+    - c29
+- id: persistent-diarrhea-F10
+  category: red_flag
+  table: false
+  text: Inability to drink or feed, vomiting of everything, convulsions, or lethargy or unconsciousness calls for
+    urgent referral after pre-referral care.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c109
+    - c110
+    - c111
+    - c112
+    - c113
+- id: persistent-diarrhea-F11
+  category: management
+  table: false
+  text: For the severe persistent form, correct dehydration first and then send to hospital; if another severe classification
+    coexists, refer at once instead.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c1
+    - c92
+- id: persistent-diarrhea-F12
+  category: red_flag
+  table: false
+  text: A severely malnourished child with a severe long-running episode must be admitted and managed under the
+    malnutrition protocol.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 684b293b601682c6
+    page: '137'
+  anchors:
+    card:
+    - c13
+    - c220
+- id: persistent-diarrhea-F13
+  category: red_flag
+  table: false
+  text: 'If ORS makes stool output and thirst rise sharply and dehydration worsens, suspect poor glucose absorption:
+    admit for intravenous fluid until oral solution is tolerated.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 70947db44c331192
+    page: '142'
+  anchors:
+    card:
+    - c101
+    - c121
+- id: persistent-diarrhea-F14
+  category: management
+  table: false
+  text: Antidiarrhoeal agents and antiemetics are contraindicated in young children with these illnesses because
+    some can cause fatal harm.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 28fab311b23760db
+    page: '126'
+  anchors:
+    card:
+    - c118
+    - c119
+- id: persistent-diarrhea-F15
+  category: management
+  table: false
+  text: Antibiotics are not given as a routine; reserve them for a specific infection inside or outside the bowel.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 70947db44c331192
+    page: '142'
+  anchors:
+    card:
+    - c81
+    - c82
+- id: persistent-diarrhea-F16
+  category: dose
+  table: false
+  text: Vitamin A treatment dose by age for this condition, skipped when the child has received one within the previous
+    month.
+  values:
+  - 100,000 IU
+  - 200,000 IU
+  - 6 months up to 12 months
+  - One year and older
+  source:
+  - source: bd-imci-2019
+    section_key: 9cd8dcb7189b3844
+    page: '10'
+  anchors:
+    card:
+    - d3
+    - d4
+    - c89
+- id: persistent-diarrhea-F17
+  category: dose
+  table: true
+  text: 'Zinc from the 20 mg tablet for a fixed course: half a tablet between two and six months of age, a whole
+    one from six months to five years.'
+  values:
+  - 20 mg
+  - 1/2
+  - 10 days
+  - 2 months up to 6 months
+  - 6 months up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - d1
+    - d2
+- id: persistent-diarrhea-F18
+  category: management
+  table: false
+  text: In the non-dehydrated child, supply a multivitamin and mineral preparation containing zinc for a fortnight.
+  values:
+  - 14 days
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c208
+    - c209
+- id: persistent-diarrhea-F19
+  category: dose
+  table: false
+  text: 'Plan C for severe dehydration in infants below one year: isotonic IV fluid, a set total per kg split into
+    a fast first portion and a slower remainder.'
+  values:
+  - 100 ml/kg
+  - 30 ml/kg
+  - 1 hour
+  - 70 ml/kg
+  - 5 hours
+  - 12 months
+  source:
+  - source: bd-imci-2019
+    section_key: fde6fb4dfa8d6c33
+    page: '16'
+  anchors:
+    card:
+    - d13
+- id: persistent-diarrhea-F20
+  category: management
+  table: false
+  text: At home, offer extra ORS or other fluid after every loose stool, with the volume set by age.
+  values:
+  - 50 to 100 ml
+  - 100 to 200 ml
+  - 2 years
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - d7
+    - d8
+- id: persistent-diarrhea-F21
+  category: management
+  table: false
+  text: Keep breastfeeding and increase it; swap other animal milk for yoghurt, or if that cannot be done cap the
+    daily amount and mix it into cereal undiluted.
+  values:
+  - 50 ml/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: 86771fafc7d61260
+    page: '143'
+  anchors:
+    card:
+    - c65
+    - c66
+    - c67
+    - c222
+    - c223
+    - d23
+- id: persistent-diarrhea-F22
+  category: management
+  table: false
+  text: Inpatients aged six months or more need food restarted early, in six daily meals, aiming for a minimum energy
+    intake per kilogram.
+  values:
+  - 110 calories/kg per day
+  - six times a day
+  source:
+  - source: who-pocket-book
+    section_key: 06a7616dcba5f781
+    page: '140'
+  anchors:
+    card:
+    - c72
+- id: persistent-diarrhea-F23
+  category: management
+  table: true
+  text: First hospital diet is low-lactose and starch based (milk, rice, oil, sugar, water), with a ceiling on daily
+    lactose.
+  values:
+  - 3.7 g lactose/kg per day
+  - 85 ml
+  - 15 g
+  - 3.5 g
+  - 3.0 g
+  - 200 ml
+  source:
+  - source: who-pocket-book
+    section_key: 06a7616dcba5f781
+    page: '141'
+  anchors:
+    card: []
+- id: persistent-diarrhea-F24
+  category: management
+  table: false
+  text: When the first diet fails or there is no improvement after a week, change to the milk-free, reduced-cereal
+    diet based on egg or chicken for another week.
+  values:
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: 06a7616dcba5f781
+    page: '140'
+  anchors:
+    card:
+    - c76
+    - c77
+    - c212
+    - c213
+- id: persistent-diarrhea-F25
+  category: red_flag
+  table: false
+  text: Diet failure shows as stool frequency climbing, often with dehydration returning, or no sustained daily
+    weight gain within a week.
+  values:
+  - '> 10 watery stools a day'
+  - 7 days
+  source:
+  - source: who-pocket-book
+    section_key: 06a7616dcba5f781
+    page: '140'
+  anchors:
+    card:
+    - c107
+    - c108
+- id: persistent-diarrhea-F26
+  category: dose
+  table: false
+  text: Metronidazole only for proven amoeba or Giardia, after two failed Shigella antibiotics, or if stool testing
+    is impossible and illness exceeds one month.
+  values:
+  - 10 mg/kg
+  - three times a day
+  - 5 days
+  - 1 month
+  source:
+  - source: who-pocket-book
+    section_key: 9c5173b9e43caac6
+    page: '139'
+  anchors:
+    card:
+    - c85
+    - c205
+    - d6
+- id: persistent-diarrhea-F27
+  category: dose
+  table: false
+  text: Visible blood in stool is treated as dysentery with oral ciprofloxacin, twice daily.
+  values:
+  - 15 mg/kg
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - c83
+    - c214
+    - d24
+- id: persistent-diarrhea-F28
+  category: management
+  table: false
+  text: Review on day five; if the child still passes three or more loose stools daily, reassess fully, treat and
+    refer to hospital.
+  values:
+  - 5 days
+  - 3 or more loose stools per day
+  source:
+  - source: bd-imci-2019
+    section_key: b0036b0a23a7c6dc
+    page: '18'
+  anchors:
+    card:
+    - c116

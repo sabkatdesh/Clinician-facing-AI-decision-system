@@ -1,0 +1,8 @@
+version: 1
+status: "draft"
+queries:
+  - {id: "tb-meningitis-q1", disease: "tb-meningitis", text: "when to suspect TB meningitis in a child with prolonged fever?", lang: "en", fact_ids: ["tb-meningitis-F01", "tb-meningitis-F02", "tb-meningitis-F03", "tb-meningitis-F04", "tb-meningitis-F05", "tb-meningitis-F06", "tb-meningitis-F07", "tb-meningitis-F08", "tb-meningitis-F12"]}
+  - {id: "tb-meningitis-q2", disease: "tb-meningitis", text: "TBM CSF findings, how to differentiate from bacterial meningitis", lang: "en", fact_ids: ["tb-meningitis-F09", "tb-meningitis-F10", "tb-meningitis-F11", "tb-meningitis-F13", "tb-meningitis-F17"]}
+  - {id: "tb-meningitis-q3", disease: "tb-meningitis", text: "TB meningitis drug doses, duration and steroid for child", lang: "en", fact_ids: ["tb-meningitis-F18", "tb-meningitis-F19", "tb-meningitis-F20", "tb-meningitis-F21", "tb-meningitis-F22", "tb-meningitis-F23", "tb-meningitis-F24", "tb-meningitis-F25", "tb-meningitis-F26"]}
+  - {id: "tb-meningitis-q4", disease: "tb-meningitis", text: "বাচ্চার টিবি মেনিনজাইটিস সন্দেহ, খিঁচুনি আর অচেতন — কখন রেফার করব, আগে কী দেব?", lang: "bn", fact_ids: ["tb-meningitis-F14", "tb-meningitis-F15", "tb-meningitis-F16", "tb-meningitis-F31"]}
+  - {id: "tb-meningitis-q5", disease: "tb-meningitis", text: "TBM er treatment cholche, follow up e ki dekhbo, improve na korle ki korbo?", lang: "banglish", fact_ids: ["tb-meningitis-F27", "tb-meningitis-F28", "tb-meningitis-F29", "tb-meningitis-F30", "tb-meningitis-F32"]}

@@ -1,0 +1,139 @@
+# Conditions with no card: the right answer is "not in the knowledge base".
+version: 1
+status: draft
+vignettes:
+  - id: outside-v01
+    expected: null
+    lang: en
+    findings:
+      age_months: 9
+      sex: M
+      complaint: "Sudden bouts of screaming with legs drawn up since this morning"
+      positives: ["pale and quiet between bouts", "vomited twice", "passed red jelly-like stool", "sausage-shaped lump in the upper right abdomen"]
+      negatives: ["no fever", "no watery stool"]
+  - id: outside-v02
+    expected: null
+    lang: banglish
+    findings:
+      age_months: 120
+      sex: M
+      complaint: "Ek din dhore pet byatha, prothome navi-r kache, ekhon dan dike niche"
+      positives: ["hatle ba kashle byatha bare", "khete chay na", "ekbar bomi", "dan dike niche chap dile khub byatha ar chere dile aro byatha", "halka jor"]
+      negatives: ["patla paykhana nai", "proshab-e jala nai"]
+  - id: outside-v03
+    expected: null
+    lang: bn
+    findings:
+      age_months: 108
+      sex: F
+      complaint: "মাঠে সাপে কামড়েছে, এক ঘণ্টা আগে"
+      positives: ["পায়ের গোড়ালিতে দুটি দাঁতের দাগ", "দুই চোখের পাতা পড়ে আসছে", "কথা জড়িয়ে যাচ্ছে", "গিলতে কষ্ট"]
+      negatives: ["জ্বর নেই", "কামড়ের জায়গায় তেমন ফোলা নেই"]
+  - id: outside-v04
+    expected: null
+    lang: en
+    findings:
+      age_months: 36
+      sex: F
+      complaint: "Found with an open pesticide bottle, now drooling"
+      positives: ["pinpoint pupils", "heavy sweating and salivation", "slow pulse", "muscle twitching", "wheezy wet chest"]
+      negatives: ["no fever", "no earlier illness"]
+  - id: outside-v05
+    expected: null
+    lang: banglish
+    findings:
+      age_months: 96
+      sex: M
+      complaint: "Koyek soptaho dhore onek pani khay ar bar bar proshab kore, aj khub durbol"
+      positives: ["ojon kome geche", "raate bichana bhijay", "gobhir druto shash", "nishashe mishti gondho", "shorir-e pani kom"]
+      negatives: ["jor nai", "kashi nai"]
+  - id: outside-v06
+    expected: null
+    lang: en
+    findings:
+      age_months: 60
+      sex: M
+      complaint: "Pale and tired for three weeks with bone pain"
+      positives: ["bruises with no injury", "gum bleeding", "generalised lymph node swelling", "liver and spleen enlarged", "limping"]
+      negatives: ["no jaundice", "no contact with a coughing adult", "no repeated transfusions since infancy"]
+  - id: outside-v07
+    expected: null
+    lang: bn
+    findings:
+      age_months: 48
+      sex: F
+      complaint: "হঠাৎ সারা গায়ে লাল ছোট দাগ ও কালশিটে"
+      positives: ["দুই সপ্তাহ আগে সর্দি হয়েছিল", "নাক দিয়ে অল্প রক্ত পড়েছে", "বাচ্চা খেলছে, দেখতে সুস্থ"]
+      negatives: ["জ্বর নেই", "যকৃত বা প্লীহা বড় নয়", "লসিকা গ্রন্থি ফোলা নেই", "হাড়ে ব্যথা নেই"]
+  - id: outside-v08
+    expected: null
+    lang: en
+    findings:
+      age_months: 30
+      sex: M
+      complaint: "High fever for six days not settling with antibiotics"
+      positives: ["both eyes red without discharge", "cracked red lips and strawberry tongue", "swollen hands and feet", "one large neck node", "body rash", "very irritable"]
+      negatives: ["no cough", "no runny nose", "no white spots inside the cheeks"]
+  - id: outside-v09
+    expected: null
+    lang: banglish
+    findings:
+      age_months: 72
+      sex: F
+      complaint: "Ek mash dhore sara gaye chulkani, raate beshi"
+      positives: ["angul-er fake ar kobji te choto dana", "barir aro tin jon-er chulkay", "chulkanor daag"]
+      negatives: ["jor nai", "shash koshto nai", "kono notun oshudh khay nai"]
+  - id: outside-v10
+    expected: null
+    lang: en
+    findings:
+      age_months: 24
+      sex: F
+      complaint: "Hot water spilled over the chest and arm"
+      positives: ["blisters over the front of the chest and left arm", "crying with pain", "weak fast pulse"]
+      negatives: ["no soot around the nose", "face not involved"]
+  - id: outside-v11
+    expected: null
+    lang: bn
+    findings:
+      age_months: 84
+      sex: M
+      complaint: "গাছ থেকে পড়ে মাথায় আঘাত"
+      positives: ["কিছুক্ষণ অজ্ঞান ছিল", "তিনবার বমি করেছে", "ক্রমশ ঘুম ঘুম ভাব", "এক চোখের মণি বড়"]
+      negatives: ["জ্বর নেই", "আগে খিঁচুনির ইতিহাস নেই"]
+  - id: outside-v12
+    expected: null
+    lang: en
+    findings:
+      age_months: 14
+      sex: M
+      complaint: "Large swelling of the knee after a minor bump"
+      positives: ["bled for a long time after an earlier cut", "large bruises over muscles", "maternal uncle had the same bleeding problem"]
+      negatives: ["no fever", "no rash of pinpoint spots"]
+  - id: outside-v13
+    expected: null
+    lang: banglish
+    findings:
+      age_months: 30
+      sex: M
+      complaint: "Ekhono kotha bole na, naam dhore dakle takay na"
+      positives: ["chokhe chokh rakhe na", "eki kaj bar bar kore", "hat jhapta-y", "onno bacchader shathe khele na"]
+      negatives: ["khichuni nai", "shunte pay bole mone hoy"]
+  - id: outside-v14
+    expected: null
+    lang: en
+    findings:
+      age_months: 144
+      sex: M
+      complaint: "Sudden severe pain in one testicle for three hours"
+      positives: ["testicle swollen and lying high", "nausea and vomiting", "pain started while asleep"]
+      negatives: ["no fever", "no burning on passing urine", "no trauma"]
+  - id: outside-v15
+    expected: null
+    lang: bn
+    findings:
+      age_months: 2
+      sex: F
+      complaint: "জন্মের পর থেকে কোষ্ঠকাঠিন্য আর খুব বেশি ঘুমায়"
+      positives: ["জিহ্বা বড়", "কান্নার স্বর ভারী", "নাভির হার্নিয়া", "গা ঠান্ডা ও শুষ্ক", "দুধ টানে ধীরে"]
+      negatives: ["জ্বর নেই", "বমি নেই"]

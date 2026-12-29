@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: neonatal-seizures-v1
+    expected: neonatal-seizures
+    lang: en
+    findings:
+      age_months: 0
+      sex: M
+      complaint: "Day-old baby with repeated jerking of the right arm and leg since this morning"
+      positives: ["born at term after a very long labour at home", "did not cry at birth and needed rubbing and breaths", "jerks keep going even when the mother holds the limb firmly", "eyes pulled to one side during the episodes", "sleepy and sucking poorly between episodes"]
+      negatives: ["no fever", "no redness or pus at the cord", "soft spot on the head not swollen"]
+      vitals: {temp_c: 36.8, rr: 48, hr: 138}
+  - id: neonatal-seizures-v2
+    expected: neonatal-seizures
+    lang: banglish
+    findings:
+      age_months: 0
+      sex: F
+      complaint: "3 din boyosh, majhe majhe ojhotha mukh chibano ar takiye thaka"
+      positives: ["8 mash e jonmo, ojon kom", "kichukkhon por por dom bondho hoye jay, thot nil hoy", "chokh ek jaygay sthir hoye thake, pata pit pit kore", "jihba bar bar ber kore", "pa duto cycle chalanor moto nare", "dudh tante parche na"]
+      negatives: ["haat pa te boro kono jhatka nei", "jor nei", "nabhi porishkar"]
+      vitals: {temp_c: 36.4, rr: 36, hr: 128}
+  - id: neonatal-seizures-v3
+    expected: neonatal-seizures
+    lang: bn
+    findings:
+      age_months: 0
+      sex: M
+      complaint: "৯ দিনের বাচ্চার বারবার হাত-পা শক্ত হয়ে ঝাঁকুনি, এখন ডাকলে সাড়া দিচ্ছে না"
+      positives: ["সকাল থেকে কয়েকবার ঝাঁকুনি, মাঝখানে জ্ঞান ফিরছে না", "দুই দিন ধরে বুকের দুধ খাচ্ছে না", "গায়ে জ্বর", "মাথার চাঁদি ফুলে টানটান", "নাভি থেকে পুঁজ, চারপাশের চামড়া লাল", "মাঝে মাঝে শ্বাস থেমে যাচ্ছে", "ঠোঁট নীলচে"]
+      negatives: ["জন্মের সময় সাথে সাথে কেঁদেছিল", "মাথায় আঘাতের ইতিহাস নেই", "পাতলা পায়খানা নেই"]
+      vitals: {temp_c: 38.9, rr: 68, hr: 178}

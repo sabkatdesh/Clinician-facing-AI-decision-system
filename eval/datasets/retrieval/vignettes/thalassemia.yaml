@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "thalassemia-v1"
+    expected: "thalassemia"
+    lang: "en"
+    findings:
+      age_months: 20
+      sex: "M"
+      complaint: "Getting whiter over several months and tummy getting bigger"
+      positives: ["was healthy as a newborn", "tires quickly and does not want to play", "weight and length well below children of the same age", "has had several chest and throat infections", "very white palms", "eyes slightly yellow", "forehead sticks out and bridge of nose is flat", "hard mass in left upper belly reaching the navel", "liver felt below right ribs"]
+      negatives: ["no fever today", "no bleeding spots on skin", "no swollen glands in neck, armpit or groin", "no black stool or visible blood loss"]
+      vitals: {temp_c: 37.0, rr: 32, hr: 136}
+  - id: "thalassemia-v2"
+    expected: "thalassemia"
+    lang: "banglish"
+    findings:
+      age_months: 8
+      sex: "F"
+      complaint: "Bacchata aste aste fyakashe hoye jacche, khete chay na"
+      positives: ["jonmer somoy bhalo chilo", "ager cheye beshi ghumay ar khitkhite", "ojon thik moto barche na", "hater talu shada", "pete bam dike pliha halka hate lage", "iron syrup 2 mash khawar poreo unnoti nai", "ek cousin ke choto theke niyomito rokto dite hoy"]
+      negatives: ["jor nai", "payer pani nai", "paikhana ba proshab e rokto nai", "gaye lal dana ba kalshite nai"]
+      vitals: {temp_c: 36.8, rr: 36, hr: 140}
+  - id: "thalassemia-v3"
+    expected: "thalassemia"
+    lang: "bn"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "কয়েকদিন ধরে শ্বাসকষ্ট, শুতে পারে না, খুব দুর্বল"
+      positives: ["ছোটবেলা থেকে বারবার রক্ত দিতে হয়, কিন্তু গত পাঁচ মাস দেওয়া হয়নি", "খুব ফ্যাকাশে", "চোখ হালকা হলুদ", "গায়ের রং কালচে সবুজাভ বাদামি", "কপাল ও গালের হাড় উঁচু, উপরের দাঁত সামনে বের হয়ে আছে", "বয়সের তুলনায় অনেক খাটো", "পেট অনেক ফোলা, প্লীহা নাভি ছাড়িয়ে নিচে নেমেছে, লিভারও বড়", "বুকে শোঁ শোঁ নয়, তবে ফুসফুসের নিচের দিকে ক্রেপিটেশন", "হৃদস্পন্দন খুব দ্রুত, বুকে মারমার শব্দ"]
+      negatives: ["জ্বর নেই", "খিঁচুনি হয়নি", "অজ্ঞান ভাব নেই", "ত্বকে রক্তবিন্দু নেই"]
+      vitals: {temp_c: 37.1, rr: 46, hr: 152}

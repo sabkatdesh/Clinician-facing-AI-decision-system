@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: urinary-tract-infection-v1
+    expected: urinary-tract-infection
+    lang: en
+    findings:
+      age_months: 60
+      sex: "F"
+      complaint: "Burning while passing water for 2 days"
+      positives: ["cries and holds her lower belly when passing water", "goes to the toilet very often but passes only a little", "has started wetting her clothes again", "water looks cloudy and smells bad", "mild soreness below the navel on pressing", "often constipated"]
+      negatives: ["no cough", "no loose stool", "no pain in the sides of the back", "no swelling of face or feet", "no vaginal discharge"]
+      vitals: {temp_c: 37.4, rr: 24, hr: 100}
+  - id: urinary-tract-infection-v2
+    expected: urinary-tract-infection
+    lang: banglish
+    findings:
+      age_months: 7
+      sex: "M"
+      complaint: "3 din dhore jor, onno kono karon bojha jacche na"
+      positives: ["khete chay na, age theke onek kom dudh khacche", "2 bar bomi korse", "khitkhite, beshi kanna kore", "ojon thik moto barche na", "khatna kora hoy nai"]
+      negatives: ["kashi ba shordi nai", "shash koshto nai", "kan diye pani porche na", "gaye rash nai", "ghar shokto na", "khichuni hoy nai"]
+      vitals: {temp_c: 38.6, rr: 36, hr: 140}
+  - id: urinary-tract-infection-v3
+    expected: urinary-tract-infection
+    lang: bn
+    findings:
+      age_months: 36
+      sex: "F"
+      complaint: "কাঁপুনি দিয়ে খুব জ্বর আর বারবার বমি"
+      positives: ["যা খাচ্ছে সব বমি করে দিচ্ছে", "নিস্তেজ, ডাকলে ঠিকমতো সাড়া দেয় না", "পেটে ও কোমরের এক পাশে ব্যথা", "পিঠের নিচের দিকে পাশে চাপ দিলে কেঁদে ওঠে", "চোখ বসে গেছে, মুখ শুকনো", "প্রস্রাব করার সময় কাঁদে"]
+      negatives: ["কাশি নেই", "শ্বাসকষ্ট নেই", "পাতলা পায়খানা নেই", "ঘাড় শক্ত নেই", "গায়ে দানা নেই"]
+      vitals: {temp_c: 39.8, rr: 34, hr: 160}

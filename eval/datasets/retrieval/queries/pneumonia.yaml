@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "pneumonia-q1", disease: "pneumonia", text: "child with cough, how to classify pneumonia and severe pneumonia?", lang: "en", fact_ids: ["pneumonia-F01", "pneumonia-F02", "pneumonia-F03", "pneumonia-F04", "pneumonia-F05", "pneumonia-F06", "pneumonia-F07", "pneumonia-F09", "pneumonia-F10", "pneumonia-F11"]}
+  - {id: "pneumonia-q2", disease: "pneumonia", text: "severe pneumonia inpatient antibiotics, oxygen, fluids?", lang: "en", fact_ids: ["pneumonia-F12", "pneumonia-F19", "pneumonia-F20", "pneumonia-F21", "pneumonia-F22", "pneumonia-F23", "pneumonia-F24", "pneumonia-F35"]}
+  - {id: "pneumonia-q3", disease: "pneumonia", text: "pneumonia not improving: effusion, empyema, TB?", lang: "en", fact_ids: ["pneumonia-F13", "pneumonia-F21", "pneumonia-F32", "pneumonia-F33", "pneumonia-F34"]}
+  - {id: "pneumonia-q4", disease: "pneumonia", text: "২ মাসের কম বয়সী শিশুর নিউমোনিয়া চিনব কীভাবে, কী চিকিৎসা দেব?", lang: "bn", fact_ids: ["pneumonia-F08", "pneumonia-F28", "pneumonia-F29", "pneumonia-F30", "pneumonia-F31"]}
+  - {id: "pneumonia-q5", disease: "pneumonia", text: "pneumonia te amoxicillin dose koto, refer korar age ki dibo, kobe follow-up?", lang: "banglish", fact_ids: ["pneumonia-F14", "pneumonia-F15", "pneumonia-F16", "pneumonia-F17", "pneumonia-F18", "pneumonia-F25", "pneumonia-F26", "pneumonia-F27"]}

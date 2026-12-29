@@ -9,6 +9,7 @@ TABLES = {
     "sources", "documents", "diseases", "sections", "chunks", "kb_tables", "figures",
     "cards", "card_fields", "card_citations", "card_reviews",
 }  # fmt: skip
+RETRIEVAL_TABLES = {"card_index", "disease_sections"}  # 0004
 
 
 def _load():
@@ -101,6 +102,30 @@ def test_store_may_write_every_added_column():
             assert set(re.findall(r"add column (\w+)", statement)) <= WRITABLE[table[1]]
 
 
+def test_retrieval_tables_are_locked_and_dropped():
+    fourth = migrate.load_migrations()[3]
+    assert fourth.version == "0004"
+    for table in RETRIEVAL_TABLES:
+        assert f"create table knowledge.{table} " in fourth.up_sql
+        assert f"alter table knowledge.{table} enable row level security" in fourth.up_sql
+        assert f"drop table knowledge.{table}" in fourth.down_sql
+
+
+@pytest.mark.integration
+def test_retrieval_down_and_up(dev_conn):
+    """0004 down and up again beside real books and cards. Everything is rolled back."""
+    fourth = migrate.load_migrations()[3]
+
+    def tables():
+        rows = dev_conn.execute("select tablename from pg_tables where schemaname = 'knowledge'").fetchall()
+        return {row["tablename"] for row in rows}
+
+    dev_conn.execute(fourth.down_sql)
+    assert tables() == TABLES
+    dev_conn.execute(fourth.up_sql)
+    assert tables() == TABLES | RETRIEVAL_TABLES
+
+
 @pytest.mark.integration
 def test_up_down_up(dev_env):
     import psycopg
@@ -120,6 +145,9 @@ def test_up_down_up(dev_env):
         for table in tables(conn):  # never drop a dev database that holds ingested content
             if conn.execute(f"select count(*) from knowledge.{table}").fetchone()[0]:
                 pytest.skip(f"knowledge.{table} has rows: this test drops every table")
+        assert tables(conn) == TABLES | RETRIEVAL_TABLES
+        everything = columns(conn)
+        migrate.down(conn, 1)
         assert tables(conn) == TABLES
         full = columns(conn)
         migrate.down(conn, 1)
@@ -131,8 +159,8 @@ def test_up_down_up(dev_env):
         migrate.down(conn, 1)
         assert tables(conn) == set()
         migrate.up(conn)
-        assert tables(conn) == TABLES
-        assert columns(conn) >= full
+        assert tables(conn) == TABLES | RETRIEVAL_TABLES
+        assert columns(conn) >= everything
 
 
 @pytest.mark.integration

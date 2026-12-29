@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: cholera-q1, disease: cholera, text: "cholera in child: when to suspect, clinical features and how to confirm?", lang: en, fact_ids: [cholera-F01, cholera-F04, cholera-F06, cholera-F07, cholera-F09, cholera-F10, cholera-F11]}
+  - {id: cholera-q2, disease: cholera, text: "severe dehydration IV fluid volume and timing by age, cholera", lang: en, fact_ids: [cholera-F02, cholera-F13, cholera-F14, cholera-F15, cholera-F16, cholera-F17, cholera-F19, cholera-F20]}
+  - {id: cholera-q3, disease: cholera, text: "which antibiotic and dose for cholera in children?", lang: en, fact_ids: [cholera-F22, cholera-F23, cholera-F24, cholera-F25, cholera-F26]}
+  - {id: cholera-q4, disease: cholera, text: "কলেরার বাচ্চাকে কখন জরুরি রেফার করব, আর IV দিতে না পারলে কী করব?", lang: bn, fact_ids: [cholera-F05, cholera-F12, cholera-F18, cholera-F21]}
+  - {id: cholera-q5, disease: cholera, text: "cholera te some dehydration hole ORS koto, zinc er dose ki, ar kon osudh deoa jabe na?", lang: banglish, fact_ids: [cholera-F03, cholera-F08, cholera-F27, cholera-F28, cholera-F29, cholera-F30, cholera-F31]}

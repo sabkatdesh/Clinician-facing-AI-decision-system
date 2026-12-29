@@ -1,0 +1,422 @@
+version: 1
+disease: encephalitis
+status: draft
+card_hash: 5ee8446f46013b3494f334e6413a5aa73f5160ad19353e3c0ea86f7d06f1d9f6
+facts:
+- id: encephalitis-F01
+  category: criteria
+  table: false
+  text: 'Think of this illness when brain tissue inflammation is likely: a febrile child with headache and altered
+    mentation.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 57bd94d8f5551583
+    page: '389'
+  anchors:
+    card:
+    - c2
+- id: encephalitis-F02
+  category: criteria
+  table: false
+  text: A working diagnosis rests on neurological signs plus exposure history, supported by spinal fluid, EEG and
+    neuroimaging.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: a666e21506595d02
+    page: '390'
+  anchors:
+    card:
+    - c4
+- id: encephalitis-F03
+  category: feature
+  table: false
+  text: Several days of vague illness (throat pain, fever, headache, tummy complaints) can come first, then worsening
+    sleepiness, altered behaviour and focal neurology.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60984d4179dc2f56
+    page: '390'
+  anchors:
+    card:
+    - c12
+    - c13
+- id: encephalitis-F04
+  category: feature
+  table: false
+  text: Fits are a frequent feature at the time the child first presents.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60984d4179dc2f56
+    page: '390'
+  anchors:
+    card:
+    - c14
+- id: encephalitis-F05
+  category: feature
+  table: false
+  text: A newborn with herpes simplex brain infection may show only fever, sleepiness or fits, and skin blisters
+    can be missing.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 60984d4179dc2f56
+    page: '390'
+  anchors:
+    card:
+    - c16
+- id: encephalitis-F06
+  category: exam
+  table: false
+  text: Examine for consciousness level (AVPU), neck stiffness, pupils, fontanelle, abnormal posture, rash, head
+    injury and blood pressure.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 8751531a52a6257b
+    page: '23'
+  anchors:
+    card: []
+- id: encephalitis-F07
+  category: investigation
+  table: false
+  text: Check blood sugar in any unconscious child; where testing is impossible, give treatment as for low sugar.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c101
+    - c102
+- id: encephalitis-F08
+  category: investigation
+  table: true
+  text: Glucose cut-offs for hypoglycaemia differ between a usual child and one with severe malnutrition.
+  values:
+  - < 2.5 mmol/litre
+  - < 45 mg/dl
+  - < 3.0 mmol/litre
+  - < 54 mg/dl
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c103
+- id: encephalitis-F09
+  category: investigation
+  table: false
+  text: In malaria areas, do a rapid test and blood film for the child with reduced consciousness or fits.
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '24'
+  anchors:
+    card:
+    - c104
+- id: encephalitis-F10
+  category: investigation
+  table: false
+  text: 'Typical spinal fluid in viral disease: raised lymphocytes, protein mildly up, sugar normal; a normal result
+    does not always exclude it.'
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: ecb6912996f5b50e
+    page: '390'
+  - source: mollah
+    section_key: 76d7453217912802
+    page: '245'
+  anchors:
+    card:
+    - c19
+    - c20
+- id: encephalitis-F11
+  category: investigation
+  table: false
+  text: Very high CSF protein with low CSF sugar points away from a virus, toward TB, cryptococcus or malignancy
+    of the meninges.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: ecb6912996f5b50e
+    page: '390'
+  anchors:
+    card:
+    - c21
+- id: encephalitis-F12
+  category: investigation
+  table: false
+  text: MRI is preferred; temporal lobe changes suggest herpes simplex, while haemorrhage in both thalami suggests
+    Japanese encephalitis.
+  values: []
+  source:
+  - source: mollah
+    section_key: 76d7453217912802
+    page: '246'
+  - source: nelson-essentials
+    section_key: ecb6912996f5b50e
+    page: '390'
+  anchors:
+    card:
+    - c23
+    - c24
+    - c25
+- id: encephalitis-F13
+  category: red_flag
+  table: false
+  text: 'Do not tap the spine if raised brain pressure shows: unequal pupils, rigid posture, limb or trunk paralysis,
+    or irregular breathing.'
+  values: []
+  source:
+  - source: who-pocket-book
+    section_key: 9b3209f81340b14d
+    page: '23'
+  anchors:
+    card:
+    - c84
+    - c85
+- id: encephalitis-F14
+  category: red_flag
+  table: false
+  text: Unable to drink, vomiting all feeds, any fit, lethargy or unconsciousness in a young child means very severe
+    disease needing urgent referral.
+  values:
+  - 2 months up to 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c61
+    - c67
+    - c68
+    - c69
+- id: encephalitis-F15
+  category: management
+  table: false
+  text: 'Before sending the child on: stop an active fit with diazepam, prevent low sugar, keep warm, and do not
+    delay transfer.'
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c47
+    - c49
+    - c50
+    - c62
+- id: encephalitis-F16
+  category: management
+  table: false
+  text: No drug cures most viral causes; care is supportive and often needs an ICU for fits, electrolytes, airway
+    and brain pressure.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: df7734b76bab07ef
+    page: '390'
+  anchors:
+    card:
+    - c46
+    - c64
+    - c65
+- id: encephalitis-F17
+  category: management
+  table: false
+  text: Start intravenous acyclovir empirically whenever herpes simplex or varicella-zoster is a possibility.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 4ef25a4e1b443b07
+    page: '463'
+  anchors:
+    card:
+    - c82
+- id: encephalitis-F18
+  category: dose
+  table: false
+  text: Acyclovir regimen for an older child with herpes simplex brain infection.
+  values:
+  - 10 mg/kg/dose
+  - 8 hourly
+  - 14 days
+  source:
+  - source: mollah
+    section_key: c54350e66c16016e
+    page: '246'
+  anchors:
+    card:
+    - d3
+- id: encephalitis-F19
+  category: dose
+  table: false
+  text: Newborns with herpes simplex brain infection need a higher acyclovir dose for a longer course.
+  values:
+  - 20 mg/kg/dose
+  - 8 hourly
+  - 21 days
+  source:
+  - source: mollah
+    section_key: c54350e66c16016e
+    page: '246'
+  anchors:
+    card:
+    - d4
+- id: encephalitis-F20
+  category: dose
+  table: false
+  text: For a convulsion, diazepam can be given rectally or by slow intravenous injection.
+  values:
+  - 0.5 mg/kg
+  - 0.2-0.3 mg/kg
+  source:
+  - source: mollah
+    section_key: 9f0ee00e943012e3
+    page: '246'
+  anchors:
+    card:
+    - c53
+    - d1
+    - d2
+- id: encephalitis-F21
+  category: dose
+  table: false
+  text: 'Persisting fits: after rectal diazepam and one repeat, move to a phenytoin infusion.'
+  values:
+  - 0.5 mg/kg
+  - max 10 mg
+  - after 10 minutes
+  - 20 mg/kg
+  - 20 minutes
+  source:
+  - source: mollah
+    section_key: 1ec600691daef9da
+    page: '249'
+  anchors:
+    card: []
+- id: encephalitis-F22
+  category: management
+  table: false
+  text: Give nothing by mouth while fitting, secure airway, breathing and circulation, and begin tube feeds once
+    stable.
+  values: []
+  source:
+  - source: mollah
+    section_key: 9f0ee00e943012e3
+    page: '246'
+  anchors:
+    card:
+    - c51
+    - c52
+    - c57
+- id: encephalitis-F23
+  category: dose
+  table: false
+  text: Run IV fluid below full maintenance volume, using a dextrose-saline mix.
+  values:
+  - ¾ of daily maintenance
+  - 5% dextrose in 0.45% NaCl
+  source:
+  - source: mollah
+    section_key: 9f0ee00e943012e3
+    page: '246'
+  anchors:
+    card:
+    - c54
+    - d6
+- id: encephalitis-F24
+  category: dose
+  table: false
+  text: Treat fever with paracetamol and tepid sponging.
+  values:
+  - 15 mg/kg/dose
+  - 6 hourly
+  source:
+  - source: mollah
+    section_key: 9f0ee00e943012e3
+    page: '246'
+  anchors:
+    card:
+    - c56
+    - d8
+- id: encephalitis-F25
+  category: management
+  table: false
+  text: Nursing of the unconscious child covers eye protection, mouth clearing, regular turning, bladder and bowel
+    care.
+  values:
+  - 2 hourly
+  source:
+  - source: mollah
+    section_key: 9f0ee00e943012e3
+    page: '246'
+  anchors:
+    card:
+    - c58
+    - c77
+- id: encephalitis-F26
+  category: red_flag
+  table: false
+  text: Slow heart rate, high blood pressure and irregular breathing together are a late sign of dangerous intracranial
+    pressure.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 5bd5694ddac6ed81
+    page: '708'
+  anchors:
+    card:
+    - c99
+- id: encephalitis-F27
+  category: red_flag
+  table: false
+  text: Papilloedema or a third or sixth nerve palsy in a drowsy child signals an emergency of raised brain pressure.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: cf2eb0bd0d0fb1e5
+    page: '705'
+  anchors:
+    card:
+    - c96
+- id: encephalitis-F28
+  category: management
+  table: false
+  text: For raised brain pressure, after cardiorespiratory stabilisation keep the head midline and raised; mannitol
+    or hypertonic saline may be used.
+  values:
+  - 30 degrees
+  - 3% saline
+  source:
+  - source: nelson-essentials
+    section_key: 15af62d1277200ad
+    page: '708'
+  anchors:
+    card:
+    - c89
+    - c93
+- id: encephalitis-F29
+  category: red_flag
+  table: false
+  text: Intubate for low coma score, uncorrectable hypoxia, underbreathing, lost protective reflexes or acute herniation.
+  values:
+  - ≤8
+  source:
+  - source: nelson-essentials
+    section_key: 15af62d1277200ad
+    page: '708'
+  anchors:
+    card:
+    - c90
+    - c113

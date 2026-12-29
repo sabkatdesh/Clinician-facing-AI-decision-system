@@ -1,0 +1,33 @@
+version: 1
+status: draft
+vignettes:
+  - id: acute-gastroenteritis-v1
+    expected: acute-gastroenteritis
+    lang: en
+    findings:
+      age_months: 14
+      sex: M
+      complaint: "Watery stools and throwing up since yesterday"
+      positives: ["passed runny stool about 7 times today", "vomited 3 times", "mild fever", "fussy and hard to settle", "grabs the cup and drinks greedily", "eyes look a bit hollow", "belly skin goes back slowly when pinched"]
+      negatives: ["no blood or slime in stool", "no cough", "no fits", "not floppy"]
+      vitals: {temp_c: 37.9, rr: 34, hr: 138}
+  - id: acute-gastroenteritis-v2
+    expected: acute-gastroenteritis
+    lang: banglish
+    findings:
+      age_months: 7
+      sex: F
+      complaint: "Sokal theke bomi, ar dupur theke patla paikhana shuru"
+      positives: ["4 bar bomi hoyeche", "2 bar panir moto paikhana", "gaa halka gorom", "bukher dudh ager cheye kom tanche", "bari te boro bhai er-o ek-i obostha chilo"]
+      negatives: ["paikhanay rokto nai", "pet fola nai", "tana kanna ar fyakashe hoye jawa nai", "khichuni nai", "chokh boshe jay nai"]
+      vitals: {temp_c: 37.8, rr: 36, hr: 142}
+  - id: acute-gastroenteritis-v3
+    expected: acute-gastroenteritis
+    lang: bn
+    findings:
+      age_months: 30
+      sex: M
+      complaint: "অনেকবার পানির মতো পায়খানা, এখন নেতিয়ে পড়েছে"
+      positives: ["সকাল থেকে ১০ বারের বেশি চাল ধোয়া পানির মতো পায়খানা", "বারবার বমি", "ডাকলে ঠিকমতো সাড়া দেয় না", "চোখ গর্তে ঢুকে গেছে", "পানি মুখে দিলে গিলতে পারছে না", "পেটের চামড়া টেনে ছাড়লে খুব ধীরে ফেরে", "হাত-পা ঠান্ডা", "অনেকক্ষণ প্রস্রাব হয়নি", "পাড়ায় আরও কয়েকজনের একই সমস্যা"]
+      negatives: ["পায়খানায় রক্ত নেই", "ঘাড় শক্ত নয়", "শ্বাসকষ্ট নেই"]
+      vitals: {temp_c: 36.8, rr: 44, hr: 168}

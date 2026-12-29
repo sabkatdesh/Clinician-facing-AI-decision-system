@@ -1,0 +1,587 @@
+version: 1
+disease: preterm-low-birth-weight
+status: draft
+card_hash: c309f64e89c3e54dfb4a4fbea69289c1f8ee4998a1797580ccf2ab72392c20ec
+facts:
+- id: preterm-low-birth-weight-F01
+  category: criteria
+  table: false
+  text: A baby counts as low birth weight when born lighter than 2500 g, whatever the length of pregnancy.
+  values:
+  - < 2500 grams
+  source:
+  - source: mollah
+    section_key: ac35ec6e336cbbd8
+    page: '50'
+  anchors:
+    card:
+    - c1
+    - c6
+- id: preterm-low-birth-weight-F02
+  category: criteria
+  table: false
+  text: Preterm means delivery before 37 completed weeks; the late preterm group runs from 34 weeks up to 37.
+  values:
+  - < 37 weeks
+  - 34 to upto 37 weeks
+  source:
+  - source: mollah
+    section_key: ac35ec6e336cbbd8
+    page: '50'
+  anchors:
+    card:
+    - c2
+    - c3
+- id: preterm-low-birth-weight-F03
+  category: criteria
+  table: false
+  text: 'Weight bands: very low is under 1500 g, and extremely low is under 1000 g.'
+  values:
+  - <1500 gm
+  - <1000 gm
+  source:
+  - source: mollah
+    section_key: ac35ec6e336cbbd8
+    page: '50'
+  anchors:
+    card:
+    - c5
+- id: preterm-low-birth-weight-F04
+  category: criteria
+  table: false
+  text: 'Plot weight against gestation: under the 10th centile is small for gestational age; a light baby above
+    that line is usually light because of early birth.'
+  values:
+  - 10th centile
+  source:
+  - source: mollah
+    section_key: ac35ec6e336cbbd8
+    page: '50'
+  anchors:
+    card:
+    - c4
+    - c12
+- id: preterm-low-birth-weight-F05
+  category: exam
+  table: false
+  text: 'Signs pointing to prematurity: thin shiny skin, soft ear lobes, poorly formed breast buds, few or no creases
+    on the soles, and widely separated labia majora in girls.'
+  source:
+  - source: mollah
+    section_key: 679384bd3ff9d9bb
+    page: '51'
+  anchors:
+    card:
+    - c14
+    - c15
+- id: preterm-low-birth-weight-F06
+  category: exam
+  table: false
+  text: A preterm baby tends to be limp, less alert and less active, whereas a growth-restricted baby is alert,
+    with semi-flexed limbs and often peeling or cracked skin.
+  source:
+  - source: mollah
+    section_key: 679384bd3ff9d9bb
+    page: '51'
+  anchors:
+    card:
+    - c13
+    - c14
+- id: preterm-low-birth-weight-F07
+  category: feature
+  table: false
+  text: Main early dangers for very small or early babies are low temperature, breathing pauses, surfactant-deficiency
+    lung disease, poor feeding and necrotising bowel disease, with risk rising as size falls.
+  source:
+  - source: who-pocket-book
+    section_key: dbdd91858149e882
+    page: '59'
+  anchors:
+    card:
+    - c21
+    - c22
+- id: preterm-low-birth-weight-F08
+  category: feature
+  table: false
+  text: Respiratory distress syndrome usually declares itself within 4 h of birth with fast breathing, grunting,
+    chest recession and cyanosis.
+  values:
+  - 4 h
+  source:
+  - source: who-pocket-book
+    section_key: e79674136719ef84
+    page: '62'
+  anchors:
+    card:
+    - c18
+- id: preterm-low-birth-weight-F09
+  category: red_flag
+  table: false
+  text: Suspect necrotising enterocolitis if there is a swollen or tender belly, feeds not tolerated, green vomit
+    or tube aspirate, or bloody stool, sometimes with apnoea, drowsiness or abnormal temperature.
+  source:
+  - source: who-pocket-book
+    section_key: e616544fee172771
+    page: '62'
+  - source: who-pocket-book
+    section_key: e616544fee172771
+    page: '63'
+  anchors:
+    card:
+    - c101
+    - c102
+    - c103
+- id: preterm-low-birth-weight-F10
+  category: red_flag
+  table: false
+  text: Apnoea is a stop in breathing lasting 20 seconds or longer and is a recognised hazard of preterm babies.
+  values:
+  - ≥20 sec
+  source:
+  - source: mollah
+    section_key: 679384bd3ff9d9bb
+    page: '51'
+  anchors:
+    card:
+    - c106
+    - cf3_mollah
+- id: preterm-low-birth-weight-F11
+  category: investigation
+  table: false
+  text: 'Cut-offs in these babies: blood sugar under 2.5 mmol/L means hypoglycaemia, and temperature under 95 F
+    means hypothermia.'
+  values:
+  - < 2.5 mmol/L
+  - <95° F
+  source:
+  - source: mollah
+    section_key: 679384bd3ff9d9bb
+    page: '51'
+  anchors:
+    card:
+    - c104
+    - c105
+- id: preterm-low-birth-weight-F12
+  category: investigation
+  table: false
+  text: Until milk feeding is established, test blood glucose 6-hourly, particularly in a baby who is apnoeic, lethargic
+    or fitting.
+  values:
+  - 6 h
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '60'
+  anchors:
+    card:
+    - c33
+- id: preterm-low-birth-weight-F13
+  category: investigation
+  table: false
+  text: When breathing difficulty or low oxygen does not settle, get a chest film to look for pneumothorax.
+  source:
+  - source: who-pocket-book
+    section_key: ed134eb4ab1f3e22
+    page: '62'
+  anchors:
+    card:
+    - c35
+- id: preterm-low-birth-weight-F14
+  category: management
+  table: false
+  text: Admit to a special care unit any baby born under 35 weeks or weighing below 2.0 kg, and review at least
+    twice daily for feeding, intake and danger signs.
+  values:
+  - < 35 weeks
+  - < 2.0 kg
+  source:
+  - source: who-pocket-book
+    section_key: dbdd91858149e882
+    page: '59'
+  anchors:
+    card:
+    - c96
+    - c26
+- id: preterm-low-birth-weight-F15
+  category: management
+  table: false
+  text: 'Babies of 2.0–2.5 kg can usually breastfeed: begin within 1 h of birth, support the mother, keep them warm
+    and watch for infection.'
+  values:
+  - 2.0–2.5 kg
+  - 1 h
+  source:
+  - source: who-pocket-book
+    section_key: 58e225eac870f164
+    page: '58'
+  anchors:
+    card:
+    - c23
+    - c53
+    - c24
+- id: preterm-low-birth-weight-F16
+  category: red_flag
+  table: false
+  text: 'A baby younger than 7 days weighing under 2 kg is classed as very low weight: refer for kangaroo care,
+    guard against low sugar and keep warm.'
+  values:
+  - < 2 kg
+  - 7 days
+  source:
+  - source: bd-imci-2019
+    section_key: c45c6c350a461dd7
+    page: '32'
+  anchors:
+    card:
+    - c107
+    - c98
+    - c81
+- id: preterm-low-birth-weight-F17
+  category: management
+  table: false
+  text: Stable babies under 2000 g should get continuous kangaroo care, skin to skin on the mother's chest with
+    cap and socks, aiming for core temperature 36–37 °C.
+  values:
+  - < 2000 g
+  - 36–37 °C
+  source:
+  - source: who-pocket-book
+    section_key: a2ec0306f778e1b8
+    page: '59'
+  anchors:
+    card:
+    - c43
+    - c44
+    - c29
+- id: preterm-low-birth-weight-F18
+  category: management
+  table: false
+  text: If kangaroo care is not possible, have the baby share the mother's bed in a draught-free room of 25 °C or
+    warmer, avoid bathing, change wet clothes and check hands and feet.
+  values:
+  - 25 °C
+  source:
+  - source: bd-imci-2019
+    section_key: 9e015f1a35646ae4
+    page: '36'
+  anchors:
+    card:
+    - c47
+    - c48
+    - c49
+    - c50
+    - c30
+- id: preterm-low-birth-weight-F19
+  category: management
+  table: false
+  text: 'Feeding ladder: suckling at breast, otherwise expressed mother''s milk by cup and spoon, otherwise boluses
+    by gastric tube; donor milk and then formula are last resorts.'
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '60'
+  anchors:
+    card:
+    - c54
+    - c55
+    - c56
+    - c57
+- id: preterm-low-birth-weight-F20
+  category: dose
+  table: false
+  text: 'Under 1.5 kg, day one: enteral milk 10 ml/kg per day, with the other 50 ml/kg per day of requirement given
+    intravenously.'
+  values:
+  - < 1.5 kg
+  - 10 ml/kg per day
+  - 50 ml/kg
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '60'
+  anchors:
+    card:
+    - d17
+- id: preterm-low-birth-weight-F21
+  category: dose
+  table: false
+  text: Tube milk begins at 2–4 ml every 1–2 h; if no vomiting, distension or large residual, step up by 1–2 ml
+    per feed daily, and cut or hold feeds when poorly tolerated.
+  values:
+  - 2–4 ml
+  - 1–2 h
+  - 1–2 ml
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '60'
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '61'
+  anchors:
+    card:
+    - d18
+    - cf2_who
+    - c144
+- id: preterm-low-birth-weight-F22
+  category: dose
+  table: false
+  text: 'Total fluid by day of life, oral and IV together: 60, then 90, then 120 ml/kg daily on days one to three,
+    rising afterwards to 150.'
+  values:
+  - 60 ml/kg per day
+  - 90 ml/kg per day
+  - 120 ml/kg per day
+  - 150 ml/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: d8613fcbe55288e0
+    page: '57'
+  anchors:
+    card:
+    - d11
+    - d12
+    - d13
+    - d14
+- id: preterm-low-birth-weight-F23
+  category: dose
+  table: false
+  text: IV fluid should stay at or below 100 ml/kg daily to avoid overload, unless there is dehydration, phototherapy
+    or a radiant heater.
+  values:
+  - 100 ml/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: d8613fcbe55288e0
+    page: '57'
+  anchors:
+    card:
+    - c114
+    - d16
+- id: preterm-low-birth-weight-F24
+  category: management
+  table: false
+  text: Use 10% glucose as the drip for the first 2 days of life; afterwards glucose must contain sodium.
+  values:
+  - 10%
+  - 2 days
+  source:
+  - source: who-pocket-book
+    section_key: d8613fcbe55288e0
+    page: '57'
+  anchors:
+    card:
+    - d10
+    - c113
+- id: preterm-low-birth-weight-F25
+  category: management
+  table: false
+  text: In a preterm baby with respiratory distress, titrate oxygen to saturation above 90% but below 95% to protect
+    the eyes.
+  values:
+  - '> 90%'
+  - < 95%
+  source:
+  - source: who-pocket-book
+    section_key: ed134eb4ab1f3e22
+    page: '62'
+  anchors:
+    card:
+    - c71
+    - c73
+    - d7
+    - d8
+- id: preterm-low-birth-weight-F26
+  category: management
+  table: false
+  text: 'Care for respiratory distress syndrome: handle as little as possible, no oral feeds at first, IV fluids,
+    warmth and IV antibiotics since pneumonia cannot be ruled out; CPAP helps keep airways open.'
+  source:
+  - source: who-pocket-book
+    section_key: ed134eb4ab1f3e22
+    page: '62'
+  anchors:
+    card:
+    - c69
+    - c66
+    - c67
+    - c68
+    - c70
+- id: preterm-low-birth-weight-F27
+  category: dose
+  table: false
+  text: 'Caffeine citrate, the preferred drug against apnoea: load 20 mg/kg oral or slow IV, then 24 h later 5 mg/kg
+    daily, stepping up to no more than 20 mg/kg daily.'
+  values:
+  - 20 mg/kg
+  - 30 min
+  - 5 mg/kg per day
+  - 24 h
+  - 20 mg/kg per day
+  source:
+  - source: who-pocket-book
+    section_key: 65a9ae34af6a63ae
+    page: '61'
+  anchors:
+    card:
+    - c84
+    - d2
+    - d3
+    - d4
+- id: preterm-low-birth-weight-F28
+  category: dose
+  table: false
+  text: 'Without caffeine, use aminophylline: 6 mg/kg IV over 20 min to load, then 2.5 mg/kg each 12 h.'
+  values:
+  - 6 mg/kg
+  - 20 min
+  - 2.5 mg/kg
+  - 12 h
+  source:
+  - source: who-pocket-book
+    section_key: 65a9ae34af6a63ae
+    page: '61'
+  anchors:
+    card:
+    - c85
+    - d5
+    - d6
+- id: preterm-low-birth-weight-F29
+  category: management
+  table: false
+  text: For necrotising enterocolitis stop milk, leave a nasogastric tube draining, run glucose-saline IV, take
+    abdominal films and call a surgeon urgently if free gas is seen.
+  source:
+  - source: who-pocket-book
+    section_key: 358c20469dc16042
+    page: '63'
+  anchors:
+    card:
+    - c92
+    - c37
+    - c100
+- id: preterm-low-birth-weight-F30
+  category: dose
+  table: false
+  text: Antibiotic cover for necrotising enterocolitis is ampicillin or penicillin, with gentamicin and metronidazole,
+    for a 10-day course.
+  values:
+  - 10 days
+  source:
+  - source: who-pocket-book
+    section_key: 358c20469dc16042
+    page: '63'
+  anchors:
+    card:
+    - c93
+- id: preterm-low-birth-weight-F31
+  category: dose
+  table: false
+  text: Vitamin K1 1 mg by IM or IV route is due in the first 4 hours of life.
+  values:
+  - 1mg
+  - 4 hours
+  source:
+  - source: mollah
+    section_key: a8a6757c0a2f52ac
+    page: '52'
+  anchors:
+    card:
+    - c90
+    - d20
+- id: preterm-low-birth-weight-F32
+  category: dose
+  table: false
+  text: Once full enteral feeds are taken, under-2 kg babies need daily vitamin D 400 IU, calcium 120–140 mg/kg
+    and phosphorus 60–90 mg/kg.
+  values:
+  - 400 IU
+  - 120–140 mg/kg
+  - 60–90 mg/kg
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '61'
+  anchors:
+    card: []
+- id: preterm-low-birth-weight-F33
+  category: dose
+  table: false
+  text: Iron 2–4 mg/kg daily is begun at age 2 weeks and continued to 6 months.
+  values:
+  - 2 weeks
+  - 2–4 mg/kg per day
+  - 6 months
+  source:
+  - source: who-pocket-book
+    section_key: b5b650c5fe197fdc
+    page: '61'
+  anchors:
+    card:
+    - d24
+    - cf1_who
+- id: preterm-low-birth-weight-F34
+  category: management
+  table: false
+  text: A mother threatening early delivery can be given dexamethasone, two 12 mg doses a day apart, to lower the
+    baby's risk of lung disease.
+  values:
+  - 12 mg
+  - 24 h
+  source:
+  - source: who-pocket-book
+    section_key: e79674136719ef84
+    page: '61'
+  anchors:
+    card:
+    - c89
+    - d1
+- id: preterm-low-birth-weight-F35
+  category: management
+  table: false
+  text: Discharge needs no danger signs or serious infection, weight gain on breast milk alone, stable temperature
+    of 36–37 °C in an open cot and a confident mother; give due vaccines.
+  values:
+  - 36–37 °C
+  source:
+  - source: who-pocket-book
+    section_key: e12ee3d0a752c665
+    page: '63'
+  anchors:
+    card:
+    - c134
+    - c135
+    - c136
+    - c137
+    - c138
+    - cf5_who
+- id: preterm-low-birth-weight-F36
+  category: management
+  table: false
+  text: Follow-up covers growth, anaemia and bone disease, hearing, development, and an eye check for retinopathy
+    at 20-30 days of age.
+  values:
+  - 20-30 days
+  source:
+  - source: mollah
+    section_key: b8edf0219a48bf19
+    page: '52'
+  anchors:
+    card:
+    - c130
+    - c131
+    - c132
+    - c140
+    - cf4_mollah
+- id: preterm-low-birth-weight-F37
+  category: red_flag
+  table: false
+  text: Paracetamol and other fever medicines are not to be used in young infants; adjust the surroundings and undress
+    if needed.
+  source:
+  - source: who-pocket-book
+    section_key: 5c8435187e789611
+    page: '58'
+  anchors:
+    card:
+    - c109

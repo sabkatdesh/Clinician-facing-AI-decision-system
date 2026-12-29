@@ -1,0 +1,464 @@
+version: 1
+disease: dysentery
+status: draft
+card_hash: 77e0080a4bf893f304a740735ac9a30eedef443d3c71c77188f2f1f78a047841
+facts:
+- id: dysentery-F01
+  category: criteria
+  table: false
+  text: The diagnosis rests on repeated loose motions containing obvious blood; a few streaks on the stool surface
+    do not count.
+  source:
+  - source: who-pocket-book
+    section_key: f6c7c7e7bc23385e
+    page: '143'
+  anchors:
+    card:
+    - c1
+    - c5
+- id: dysentery-F02
+  category: criteria
+  table: false
+  text: Under IMCI, a child with diarrhoea who has any blood in the stool is classed as Yellow DYSENTERY.
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c6
+- id: dysentery-F03
+  category: feature
+  table: false
+  text: Shigella causes the majority of cases, so almost every affected child needs an antibacterial drug.
+  source:
+  - source: who-pocket-book
+    section_key: f6c7c7e7bc23385e
+    page: '143'
+  anchors:
+    card:
+    - c3
+- id: dysentery-F04
+  category: feature
+  table: false
+  text: Accompanying features can include fever, cramping belly pain, tenesmus and pallor.
+  source:
+  - source: mollah
+    section_key: f7ba55aa2c7e68d4
+    page: '110'
+  anchors:
+    card:
+    - c9
+- id: dysentery-F05
+  category: feature
+  table: false
+  text: Besides Shigella, consider amoebae, Campylobacter, invasive or haemorrhagic E. coli, Yersinia and non-typhoidal
+    Salmonella as causes.
+  source:
+  - source: nelson-essentials
+    section_key: c1079f05951c5de6
+    page: '412'
+  anchors:
+    card:
+    - c29
+- id: dysentery-F06
+  category: exam
+  table: false
+  text: 'Severe dehydration is present with any two of: drowsy or unconscious, sunken eyes, unable to drink or drinking
+    badly, abdominal skin fold returning very slowly.'
+  values:
+  - 2 seconds
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c65
+    - c16
+- id: dysentery-F07
+  category: exam
+  table: false
+  text: 'Some dehydration needs two or more of these: irritability or restlessness, sunken eyes, eager thirsty drinking,
+    slow skin pinch.'
+  source:
+  - source: bd-imci-2019
+    section_key: 4a90b99014bbe713
+    page: '5'
+  anchors:
+    card:
+    - c117
+- id: dysentery-F08
+  category: red_flag
+  table: false
+  text: General danger signs are inability to drink or breastfeed, vomiting all intake, any convulsion, and lethargy
+    or unconsciousness; they mean very severe disease.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c75
+    - c74
+- id: dysentery-F09
+  category: management
+  table: false
+  text: A child with a general danger sign gets urgent pre-referral care, protection against hypoglycaemia and cold,
+    and immediate hospital referral.
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c74
+- id: dysentery-F10
+  category: management
+  table: false
+  text: Hospital admission is indicated for babies below the age cut-off, ill-looking lethargic children, a distended
+    tender belly, convulsions, or another condition needing inpatient care.
+  values:
+  - 2 months
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card:
+    - c62
+    - c63
+    - c64
+    - c19
+- id: dysentery-F11
+  category: investigation
+  table: false
+  text: Send stool for routine microscopy (red cells, pus cells, macrophages) and for culture with drug sensitivity.
+  source:
+  - source: mollah
+    section_key: caaa9627d5ceb650
+    page: '110'
+  anchors:
+    card:
+    - c21
+    - c22
+- id: dysentery-F12
+  category: investigation
+  table: false
+  text: To look for complications, check blood count and film, serum electrolytes, blood gas and creatinine (kidney
+    injury or HUS).
+  source:
+  - source: mollah
+    section_key: caaa9627d5ceb650
+    page: '110'
+  anchors:
+    card:
+    - c23
+    - c24
+    - c25
+    - c116
+- id: dysentery-F13
+  category: dose
+  table: false
+  text: First-line treatment is oral ciprofloxacin, each dose by body weight, twice a day for a short course.
+  values:
+  - 15 mg/kg
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card:
+    - d1
+    - d13
+    - c38
+    - c100
+    - c101
+- id: dysentery-F14
+  category: dose
+  table: true
+  text: Using the 250 mg ciprofloxacin tablet, each dose is a quarter tablet in the youngest band, half in the middle
+    band and a whole tablet in the oldest band.
+  values:
+  - 250 mg
+  - 2 months up to 4 months
+  - 4 - <6 kg
+  - 1/4
+  - 4 months up to 3 years
+  - 6 - <14kg
+  - 1/2
+  - 3 years up to 5 years
+  - 14 - <19 kg
+  source:
+  - source: bd-imci-2019
+    section_key: 7373a0bc4c94f4cd
+    page: '11'
+  anchors:
+    card:
+    - d2
+    - d3
+    - d4
+- id: dysentery-F15
+  category: dose
+  table: false
+  text: Severely ill children, or those needing a second-line drug, receive parenteral ceftriaxone (IV or IM) daily.
+  values:
+  - 50–80 mg/kg
+  - 3 days
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card:
+    - d14
+    - c110
+    - c40
+- id: dysentery-F16
+  category: management
+  table: false
+  text: Do not rely on ampicillin, co-trimoxazole, nalidixic acid, chloramphenicol, tetracycline, gentamicin or
+    early cephalosporins, because Shigella is widely resistant.
+  source:
+  - source: who-pocket-book
+    section_key: a4ddcfe8d1586585
+    page: '144'
+  anchors:
+    card:
+    - c41
+    - c105
+- id: dysentery-F17
+  category: dose
+  table: false
+  text: Zinc is given as a daily dispersible tablet to children in the older infant to under-five group.
+  values:
+  - 20 mg
+  - 6 months up to 5 years
+  - 10 days
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - d6
+- id: dysentery-F18
+  category: dose
+  table: false
+  text: Without dehydration, give extra ORS or other fluid at home after every loose motion, with the amount depending
+    on whether the child has reached the age cut-off.
+  values:
+  - 50 to 100 ml
+  - 100 to 200 ml
+  - 2 years
+  source:
+  - source: bd-imci-2019
+    section_key: e8bbdec8d5e823d4
+    page: '15'
+  anchors:
+    card:
+    - c52
+    - d11
+    - d12
+- id: dysentery-F19
+  category: management
+  table: false
+  text: Continue breastfeeding, more often if possible, and keep older infants and children on their usual foods
+    with encouragement to eat.
+  values:
+  - 6 months
+  source:
+  - source: who-pocket-book
+    section_key: e37bb7d69bf1e19c
+    page: '146'
+  anchors:
+    card:
+    - c55
+    - c56
+- id: dysentery-F20
+  category: management
+  table: false
+  text: Antidiarrhoeals and medicines meant to ease belly or rectal pain or slow the stools are contraindicated,
+    as they can worsen the illness.
+  source:
+  - source: who-pocket-book
+    section_key: e37bb7d69bf1e19c
+    page: '145'
+  - source: who-pocket-book
+    section_key: 28fab311b23760db
+    page: '126'
+  anchors:
+    card:
+    - c83
+    - c107
+    - c81
+- id: dysentery-F21
+  category: management
+  table: false
+  text: Review the child after a set interval; refer if stool frequency, bleeding, fever, belly pain or appetite
+    are unchanged or worse, and finish ciprofloxacin if all improved.
+  values:
+  - 3 days
+  source:
+  - source: bd-imci-2019
+    section_key: b0036b0a23a7c6dc
+    page: '18'
+  anchors:
+    card:
+    - c70
+    - c95
+- id: dysentery-F22
+  category: management
+  table: false
+  text: Treatment failure after two complete days calls for a search for other conditions and a switch to another
+    antibiotic that works against local Shigella.
+  values:
+  - 2 full days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c68
+- id: dysentery-F23
+  category: dose
+  table: false
+  text: If amoebic infection is possible after failed antibiotic treatment, add metronidazole.
+  values:
+  - 10 mg/kg
+  - three times a day
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - d17
+    - c125
+- id: dysentery-F24
+  category: red_flag
+  table: false
+  text: Bloody stool is uncommon in newborns and young babies, so think of life-threatening bacterial sepsis; suspected
+    sepsis is treated with daily ceftriaxone IM or IV.
+  values:
+  - 100 mg/kg
+  - 5 days
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c31
+    - d16
+- id: dysentery-F25
+  category: red_flag
+  table: false
+  text: In infants and young children, exclude surgical bleeding causes such as intussusception and involve a surgeon
+    when appropriate.
+  source:
+  - source: who-pocket-book
+    section_key: cab6534086cadb97
+    page: '145'
+  anchors:
+    card:
+    - c30
+- id: dysentery-F26
+  category: red_flag
+  table: false
+  text: Easy bruising, paleness, altered consciousness and reduced or absent urine suggest haemolytic uraemic syndrome.
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c78
+- id: dysentery-F27
+  category: red_flag
+  table: false
+  text: Toxic megacolon shows as fever, a swollen tender abdomen, silent bowel, fast heart rate and dehydration;
+    manage with IV fluid, nasogastric tube and antibiotics.
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c79
+    - c73
+- id: dysentery-F28
+  category: dose
+  table: false
+  text: A convulsing child is given rectal diazepam, repeated if the fit has not stopped after the waiting period.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - c112
+    - d18
+    - d19
+    - d20
+    - d21
+- id: dysentery-F29
+  category: management
+  table: false
+  text: Every child with convulsions in this illness must be checked for low blood glucose.
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c91
+    - c72
+- id: dysentery-F30
+  category: management
+  table: false
+  text: A prolapsed rectum is eased back gently with a gloved hand or wet cloth; warm saturated magnesium sulfate
+    compresses can shrink the swelling.
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c59
+    - c60
+- id: dysentery-F31
+  category: management
+  table: false
+  text: Prevent low potassium with ORS where indicated or potassium-containing foods such as banana, coconut water
+    and dark leafy greens.
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c57
+- id: dysentery-F32
+  category: management
+  table: false
+  text: For distressing high temperature, use paracetamol and also think about a serious bacterial infection.
+  values:
+  - 39 °C
+  source:
+  - source: who-pocket-book
+    section_key: 71d0c36b77b6017e
+    page: '146'
+  anchors:
+    card:
+    - c12
+    - c58

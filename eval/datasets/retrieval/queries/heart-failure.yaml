@@ -1,0 +1,8 @@
+version: 1
+status: draft
+queries:
+  - {id: "heart-failure-q1", disease: "heart-failure", text: "heart failure signs in infant and child, HR cut off?", lang: "en", fact_ids: ["heart-failure-F01", "heart-failure-F02", "heart-failure-F03", "heart-failure-F04", "heart-failure-F05", "heart-failure-F06", "heart-failure-F07", "heart-failure-F08", "heart-failure-F09", "heart-failure-F15"]}
+  - {id: "heart-failure-q2", disease: "heart-failure", text: "furosemide and digoxin dose in child heart failure, when potassium?", lang: "en", fact_ids: ["heart-failure-F22", "heart-failure-F23", "heart-failure-F24", "heart-failure-F25", "heart-failure-F26"]}
+  - {id: "heart-failure-q3", disease: "heart-failure", text: "which investigations for suspected cardiac failure and what causes to look for", lang: "en", fact_ids: ["heart-failure-F10", "heart-failure-F16", "heart-failure-F17", "heart-failure-F18", "heart-failure-F19"]}
+  - {id: "heart-failure-q4", disease: "heart-failure", text: "বাচ্চার হার্ট ফেইলিউরে অক্সিজেন, ফ্লুইড আর পজিশন কীভাবে দিব, কতক্ষণ পর পর মনিটর করব?", lang: "bn", fact_ids: ["heart-failure-F11", "heart-failure-F20", "heart-failure-F21", "heart-failure-F27", "heart-failure-F28", "heart-failure-F29", "heart-failure-F30", "heart-failure-F31", "heart-failure-F32"]}
+  - {id: "heart-failure-q5", disease: "heart-failure", text: "heart failure baccha kokhon urgent refer korbo, ki ki danger sign?", lang: "banglish", fact_ids: ["heart-failure-F12", "heart-failure-F13", "heart-failure-F14"]}

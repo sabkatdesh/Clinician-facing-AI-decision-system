@@ -1,0 +1,476 @@
+version: 1
+disease: febrile-seizure
+status: draft
+card_hash: 7012a1e7594c021b23c23fc832c99b09697f6b416d1168d476bdafbf5af40429
+facts:
+- id: febrile-seizure-F01
+  category: criteria
+  table: false
+  text: Diagnostic age window is 6 to 60 months, with temperature reaching at least 38.8 degrees Celsius.
+  values:
+  - 6 months
+  - 60 months
+  - 38.8° C
+  source:
+  - source: mollah
+    section_key: cface456125bc81f
+    page: '238'
+  anchors:
+    card:
+    - c1
+    - c90
+- id: febrile-seizure-F02
+  category: criteria
+  table: false
+  text: The label applies only if CNS infection, metabolic disturbance and earlier unprovoked (no-fever) fits are
+    all excluded.
+  values: []
+  source:
+  - source: mollah
+    section_key: cface456125bc81f
+    page: '238'
+  anchors:
+    card:
+    - c2
+    - c3
+    - c37
+- id: febrile-seizure-F03
+  category: criteria
+  table: false
+  text: 'Simple type: generalized, under 15 minutes, a single episode per day, in a child whose neurology and development
+    were previously normal.'
+  values:
+  - 15 minutes
+  - 24-hour
+  source:
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  - source: mollah
+    section_key: 2f71936cde964146
+    page: '239'
+  anchors:
+    card:
+    - c5
+    - c15
+    - c61
+- id: febrile-seizure-F04
+  category: criteria
+  table: false
+  text: 'Call it complex when any of these is present: focal features, duration beyond 15 minutes, a repeat inside
+    24 hours, or prior neurological problems.'
+  values:
+  - 15 minutes
+  - 24 hours
+  source:
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  anchors:
+    card:
+    - c62
+    - c63
+    - c64
+    - c93
+- id: febrile-seizure-F05
+  category: criteria
+  table: true
+  text: Febrile status epilepticus means fever-related seizure activity, focal or generalized, going on for more
+    than half an hour.
+  values:
+  - '> 30'
+  source:
+  - source: mollah
+    section_key: da1e3ca8f83ed906
+    page: '239'
+  anchors:
+    card:
+    - c65
+- id: febrile-seizure-F06
+  category: feature
+  table: false
+  text: A typical simple episode comes early in the febrile illness and leaves no lasting neurological deficit;
+    relatives may have had similar fits.
+  values: []
+  source:
+  - source: mollah
+    section_key: 2f71936cde964146
+    page: '239'
+  anchors:
+    card:
+    - c6
+    - c17
+    - c19
+- id: febrile-seizure-F07
+  category: feature
+  table: false
+  text: History taking should cover age, pattern of fever, kind and length of the fit, family history of seizures,
+    and development.
+  values: []
+  source:
+  - source: mollah
+    section_key: f5b9ba8e95daedbc
+    page: '239'
+  anchors:
+    card:
+    - c20
+    - c21
+- id: febrile-seizure-F08
+  category: red_flag
+  table: false
+  text: Under IMCI, a child aged 2 months to 5 years who has had convulsions has a general danger sign (very severe
+    disease) and needs urgent referral.
+  values:
+  - 2 months
+  - 5 years
+  source:
+  - source: bd-imci-2019
+    section_key: c017b8feb4399eeb
+    page: '3'
+  anchors:
+    card:
+    - c54
+    - c58
+    - c101
+    - c103
+    - c111
+- id: febrile-seizure-F09
+  category: red_flag
+  table: false
+  text: Bulging fontanelle, neck stiffness, stupor or irritability point away from a simple febrile fit and toward
+    meningitis.
+  values: []
+  source:
+  - source: mollah
+    section_key: 2f71936cde964146
+    page: '239'
+  anchors:
+    card:
+    - c12
+- id: febrile-seizure-F10
+  category: exam
+  table: false
+  text: First assess airway, breathing, circulation and conscious level.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4f43f7c658bedd50
+    page: '239'
+  anchors:
+    card:
+    - c22
+- id: febrile-seizure-F11
+  category: exam
+  table: false
+  text: Examine the anterior fontanelle and look for meningeal signs, including neck stiffness, Kernig and Brudzinski.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4f43f7c658bedd50
+    page: '239'
+  anchors:
+    card:
+    - c23
+- id: febrile-seizure-F12
+  category: exam
+  table: false
+  text: 'Search for the fever focus: ears, chest, urinary tract, tonsils and throat, or a viral rash.'
+  values: []
+  source:
+  - source: mollah
+    section_key: 4f43f7c658bedd50
+    page: '239'
+  anchors:
+    card:
+    - c24
+- id: febrile-seizure-F13
+  category: investigation
+  table: false
+  text: The most important decision during management is excluding meningitis by examining cerebrospinal fluid.
+  values: []
+  source:
+  - source: mollah
+    section_key: 021b99c1666211b4
+    page: '239'
+  anchors:
+    card:
+    - c27
+- id: febrile-seizure-F14
+  category: investigation
+  table: false
+  text: Lumbar puncture is indicated for suspected meningitis, a first episode below 12 months, a complex fit, altered
+    consciousness, or slow recovery with long post-ictal sleep.
+  values:
+  - <12 months
+  source:
+  - source: mollah
+    section_key: 021b99c1666211b4
+    page: '239'
+  anchors:
+    card:
+    - c33
+    - c34
+    - c66
+- id: febrile-seizure-F15
+  category: investigation
+  table: false
+  text: Tests for the cause of fever and fit include blood counts with film and culture, random glucose, calcium,
+    electrolytes, throat swab, chest film and urine microscopy with culture.
+  values: []
+  source:
+  - source: mollah
+    section_key: 021b99c1666211b4
+    page: '239'
+  anchors:
+    card:
+    - c28
+    - c29
+    - c30
+- id: febrile-seizure-F16
+  category: investigation
+  table: false
+  text: A simple episode needs no EEG, and brain imaging has no place.
+  values: []
+  source:
+  - source: mollah
+    section_key: 021b99c1666211b4
+    page: '239'
+  anchors:
+    card:
+    - c31
+    - c32
+- id: febrile-seizure-F17
+  category: dose
+  table: false
+  text: For an active convulsion give rectal diazepam by weight, and give it again if the fit persists after ten
+    minutes.
+  values:
+  - 0.5 mg/kg
+  - 10 minutes
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d1
+    - d5
+    - c45
+- id: febrile-seizure-F18
+  category: dose
+  table: true
+  text: 'Rectal volume of the 10 mg/2 ml diazepam solution: 1.0 ml at 5 to under 10 kg, 1.5 ml at 10 to under 14
+    kg, 2.0 ml at 14 to 19 kg.'
+  values:
+  - 10 mg/2 ml
+  - 5 - <10 kg
+  - 1.0 ml
+  - 10 - <14 kg
+  - 1.5 ml
+  - 14 - 19 kg
+  - 2.0 ml
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - d7
+    - d8
+    - d9
+- id: febrile-seizure-F19
+  category: dose
+  table: false
+  text: Alternatives to the rectal route are slow intravenous diazepam, or midazolam applied to the cheek mucosa
+    or into the nose.
+  values:
+  - 0.2-0.3
+  - 0.2 mg/kg
+  source:
+  - source: mollah
+    section_key: efb00d9887f878ee
+    page: '239'
+  anchors:
+    card:
+    - c43
+    - d2
+    - d3
+- id: febrile-seizure-F20
+  category: dose
+  table: false
+  text: Bring fever down with paracetamol, oral or rectal, plus tepid sponging.
+  values:
+  - 15 mg/kg/dose
+  - 6 hourly
+  source:
+  - source: mollah
+    section_key: efb00d9887f878ee
+    page: '239'
+  anchors:
+    card:
+    - d4
+    - c47
+- id: febrile-seizure-F21
+  category: management
+  table: false
+  text: Treat any associated infection with a suitable antibiotic.
+  values: []
+  source:
+  - source: mollah
+    section_key: efb00d9887f878ee
+    page: '239'
+  anchors:
+    card:
+    - c48
+- id: febrile-seizure-F22
+  category: management
+  table: false
+  text: 'During transfer guard against hypoglycaemia: continue breastfeeding, or if unable to feed at the breast
+    but able to swallow, give expressed milk, substitute or sugar water before leaving.'
+  values:
+  - 30-50 ml
+  source:
+  - source: bd-imci-2019
+    section_key: fca13046d78ab77f
+    page: '17'
+  anchors:
+    card:
+    - c49
+    - c50
+- id: febrile-seizure-F23
+  category: red_flag
+  table: false
+  text: A febrile child with a danger sign or stiff neck gets a first antibiotic dose, sugar protection and paracetamol,
+    then goes to hospital without delay.
+  values: []
+  source:
+  - source: bd-imci-2019
+    section_key: 73f1d1ea7d55c798
+    page: '6'
+  anchors:
+    card:
+    - c55
+    - c104
+    - c106
+    - c107
+    - c113
+    - c114
+    - c115
+- id: febrile-seizure-F24
+  category: management
+  table: false
+  text: Counsel the family on what the condition is and its strong tendency to come back with later fevers.
+  values: []
+  source:
+  - source: mollah
+    section_key: efb00d9887f878ee
+    page: '239'
+  anchors:
+    card:
+    - c41
+    - c78
+- id: febrile-seizure-F25
+  category: management
+  table: false
+  text: Daily continuous anticonvulsant prophylaxis is not advised.
+  values: []
+  source:
+  - source: mollah
+    section_key: 4eb17aac9c21f1d1
+    page: '240'
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  anchors:
+    card:
+    - c112
+- id: febrile-seizure-F26
+  category: dose
+  table: false
+  text: 'Intermittent prophylaxis option until age five: oral diazepam in three divided doses for two to three days
+    of illness.'
+  values:
+  - 0.5-1mg/kg/day
+  - max.10 mg
+  - 48-72 hours
+  - 5 years
+  source:
+  - source: mollah
+    section_key: 4eb17aac9c21f1d1
+    page: '240'
+  anchors:
+    card:
+    - d10
+    - c80
+- id: febrile-seizure-F27
+  category: dose
+  table: false
+  text: The other intermittent option is oral clobazam, once or twice daily, over the same short course.
+  values:
+  - 1mg /kg/day
+  - 20 mg
+  - 48-72 hours
+  source:
+  - source: mollah
+    section_key: 4eb17aac9c21f1d1
+    page: '240'
+  anchors:
+    card:
+    - d11
+    - c80
+- id: febrile-seizure-F28
+  category: feature
+  table: false
+  text: Major predictors of recurrence are age below one year, a short gap between fever onset and fit, and a relatively
+    low fever of 38 to 39 degrees.
+  values:
+  - <1 yr
+  - <24 hr
+  - 38-39°C
+  source:
+  - source: mollah
+    section_key: efb00d9887f878ee
+    page: '240'
+  anchors:
+    card:
+    - c73
+- id: febrile-seizure-F29
+  category: feature
+  table: false
+  text: Outlook is good, without death or disability; only a small share later develop epilepsy.
+  values:
+  - 2-7%
+  source:
+  - source: mollah
+    section_key: bb61861c7c9199b3
+    page: '240'
+  anchors:
+    card:
+    - c70
+    - c75
+    - c94
+- id: febrile-seizure-F30
+  category: feature
+  table: false
+  text: Later epilepsy is more likely with abnormal neurology or development, epilepsy in the family, or complex
+    episodes.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  anchors:
+    card:
+    - c77
+- id: febrile-seizure-F31
+  category: management
+  table: false
+  text: Children with earlier long-lasting febrile fits should be supplied with rectal diazepam as rescue medicine.
+  values: []
+  source:
+  - source: nelson-essentials
+    section_key: 547eb511e9e03d58
+    page: '689'
+  anchors:
+    card:
+    - c81

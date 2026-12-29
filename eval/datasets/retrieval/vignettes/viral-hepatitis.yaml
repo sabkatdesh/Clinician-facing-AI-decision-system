@@ -1,0 +1,33 @@
+version: 1
+status: "draft"
+vignettes:
+  - id: "viral-hepatitis-v1"
+    expected: "viral-hepatitis"
+    lang: "en"
+    findings:
+      age_months: 96
+      sex: "M"
+      complaint: "Eyes turned yellow for 3 days"
+      positives: ["fever and tiredness for about a week before the colour change", "not wanting food, feels sick, vomited a few times", "urine dark like strong tea", "stool lighter than usual", "tummy hurts under the right ribs", "liver felt below the rib margin and sore on pressing", "two classmates had a similar illness last month"]
+      negatives: ["no drowsiness or odd behaviour", "no bleeding from gums or skin", "no itching", "no medicines taken before the illness", "spleen not felt"]
+      vitals: {temp_c: 37.6, rr: 22, hr: 92}
+  - id: "viral-hepatitis-v2"
+    expected: "viral-hepatitis"
+    lang: "banglish"
+    findings:
+      age_months: 54
+      sex: "F"
+      complaint: "5 din dhore khete chay na, bomi bhab ar halka jor"
+      positives: ["khub durbol, khelte chay na", "2-3 bar bomi hoyeche", "matha ar gaye betha", "pet er upore dan dike betha bole", "kal theke proshab gaaro holud", "dan pajorer niche liver ektu boro, chaap dile betha", "barir pashe tubewell nosto, pukurer pani khay"]
+      negatives: ["chokh e holud bhab bojha jay na", "kashi ba shash koshto nai", "proshab e jala nai", "patla paykhana nai", "gaye rash nai"]
+      vitals: {temp_c: 38.0, rr: 26, hr: 104}
+  - id: "viral-hepatitis-v3"
+    expected: "viral-hepatitis"
+    lang: "bn"
+    findings:
+      age_months: 72
+      sex: "M"
+      complaint: "চোখ-শরীর হলুদ, আজ সকাল থেকে ঝিমাচ্ছে আর আবোল-তাবোল বলছে"
+      positives: ["দশ দিন আগে জ্বর, অরুচি আর বমি দিয়ে শুরু", "হলুদ ভাব দিন দিন বাড়ছে", "বারবার বমি করছে, কিছুই পেটে রাখতে পারছে না", "রাতে ঘুমায়নি, দিনে ডাকলে কষ্টে জাগে, মাঝে মাঝে অস্থির হয়ে ওঠে", "দাঁতের মাড়ি থেকে রক্ত পড়ছে", "চোখ বসে গেছে, জিভ শুকনো", "প্রস্রাব খুব গাঢ়"]
+      negatives: ["ঘাড় শক্ত নেই", "খিঁচুনি হয়নি", "কোনো বিষ বা অতিরিক্ত ওষুধ খাওয়ার ইতিহাস নেই", "আগে থেকে পেট ফোলা বা দীর্ঘদিনের অসুখ নেই"]
+      vitals: {temp_c: 37.4, rr: 30, hr: 128}
