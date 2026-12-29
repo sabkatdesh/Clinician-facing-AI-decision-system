@@ -102,6 +102,15 @@ class PatientEmbedder(TitanEmbedder):
         return super().embed_query(text)
 
 
+def pipeline_card_embedder() -> Embedder:
+    """The card index's embedder inside a case: short waits on throttling (R24), each attempt checks the deadline."""
+    embedder = card_embedder()
+    if isinstance(embedder, TitanEmbedder):
+        embedder = PatientEmbedder(card_embedding_settings() | {"max_attempts": 1})
+        embedder.WAITS = (1, 2, 4, 8)
+    return embedder
+
+
 def batch_embedder() -> PatientEmbedder:
     return PatientEmbedder(embedding_settings() | {"max_attempts": 3})
 

@@ -7,9 +7,9 @@ from langchain_core.messages import AIMessage
 from langchain_core.prompts import PromptTemplate
 
 from app.errors import LLMOutputError
-from app.llm.stage_rules import COT_RULES, RECOMMENDATION_RULES
+from app.llm.stage_rules import RECOMMENDATION_RULES
 from app.llm.structured import structured_chain
-from app.schemas.clinical import AIIntegration1Output, SystemicExaminationCoT
+from app.schemas.clinical import AIIntegration1Output
 
 SENTINEL = "SYNTHETIC-CLINICAL-SENTENCE"
 
@@ -67,23 +67,3 @@ def test_failed_repair_raises_typed_error_without_any_reply_text():
     assert len(model.asked) == 2
     assert excinfo.value.stage == "stage_1b"
     assert SENTINEL not in str(excinfo.value) and SENTINEL not in repr(excinfo.value.__dict__)
-
-
-def test_q4_list_conclusion_and_invented_metadata(load_fixture):
-    data = load_fixture("exam_cot_q4_list_conclusion")
-    for field in ("integration_id", "session_id", "ai_model", "created_at"):
-        data.pop(field)  # E6: the model no longer has to invent these
-    model = ScriptedModel(json.dumps(data))
-    result = _run(model, SystemicExaminationCoT, COT_RULES, "stage_1c_ii")
-    assert result.step_5_differential_narrowing.conclusion == ["pneumonia", "bronchiolitis"]
-    assert result.integration_id and result.created_at
-    assert len(model.asked) == 1
-
-
-def test_diagnosis_given_as_an_object_is_flattened(load_fixture):
-    data = load_fixture("exam_cot_valid")
-    data["primary_diagnosis"] = {"diagnosis": "synthetic pneumonia", "confidence": 0.7}
-    data["primary_diagnosis_confidence"] = None
-    result = _run(ScriptedModel(json.dumps(data)), SystemicExaminationCoT, COT_RULES, "stage_1c_ii")
-    assert result.primary_diagnosis == "synthetic pneumonia"
-    assert result.primary_diagnosis_confidence == 0.7

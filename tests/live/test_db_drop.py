@@ -21,8 +21,16 @@ pytestmark = pytest.mark.live
 
 
 class Step:
+    def __init__(self, reply=None):
+        self.reply = reply
+
     def invoke(self, value):
-        return None
+        return self.reply
+
+
+class Intake:
+    def model_dump(self):
+        return {}
 
 
 def _pause_until(key):
@@ -39,7 +47,7 @@ def test_run_recovers_after_connection_killed(monkeypatch):
     if not url:
         pytest.skip("SUPABASE_DB_URL is not set in .env")
     monkeypatch.setattr(checkpoint, "SUPABASE_DB_URL", url)  # read at import by app.config
-    monkeypatch.setattr(graph, "structured_chief_complaints", Step())
+    monkeypatch.setattr(graph, "structured_chief_complaints", Step(Intake()))
     monkeypatch.setattr(graph, "systemic_examination_recommendation", Step())
     monkeypatch.setattr(graph, "validate_ai_integration_output", lambda output: (True, []))
     for name, key in (

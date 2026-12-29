@@ -1,12 +1,20 @@
 import type { IntakeFormData } from '@/types/intake'
 
+/** "1y 8mo": the backend reads this back as months. */
+export function ageText(years: string, months: string): string {
+  const text = [years && years !== '0' ? `${years}y` : '', months && months !== '0' ? `${months}mo` : '']
+    .filter(Boolean)
+    .join(' ')
+  return text || (years || months ? '0mo' : '')
+}
+
 export function composeIntakeText(form: IntakeFormData): string {
   const lines: string[] = []
 
   // ── Patient identity ───────────────────────────────────────────────────
   const identityParts = [
     form.name || 'Unknown',
-    form.age ? `${form.age}y` : null,
+    ageText(form.age, form.ageMonths) || null,
     form.gender || null,
   ].filter(Boolean).join(', ')
 

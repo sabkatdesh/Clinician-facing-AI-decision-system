@@ -204,8 +204,6 @@ def resume_pipeline_task(
         "hitl_1_recommendation_approval"
         "hitl_2_exam_input"
         "hitl_3_diagnosis_approval"
-        "hitl_3b_crag_missing_data"
-        "hitl_4_crag_confirmation"
     or "retry_failed", which runs a failed session again from its last checkpoint.
 
     payload contains the doctor's response data for that HITL.
@@ -225,8 +223,6 @@ def resume_pipeline_task(
         resume_after_approval,
         resume_after_exam_input,
         resume_after_diagnosis_approval,
-        resume_after_crag_missing_data,
-        resume_after_crag_confirmation,
     )
     from app.db.supabase_db import get_patient, log_hitl_resume
 
@@ -260,29 +256,14 @@ def resume_pipeline_task(
                 result = resume_after_exam_input(
                     thread_id = thread_id,
                     exam_text = payload["exam_text"],
+                    exam_findings = payload.get("exam_findings"),
                     expected_checkpoint_id = seen,
                 )
 
             elif resume_type == "hitl_3_diagnosis_approval":
                 result = resume_after_diagnosis_approval(
-                    thread_id   = thread_id,
-                    approved    = payload["approved"],
-                    doctor_note = payload.get("doctor_note", ""),
-                    expected_checkpoint_id = seen,
-                )
-
-            elif resume_type == "hitl_3b_crag_missing_data":
-                result = resume_after_crag_missing_data(
-                    thread_id       = thread_id,
-                    additional_data = payload["additional_data"],
-                    expected_checkpoint_id = seen,
-                )
-
-            elif resume_type == "hitl_4_crag_confirmation":
-                result = resume_after_crag_confirmation(
-                    thread_id        = thread_id,
-                    confirmed        = payload["confirmed"],
-                    doctor_final_note = payload.get("doctor_final_note", ""),
+                    thread_id = thread_id,
+                    decision  = payload,
                     expected_checkpoint_id = seen,
                 )
 

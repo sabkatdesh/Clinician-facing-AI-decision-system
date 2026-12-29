@@ -29,7 +29,7 @@ def test_after_resume_is_running(backend, client):
 
 def test_paused_and_completed(backend, client):
     body = _state(client)
-    assert (body["status"], body["paused_at"]) == ("paused", "hitl_3b_crag_missing_data")
+    assert (body["status"], body["paused_at"]) == ("paused", "hitl_3_diagnosis_approval")
     assert "interrupt" not in body and "checkpoint_id" not in body
 
     backend.session.update(status="completed", paused_at=None)

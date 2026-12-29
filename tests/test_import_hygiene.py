@@ -18,11 +18,9 @@ APP_MODULES = (
     "app.knowledge.store",
     "app.llm.clients",
     "app.llm.prompts",
-    "app.pipeline.crag",
     "app.pipeline.graph",
-    "app.retrieval.v2.adapter",
     "app.retrieval.v2.llm",
-    "app.retrieval.search",
+    "app.retrieval.v2.service",
     "app.worker.celery_app",
 )
 _IMPORT_PROBE = """
@@ -52,3 +50,9 @@ def test_app_modules_import_without_env_or_network():
 
 def test_chapters_removed():
     assert not (TESTS_DIR.parent / "app" / "retrieval" / "chapters.py").exists()
+
+
+def test_old_retrieval_removed():
+    root = TESTS_DIR.parent / "app"
+    old = ("retrieval/search.py", "retrieval/query_builder.py", "retrieval/v2/adapter.py", "pipeline/crag.py")
+    assert not [name for name in old if (root / name).exists()]

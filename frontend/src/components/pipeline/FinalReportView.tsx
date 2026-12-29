@@ -1,64 +1,40 @@
 import { useNavigate } from 'react-router-dom'
 import { CheckCircle, ArrowRight } from 'lucide-react'
 import type { PipelineStateResponse } from '@/api/pipeline'
-import { CRAGReport, VerdictBadge } from './hitl/HITL4Confirmation'
 
-interface Props {
-  state: PipelineStateResponse
-}
-
-export default function FinalReportView({ state }: Props) {
+export default function FinalReportView({ state }: { state: PipelineStateResponse }) {
   const navigate = useNavigate()
-  const crag = state.values.crag_output
-  const provisionalDx = (state.values.provisional_diagnosis as { primary_diagnosis?: string } | null)?.primary_diagnosis
-
-  if (!crag) {
-    return (
-      <div className="max-w-md mx-auto px-4 py-12 text-center">
-        <CheckCircle className="w-12 h-12 text-emerald-500 mx-auto mb-4" />
-        <h1 className="text-lg font-semibold text-slate-800 mb-2">Analysis complete</h1>
-        <p className="text-sm text-slate-500 mb-6">Report saved to the patient profile.</p>
-        <button onClick={() => navigate('/worklist')}
-          className="bg-brand-700 text-white text-sm font-medium px-5 py-3 rounded-xl hover:bg-brand-800 transition-colors">
-          Back to worklist
-        </button>
-      </div>
-    )
-  }
+  const decision = state.values.doctor_decision
+  const chosen = state.values.differential?.ranked.find(d => d.slug === decision?.slug)
+  const name = chosen?.name ?? decision?.diagnosis_text ?? (decision ? 'Undetermined' : null)
 
   return (
     <div className="max-w-lg mx-auto px-4 py-6">
-      {/* Header */}
-      <div className="mb-5">
-        <div className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-medium px-3 py-1.5 rounded-full mb-3">
-          <CheckCircle className="w-3.5 h-3.5" />
-          Report generated
-        </div>
-        <div className="flex items-start gap-3">
-          <div className="flex-1">
-            <h1 className="text-lg font-semibold text-slate-800 mb-1">Final diagnosis report</h1>
-            <div className="flex items-center gap-2">
-              <VerdictBadge verdict={crag.verdict} />
-              <span className="text-xs text-slate-400">
-                {Math.round(crag.final_diagnosis_confidence * 100)}% confidence
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 bg-brand-50 border border-brand-100 rounded-xl px-4 py-3">
-          <p className="text-sm font-semibold text-brand-800">{crag.final_diagnosis}</p>
-          {crag.corrected_diagnosis && (
-            <p className="text-xs text-brand-600 mt-0.5">
-              Corrected from: {provisionalDx}
-            </p>
-          )}
-        </div>
+      <div className="text-center mb-5">
+        <CheckCircle className="w-12 h-12 text-emerald-500 mx-auto mb-3" />
+        <h1 className="text-lg font-semibold text-slate-800 mb-1">Case complete</h1>
+        <p className="text-sm text-slate-500">The report is saved to the patient profile.</p>
       </div>
 
-      {/* Full report */}
-      <CRAGReport crag={crag} provisionalDx={provisionalDx} />
+      {name && (
+        <div className="bg-brand-50 border border-brand-100 rounded-xl px-4 py-3 mb-4">
+          <p className="text-xs text-brand-600">Diagnosis by the doctor</p>
+          <p className="text-sm font-semibold text-brand-800">{name}</p>
+          {decision?.note && <p className="text-xs text-slate-600 mt-1">{decision.note}</p>}
+        </div>
+      )}
 
-      {/* Navigation */}
+      {chosen && chosen.supports.length > 0 && (
+        <ul className="border border-slate-100 rounded-xl px-4 py-3 space-y-1.5">
+          {chosen.supports.map(l => (
+            <li key={`${l.finding_id}-${l.claim_id}`} className="text-xs text-slate-700">
+              <span className="font-medium">{l.finding}</span> — {l.claim}
+              <span className="block text-[11px] text-slate-400">{l.sources.join('; ')}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div className="mt-6 flex gap-3">
         <button onClick={() => navigate(`/patients/${state.session.patient_id}`)}
           className="flex-1 flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-medium rounded-xl py-3 text-sm transition-colors">
@@ -70,9 +46,7 @@ export default function FinalReportView({ state }: Props) {
         </button>
       </div>
 
-      <p className="text-center text-xs text-slate-400 mt-6">
-        Decision support only. The final judgement is yours.
-      </p>
+      <p className="text-center text-xs text-slate-400 mt-6">Decision support only. The final judgement is yours.</p>
     </div>
   )
 }

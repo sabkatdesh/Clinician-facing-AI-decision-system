@@ -37,6 +37,7 @@ load_dotenv()
 
 from supabase import create_client, Client
 from supabase_auth.errors import AuthRetryableError
+from app.pipeline.diagnosis.answers import check as check_answer
 from app.db.supabase_db import (
     signup_doctor,
     login_doctor,
@@ -272,20 +273,16 @@ async def resume_pipeline(
         "hitl_1_recommendation_approval"
         "hitl_2_exam_input"
         "hitl_3_diagnosis_approval"
-        "hitl_3b_crag_missing_data"
-        "hitl_4_crag_confirmation"
 
-    req.payload — HITL-specific fields, e.g.:
+    req.payload — HITL-specific fields (app/pipeline/diagnosis/answers.py), e.g.:
         hitl_1: {"approved": true}
         hitl_1 modified: {"approved": false, "modified_recommendation": "..."}
-        hitl_2: {"exam_text": "..."}
-        hitl_3: {"approved": true}
-        hitl_3 note: {"approved": false, "doctor_note": "..."}
-        hitl_3b: {"additional_data": "..."}
-        hitl_4: {"confirmed": true, "doctor_final_note": "..."}
+        hitl_2: {"exam_text": "...", "exam_findings": [{"system", "label", "status", "value"}]}
+        hitl_3: {"decision": "confirm", "slug": "..."} | {"decision": "other", "diagnosis_text": "..."}
+                | {"decision": "undetermined"}, each with an optional "note"
         retry_failed: {}  — run a failed session again from where it stopped
 
-    409 when the session is not waiting for this answer; 503 when the task could not be queued.
+    409 when the session is not waiting for this answer or was started before M06; 422 for a bad payload; 503 when the task could not be queued.
     """
     doctor_id = doctor["id"]
 
@@ -300,10 +297,9 @@ async def resume_pipeline(
         "hitl_1_recommendation_approval": "hitl_1",
         "hitl_2_exam_input":              "hitl_2",
         "hitl_3_diagnosis_approval":      "hitl_3",
-        "hitl_3b_crag_missing_data":      "hitl_3b",
-        "hitl_4_crag_confirmation":       "hitl_4",
     }
     if req.resume_type == RETRY_FAILED:
+        _refuse_legacy(get_pipeline_state(thread_id))
         return _retry_failed(session, doctor_id)
 
     hitl_label = hitl_label_map.get(req.resume_type)
@@ -311,9 +307,14 @@ async def resume_pipeline(
         raise HTTPException(status_code=400, detail=f"Unknown resume_type: {req.resume_type}")
 
     graph_state = get_pipeline_state(thread_id)
+    _refuse_legacy(graph_state)
     not_waiting = HTTPException(status_code=409, detail="This case is not waiting for that answer. Please refresh.")
     if graph_state.get("paused_at") != req.resume_type:
         raise not_waiting
+    try:
+        payload = check_answer(req.resume_type, req.payload, graph_state.get("values") or {})
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
     if not claim_session(session["id"], "paused_hitl", req.resume_type):
         raise not_waiting
     checkpoint_id = graph_state.get("checkpoint_id")
@@ -331,7 +332,7 @@ async def resume_pipeline(
         task = resume_pipeline_task.delay(
             thread_id              = thread_id,
             resume_type            = req.resume_type,
-            payload                = req.payload,
+            payload                = payload,
             doctor_id              = doctor_id,
             session_id             = session["id"],
             patient_id             = session["patient_id"],
@@ -346,6 +347,14 @@ async def resume_pipeline(
         "task_id":   task.id,
         "message":   f"Resuming from {req.resume_type} in background.",
     }
+
+
+def _refuse_legacy(graph_state: dict) -> None:
+    """A case from the graph before M06 stays as it is: not resumed, not retried, not closed."""
+    if graph_state.get("legacy"):
+        raise HTTPException(
+            status_code=409, detail=user_message("legacy_session"), headers={"X-Error-Code": "legacy_session"}
+        )
 
 
 def _retry_failed(session: dict, doctor_id: str) -> dict:
@@ -381,7 +390,9 @@ def _state_for_api(session: dict) -> dict:
     graph_state = get_pipeline_state(session["thread_id"])
     graph_state.pop("checkpoint_id", None)
     graph_state.pop("interrupt", None)
-    graph_state.setdefault("values", {})
+    values = graph_state.get("values") or {}
+    # the cards and the raw samples are the system's working data, not the doctor's screen
+    graph_state["values"] = {k: v for k, v in values.items() if k not in ("cards", "differential_samples")}
 
     stored = session.get("status")
     if stored == "paused_hitl":
@@ -393,6 +404,8 @@ def _state_for_api(session: dict) -> dict:
         graph_state.update(status="failed", paused_at=None, error=user_message(code))
     else:
         graph_state.update(status="running", paused_at=None)
+    if graph_state.get("legacy") and stored != "completed":
+        graph_state.update(paused_at=None, error=user_message("legacy_session"))
     return graph_state
 
 

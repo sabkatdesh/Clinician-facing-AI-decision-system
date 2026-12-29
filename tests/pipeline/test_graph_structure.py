@@ -5,20 +5,17 @@ from pathlib import Path
 
 GRAPH = Path(__file__).resolve().parents[2] / "app" / "pipeline" / "graph.py"
 
-EXPECTED_NODES = {
+ORDER = [
     "stage_1a",
     "stage_1b",
     "hitl_approval_node",
     "hitl_exam_input_node",
-    "stage_1c_i",
-    "stage_1c_ii",
+    "findings_node",
+    "candidate_node",
+    "differential_node",
+    "verify_node",
     "hitl_diagnosis_node",
-    "rag_node",
-    "crag_node",
-    "hitl_crag_missing_node",
-    "increment_crag_attempt",
-    "hitl_crag_node",
-}
+]
 
 
 def _tree() -> ast.Module:
@@ -29,7 +26,19 @@ def _calls(tree: ast.AST):
     return [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
 
 
-def test_node_names_are_unchanged():
+def _edges() -> list[tuple[str, str]]:
+    return [
+        tuple(a.value if isinstance(a, ast.Constant) else a.id for a in call.args)
+        for call in _calls(_tree())
+        if isinstance(call.func, ast.Attribute) and call.func.attr == "add_edge"
+    ]
+
+
+def test_order():
+    assert _edges() == list(zip(["START", *ORDER], [*ORDER, "END"], strict=True))
+
+
+def test_node_names():
     names = {
         call.args[0].value
         for call in _calls(_tree())
@@ -38,7 +47,7 @@ def test_node_names_are_unchanged():
         and call.args
         and isinstance(call.args[0], ast.Constant)
     }
-    assert names == EXPECTED_NODES
+    assert names == set(ORDER)
 
 
 def test_every_app_stream_call_uses_a_traced_config():
@@ -50,7 +59,7 @@ def test_every_app_stream_call_uses_a_traced_config():
         and isinstance(c.func.value, ast.Name)
         and c.func.value.id == "app"
     ]
-    assert len(stream_calls) == 6  # run_pipeline + 5 resume_after_*
+    assert len(stream_calls) == 4  # run_pipeline + 3 resume_after_*
     for call in stream_calls:
         config_arg = call.args[1]
         assert isinstance(config_arg, ast.Call) and getattr(config_arg.func, "id", "") == "_traced_config", (

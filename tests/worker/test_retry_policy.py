@@ -9,6 +9,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 import app.db.supabase_db as db
 import app.pipeline.graph as graph
 from app.errors import ConfigError, LLMOutputError, error_code, is_transient, user_message
+from app.schemas.clinical import IntakeSummary
 from app.worker.celery_app import run_pipeline_task
 
 
@@ -115,7 +116,7 @@ class _Stage:
         self.calls += 1
         if self.calls <= self.fail_times:
             raise ConnectionError("synthetic")
-        return None
+        return IntakeSummary()
 
 
 def test_retry_continues_from_checkpoint(monkeypatch, failures):

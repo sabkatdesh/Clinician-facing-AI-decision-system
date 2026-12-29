@@ -32,11 +32,13 @@ def _build_llm(settings: dict) -> Any:
             retries={"total_max_attempts": settings["max_attempts"], "mode": "standard"},
         ),
     )
+    extra = {} if settings.get("temperature") is None else {"temperature": settings["temperature"]}
     return ChatBedrockConverse(
         client=client,
         model=settings["model_id"],
         region_name=settings["region"],
         max_tokens=settings["max_tokens"],
+        **extra,
     )
 
 
@@ -45,18 +47,41 @@ def get_llm() -> Any:
     return _build_llm(llm_settings())
 
 
-def _record_usage(message: Any) -> None:
-    usage = getattr(message, "usage_metadata", None) or {}
-    row = {"input_tokens": usage.get("input_tokens", 0), "output_tokens": usage.get("output_tokens", 0)}
-    logger.info("llm usage input=%s output=%s", row["input_tokens"], row["output_tokens"])
-    settings = llm_settings()
-    if not settings["usage_log"]:
+@functools.lru_cache(maxsize=4)
+def get_llm_for(model_id: str, temperature: float, max_tokens: int) -> Any:
+    """A model pinned apart from BEDROCK_MODEL_ID, for a step whose thresholds were tuned on it."""
+    return _build_llm(llm_settings() | {"model_id": model_id, "temperature": temperature, "max_tokens": max_tokens})
+
+
+def llm_for(model_id: str, *, temperature: float, max_tokens: int) -> RunnableLambda:
+    def call(value: Any, config: RunnableConfig) -> Any:
+        deadline.check()
+        message = get_llm_for(model_id, temperature, max_tokens).invoke(value, config)
+        _record_usage(message, model_id)
+        return message
+
+    return RunnableLambda(call, name="llm")
+
+
+def record_usage(model_id: str, input_tokens: int, output_tokens: int) -> None:
+    """Token counts only, to the log and to `LLM_USAGE_LOG` if set."""
+    row = {"input_tokens": input_tokens, "output_tokens": output_tokens}
+    logger.info("llm usage input=%s output=%s", input_tokens, output_tokens)
+    path = llm_settings()["usage_log"]
+    if not path:
         return
     try:
-        with open(settings["usage_log"], "a", encoding="utf-8") as handle:
-            handle.write(json.dumps({"ts": time.time(), "model": settings["model_id"], **row}) + "\n")
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"ts": time.time(), "model": model_id, **row}) + "\n")
     except OSError as exc:
         logger.warning("could not write the usage log (%s)", type(exc).__name__)
+
+
+def _record_usage(message: Any, model_id: str | None = None) -> None:
+    usage = getattr(message, "usage_metadata", None) or {}
+    record_usage(
+        model_id or llm_settings()["model_id"], usage.get("input_tokens", 0), usage.get("output_tokens", 0)
+    )
 
 
 def _call(value: Any, config: RunnableConfig) -> Any:
@@ -71,5 +96,3 @@ _alias = RunnableLambda(_call, name="llm")
 # Historical names, all the same model (kept so the chains stay as they were).
 GPT_OSS_120B = _alias
 GPT_OSS_20B = _alias
-LLAMA_3_70B = _alias
-LLAMA_4_SCOUT = _alias

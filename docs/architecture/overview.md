@@ -17,33 +17,37 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 - **Status:** the API takes `running | paused | complete | failed` from the session row, not from the graph.
 - **LLM output:** `app/llm/structured.py` extracts, checks and repairs once; then the session fails with `llm_output_invalid`.
 
-## Pipeline (in-scope part)
-| Stage | Node | Model today | Output |
+## Pipeline (flow version 2, M06a)
+| # | Node | Kind | Output |
 |---|---|---|---|
-| 1A | stage_1a | GPT_OSS_20B | PatientInfo (also updates patient row) |
-| 1B | stage_1b | GPT_OSS_120B | AIIntegration1Output (6-step CoT, 3 ranked exam recs) |
-| HITL1 | hitl_approval_node | — | approve / modify recommendation |
-| HITL2 | hitl_exam_input_node | — | doctor types exam findings |
-| 1C-i | stage_1c_i | LLAMA_3_70B | SystemicExaminationResults (normalized in `llm/stage_rules.py`) |
-| 1C-ii | stage_1c_ii | LLAMA_4_SCOUT | SystemicExaminationCoT (primary + 2 alt diagnoses) |
-| HITL3 | hitl_diagnosis_node | — | approve provisional diagnosis / note |
-| RAG | rag_node | — | per diagnosis: today's hybrid search (top 15), or retrieval v2 with `RETRIEVAL_V2=true` |
-After RAG: crag_node → route_after_crag → hitl_crag_missing_node ↔ crag_node → hitl_crag_node → final report.
+| 1 | `stage_1a` | LLM | `IntakeSummary` (age in months, findings present/absent, vitals); updates the patient row |
+| 2 | `stage_1b` | LLM | `AIIntegration1Output` (ranked exam recommendations; its advice carries no source) |
+| 3 | `hitl_approval_node` | HITL 1 | approve or modify the recommendation |
+| 4 | `hitl_exam_input_node` | HITL 2 | `exam_text` and optional structured `exam_findings` |
+| 5 | `findings_node` | code | findings with ids and status (`pipeline/diagnosis/findings.py`) |
+| 6 | `candidate_node` | retrieval v2 | up to 8 candidate cards; two abstentions mean `not_in_kb` |
+| 7 | `differential_node` | LLM, n samples | ids only: ranked diseases, finding-claim links, unsourced names |
+| 8 | `verify_node` | code | drops links it cannot stand behind, merges samples |
+| 9 | `hitl_diagnosis_node` | HITL 3 | the doctor picks; code writes `final_reports`; END |
 
-## Retrieval (app.retrieval, app.knowledge)
-1. `build_query(disease, "diagnosis")`.
-2. `retrieval.search.search(query)`: Titan embedding (`knowledge.embeddings`), then `KnowledgeStore.hybrid_search`:
-   pgvector cosine (HNSW) and Postgres full-text, joined by reciprocal rank fusion. No rerank and no filter.
-3. If nothing is found for the primary diagnosis, `crag.apply_evidence_rule` marks the result unverified and turns a
-   `confirmed` verdict into `uncertain`. Since M03b the knowledge tables hold Nelson Essentials.
+- **Ages (R34):** `candidate_node` removes claims that state another age group before anything reads the card
+  (`ages.py`). Danger signs written for under-fives stay for older children.
+- **Verifier limit:** it proves the claim is on the card and has a source, not that the finding matches it (R33).
+- **Out of the knowledge base:** coverage list, cited names from card claims, and the model's own names in a box marked
+  as unsourced (ADR 0019).
+- **No confidence yet:** the screen says so. Confidence and the missing-data loop are M06b.
+- **Payloads** are checked before the session is claimed (`pipeline/diagnosis/answers.py`): 422. A case from the graph
+  before M06 is neither resumed nor closed: 409 `legacy_session`.
+- **Needed to run:** `KNOWLEDGE_DB_URL` pointing at a database with cards and `CARDS_BETA=true` (the main database has
+  no cards yet); otherwise the step stops with a configuration error.
 
-### Retrieval v2 (`app/retrieval/v2/`, M05, off by default)
-`RETRIEVAL_V2=true` makes `rag_node` use it. It serves disease cards (with `CARDS_BETA`, AI-checked ones, labelled).
-- **Context for a named disease:** the whole card (claims with their source and page, every dose line). If the disease has
-  no card, a search inside its mapped sections (`knowledge.disease_sections`) that returns whole sections. The product
-  audience gets no book text from unlicensed sources, so with today's five sources it gets cards only.
-- **Candidate diseases from findings** (`service.candidates_for`, not called by the pipeline yet; M06): claim-level index
-  `knowledge.card_index` (Titan, as the section chunks; `CARD_EMBEDDING_MODEL_ID` can change it), vector + full-text, weighted RRF, then one listwise LLM rerank (`RERANK_MODEL_ID`).
+## Retrieval (app.retrieval.v2, app.knowledge; ADR 0018)
+- **Candidates from findings** (`service.candidates_for`): claim-level index `knowledge.card_index` (Titan by default,
+  `CARD_EMBEDDING_MODEL_ID` can change it), vector + full-text, weighted RRF, then one listwise LLM rerank
+  (`RERANK_MODEL_ID`).
+- **Cards** are read whole (`cards.fetch_cards`): claims with source and page. The pipeline sends no dose to the model.
+- **Context for a named disease** (card, else a search inside its mapped sections) exists in `v2/` for the eval; the
+  pipeline does not use it. The M05 baseline keeps its own query builder in `eval/retrieval/systems.py`.
 - Index and disease-section map: `scripts/build_retrieval_index.py` (dev only). Measured by `python -m eval.run retrieval`.
 
 ## Ingestion (app.ingestion, offline; nothing in the pipeline uses it yet)
@@ -65,7 +69,7 @@ with `beta=True` (`CARDS_BETA`) also AI-checked ones, labelled. Only `sign_card`
 42 of 120 cards exist (M04b paused); they are in dev only.
 
 ## Data stores
-- Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts, final reports
+- Supabase: auth, tables for doctors, patients, sessions, stage logs, HITL logs, CRAG attempts (no longer written), final reports
   (DDL in [`schema.sql`](schema.sql)), LangGraph checkpoint tables.
 - `knowledge` schema (same Postgres, `db/migrations/`): sources, documents, diseases, sections, chunks, tables, figures, cards and reviews, the card index and the disease-section map. RLS on with no policies and no grants: only the backend's direct connection reads it.
 - Upstash Redis: Celery broker/backend only (certificate verified on `rediss://`).
@@ -78,7 +82,9 @@ celery -A app.worker.celery_app worker -P solo -l info
 ```
 
 ## Models
-All model names (GPT_OSS_120B, GPT_OSS_20B, LLAMA_3_70B, LLAMA_4_SCOUT, CRAG_LLM) are aliases of **one** Claude Sonnet 4.6 client on Amazon Bedrock in `app/llm/clients.py` (ADR 0013), built on the first call. The "Model today" column above shows the alias each node uses.
+- 1A and 1B use the one Claude Sonnet 4.6 client on Amazon Bedrock (`app/llm/clients.py`, ADR 0013), built on first call.
+- The differential uses `DIFFERENTIAL_MODEL_ID` (default gpt-oss-120b, `DIFFERENTIAL_SAMPLES` = 5); the rerank uses
+  `RERANK_MODEL_ID`.
 
 ## Observability and CI (M00)
 - **Tracing:** every `app.stream(...)` call in `app/pipeline/graph.py` gets its config from `_traced_config(thread_id)`, which returns the thread id plus a Langfuse `CallbackHandler` when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`app/observability/tracing.py`). Callbacks reach the LLM calls inside the nodes through LangChain's context, so no node was edited. Metadata-only by default; error text is reduced to the exception type; any tracing failure is logged and the pipeline runs untraced. See ADR 0012. `update_state` and `get_pipeline_state` are not traced.

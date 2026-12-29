@@ -35,6 +35,18 @@ class PipelineTimeout(PipelineError):
     code = "pipeline_timeout"
 
 
+class NoFindings(PipelineError):
+    """Nothing in the intake or the examination that a diagnosis could rest on."""
+
+    code = "no_findings"
+
+
+class LegacySession(PipelineError):
+    """A case started on the graph before M06: it can be read, not resumed."""
+
+    code = "legacy_session"
+
+
 _AWS_TRANSIENT_CODES = {"ThrottlingException", "ServiceUnavailableException", "InternalServerException"}
 
 _USER_MESSAGES = {
@@ -44,6 +56,8 @@ _USER_MESSAGES = {
     "llm_timeout": "The AI model did not answer in time. Please retry.",
     "pipeline_timeout": "This step took too long and was stopped. Please retry.",
     "service_unavailable": "A service the system depends on is unavailable. Please retry in a few minutes.",
+    "no_findings": "No findings could be read from this case. Please start a new case with more detail.",
+    "legacy_session": "This case was started on an older version. Please start a new case.",
     "internal_error": "Something went wrong while processing this case. Please retry.",
 }
 

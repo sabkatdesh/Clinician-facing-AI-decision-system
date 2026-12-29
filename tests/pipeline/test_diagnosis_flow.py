@@ -1,0 +1,103 @@
+"""The M06a graph from the complaint to the doctor's decision. Fake models and database, synthetic data."""
+
+from unittest.mock import MagicMock
+
+import pytest
+from langgraph.checkpoint.memory import InMemorySaver
+
+import app.pipeline.graph as graph
+from app.schemas.clinical import AIIntegration1Output, ExaminationRecommendation, IntakeSummary
+from tests.pipeline.diagnosis.conftest import CARDS
+
+COMPLAINT = "PATIENT: Test Child, 1y 8mo, male\nCough for 3 days"
+EXAM = "RS: Blue rash\nRS: Green spots: Absent"
+RETRIEVAL = {
+    "status": "ok", "abstentions": 0, "closest": [], "coverage": ["Fooitis", "Baritis"],
+    "candidates": [{"slug": "fooitis", "name": "Fooitis"}, {"slug": "baritis", "name": "Baritis"}],
+}  # fmt: skip
+SUPPORTED = {
+    "ranked": [{"slug": "fooitis", "links": [{"finding_id": "f2", "claim_id": "c1", "relation": "supports"}]}],
+    "outside_kb": [], "none_fits": False,
+}  # fmt: skip
+
+
+class Chain:
+    def __init__(self, result):
+        self.invoke = lambda *_: result
+
+
+@pytest.fixture
+def flow(monkeypatch):
+    """Runs a thread to HITL 3. `flow.run(retrieval=..., replies=...)`."""
+    db = MagicMock()
+    saver = InMemorySaver()
+    exam = ExaminationRecommendation(rank=1, exam_types=["RS"], confidence_score=0.5, why_recommended="synthetic")
+    rec = AIIntegration1Output(primary_recommendation=exam, alternative_1=exam, alternative_2=exam)
+    monkeypatch.setattr(graph, "db", db)
+    monkeypatch.setattr(graph, "get_checkpointer", lambda: saver)
+    monkeypatch.setattr(graph, "get_retriever", lambda: None)
+    monkeypatch.setattr(graph, "structured_chief_complaints", Chain(IntakeSummary(complaints=["cough"], age_months=3)))
+    monkeypatch.setattr(graph, "systemic_examination_recommendation", Chain(rec))
+    monkeypatch.setattr(graph, "validate_ai_integration_output", lambda _: (True, []))
+    graph.get_app.cache_clear()
+
+    class Flow:
+        def run(self, retrieval=RETRIEVAL, replies=(SUPPORTED,)):
+            monkeypatch.setattr(graph.candidates, "find", lambda findings, retriever: (retrieval, CARDS))
+            monkeypatch.setattr(graph.differential, "sample", lambda *a, **k: list(replies))
+            graph.run_pipeline("t1", COMPLAINT, session_id="s1", doctor_id="d1", patient_id="p1")
+            graph.resume_after_approval("t1", approved=True)
+            return graph.resume_after_exam_input("t1", EXAM)
+
+    flow = Flow()
+    flow.db = db
+    yield flow
+    graph.get_app.cache_clear()
+
+
+def test_reaches_hitl_3(flow):
+    state = flow.run()
+
+    assert state["paused_at"] == "hitl_3_diagnosis_approval"
+    values = state["values"]
+    assert values["findings"]["age_months"] == 20  # the printed age wins over the model's
+    assert values["patient_info"]["age_months"] == 20
+    top = values["differential"]["ranked"][0]
+    assert top["slug"] == "fooitis" and top["supports"][0]["finding"] == "RS: Blue rash"
+    assert state["interrupt"]["differential"] == values["differential"]
+    assert not flow.db.save_final_report.called and not flow.db.complete_session.called
+
+
+def test_report_written_once(flow):
+    first = flow.run()
+    decision = {"decision": "confirm", "slug": "fooitis", "note": "seen"}
+
+    for _ in range(2):  # the second call is a redelivery
+        state = graph.resume_after_diagnosis_approval("t1", decision, expected_checkpoint_id=first["checkpoint_id"])
+
+    assert state["status"] == "complete"
+    assert flow.db.save_final_report.call_count == 1
+    report = flow.db.save_final_report.call_args.args[3]
+    assert (report["verdict"], report["final_diagnosis"]) == ("confirmed", "Fooitis")
+    assert report["doctor_confirmed"] and report["doctor_final_note"] == "seen"
+    assert report["supporting_evidence"] == ["RS: Blue rash — blue rash (Synthetic Guide p.12)"]
+
+
+def test_out_of_kb_output(flow):
+    retrieval = {**RETRIEVAL, "status": "not_in_kb", "abstentions": 2, "candidates": [],
+                 "closest": [{"slug": "fooitis", "name": "Fooitis"}]}  # fmt: skip
+
+    out = flow.run(retrieval=retrieval)["values"]["differential"]
+
+    assert out["status"] == "not_in_kb" and out["ranked"] == []
+    assert out["coverage"] == ["Fooitis", "Baritis"] and out["closest"][0]["slug"] == "fooitis"
+    assert out["other_possibilities"][0]["claims"][0]["sources"]
+
+
+def test_unsourced_names_stay_apart(flow):
+    reply = {**SUPPORTED, "outside_kb": [{"name": "Quux fever", "finding_ids": ["f2"]}]}
+
+    out = flow.run(replies=[reply])["values"]["differential"]
+
+    assert [x["name"] for x in out["outside_kb"]] == ["Quux fever"]
+    assert "Quux fever" not in [d["name"] for d in out["ranked"]]

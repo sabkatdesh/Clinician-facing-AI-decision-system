@@ -1,4 +1,4 @@
-"""Live and paid, M01 #21: synthetic cases on the real model. Only textbook retrieval is faked (its index is gone).
+"""Live and paid, M01 #21: synthetic cases on the real model. Only the disease cards are faked.
 
 It costs money: about $1 a session. Run it only with the owner's yes.
 
@@ -39,12 +39,7 @@ ANSWERS = {
         "exam_text": "Synthetic. RS: tachypnoea 52/min, subcostal indrawing, crackles right base. CVS: normal. "
         "GIT: soft abdomen. SpO2 93% on room air. Temperature 39.1 C."
     },
-    "hitl_3_diagnosis_approval": {"approved": True},
-    "hitl_3b_crag_missing_data": {
-        "additional_data": "Synthetic. CBC: WBC 17,000, neutrophils 78%. CRP 64. Chest film: right lower zone "
-        "consolidation. No TB contact. Immunised to date. No previous wheeze."
-    },
-    "hitl_4_crag_confirmation": {"confirmed": True, "doctor_final_note": ""},
+    "hitl_3_diagnosis_approval": {"decision": "undetermined"},
 }
 
 
@@ -65,7 +60,7 @@ def _run_case(stack, complaint: str) -> tuple[str, int]:
         if state["status"] == "complete":
             return thread_id, answered
         if state["paused_at"]:
-            assert answered < 8, "the missing-data loop did not end"
+            assert answered < 8, "the case did not end"
             assert stack.answer(thread_id, state["paused_at"], ANSWERS[state["paused_at"]]) == 202
             answered += 1
         time.sleep(3)

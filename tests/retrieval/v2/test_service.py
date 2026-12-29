@@ -1,7 +1,6 @@
 """The two retrieval answers and the shape rag_node gets (M05b)."""
 
 from app.cards.registry import Disease
-from app.retrieval.v2.adapter import rag_results_for
 from app.retrieval.v2.index import build_index
 from app.retrieval.v2.models import Findings
 from app.retrieval.v2.service import NOT_IN_KB, Retriever
@@ -49,12 +48,6 @@ def test_candidates_and_abstention():
 def test_context_abstains_without_card_or_licensed_section():
     assert retriever().context_for("baritis", "q").abstain == NOT_IN_KB
     assert retriever().context_for("fooitis", "q").items[0].kind == "card"
-
-
-def test_adapter_keeps_todays_keys():
-    out = rag_results_for(["Fooitis", "Unknown", "Fooitis"], "rash", retriever())
-    assert set(out) == {"primary_results", "alt1_results", "alt2_results"}
-    assert out["alt1_results"] == [] and "blue rash" in out["primary_results"][0]["content"]
 
 
 def test_index_is_not_embedded_twice():

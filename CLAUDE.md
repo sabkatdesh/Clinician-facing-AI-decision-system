@@ -11,7 +11,7 @@ The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Ban
 
 1. `docs/README.md`: map of all docs.
 2. `docs/plan/README.md`: the product plan and the key decisions. V1 = Stage 1+2 (build now). V2 = Stage 3+4 (research, later).
-3. `docs/milestones/README.md` (the roadmap, M00–M08), then the milestone file you are working on. Its progress log is where the last session stopped. **Current milestone: M05** (verifying: T1 not reached, see `docs/evaluation/reports/M05-retrieval-T1.md`) (M04 and M05 are each split into a and b; M04a awaits the owner's review, M04b is paused at 42 cards) (M01, M02 and M03 are done; M03 was split into M03a and M03b; M00 has open items, see its log).
+3. `docs/milestones/README.md` (the roadmap, M00–M08), then the milestone file you are working on. Its progress log is where the last session stopped. **Current milestone: M06a** (verifying, waits for the owner; M06 is split into M06a and M06b, shared design in `M06-diagnosis-flow.md`; M05 is verifying: T1 not reached, see `docs/evaluation/reports/M05-retrieval-T1.md`) (M04 and M05 are each split into a and b; M04a awaits the owner's review, M04b is paused at 42 cards) (M01, M02 and M03 are done; M03 was split into M03a and M03b; M00 has open items, see its log).
 4. `docs/status/known-issues.md`: known bugs and gaps. Don't rediscover them.
 5. `docs/architecture/overview.md`: how the code works **today**. The design we are building toward is in `docs/architecture/target-architecture.md`, and the services are in `docs/architecture/infrastructure.md`.
 6. When testing or evaluating: `docs/testing.md` and `docs/evaluation/framework.md`.

@@ -12,7 +12,8 @@ export type TriState = 'present' | 'absent' | 'not checked'
 export interface IntakeFormData {
   // Step 1 — Who
   name: string
-  age: string
+  age: string        // completed years
+  ageMonths: string  // plus months: it matters for a small child
   gender: 'Male' | 'Female' | 'Other' | ''
   contact: string
   patientId: string
@@ -61,7 +62,7 @@ export interface IntakeFormData {
 }
 
 export const EMPTY_FORM: IntakeFormData = {
-  name: '', age: '', gender: '', contact: '', patientId: '',
+  name: '', age: '', ageMonths: '', gender: '', contact: '', patientId: '',
   complaints: [],
   temperature: '', temperatureUnit: 'C',
   bpSystolic: '', bpDiastolic: '',
