@@ -1,27 +1,36 @@
 import type { IntakeFormData } from '@/types/intake'
+import { useReferenceRanges } from '@/hooks/useReferenceRanges'
 import { calcBMI } from '@/lib/compose'
+import { intakePayload } from '@/lib/intakePayload'
+import { hintFor, rangeText } from '@/lib/labPayload'
 
 interface Props {
   form: IntakeFormData
   onChange: (patch: Partial<IntakeFormData>) => void
 }
 
-function isOutOfRange(field: string, value: string): boolean {
-  const n = parseFloat(value)
-  if (isNaN(n)) return false
-  const ranges: Record<string, [number, number]> = {
-    heartRate: [40, 200],
-    respiratoryRate: [8, 60],
-    spo2: [70, 100],
-    bpSystolic: [70, 220],
-    bpDiastolic: [40, 140],
-  }
-  const r = ranges[field]
-  if (!r) return false
-  return n < r[0] || n > r[1]
-}
-
 export default function Step3Vitals({ form, onChange }: Props) {
+  // hints for the age typed at step 1; only where a sourced range exists
+  const { age_years, age_months, age_days, sex } = intakePayload(form)
+  const typed = age_years !== undefined || age_months !== undefined
+  const { data: ranges } = useReferenceRanges({
+    age_months: typed ? (age_years ?? 0) * 12 + (age_months ?? 0) : undefined,
+    age_days,
+    sex,
+  })
+
+  function hint(test: string, value: string) {
+    const row = ranges?.find((r) => r.test === test)
+    if (!row?.range) return null
+    const flag = hintFor(row, value, row.units[0])
+    return (
+      <p className="mt-1 text-xs text-slate-500">
+        {flag && <span className="mr-1 font-medium text-amber-800">{flag}.</span>}
+        {rangeText(row)} <span className="text-slate-400">({row.source})</span>
+      </p>
+    )
+  }
+
   function handleVital(field: keyof IntakeFormData, value: string) {
     const patch: Partial<IntakeFormData> = { [field]: value }
     if (field === 'weight' || field === 'height') {
@@ -40,9 +49,10 @@ export default function Step3Vitals({ form, onChange }: Props) {
         <div className="flex gap-2">
           <input
             type="number"
+            inputMode="decimal"
+            aria-label="Temperature"
             value={form.temperature}
             onChange={e => onChange({ temperature: e.target.value })}
-            placeholder="36.8"
             step="0.1"
             className="input-field flex-1"
           />
@@ -72,19 +82,18 @@ export default function Step3Vitals({ form, onChange }: Props) {
         </label>
         <div className="flex items-center gap-2">
           <VitalInput
+            label="Systolic blood pressure"
             value={form.bpSystolic}
             onChange={v => handleVital('bpSystolic', v)}
-            placeholder="120"
-            warn={isOutOfRange('bpSystolic', form.bpSystolic)}
           />
           <span className="text-slate-400 text-lg">/</span>
           <VitalInput
+            label="Diastolic blood pressure"
             value={form.bpDiastolic}
             onChange={v => handleVital('bpDiastolic', v)}
-            placeholder="80"
-            warn={isOutOfRange('bpDiastolic', form.bpDiastolic)}
           />
         </div>
+        {hint('bp_systolic', form.bpSystolic)}
       </div>
 
       {/* Row: HR + RR */}
@@ -94,16 +103,14 @@ export default function Step3Vitals({ form, onChange }: Props) {
           unit="/min"
           value={form.heartRate}
           onChange={v => handleVital('heartRate', v)}
-          placeholder="72"
-          warn={isOutOfRange('heartRate', form.heartRate)}
+          hint={hint('heart_rate', form.heartRate)}
         />
         <LabeledVital
           label="Respiratory rate"
           unit="/min"
           value={form.respiratoryRate}
           onChange={v => handleVital('respiratoryRate', v)}
-          placeholder="16"
-          warn={isOutOfRange('respiratoryRate', form.respiratoryRate)}
+          hint={hint('respiratory_rate', form.respiratoryRate)}
         />
       </div>
 
@@ -113,8 +120,6 @@ export default function Step3Vitals({ form, onChange }: Props) {
         unit="%"
         value={form.spo2}
         onChange={v => handleVital('spo2', v)}
-        placeholder="98"
-        warn={isOutOfRange('spo2', form.spo2)}
       />
 
       {/* Row: Weight + Height */}
@@ -124,31 +129,20 @@ export default function Step3Vitals({ form, onChange }: Props) {
           unit="kg"
           value={form.weight}
           onChange={v => handleVital('weight', v)}
-          placeholder="65"
         />
         <LabeledVital
           label="Height"
           unit="cm"
           value={form.height}
           onChange={v => handleVital('height', v)}
-          placeholder="165"
         />
       </div>
 
-      {/* Auto BMI */}
+      {/* Auto BMI: a number only; adult categories do not apply to a child */}
       {form.bmi && (
         <div className="flex items-center gap-2 bg-slate-50 rounded-xl px-4 py-3">
           <span className="text-sm text-slate-500">BMI</span>
           <span className="text-lg font-semibold text-slate-800">{form.bmi}</span>
-          <span className="text-xs text-slate-400 ml-1">
-            {(() => {
-              const b = parseFloat(form.bmi)
-              if (b < 18.5) return '— Underweight'
-              if (b < 25)   return '— Normal'
-              if (b < 30)   return '— Overweight'
-              return '— Obese'
-            })()}
-          </span>
           <span className="ml-auto text-xs text-slate-400">Auto-calculated</span>
         </div>
       )}
@@ -157,44 +151,42 @@ export default function Step3Vitals({ form, onChange }: Props) {
 }
 
 function VitalInput({
-  value, onChange, placeholder, warn,
+  value, onChange, label,
 }: {
-  value: string; onChange: (v: string) => void; placeholder: string; warn?: boolean
+  value: string; onChange: (v: string) => void; label: string
 }) {
   return (
     <input
       type="number"
+      inputMode="decimal"
+      aria-label={label}
       value={value}
       onChange={e => onChange(e.target.value)}
-      placeholder={placeholder}
-      className={`input-field flex-1 text-center text-lg font-semibold ${
-        warn ? 'border-amber-400 bg-amber-50 focus:ring-amber-500' : ''
-      }`}
+      className="input-field flex-1 text-center text-lg font-semibold"
     />
   )
 }
 
 function LabeledVital({
-  label, unit, value, onChange, placeholder, warn,
+  label, unit, value, onChange, hint,
 }: {
   label: string; unit: string; value: string
-  onChange: (v: string) => void; placeholder: string; warn?: boolean
+  onChange: (v: string) => void
+  hint?: React.ReactNode
 }) {
   return (
     <div>
       <label className="block text-sm font-medium text-slate-700 mb-1.5">
         {label} <span className="text-slate-400 font-normal">{unit}</span>
+        <input
+          type="number"
+          inputMode="decimal"
+          value={value}
+          onChange={e => onChange(e.target.value)}
+          className="input-field mt-1.5 text-center text-lg font-semibold"
+        />
       </label>
-      <input
-        type="number"
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        placeholder={placeholder}
-        className={`input-field text-center text-lg font-semibold ${
-          warn ? 'border-amber-400 bg-amber-50 focus:ring-amber-500' : ''
-        }`}
-      />
-      {warn && <p className="text-xs text-amber-600 mt-1">Value outside usual range</p>}
+      {hint}
     </div>
   )
 }

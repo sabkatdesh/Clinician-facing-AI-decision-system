@@ -79,13 +79,22 @@ def structured_chain(
             raise ValueError("missing required fields: " + ", ".join(missing))
         return result
 
+    def ask(messages: Any, config: RunnableConfig) -> tuple[Any, str | None]:
+        """The reply, or why the client could not build one. A null text or token count in the service's
+        answer makes the client raise while it is still inside `invoke` (E19)."""
+        try:
+            return llm.invoke(messages, config), None
+        except (ValidationError, TypeError) as exc:
+            return None, f"malformed reply ({type(exc).__name__})"
+
     def run(inputs: dict, config: RunnableConfig) -> BaseModel:
         prompt_value = prompt.invoke(inputs, config)
-        message = llm.invoke(prompt_value, config)
-        try:
-            return parse(message, inputs)
-        except (ValueError, TypeError, AttributeError, KeyError) as exc:  # ValidationError is a ValueError
-            first_reason = _describe(exc) if isinstance(exc, ValueError) else type(exc).__name__
+        message, first_reason = ask(prompt_value, config)
+        if first_reason is None:
+            try:
+                return parse(message, inputs)
+            except (ValueError, TypeError, AttributeError, KeyError) as exc:  # ValidationError is a ValueError
+                first_reason = _describe(exc) if isinstance(exc, ValueError) else type(exc).__name__
         logger.warning("%s: unusable model reply, asking once more (%s)", stage, first_reason)
         retry_messages = prompt_value.to_messages() + [
             AIMessage(content=_text_of(message).strip() or "(empty reply)"),
@@ -95,8 +104,11 @@ def structured_chain(
                 "Keep it concise."
             ),
         ]
+        message, reason = ask(retry_messages, config)
+        if reason:
+            raise LLMOutputError(stage, reason)
         try:
-            return parse(llm.invoke(retry_messages, config), inputs)
+            return parse(message, inputs)
         except (ValueError, TypeError, AttributeError, KeyError) as exc:
             reason = _describe(exc) if isinstance(exc, ValueError) else type(exc).__name__
             raise LLMOutputError(stage, reason) from None

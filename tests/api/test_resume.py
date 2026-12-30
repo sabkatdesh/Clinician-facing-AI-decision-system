@@ -134,3 +134,83 @@ def test_3b_unknown_item_422(backend, client, answers):
 
     assert _resume(client, HITL_3B, {"answers": answers}).status_code == 422
     assert backend.enqueued == []
+
+
+FINDING = {"code": "rs.wheeze", "system": "RS", "label": "Wheeze", "status": "absent"}
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"exam_findings": [FINDING]},
+        {"exam_text": "synthetic"},
+        {"exam_text": "synthetic", "exam_findings": [{"system": "RS", "label": "Wheeze", "status": "absent"}]},
+    ],
+)
+def test_exam_payloads(backend, client, payload):
+    backend.session.update(paused_at="hitl_2_exam_input")
+    backend.graph.update(paused_at="hitl_2_exam_input")
+
+    assert _resume(client, "hitl_2_exam_input", payload).status_code == 202
+    assert backend.enqueued[0]["payload"] == payload
+
+
+@pytest.mark.parametrize("payload", [{}, {"exam_findings": []}, {"exam_text": "  ", "exam_findings": []}])
+def test_empty_exam_refused(backend, client, payload):
+    backend.session.update(paused_at="hitl_2_exam_input")
+    backend.graph.update(paused_at="hitl_2_exam_input")
+
+    assert _resume(client, "hitl_2_exam_input", payload).status_code == 422
+    assert backend.enqueued == []
+
+
+HB = {"test": "hb", "value": 8.2, "unit": "g/dL", "status": "result", "source": "typed", "confirmed": False}
+SEEN = [{"system": "RS", "label": "Wheeze", "status": "absent"}]
+
+
+def _at(backend, pause, values=None):
+    backend.session.update(paused_at=pause)
+    backend.graph.update(paused_at=pause, values=values or backend.graph["values"])
+
+
+def test_lab_payloads(backend, client):
+    _at(backend, "hitl_2_exam_input")
+    payload = {"exam_findings": SEEN, "labs": [HB, {"test": "wbc", "status": "awaiting"}]}
+
+    assert _resume(client, "hitl_2_exam_input", payload).status_code == 202
+    assert backend.enqueued[0]["payload"]["labs"][0] == HB
+
+
+@pytest.mark.parametrize(
+    "lab",
+    [
+        {"test": "nonsense", "value": 1},
+        {"test": "hb", "value": 8, "unit": "mmol/L"},
+        {"test": "hb", "value": 800},
+        {"test": "hb", "value": "low"},
+        {"test": "hb"},
+        {"test": "nonsense", "status": "awaiting"},
+        {**HB, "source": "photo"},  # not confirmed by the doctor
+    ],
+)
+def test_bad_lab_refused(backend, client, lab):
+    _at(backend, "hitl_2_exam_input")
+
+    assert _resume(client, "hitl_2_exam_input", {"exam_findings": SEEN, "labs": [lab]}).status_code == 422
+    assert backend.enqueued == []
+
+
+def test_one_test_twice_refused(backend, client):
+    _at(backend, "hitl_2_exam_input")
+
+    assert _resume(client, "hitl_2_exam_input", {"exam_findings": SEEN, "labs": [HB, HB]}).status_code == 422
+
+
+def test_answer_with_a_result(backend, client):
+    items = [{"item_id": "a:c1", "field": "investigations"}]
+    _at(backend, "hitl_3b_missing_data", {"missing_items": items})
+    result = {"test": "hb", "value": 8.2}
+    payload = {"answers": [{"item_id": "a:c1", "status": "value", "result": result}]}
+
+    assert _resume(client, "hitl_3b_missing_data", payload).status_code == 202
+    assert backend.enqueued[0]["payload"]["answers"][0]["result"]["value"] == 8.2

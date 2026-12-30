@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useEntryTimer } from '@/hooks/useEntryTimer'
+import { assignDraft, discardDraft } from '@/lib/entryTimer'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Check, Loader2 } from 'lucide-react'
 import { EMPTY_FORM, type IntakeFormData } from '@/types/intake'
 import { composeIntakeText, ageText } from '@/lib/compose'
+import { intakePayload } from '@/lib/intakePayload'
 import { pipelineApi } from '@/api/pipeline'
 import Step1Who from '@/components/intake/Step1Who'
 import Step2Complaints from '@/components/intake/Step2Complaints'
@@ -20,11 +23,15 @@ const STEPS = [
 ]
 
 export default function NewPatientPage() {
+  // an intake left half way must not be counted into the next case
+  useEffect(() => discardDraft(), [])
+  const stopTimer = useEntryTimer('draft', 'intake')
   const [step, setStep]   = useState(0)
   const [form, setForm]   = useState<IntakeFormData>(EMPTY_FORM)
   const [loading, setLoading] = useState(false)
   const [error, setError]  = useState('')
   const navigate = useNavigate()
+  const sending = useRef(false) // two clicks can land before React re-renders
 
   function patch(p: Partial<IntakeFormData>) {
     setForm(prev => ({ ...prev, ...p }))
@@ -42,16 +49,19 @@ export default function NewPatientPage() {
   }
 
   async function startAnalysis() {
+    if (sending.current) return
+    sending.current = true
     setError('')
     setLoading(true)
     try {
-      const text = composeIntakeText(form)
-      const res  = await pipelineApi.start(text)
+      // the text is kept as the record; the data is what the pipeline reads
+      const res = await pipelineApi.start(composeIntakeText(form), intakePayload(form))
+      stopTimer()
+      assignDraft(res.thread_id)
       navigate(`/session/${res.thread_id}`)
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-      setError(msg ?? 'Failed to start analysis. Please try again.')
-    } finally {
+      setError(problem(err))
+      sending.current = false
       setLoading(false)
     }
   }
@@ -131,6 +141,17 @@ export default function NewPatientPage() {
   )
 }
 
+/** The server's reason. A refused number comes back as a list naming the field. */
+function problem(err: unknown): string {
+  const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail) && detail[0]) {
+    const field = String(detail[0].loc?.at(-1) ?? 'a field').replace(/_/g, ' ')
+    return `Please check ${field}: ${detail[0].msg}`
+  }
+  return 'Failed to start analysis. Please try again.'
+}
+
 function IntakeSummary({
   form, onEdit,
 }: {
@@ -140,7 +161,7 @@ function IntakeSummary({
   const rows: { label: string; value: string; step: number }[] = [
     {
       label: 'Patient',
-      value: [form.name || 'No name', ageText(form.age, form.ageMonths), form.gender].filter(Boolean).join(', ') || '—',
+      value: [form.name || 'No name', ageText(form.age, form.ageMonths, form.ageDays), form.gender].filter(Boolean).join(', ') || '—',
       step: 0,
     },
     {
@@ -159,9 +180,17 @@ function IntakeSummary({
         form.temperature ? `Temp ${form.temperature}°${form.temperatureUnit}` : '',
         form.bpSystolic  ? `BP ${form.bpSystolic}/${form.bpDiastolic}` : '',
         form.heartRate   ? `HR ${form.heartRate}` : '',
+        form.respiratoryRate ? `RR ${form.respiratoryRate}` : '',
         form.spo2        ? `SpO2 ${form.spo2}%` : '',
+        form.weight      ? `Wt ${form.weight} kg` : '',
+        form.height      ? `Ht ${form.height} cm` : '',
       ].filter(Boolean).join(' · ') || '—',
       step: 2,
+    },
+    {
+      label: 'Examination',
+      value: intakePayload(form).signs.map(s => `${s.text}: ${s.status}`).join(', ') || '—',
+      step: 3,
     },
     {
       label: 'Allergies',

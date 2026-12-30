@@ -28,7 +28,9 @@ export default function WorklistPage() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['sessions'] }),
   })
 
-  const needsAction = sessions?.filter(s => s.status === 'paused_hitl') ?? []
+  const paused      = sessions?.filter(s => s.status === 'paused_hitl') ?? []
+  const awaiting    = paused.filter(isAwaiting)
+  const needsAction = paused.filter(s => !isAwaiting(s))
   const running     = sessions?.filter(s => s.status === 'running' || s.status === 'starting') ?? []
   const completed   = sessions?.filter(s => s.status === 'completed') ?? []
   const failed      = sessions?.filter(s => s.status === 'failed') ?? []
@@ -78,6 +80,20 @@ export default function WorklistPage() {
       {needsAction.length > 0 && (
         <Section title="Needs your action" icon={<AlertCircle className="w-4 h-4 text-amber-500" />}>
           {needsAction.map(s => (
+            <SessionCard
+              key={s.id}
+              session={s}
+              onClick={() => navigate(`/session/${s.thread_id}`)}
+              onDelete={() => deleteMutation.mutate(s.thread_id)}
+              deleting={deleteMutation.isPending && deleteMutation.variables === s.thread_id}
+            />
+          ))}
+        </Section>
+      )}
+
+      {awaiting.length > 0 && (
+        <Section title="Awaiting report" icon={<Clock className="w-4 h-4 text-slate-500" />}>
+          {awaiting.map(s => (
             <SessionCard
               key={s.id}
               session={s}
@@ -147,13 +163,13 @@ function Section({
   collapsible?: boolean
 }) {
   return (
-    <div className="mb-6">
+    <section aria-label={title} className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         {icon}
         <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wide">{title}</h2>
       </div>
       <div className="space-y-3">{children}</div>
-    </div>
+    </section>
   )
 }
 
@@ -169,7 +185,9 @@ function SessionCard({
   deleting: boolean
 }) {
   const [confirmDelete, setConfirmDelete] = useState(false)
-  const actionLabel = session.paused_at ? HITL_LABELS[session.paused_at] : null
+  const actionLabel = isAwaiting(session)
+    ? `Waiting ${duration(session.updated_at)} for a report`
+    : session.paused_at ? HITL_LABELS[session.paused_at] : null
   const age = timeAgo(session.created_at)
 
   const patientName = session.patients?.name || null
@@ -238,7 +256,7 @@ function SessionCard({
         <div className="flex items-center gap-1.5 mt-2.5">
           <Clock className="w-3 h-3 text-slate-300" />
           <span className="text-xs text-slate-400">{age}</span>
-          {session.current_stage && (
+          {session.current_stage && !isAwaiting(session) && (
             <span className="text-xs text-slate-300 ml-1">· {session.current_stage}</span>
           )}
         </div>
@@ -297,6 +315,16 @@ function WorklistSkeleton() {
       ))}
     </div>
   )
+}
+
+function isAwaiting(s: Session) {
+  return s.status === 'paused_hitl' && s.current_stage === 'awaiting_report'
+}
+
+function duration(since: string) {
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(since).getTime()) / 60_000))
+  if (mins < 60) return `${mins}m`
+  return mins < 24 * 60 ? `${Math.floor(mins / 60)}h` : `${Math.floor(mins / 1440)}d`
 }
 
 function timeAgo(dateStr: string) {

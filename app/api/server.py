@@ -22,12 +22,14 @@ Endpoints:
     GET  /patients/{patient_id}/reports — all final reports for a patient
 """
 
+import base64
+import binascii
 import logging
 import os
 import uuid
-from typing import Optional
+from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Depends, Header, status
+from fastapi import FastAPI, HTTPException, Depends, Header, Query, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,7 +39,10 @@ load_dotenv()
 
 from supabase import create_client, Client
 from supabase_auth.errors import AuthRetryableError
+from app.clinical import ranges
+from app.llm import lab_photo
 from app.pipeline.diagnosis.answers import check as check_answer
+from app.pipeline.diagnosis.intake import IntakeForm
 from app.db.supabase_db import (
     signup_doctor,
     login_doctor,
@@ -51,6 +56,9 @@ from app.db.supabase_db import (
     get_doctor_sessions,
     update_session_task_id,
     log_hitl_pause,
+    log_hitl_resume,
+    park_session,
+    get_parked,
     get_final_report,
     get_patient_reports,
     delete_session,
@@ -59,12 +67,14 @@ from app.db.supabase_db import (
 )
 from app.worker.celery_app import run_pipeline_task, resume_pipeline_task
 from app.pipeline.graph import get_pipeline_state
-from app.config import SUPABASE_URL, SUPABASE_ANON_KEY, allowed_origins
+from app.config import SUPABASE_URL, SUPABASE_ANON_KEY, allowed_origins, lab_photo_enabled
 from app.errors import is_transient, user_message
 
 logger = logging.getLogger(__name__)
 
 RETRY_FAILED = "retry_failed"
+AWAIT_REPORT = "hitl_3b_await_report"
+QUESTIONS = "hitl_3b_missing_data"
 
 app = FastAPI(
     title       = "Clinical AI Platform",
@@ -148,7 +158,8 @@ class LoginRequest(BaseModel):
 
 
 class StartPipelineRequest(BaseModel):
-    chief_complain: str
+    chief_complain: str  # kept as the record of what was entered
+    intake:         IntakeForm | None = None
 
 
 class ResumeRequest(BaseModel):
@@ -246,6 +257,7 @@ async def start_pipeline(
         doctor_id     = doctor_id,
         session_id    = session_id,
         patient_id    = patient_id,
+        intake        = req.intake.model_dump(exclude_none=True) if req.intake else None,
     )
 
     # Store Celery task ID in session
@@ -278,11 +290,12 @@ async def resume_pipeline(
     req.payload — HITL-specific fields (app/pipeline/diagnosis/answers.py), e.g.:
         hitl_1: {"approved": true}
         hitl_1 modified: {"approved": false, "modified_recommendation": "..."}
-        hitl_2: {"exam_text": "...", "exam_findings": [{"system", "label", "status", "value"}]}
+        hitl_2: {"exam_findings": [{"code", "system", "label", "status", "value"}]} (or {"exam_text": "..."})
         hitl_3b: {"answers": [{"item_id", "status": present|absent|value|not_available|awaiting, "value"}], "note"}
         hitl_3: {"decision": "confirm", "slug": "..."} | {"decision": "other", "diagnosis_text": "..."}
                 | {"decision": "undetermined"}, each with an optional "note"
         retry_failed: {}  — run a failed session again from where it stopped
+        hitl_3b_await_report: as hitl_3b, partly filled, with something "awaiting" — no task; the case stays paused
 
     409 when the session is not waiting for this answer or was started before M06; 422 for a bad payload; 503 when the task could not be queued.
     """
@@ -304,6 +317,9 @@ async def resume_pipeline(
     if req.resume_type == RETRY_FAILED:
         _refuse_legacy(get_pipeline_state(thread_id))
         return _retry_failed(session, doctor_id)
+
+    if req.resume_type == AWAIT_REPORT:
+        return _await_report(session, doctor_id, req.payload)
 
     hitl_label = hitl_label_map.get(req.resume_type)
     if not hitl_label:
@@ -350,6 +366,31 @@ async def resume_pipeline(
         "task_id":   task.id,
         "message":   f"Resuming from {req.resume_type} in background.",
     }
+
+
+def _await_report(session: dict, doctor_id: str, draft: dict) -> dict:
+    """Keep what was filled in and mark the case. Nothing runs, expires or closes it (ADR 0006)."""
+    graph_state = get_pipeline_state(session["thread_id"])
+    _refuse_legacy(graph_state)
+    not_waiting = HTTPException(status_code=409, detail="This case is not waiting for that answer. Please refresh.")
+    if graph_state.get("paused_at") != QUESTIONS:
+        raise not_waiting
+    try:
+        payload = check_answer(AWAIT_REPORT, draft, graph_state.get("values") or {})
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    log_id = log_hitl_pause(
+        session_id     = session["id"],
+        doctor_id      = doctor_id,
+        hitl_number    = "hitl_3b",
+        hitl_type      = AWAIT_REPORT,
+        displayed_data = graph_state.get("interrupt"),
+        key            = graph_state.get("checkpoint_id"),
+    )
+    log_hitl_resume(log_id, payload)
+    if not park_session(session["id"]):
+        raise not_waiting
+    return {"thread_id": session["thread_id"], "task_id": None, "message": "Waiting for the report."}
 
 
 def _refuse_legacy(graph_state: dict) -> None:
@@ -434,11 +475,55 @@ async def pipeline_state(
     if session["doctor_id"] != doctor_id:
         raise HTTPException(status_code=403, detail="Not your session.")
 
+    out = {"thread_id": thread_id, "session": session, **_state_for_api(session)}
+    if session.get("status") == "paused_hitl" and session.get("current_stage") == "awaiting_report":
+        draft = get_parked(session["id"]) or {}
+        out["parked"] = {"since": session.get("updated_at"), **draft}
+    return out
+
+
+@app.get("/reference-ranges")
+async def reference_ranges(
+    age_months: int | None = Query(None, ge=0, le=12 * 19),
+    age_days:   int | None = Query(None, ge=0, le=365),
+    sex:        Literal["M", "F", "Other"] | None = None,
+    doctor:     dict = Depends(get_current_doctor),
+):
+    """The tests the lab screen offers, with this child's ranges and where each comes from. No model is used."""
     return {
-        "thread_id": thread_id,
-        "session":   session,
-        **_state_for_api(session),
+        "tests": ranges.reference(ranges.for_child(age_days, age_months, sex)),
+        "photo": lab_photo_enabled(),
     }
+
+
+class LabReportFile(BaseModel):
+    file: str  # base64 of a JPEG, PNG or PDF
+
+
+@app.post("/lab-reports/extract")
+def extract_lab_report(req: LabReportFile, doctor: dict = Depends(get_current_doctor)):
+    """
+    Read known test values from a photo of a report (M07b). The file is not kept. Every value still
+    needs the doctor's confirmation; the resume route refuses an unconfirmed one.
+    """
+    if not lab_photo_enabled():
+        raise HTTPException(status_code=404, detail="Not found.")
+    if len(req.file) > lab_photo.MAX_BYTES * 4 // 3 + 4:
+        raise HTTPException(status_code=413, detail="The file is over 4 MB.")
+    try:
+        data = base64.b64decode(req.file, validate=True)
+        if len(data) > lab_photo.MAX_BYTES:
+            raise HTTPException(status_code=413, detail="The file is over 4 MB.")
+        return lab_photo.extract(data)
+    except binascii.Error:
+        raise HTTPException(status_code=422, detail="The file could not be read.")
+    except lab_photo.ReportFileError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except HTTPException:
+        raise
+    except Exception as exc:  # the model call; never pass its text on
+        logger.warning("lab photo could not be read (%s)", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="The report could not be read. Type the values instead.")
 
 
 # ─────────────────────────────────────────────────────────────────────────────

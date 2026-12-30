@@ -54,7 +54,7 @@ def _from_answers(answers: list[dict]) -> list[tuple[str, str, str]]:
     for a in answers:
         if a["status"] in ("present", "absent"):
             rows.append((a["claim"], a["status"], "answer"))
-        elif a["status"] == "value":
+        elif a["status"] == "value" and not a.get("result"):  # a known test's result is a lab row
             rows.append((f"{a['claim']}: {a['value']}", "value", "answer"))
     return rows
 
@@ -65,6 +65,7 @@ def build_findings(
     exam_text: str,
     intake_text: str,
     answers: list[dict] | None = None,
+    labs: list[str] | None = None,
 ) -> dict:
     rows: list[tuple[str, str, str]] = []  # text, status, origin
     complaints = [c.strip() for c in intake.get("complaints") or [] if c.strip()]
@@ -78,7 +79,8 @@ def build_findings(
             rows.append((f"{f['system']}: {f['label']}{value}", f["status"], "exam"))
     else:
         rows += [(text, status, "exam") for text, status in _from_text(exam_text or "")]
-    rows += _from_answers(answers or [])  # last, so earlier ids stay the same from round to round
+    rows += _from_answers(answers or [])  # after the rest, so earlier ids stay the same from round to round
+    rows += [(text, "value", "lab") for text in labs or []]
     if not rows:
         raise NoFindings("no finding to work from")
     seen: set[tuple[str, str]] = set()

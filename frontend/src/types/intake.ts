@@ -14,6 +14,7 @@ export interface IntakeFormData {
   name: string
   age: string        // completed years
   ageMonths: string  // plus months: it matters for a small child
+  ageDays: string    // for a young infant
   gender: 'Male' | 'Female' | 'Other' | ''
   contact: string
   patientId: string
@@ -40,13 +41,9 @@ export interface IntakeFormData {
   cyanosis: TriState
   clubbing: TriState
   koilonychia: TriState
-  dehydration: TriState
   bonyTenderness: TriState
-  meningealIrritation: TriState
-  edema: string
   lymphNodes: string
   tongue: string
-  throat: string
 
   // Step 5 — History & safety
   allergies: string[]
@@ -55,14 +52,14 @@ export interface IntakeFormData {
   familyHistory: string[]
   adverseReactions: string[]
 
-  // Optional background
-  smoking: string
-  alcohol: string
-  occupation: string
+  // Child background
+  birth: string
+  immunisation: string
+  feeding: string
 }
 
 export const EMPTY_FORM: IntakeFormData = {
-  name: '', age: '', ageMonths: '', gender: '', contact: '', patientId: '',
+  name: '', age: '', ageMonths: '', ageDays: '', gender: '', contact: '', patientId: '',
   complaints: [],
   temperature: '', temperatureUnit: 'C',
   bpSystolic: '', bpDiastolic: '',
@@ -70,12 +67,11 @@ export const EMPTY_FORM: IntakeFormData = {
   weight: '', height: '', bmi: '',
   appearance: '',
   pallor: 'not checked', jaundice: 'not checked', cyanosis: 'not checked',
-  clubbing: 'not checked', koilonychia: 'not checked', dehydration: 'not checked',
-  bonyTenderness: 'not checked', meningealIrritation: 'not checked',
-  edema: '', lymphNodes: '', tongue: '', throat: '',
+  clubbing: 'not checked', koilonychia: 'not checked', bonyTenderness: 'not checked',
+  lymphNodes: '', tongue: '',
   allergies: [''], medications: [''],
   pastIllnesses: [], familyHistory: [], adverseReactions: [],
-  smoking: '', alcohol: '', occupation: '',
+  birth: '', immunisation: '', feeding: '',
 }
 
 // Common complaint groups from the design doc
@@ -115,6 +111,8 @@ export const COMPLAINT_GROUPS = [
 ]
 
 export const PAST_ILLNESS_OPTIONS = [
-  'Diabetes', 'Hypertension', 'Asthma', 'Tuberculosis',
-  'Heart disease', 'Kidney disease', 'Liver disease', 'Stroke',
+  'Asthma or wheeze', 'Pneumonia', 'Tuberculosis', 'Fits with fever',
+  'Heart disease', 'Kidney disease', 'Thalassaemia', 'Hospital admission',
 ]
+
+export const FAMILY_OPTIONS = ['Asthma', 'Tuberculosis', 'Thalassaemia', 'Epilepsy', 'Diabetes', 'Heart disease']

@@ -146,7 +146,15 @@ def _record_outcome(session_id: str, thread_id: str, result: dict) -> dict:
     max_retries=3,
     default_retry_delay=5,
 )
-def run_pipeline_task(self, thread_id: str, chief_complain: str, doctor_id: str, session_id: str, patient_id: str):
+def run_pipeline_task(
+    self,
+    thread_id: str,
+    chief_complain: str,
+    doctor_id: str,
+    session_id: str,
+    patient_id: str,
+    intake: dict | None = None,
+):
     """
     Background task: start and run the LangGraph pipeline.
 
@@ -162,6 +170,7 @@ def run_pipeline_task(self, thread_id: str, chief_complain: str, doctor_id: str,
         doctor_id:     Supabase auth.uid() of the authenticated doctor
         session_id:    Supabase sessions.id for this pipeline run
         patient_id:    Supabase patients.id for this patient
+        intake:        The intake form as data; absent from tasks queued before M07a
     """
     from app.pipeline.graph import run_pipeline
     try:
@@ -172,6 +181,7 @@ def run_pipeline_task(self, thread_id: str, chief_complain: str, doctor_id: str,
                 session_id     = session_id,
                 doctor_id      = doctor_id,
                 patient_id     = patient_id,
+                intake         = intake,
             )
 
         return _record_outcome(session_id, thread_id, result)
@@ -257,9 +267,10 @@ def resume_pipeline_task(
             elif resume_type == "hitl_2_exam_input":
                 result = resume_after_exam_input(
                     thread_id = thread_id,
-                    exam_text = payload["exam_text"],
+                    exam_text = payload.get("exam_text", ""),
                     exam_findings = payload.get("exam_findings"),
                     expected_checkpoint_id = seen,
+                    labs = payload.get("labs"),
                 )
 
             elif resume_type == "hitl_3b_missing_data":
@@ -268,6 +279,7 @@ def resume_pipeline_task(
                     answers   = payload["answers"],
                     note      = payload.get("note", ""),
                     expected_checkpoint_id = seen,
+                    labs      = payload.get("labs"),
                 )
 
             elif resume_type == "hitl_3_diagnosis_approval":

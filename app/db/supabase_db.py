@@ -255,6 +255,34 @@ def claim_session(session_id: str, from_status: str, paused_at: Optional[str] = 
     return bool(query.execute().data)
 
 
+def park_session(session_id: str) -> bool:
+    """Mark a case as waiting for a report, only if it is still at the questions. It stays paused (M07b)."""
+    query = (
+        get_client()
+        .table("sessions")
+        .update({"current_stage": "awaiting_report"})
+        .eq("id", session_id)
+        .eq("status", "paused_hitl")
+        .eq("paused_at", "hitl_3b_missing_data")
+    )
+    return bool(query.execute().data)
+
+
+def get_parked(session_id: str) -> Optional[dict]:
+    """What the doctor had filled in when they set the case aside."""
+    res = (
+        get_client()
+        .table("hitl_logs")
+        .select("doctor_response")
+        .eq("session_id", session_id)
+        .eq("hitl_type", "hitl_3b_await_report")
+        .order("resumed_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    return res.data[0]["doctor_response"] if res.data else None
+
+
 def release_claim(session_id: str, status: str, paused_at: Optional[str] = None) -> None:
     """Undo `claim_session` when the task could not be queued."""
     get_client().table("sessions").update({"status": status, "paused_at": paused_at}).eq("id", session_id).execute()

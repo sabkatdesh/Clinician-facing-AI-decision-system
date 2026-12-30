@@ -48,12 +48,12 @@ def get_llm() -> Any:
 
 
 @functools.lru_cache(maxsize=4)
-def get_llm_for(model_id: str, temperature: float, max_tokens: int) -> Any:
+def get_llm_for(model_id: str, temperature: float | None, max_tokens: int) -> Any:
     """A model pinned apart from BEDROCK_MODEL_ID, for a step whose thresholds were tuned on it."""
     return _build_llm(llm_settings() | {"model_id": model_id, "temperature": temperature, "max_tokens": max_tokens})
 
 
-def llm_for(model_id: str, *, temperature: float, max_tokens: int) -> RunnableLambda:
+def llm_for(model_id: str, *, temperature: float | None, max_tokens: int) -> RunnableLambda:
     def call(value: Any, config: RunnableConfig) -> Any:
         deadline.check()
         message = get_llm_for(model_id, temperature, max_tokens).invoke(value, config)

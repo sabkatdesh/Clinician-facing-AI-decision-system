@@ -28,3 +28,5 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0018](0018-retrieval-v2.md) | Retrieval v2 reads whole cards and finds diseases from a claim index | proposed |
 | [0019](0019-differential-citations-out-of-kb.md) | Differential returns ids, code checks them; unsourced names kept apart | proposed |
 | [0020](0020-confidence-from-samples-and-cards.md) | Confidence from sample agreement and card claims; targeted questions | proposed |
+| [0021](0021-structured-intake-and-findings.md) | Intake and examination are sent as structured data; no text round trip | proposed |
+| [0022](0022-reference-ranges-in-code.md) | Lab and vital reference ranges are a cited data file applied by code | proposed |

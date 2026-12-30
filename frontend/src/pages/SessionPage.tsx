@@ -147,7 +147,7 @@ function pipelineScreen(data: PipelineStateResponse) {
       case 'hitl_2_exam_input':
         return <HITL2ExamFindings state={data} />
       case 'hitl_3b_missing_data':
-        return <HITL3bMissingData state={data} />
+        return <HITL3bMissingData key={data.values.missing_round ?? 0} state={data} />
       case 'hitl_3_diagnosis_approval':
         return <HITL3DiagnosisReview state={data} />
       default:

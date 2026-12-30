@@ -31,6 +31,7 @@ class Backend:
         }
         self.enqueued: list[dict] = []
         self.logged: list[dict] = []
+        self.parked: dict | None = None
         self.enqueue_error: Exception | None = None
 
     def claim(self, session_id, from_status, paused_at=None):
@@ -41,6 +42,15 @@ class Backend:
 
     def release(self, session_id, status, paused_at=None):
         self.session.update(status=status, paused_at=paused_at)
+
+    def park(self, session_id):
+        if (self.session["status"], self.session["paused_at"]) != ("paused_hitl", "hitl_3b_missing_data"):
+            return False
+        self.session["current_stage"] = "awaiting_report"
+        return True
+
+    def answered(self, log_id, response):
+        self.parked = response
 
     def delay(self, **kwargs):
         if self.enqueue_error:
@@ -61,6 +71,9 @@ def backend(monkeypatch):
     monkeypatch.setattr(server, "claim_session", fake.claim)
     monkeypatch.setattr(server, "release_claim", fake.release)
     monkeypatch.setattr(server, "log_hitl_pause", fake.log)
+    monkeypatch.setattr(server, "log_hitl_resume", fake.answered)
+    monkeypatch.setattr(server, "park_session", fake.park)
+    monkeypatch.setattr(server, "get_parked", lambda session_id: fake.parked)
     monkeypatch.setattr(server, "resume_pipeline_task", SimpleNamespace(delay=fake.delay))
     return fake
 

@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { isStalled, nextInterval, trackProgress, NO_CHANGE_CAP_MS } from '../src/lib/polling.ts'
 import type { PollData } from '../src/lib/polling.ts'

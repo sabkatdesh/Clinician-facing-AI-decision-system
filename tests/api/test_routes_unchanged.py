@@ -10,10 +10,12 @@ EXPECTED = {
     ("GET", "/patients/{patient_id}"),
     ("GET", "/patients/{patient_id}/reports"),
     ("GET", "/pipeline/state/{thread_id}"),
+    ("GET", "/reference-ranges"),  # M07b: read only
     ("GET", "/sessions"),
     ("GET", "/sessions/{thread_id}"),
     ("POST", "/auth/login"),
     ("POST", "/auth/signup"),
+    ("POST", "/lab-reports/extract"),  # M07b: off unless LAB_PHOTO_ENABLED
     ("POST", "/pipeline/resume/{thread_id}"),
     ("POST", "/pipeline/start"),
     ("DELETE", "/patients/{patient_id}"),

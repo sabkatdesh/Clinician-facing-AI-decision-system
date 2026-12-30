@@ -5,6 +5,7 @@ import json
 import pytest
 from langchain_core.messages import AIMessage
 from langchain_core.prompts import PromptTemplate
+from pydantic import ValidationError
 
 from app.errors import LLMOutputError
 from app.llm.stage_rules import RECOMMENDATION_RULES
@@ -67,3 +68,31 @@ def test_failed_repair_raises_typed_error_without_any_reply_text():
     assert len(model.asked) == 2
     assert excinfo.value.stage == "stage_1b"
     assert SENTINEL not in str(excinfo.value) and SENTINEL not in repr(excinfo.value.__dict__)
+
+
+class MalformedClient(ScriptedModel):
+    """A client that fails inside invoke, as langchain_aws does on a null text or token count (E19)."""
+
+    def invoke(self, value, config=None):
+        self.asked.append(value)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return AIMessage(content=reply)
+
+
+def _malformed():
+    try:
+        AIMessage.model_validate({"content": None})
+    except ValidationError as exc:
+        return exc
+
+
+@pytest.mark.parametrize("error", [_malformed(), TypeError("synthetic")])
+def test_malformed_client_reply(good, error):
+    model = MalformedClient(error, good)
+    assert _run(model).alternative_2 is not None
+    assert len(model.asked) == 2
+
+    with pytest.raises(LLMOutputError):
+        _run(MalformedClient(error, error))

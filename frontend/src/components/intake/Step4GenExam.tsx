@@ -39,9 +39,7 @@ export default function Step4GenExam({ form, onChange }: Props) {
             ['cyanosis', 'Cyanosis'],
             ['clubbing', 'Clubbing'],
             ['koilonychia', 'Koilonychia'],
-            ['dehydration', 'Dehydration'],
             ['bonyTenderness', 'Bony tenderness'],
-            ['meningealIrritation', 'Meningeal irritation signs'],
           ] as [keyof IntakeFormData, string][]).map(([field, label]) => (
             <TriStateRow
               key={field}
@@ -49,27 +47,6 @@ export default function Step4GenExam({ form, onChange }: Props) {
               value={form[field] as TriState}
               onChange={v => onChange({ [field]: v })}
             />
-          ))}
-        </div>
-      </div>
-
-      {/* Edema */}
-      <div>
-        <p className="text-sm font-medium text-slate-700 mb-2">Oedema</p>
-        <div className="flex flex-wrap gap-2">
-          {['none', 'pedal', 'facial', 'sacral', 'generalised'].map(v => (
-            <button
-              key={v}
-              type="button"
-              onClick={() => onChange({ edema: form.edema === v ? '' : v })}
-              className={`px-4 py-2 rounded-full text-sm border capitalize transition-colors ${
-                form.edema === v
-                  ? 'bg-brand-700 text-white border-brand-700'
-                  : 'border-slate-200 text-slate-600 hover:border-brand-300'
-              }`}
-            >
-              {v}
-            </button>
           ))}
         </div>
       </div>
@@ -116,26 +93,9 @@ export default function Step4GenExam({ form, onChange }: Props) {
         </div>
       </div>
 
-      {/* Throat / ENT */}
-      <div>
-        <p className="text-sm font-medium text-slate-700 mb-2">Throat / ENT</p>
-        <div className="flex flex-wrap gap-2">
-          {['normal', 'congested throat', 'enlarged tonsils', 'ear discharge'].map(v => (
-            <button
-              key={v}
-              type="button"
-              onClick={() => onChange({ throat: form.throat === v ? '' : v })}
-              className={`px-3 py-2 rounded-full text-sm border capitalize transition-colors ${
-                form.throat === v
-                  ? 'bg-brand-700 text-white border-brand-700'
-                  : 'border-slate-200 text-slate-600 hover:border-brand-300'
-              }`}
-            >
-              {v}
-            </button>
-          ))}
-        </div>
-      </div>
+      <p className="text-xs text-slate-500">
+        Oedema, dehydration, throat and ear, and neck stiffness are asked at the examination step.
+      </p>
     </div>
   )
 }
@@ -148,7 +108,7 @@ function TriStateRow({
   onChange: (v: TriState) => void
 }) {
   return (
-    <div className="flex items-center justify-between py-1">
+    <div className="flex items-center justify-between py-1" role="group" aria-label={label}>
       <span className="text-sm text-slate-700">{label}</span>
       <div className="flex gap-1">
         {(['present', 'absent', 'not checked'] as TriState[]).map(v => (
@@ -156,7 +116,8 @@ function TriStateRow({
             key={v}
             type="button"
             onClick={() => onChange(v)}
-            className={`px-3 py-1.5 rounded-lg text-xs border transition-colors ${
+            aria-pressed={value === v}
+            className={`min-h-11 min-w-11 px-3 rounded-lg text-xs border transition-colors ${
               value === v
                 ? v === 'present'
                   ? 'bg-amber-500 text-white border-amber-500'

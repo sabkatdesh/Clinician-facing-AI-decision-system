@@ -20,10 +20,10 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 ## Pipeline (flow version 2, M06)
 | # | Node | Kind | Output |
 |---|---|---|---|
-| 1 | `stage_1a` | LLM | `IntakeSummary` (age in months, findings present/absent, vitals); updates the patient row |
+| 1 | `stage_1a` | code, or LLM for a text-only start | `IntakeSummary` (age in months, findings present/absent, vitals); updates the patient row |
 | 2 | `stage_1b` | LLM | `AIIntegration1Output` (ranked exam recommendations; its advice carries no source) |
 | 3 | `hitl_approval_node` | HITL 1 | approve or modify the recommendation |
-| 4 | `hitl_exam_input_node` | HITL 2 | `exam_text` and optional structured `exam_findings` |
+| 4 | `hitl_exam_input_node` | HITL 2 | structured `exam_findings` (`exam_text` only from old clients) |
 | 5 | `findings_node` | code | findings with ids and status (`pipeline/diagnosis/findings.py`) |
 | 6 | `candidate_node` | retrieval v2 | up to 8 candidate cards; two abstentions mean `not_in_kb` |
 | 7 | `differential_node` | LLM, n samples | ids only: ranked diseases, finding-claim links, unsourced names |
@@ -32,6 +32,18 @@ HITL = node calls `interrupt()`; task returns; graph waits in the checkpoint; a 
 | 10 | `hitl_missing_data_node` | HITL 3b | only when not High: answers go back to 5; at most 2 rounds |
 | 11 | `hitl_diagnosis_node` | HITL 3 | the doctor picks; code writes `final_reports`; END |
 
+- **Structured input (ADR 0021):** the form sends `intake` with `/pipeline/start` and `pipeline/diagnosis/intake.py`
+  turns it into the 1A summary (°F to °C in code). The exam items are data in `frontend/src/lib/examCatalog.ts`;
+  an untouched item is not sent.
+- **Labs (ADR 0022):** `app/clinical/ranges.py` applies the cited ranges in `ranges.yaml`; `GET /reference-ranges`
+  serves them to the screens. Results typed at HITL 2 or 3b are state `labs`, and each becomes one finding with its
+  flag (`pipeline/diagnosis/labs.py`).
+- **Awaiting report:** resume type `hitl_3b_await_report` starts no task. The API marks the session
+  `current_stage = 'awaiting_report'` and keeps the partial answers in `hitl_logs`; the worklist lists such cases and
+  the form refills. Nothing resumes, expires or closes them.
+- **Lab photo:** `POST /lab-reports/extract` (`app/llm/lab_photo.py`, Claude Haiku 4.5), off unless
+  `LAB_PHOTO_ENABLED`. The file is not stored; each value must be confirmed by the doctor.
+- **Entry time:** the browser adds up visible time per case (`lib/entryTimer.ts`); CSV export in Settings.
 - **Ages (R34):** `candidate_node` removes claims that state another age group before anything reads the card
   (`ages.py`). Danger signs written for under-fives stay for older children.
 - **Verifier limit:** it proves the claim is on the card and has a source, not that the finding matches it (R33).
@@ -88,6 +100,9 @@ uvicorn app.api.server:app --reload
 celery -A app.worker.celery_app worker -P solo -l info
 ```
 
+Browser checks without Supabase tables, a queue or a login: `python scripts/e2e_server.py` (fake model; `--real-model`
+uses Bedrock and the dev cards), then `npm run dev`.
+
 ## Models
 - 1A and 1B use the one Claude Sonnet 4.6 client on Amazon Bedrock (`app/llm/clients.py`, ADR 0013), built on first call.
 - The differential uses `DIFFERENTIAL_MODEL_ID` (default gpt-oss-120b, `DIFFERENTIAL_SAMPLES` = 3); the rerank uses
@@ -96,7 +111,7 @@ celery -A app.worker.celery_app worker -P solo -l info
 ## Observability and CI (M00)
 - **Tracing:** every `app.stream(...)` call in `app/pipeline/graph.py` gets its config from `_traced_config(thread_id)`, which returns the thread id plus a Langfuse `CallbackHandler` when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`app/observability/tracing.py`). Callbacks reach the LLM calls inside the nodes through LangChain's context, so no node was edited. Metadata-only by default; error text is reduced to the exception type; any tracing failure is logged and the pipeline runs untraced. See ADR 0012. `update_state` and `get_pipeline_state` are not traced.
 - **Health check:** `scripts/doctor.py` checks Supabase REST, Supabase Postgres, Upstash Redis, Bedrock (chat and Titan embeddings), the `knowledge` schema and Cohere.
-- **Tests and CI:** `tests/` mirrors `app/`; the offline harness is described in `docs/testing.md`. `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: ruff, `pytest -m "not live and not eval"`, and a frontend `tsc` typecheck.
+- **Tests and CI:** `tests/` mirrors `app/`; the offline harness is described in `docs/testing.md`. `.github/workflows/ci.yml` runs on every push and pull request, with no secrets: ruff, `pytest -m "not live and not eval"`, and a frontend `tsc` typecheck and Vitest tests.
 - **Frontend build output** (`frontend/assets/`, `*.tsbuildinfo`) is git-ignored. After a fresh clone, run `cd frontend; npm run build` before serving the built UI from FastAPI.
 
 ## Known issues

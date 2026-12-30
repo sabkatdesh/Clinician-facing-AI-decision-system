@@ -1,11 +1,12 @@
 import type { IntakeFormData } from '@/types/intake'
 
-/** "1y 8mo": the backend reads this back as months. */
-export function ageText(years: string, months: string): string {
+/** "1y 8mo" or, for a young infant, "12d". The backend reads years and months back from this. */
+export function ageText(years: string, months: string, days = ''): string {
   const text = [years && years !== '0' ? `${years}y` : '', months && months !== '0' ? `${months}mo` : '']
     .filter(Boolean)
     .join(' ')
-  return text || (years || months ? '0mo' : '')
+  if (text) return text
+  return days ? `${days}d` : years || months ? '0mo' : ''
 }
 
 export function composeIntakeText(form: IntakeFormData): string {
@@ -14,7 +15,7 @@ export function composeIntakeText(form: IntakeFormData): string {
   // ── Patient identity ───────────────────────────────────────────────────
   const identityParts = [
     form.name || 'Unknown',
-    ageText(form.age, form.ageMonths) || null,
+    ageText(form.age, form.ageMonths, form.ageDays) || null,
     form.gender || null,
   ].filter(Boolean).join(', ')
 
@@ -74,19 +75,15 @@ export function composeIntakeText(form: IntakeFormData): string {
     ['Cyanosis', form.cyanosis],
     ['Clubbing', form.clubbing],
     ['Koilonychia', form.koilonychia],
-    ['Dehydration', form.dehydration],
     ['Bony tenderness', form.bonyTenderness],
-    ['Meningeal irritation', form.meningealIrritation],
   ]
   const signsSummary = signs
     .filter(([, v]) => v && v !== 'not checked')
     .map(([k, v]) => `${k}: ${v}`)
     .join(' | ')
   if (signsSummary) genExamLines.push(signsSummary)
-  if (form.edema && form.edema !== 'none') genExamLines.push(`Edema: ${form.edema}`)
-  if (form.lymphNodes && form.lymphNodes !== 'none') genExamLines.push(`Lymph nodes: ${form.lymphNodes}`)
+  if (form.lymphNodes) genExamLines.push(`Lymph nodes: ${form.lymphNodes}`)
   if (form.tongue)      genExamLines.push(`Tongue: ${form.tongue}`)
-  if (form.throat)      genExamLines.push(`Throat/ENT: ${form.throat}`)
 
   if (genExamLines.length) {
     lines.push('GENERAL EXAMINATION:')
@@ -110,14 +107,14 @@ export function composeIntakeText(form: IntakeFormData): string {
   const drugReactions = form.adverseReactions.filter(Boolean)
   if (drugReactions.length) lines.push(`DRUG REACTIONS: ${drugReactions.join(', ')}`)
 
-  // ── Optional background ────────────────────────────────────────────────
+  // ── Child background ───────────────────────────────────────────────────
   const bg: string[] = []
-  if (form.smoking && form.smoking !== 'never') bg.push(`Smoking: ${form.smoking}`)
-  if (form.alcohol && form.alcohol !== 'none')  bg.push(`Alcohol: ${form.alcohol}`)
-  if (form.occupation) bg.push(`Occupation: ${form.occupation}`)
+  if (form.birth) bg.push(`Birth: ${form.birth}`)
+  if (form.immunisation) bg.push(`Immunisation: ${form.immunisation}`)
+  if (form.feeding) bg.push(`Feeding: ${form.feeding}`)
   if (bg.length) {
     lines.push('')
-    lines.push(`SOCIAL HISTORY: ${bg.join(' | ')}`)
+    lines.push(`CHILD HISTORY: ${bg.join(' | ')}`)
   }
 
   return lines.join('\n')

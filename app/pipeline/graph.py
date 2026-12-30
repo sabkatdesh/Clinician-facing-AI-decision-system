@@ -26,6 +26,10 @@ from app.observability.tracing import run_config
 from app.pipeline.checkpoint import get_checkpointer
 from app.pipeline.diagnosis import candidates, confidence, differential, missing, report, verifier
 from app.pipeline.diagnosis.findings import age_in_months, build_findings
+from app.pipeline.diagnosis.intake import IntakeForm, to_summary
+from app.pipeline.diagnosis.intake import child as lab_child
+from app.pipeline.diagnosis.labs import merge as merge_labs
+from app.pipeline.diagnosis.labs import rows as lab_rows
 from app.retrieval.v2.service import get_retriever
 from app.validation.validators import validate_ai_integration_output, handle_incomplete_output
 
@@ -42,6 +46,7 @@ class PipelineState(TypedDict):
     # ── Input ──
     flow_version:   int
     chief_complain: str
+    intake:         Optional[dict]  # the form as data (M07a); None when only the text was sent
 
     # ── Supabase IDs (injected by run_pipeline, carried through state) ──
     session_id:  Optional[str]
@@ -59,6 +64,7 @@ class PipelineState(TypedDict):
     # ── HITL #2 ──
     systemic_examination_text: Optional[str]
     exam_findings: Optional[list]
+    labs: Optional[list]  # results as typed, one per test (M07b); flags are worked out when findings are built
 
     # ── Diagnosis: plain dicts, so a class change cannot break a checkpoint ──
     findings: Optional[dict]
@@ -123,16 +129,20 @@ def stage_1a(state: PipelineState) -> dict:
     session_id, _, patient_id = _ids(state)
     t0 = time.time()
 
-    patient_info = structured_chief_complaints.invoke({"info": state["chief_complain"]}).model_dump()
-    printed_age = age_in_months(state["chief_complain"])
-    if printed_age is not None:  # the form's own age wins over the model's reading of it
-        patient_info["age_months"] = printed_age
+    form = state.get("intake")
+    if form:  # the form was sent as data: nothing for a model to read
+        patient_info = to_summary(IntakeForm.model_validate(form)).model_dump()
+    else:
+        patient_info = structured_chief_complaints.invoke({"info": state["chief_complain"]}).model_dump()
+        printed_age = age_in_months(state["chief_complain"])
+        if printed_age is not None:  # the form's own age wins over the model's reading of it
+            patient_info["age_months"] = printed_age
 
     # Update patient demographics in Supabase
     if patient_id:
         db.update_patient_from_stage_1a(patient_id, patient_info)
 
-    _log(state, "stage_1a", {"chief_complain": state["chief_complain"]}, patient_info, t0)
+    _log(state, "stage_1a", {"chief_complain": state["chief_complain"], "intake": form}, patient_info, t0)
     return {"patient_info": patient_info}
 
 
@@ -203,9 +213,9 @@ def hitl_approval_node(state: PipelineState) -> dict:
 
 
 def hitl_exam_input_node(state: PipelineState) -> dict:
-    """HITL #2 — Doctor types raw systemic examination findings."""
+    """HITL #2 — the doctor records the examination."""
 
-    if state.get("systemic_examination_text"):
+    if state.get("systemic_examination_text") or state.get("exam_findings"):
         return {}
 
     session_id, doctor_id, _ = _ids(state)
@@ -249,12 +259,20 @@ def findings_node(state: PipelineState) -> dict:
             for a in pending["answers"]
         ]
         out = {"answer_log": log, "missing_round": round_number, "pending_answers": None}
+    labs = state.get("labs") or []
+    if pending:
+        results = [a["result"] for a in pending["answers"] if a.get("result")]
+        labs = merge_labs(labs, (pending.get("labs") or []) + results)
+        out["labs"] = labs
+    patient = state["patient_info"]
+    child = lab_child(state.get("intake"), patient.get("age_months"), patient.get("sex"))
     findings = build_findings(
-        state["patient_info"],
+        patient,
         state.get("exam_findings"),
         state.get("systemic_examination_text") or "",
         state["chief_complain"],
         log,
+        lab_rows(labs, child),
     )
     _log(state, "findings_node", {"systemic_examination_text": state.get("systemic_examination_text")}, findings, t0)
     return {**out, "findings": findings}
@@ -399,6 +417,7 @@ def run_pipeline(
     session_id:     str = "",
     doctor_id:      str = "",
     patient_id:     str = "",
+    intake:         Optional[dict] = None,
 ) -> dict:
     """Start the pipeline. Runs until the first HITL pause.
 
@@ -411,6 +430,7 @@ def run_pipeline(
     initial_state.update(
         flow_version=FLOW_VERSION,
         chief_complain=chief_complain,
+        intake=intake,
         session_id=session_id,
         doctor_id=doctor_id,
         patient_id=patient_id,
@@ -482,23 +502,31 @@ def resume_after_approval(
 
 
 def resume_after_exam_input(
-    thread_id: str, exam_text: str, exam_findings: Optional[list] = None, expected_checkpoint_id: Optional[str] = None
+    thread_id: str,
+    exam_text: str,
+    exam_findings: Optional[list] = None,
+    expected_checkpoint_id: Optional[str] = None,
+    labs: Optional[list] = None,
 ) -> dict:
     app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    _apply_answer(
-        app, config, {"systemic_examination_text": exam_text, "exam_findings": exam_findings}, expected_checkpoint_id
-    )
+    values = {"systemic_examination_text": exam_text, "exam_findings": exam_findings, "labs": labs or []}
+    _apply_answer(app, config, values, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 
 
 def resume_after_missing_data(
-    thread_id: str, answers: list, note: str = "", expected_checkpoint_id: Optional[str] = None
+    thread_id: str,
+    answers: list,
+    note: str = "",
+    expected_checkpoint_id: Optional[str] = None,
+    labs: Optional[list] = None,
 ) -> dict:
     app = get_app()
     config = {"configurable": {"thread_id": thread_id}}
-    _apply_answer(app, config, {"pending_answers": {"answers": answers, "note": note}}, expected_checkpoint_id)
+    pending = {"answers": answers, "note": note, "labs": labs or []}
+    _apply_answer(app, config, {"pending_answers": pending}, expected_checkpoint_id)
     for event in app.stream(None, _traced_config(thread_id)): pass
     return get_pipeline_state(thread_id)
 

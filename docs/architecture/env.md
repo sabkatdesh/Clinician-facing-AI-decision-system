@@ -12,6 +12,8 @@
 | RERANK_MODEL_ID | app.config `rerank_model_id()` → retrieval.v2 rerank, eval | optional; default `openai.gpt-oss-120b-1:0`. Separate from `BEDROCK_MODEL_ID` |
 | CARD_EMBEDDING_MODEL_ID | app.config `card_embedding_settings()` → retrieval.v2 card index, scripts/build_retrieval_index | optional; default `EMBEDDING_MODEL_ID` (Titan); a `cohere.` model uses the Cohere request format (ADR 0018), `EMBEDDING_DIMENSION` wide. Rebuild the index after changing it |
 | CARDS_BETA | app.config `cards_beta()` → callers of knowledge.store `served_card` | optional, default off. `true` lets AI-checked cards be served, always labelled (ADR 0016). Used by the pipeline's candidate step; without it (and with no signed card) the diagnosis stops |
+| LAB_PHOTO_ENABLED | app.config `lab_photo_enabled()` → `/lab-reports/extract` | optional, default off (the route answers 404). Switch on for development with synthetic reports only while de-identification (P10) is open: a real report shows the child's name |
+| LAB_PHOTO_MODEL_ID | app.config `lab_photo_model_id()` → llm.lab_photo | optional; default `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
 | DEV_SUPABASE_URL, DEV_SUPABASE_ANON_KEY, DEV_SUPABASE_DB_URL | tests (`-m integration`), scripts/migrate.py, `app.ingestion.run load` | the dev project. Tests refuse it if it points at the main project |
 | COHERE_API_KEY | scripts/doctor.py | rerank returns in M05 |
 | SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY | db, api | auth + data (service key bypasses RLS) |

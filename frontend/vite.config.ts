@@ -23,6 +23,8 @@ export default defineConfig(({ command }) => {
       port: 5173,
       proxy: {
         '/auth':     'http://localhost:8000',
+        '/lab-reports': 'http://localhost:8000',
+        '/reference-ranges': 'http://localhost:8000',
         '/pipeline': 'http://localhost:8000',
         '/sessions': 'http://localhost:8000',
         '/patients': 'http://localhost:8000',

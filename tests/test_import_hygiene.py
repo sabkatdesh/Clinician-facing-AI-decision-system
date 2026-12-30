@@ -56,3 +56,10 @@ def test_old_retrieval_removed():
     root = TESTS_DIR.parent / "app"
     old = ("retrieval/search.py", "retrieval/query_builder.py", "retrieval/v2/adapter.py", "pipeline/crag.py")
     assert not [name for name in old if (root / name).exists()]
+
+
+def test_exam_text_round_trip_removed():
+    """M07a: the browser sends findings; it does not write exam text and parse it back (P7, P8)."""
+    lib = TESTS_DIR.parent / "frontend" / "src" / "lib"
+    assert not (lib / "composeExamText.ts").exists()
+    assert not (lib / "examFindings.ts").exists()
