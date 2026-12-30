@@ -77,6 +77,15 @@ def knowledge_db_url() -> str | None:
     return os.environ.get("KNOWLEDGE_DB_URL") or os.environ.get("SUPABASE_DB_URL")
 
 
+def lab_photo_enabled() -> bool:
+    """Reading lab values from a photo (M07b). Off unless switched on; dev only while P10 is open."""
+    return _flag("LAB_PHOTO_ENABLED", False)
+
+
+def lab_photo_model_id() -> str:
+    return os.environ.get("LAB_PHOTO_MODEL_ID") or "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+
 def cards_beta() -> bool:
     """AI-checked cards may be shown, labelled (ADR 0016). Off unless CARDS_BETA is "true"."""
     return (os.environ.get("CARDS_BETA") or "").strip().lower() == "true"

@@ -1,0 +1,80 @@
+{
+  "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "reports": 10,
+  "values": 23,
+  "missed": 0,
+  "wrong": 0,
+  "extra": 0,
+  "rows": [
+    {
+      "id": "cbc-basic",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "cbc-si",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "malaria",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "biochem",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "renal",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "ref-column",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "low-res",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "unlisted-only",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "mixed",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    },
+    {
+      "id": "pending",
+      "missed": [],
+      "wrong": [],
+      "extra": [],
+      "unread": []
+    }
+  ]
+}

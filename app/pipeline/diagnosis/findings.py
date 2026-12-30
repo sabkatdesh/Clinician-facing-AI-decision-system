@@ -48,14 +48,23 @@ def _from_text(exam_text: str) -> list[tuple[str, str]]:
     return out
 
 
+_NOT_FOUND = ("normal", "negative", "nil")
+_SPEAKS_OF_NORMAL = re.compile(r"(?i)\b(normal|negative)\b")
+_MEASUREMENTS = ("nutrition.muac",)  # a number, not a sign that is there
+
+
 def _from_answers(answers: list[dict]) -> list[tuple[str, str, str]]:
     """Answers to the targeted questions. "Not available" and "awaiting" say nothing about the child."""
     rows = []
     for a in answers:
         if a["status"] in ("present", "absent"):
             rows.append((a["claim"], a["status"], "answer"))
-        elif a["status"] == "value":
-            rows.append((f"{a['claim']}: {a['value']}", "value", "answer"))
+        elif a["status"] == "value" and not a.get("result"):  # a known test's result is a lab row
+            # "normal" typed for a test means the claim was not found; unless the claim is about being normal
+            if a["value"].strip().lower() in _NOT_FOUND and not _SPEAKS_OF_NORMAL.search(a["claim"]):
+                rows.append((a["claim"], "absent", "answer"))
+            else:
+                rows.append((f"{a['claim']}: {a['value']}", "value", "answer"))
     return rows
 
 
@@ -65,6 +74,7 @@ def build_findings(
     exam_text: str,
     intake_text: str,
     answers: list[dict] | None = None,
+    labs: list[str] | None = None,
 ) -> dict:
     rows: list[tuple[str, str, str]] = []  # text, status, origin
     complaints = [c.strip() for c in intake.get("complaints") or [] if c.strip()]
@@ -75,10 +85,12 @@ def build_findings(
     if exam_findings:
         for f in exam_findings:
             value = f" ({f['value']})" if f.get("value") else ""
-            rows.append((f"{f['system']}: {f['label']}{value}", f["status"], "exam"))
+            status = "value" if f.get("code") in _MEASUREMENTS else f["status"]
+            rows.append((f"{f['system']}: {f['label']}{value}", status, "exam"))
     else:
         rows += [(text, status, "exam") for text, status in _from_text(exam_text or "")]
-    rows += _from_answers(answers or [])  # last, so earlier ids stay the same from round to round
+    rows += _from_answers(answers or [])  # after the rest, so earlier ids stay the same from round to round
+    rows += [(text, "value", "lab") for text in labs or []]
     if not rows:
         raise NoFindings("no finding to work from")
     seen: set[tuple[str, str]] = set()

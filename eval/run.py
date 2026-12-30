@@ -2,6 +2,7 @@
 
 `python -m eval.run ingestion-tables [--parser rules] [--split all]` (M03a)
 `python -m eval.run validate-datasets | apply-anchors [slug ...] | retrieval --system baseline|v2 [--audience product|internal]` (M05)
+`python -m eval.run lab-photo` (M07b, paid)
 `python -m eval.run diagnosis --system cards|no-rag --samples 5 --split tune|test|all` (M06b, paid)
 """
 
@@ -49,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
             "diagnosis",
             "judge-calibration",
             "embedding-benchmark",
+            "lab-photo",
         ),
     )
     parser.add_argument("slugs", nargs="*", help="apply-anchors: which diseases (default: all)")
@@ -68,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
         from eval.diagnosis import run as diagnosis
 
         return diagnosis.main(args.system, args.samples, args.split)
+    if args.suite == "lab-photo":
+        from eval import lab_photo
+
+        return lab_photo.main()
     if args.suite != "ingestion-tables":
         from eval.retrieval import cli
 

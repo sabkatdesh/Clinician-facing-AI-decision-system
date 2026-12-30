@@ -1,5 +1,7 @@
 import { api } from './client'
 import { useNoticeStore } from '@/stores/noticeStore'
+import type { IntakePayload } from '@/lib/intakePayload'
+import type { Lab } from '@/lib/labPayload'
 
 const MOVED_ON = 'This case was already answered or has moved on. Showing the latest state.'
 
@@ -81,10 +83,29 @@ export interface Confidence {
 
 export type AnswerStatus = 'present' | 'absent' | 'value' | 'not_available' | 'awaiting'
 
+export interface Answer {
+  item_id: string
+  status: AnswerStatus
+  value?: string
+  result?: Lab
+}
+
+/** A case set aside until a report arrives (M07b), with what was already filled in. */
+export interface Parked {
+  since: string
+  answers?: Answer[]
+  labs?: Lab[]
+  note?: string
+}
+
 export interface MissingItem extends CitedClaim {
   item_id: string
   name: string
   question: string
+  /** the known test this claim is about: its result is typed as a number */
+  lab?: string | null
+  /** the claim states a number that is not adjusted to the child's age */
+  has_limit?: boolean
 }
 
 export interface DoctorDecision {
@@ -96,6 +117,9 @@ export interface DoctorDecision {
 
 export interface PipelineValues {
   patient_info: unknown
+  /** the intake form as typed (M07a) */
+  intake?: { age_years?: number; age_months?: number; age_days?: number; sex?: 'M' | 'F' | 'Other' } | null
+  labs?: Lab[] | null
   exam_recommendation: AIIntegration1Output | null
   doctor_approved_recommendation: boolean | null
   doctor_modified_recommendation: string | null
@@ -120,6 +144,7 @@ export interface PipelineStateResponse {
   status: 'running' | 'paused' | 'complete' | 'failed' | 'not_found'
   error?: string
   paused_at: string | null
+  parked?: Parked
   /** started on the flow before M06: read-only */
   legacy?: boolean
   session: {
@@ -136,8 +161,8 @@ export interface PipelineStateResponse {
 }
 
 export const pipelineApi = {
-  start: (chiefComplain: string) =>
-    api.post<StartPipelineResponse>('/pipeline/start', { chief_complain: chiefComplain }).then(r => r.data),
+  start: (chiefComplain: string, intake?: IntakePayload) =>
+    api.post<StartPipelineResponse>('/pipeline/start', { chief_complain: chiefComplain, intake }).then(r => r.data),
 
   resume: (threadId: string, resumeType: string, payload: Record<string, unknown>) =>
     api.post(`/pipeline/resume/${threadId}`, { resume_type: resumeType, payload })

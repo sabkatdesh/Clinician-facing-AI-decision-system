@@ -1,0 +1,144 @@
+# Reference ranges (M07b, ADR 0022). Numbers and citations only, no book text.
+#
+# A band applies from `from` up to, not including, `to` (ages: 14d, 3mo, 7y). `low`: below it is low. `high`: above it
+# is high. `low_to`: this value or under is low. `high_from`: this value or over is high. Pages are the printed ones.
+# Every band is provisional: AI-reviewed only (ADR 0023) until a pediatrician signs it. A test or an age with no band gets no flag: nothing is
+# interpolated or guessed. To add a range, add a band with its source and page.
+
+sources:
+  nelson: "Nelson Essentials of Pediatrics"
+  who: "WHO Pocket Book of Hospital Care for Children, 2nd ed."
+  mollah: "Mollah, Step on to Paediatrics (2017)"
+  imci: "Bangladesh IMCI chart booklet (2019)"
+
+tests:
+  # Nelson Table 149.2. Its "3 mo" and "2 wk" rows are points: each is used for that month or week only, and nothing
+  # covers 4 to 5 months or 13 years and over. It gives neutrophil ranges for cord blood and adults only.
+  hb:
+    name: Haemoglobin
+    units: {g/dL: 1, g/L: 0.1}
+    possible: [1, 30]
+    bands:
+      - {from: 14d, to: 21d, low: 13, high: 20, source: nelson, page: 565, provisional: true}
+      - {from: 3mo, to: 4mo, low: 9.5, high: 14.5, source: nelson, page: 565, provisional: true}
+      # anaemia limit only, fills two gaps of the table
+      - {from: 2mo, to: 3mo, low: 9.3, source: who, page: 307, provisional: true}
+      - {from: 4mo, to: 6mo, low: 9.3, source: who, page: 307, provisional: true}
+      - {from: 6mo, to: 7y, low: 10.5, high: 14, source: nelson, page: 565, provisional: true}
+      - {from: 7y, to: 13y, low: 11, high: 16, source: nelson, page: 565, provisional: true}
+  hct:
+    name: Haematocrit
+    units: {"%": 1}
+    possible: [3, 80]
+    bands:
+      - {from: 14d, to: 21d, low: 42, high: 66, source: nelson, page: 565, provisional: true}
+      - {from: 3mo, to: 4mo, low: 31, high: 41, source: nelson, page: 565, provisional: true}
+      - {from: 2mo, to: 3mo, low: 27, source: who, page: 307, provisional: true}
+      - {from: 4mo, to: 6mo, low: 27, source: who, page: 307, provisional: true}
+      - {from: 6mo, to: 7y, low: 33, high: 42, source: nelson, page: 565, provisional: true}
+      - {from: 7y, to: 13y, low: 34, high: 40, source: nelson, page: 565, provisional: true}
+  wbc:
+    name: Total WBC count
+    units: {/mm3: 1, x10^9/L: 1000}
+    possible: [100, 500000]
+    bands:
+      - {from: 14d, to: 21d, low: 5000, high: 21000, source: nelson, page: 565, provisional: true}
+      - {from: 3mo, to: 4mo, low: 6000, high: 18000, source: nelson, page: 565, provisional: true}
+      # newborn sepsis screen, lower limit only
+      - {from: 0d, to: 14d, low: 5000, source: mollah, page: 61, provisional: true}
+      - {from: 21d, to: 28d, low: 5000, source: mollah, page: 61, provisional: true}
+      - {from: 6mo, to: 7y, low: 6000, high: 15000, source: nelson, page: 565, provisional: true}
+      - {from: 7y, to: 13y, low: 4500, high: 13500, source: nelson, page: 565, provisional: true}
+
+  # No sourced child range: these show "No sourced range".
+  neutrophils: {name: Neutrophils, units: {"%": 1}, possible: [0, 100]}
+  esr: {name: ESR, units: {mm/h: 1}, possible: [0, 200]}
+  crp: {name: CRP, units: {mg/L: 1, mg/dL: 10}, possible: [0, 800]}
+  creatinine: {name: Serum creatinine, units: {mg/dL: 1, umol/L: 0.01131}, possible: [0.05, 30]}
+  bilirubin: {name: Total bilirubin, units: {mg/dL: 1, umol/L: 0.0585}, possible: [0, 60]}
+
+  # The pages for platelets, sodium, potassium and calcium state no age: applying them to all ages is a judgement.
+  platelets:
+    name: Platelet count
+    units: {/mm3: 1, x10^9/L: 1000}
+    possible: [1000, 3000000]
+    bands:
+      - {from: 0d, to: 19y, low: 150000, source: nelson, page: 583, provisional: true}
+  # In severe malnutrition the limit is higher (under 3.0, WHO p.24); the engine does not know nutrition.
+  glucose:
+    name: Blood glucose
+    units: {mmol/L: 1, mg/dL: 0.0555}
+    possible: [0.2, 80]
+    bands:
+      - {from: 0d, to: 2mo, low: 2.2, source: who, page: 53, provisional: true}
+      - {from: 2mo, to: 19y, low: 2.5, source: who, page: 24, provisional: true}
+  sodium:
+    name: Serum sodium
+    units: {mmol/L: 1}
+    possible: [80, 220]
+    bands:
+      - {from: 0d, to: 19y, low: 135, high: 145, source: mollah, page: 314, provisional: true}
+  potassium:
+    name: Serum potassium
+    units: {mmol/L: 1}
+    possible: [1, 12]
+    bands:
+      - {from: 28d, to: 19y, low: 3.5, high: 5.5, source: mollah, page: 314, provisional: true}
+  calcium:
+    name: Serum calcium
+    units: {mg/dL: 1, mmol/L: 4.008}
+    possible: [2, 25]
+    bands:
+      - {from: 0d, to: 28d, low: 7, source: nelson, page: 234, provisional: true}
+      - {from: 28d, to: 19y, low: 8.4, high: 10.2, source: mollah, page: 314, provisional: true}
+  malaria_rdt: {name: Malaria rapid test, qualitative: [positive, negative]}
+  dengue_ns1: {name: Dengue NS1 antigen, qualitative: [positive, negative]}
+
+vitals:
+  # Heart rate: WHO Table 30 (page 261), nothing from 6 years.
+  heart_rate:
+    name: Heart rate
+    units: {/min: 1}
+    possible: [20, 350]
+    bands:
+      - {from: 0d, to: 1y, low: 100, high: 160, source: who, page: 261, provisional: true}
+      - {from: 1y, to: 3y, low: 90, high: 150, source: who, page: 261, provisional: true}
+      - {from: 3y, to: 6y, low: 80, high: 140, source: who, page: 261, provisional: true}
+  # Systolic: the triage table (WHO p.18), which flags earlier than Table 30 (p.261). Nothing from 6 years.
+  bp_systolic:
+    name: Systolic blood pressure
+    units: {mmHg: 1}
+    possible: [20, 260]
+    bands:
+      - {from: 0d, to: 3mo, low: 65, high: 85, source: who, page: 18, provisional: true}
+      - {from: 3mo, to: 6mo, low: 70, high: 90, source: who, page: 18, provisional: true}
+      - {from: 6mo, to: 1y, low: 80, high: 100, source: who, page: 18, provisional: true}
+      - {from: 1y, to: 3y, low: 90, high: 105, source: who, page: 18, provisional: true}
+      - {from: 3y, to: 6y, low: 95, high: 110, source: who, page: 18, provisional: true}
+  # 95 is the normal floor; oxygen is given under 90 (same page).
+  spo2:
+    name: Oxygen saturation
+    units: {"%": 1}
+    possible: [30, 100]
+    bands:
+      - {from: 0d, to: 19y, low: 95, source: who, page: 315, provisional: true}
+  # Axillary, IMCI chart pages.
+  temperature:
+    name: Temperature
+    units: {C: 1}
+    possible: [25, 45]
+    bands:
+      - {from: 0d, to: 2mo, low: 35.5, high_from: 37.5, source: imci, page: 29, provisional: true}
+      - {from: 2mo, to: 5y, high_from: 37.5, source: imci, page: 6, provisional: true}
+  # Under 5 years: the IMCI fast breathing limits (Mollah p92), because Nelson's normal range (30 to 60 up to
+  # 9 months) would pass 55/min in a 5 month old. From 5 years: Nelson Table 133.2 (p509).
+  respiratory_rate:
+    name: Respiratory rate
+    units: {/min: 1}
+    possible: [5, 150]
+    bands:
+      - {from: 0d, to: 2mo, high_from: 60, source: mollah, page: 92, provisional: true}
+      - {from: 2mo, to: 1y, high_from: 50, source: mollah, page: 92, provisional: true}
+      - {from: 1y, to: 5y, high_from: 40, source: mollah, page: 92, provisional: true}
+      - {from: 5y, to: 12y, low: 14, high: 26, source: nelson, page: 509, provisional: true}
+      - {from: 12y, to: 19y, low: 12, high: 20, source: nelson, page: 509, provisional: true}

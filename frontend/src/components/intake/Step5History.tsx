@@ -1,6 +1,7 @@
 import { Plus, X } from 'lucide-react'
 import type { IntakeFormData } from '@/types/intake'
-import { PAST_ILLNESS_OPTIONS } from '@/types/intake'
+import { FAMILY_OPTIONS, PAST_ILLNESS_OPTIONS } from '@/types/intake'
+import Chips from '@/components/ui/Chips'
 
 interface Props {
   form: IntakeFormData
@@ -49,14 +50,20 @@ export default function Step5History({ form, onChange }: Props) {
           <p className="text-sm font-medium text-slate-700">Drug allergies</p>
           <span className="text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full">Required</span>
         </div>
-        <p className="text-xs text-slate-400 mb-2">Enter each allergy and reaction, or write "None known"</p>
+        <div className="mb-2">
+          <Chips
+            options={['None known']}
+            value={form.allergies[0] === 'None known' ? 'None known' : undefined}
+            onChange={v => onChange({ allergies: [v ?? ''] })}
+          />
+        </div>
         {form.allergies.map((a, i) => (
           <div key={i} className="flex gap-2 mb-2">
             <input
               type="text"
               value={a}
               onChange={e => updateList('allergies', i, e.target.value)}
-              placeholder={i === 0 ? 'e.g. Penicillin — anaphylaxis, or None known' : 'Drug name and reaction'}
+              placeholder={i === 0 ? 'e.g. Penicillin — rash' : 'Drug name and reaction'}
               className="input-field flex-1"
             />
             {form.allergies.length > 1 && (
@@ -79,13 +86,20 @@ export default function Step5History({ form, onChange }: Props) {
           <p className="text-sm font-medium text-slate-700">Current medications</p>
           <span className="text-xs bg-red-50 text-red-600 px-2 py-0.5 rounded-full">Required</span>
         </div>
+        <div className="mb-2">
+          <Chips
+            options={['None']}
+            value={form.medications[0] === 'None' ? 'None' : undefined}
+            onChange={v => onChange({ medications: [v ?? ''] })}
+          />
+        </div>
         {form.medications.map((m, i) => (
           <div key={i} className="flex gap-2 mb-2">
             <input
               type="text"
               value={m}
               onChange={e => updateList('medications', i, e.target.value)}
-              placeholder={i === 0 ? 'e.g. Metformin 500mg twice daily, or None' : 'Drug name and dose'}
+              placeholder="Drug name and dose"
               className="input-field flex-1"
             />
             {form.medications.length > 1 && (
@@ -127,7 +141,7 @@ export default function Step5History({ form, onChange }: Props) {
       <div>
         <p className="text-sm font-medium text-slate-700 mb-2">Family history</p>
         <div className="flex flex-wrap gap-2">
-          {PAST_ILLNESS_OPTIONS.map(ill => (
+          {FAMILY_OPTIONS.map(ill => (
             <button
               key={ill}
               type="button"
@@ -172,48 +186,22 @@ export default function Step5History({ form, onChange }: Props) {
         </button>
       </div>
 
-      {/* Background — social history (collapsed summary row) */}
-      <div className="border-t border-slate-100 pt-4">
-        <p className="text-sm font-medium text-slate-700 mb-3">Social history <span className="text-slate-400 font-normal">(optional)</span></p>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <p className="text-xs text-slate-500 mb-1.5">Smoking</p>
-            <div className="flex gap-1">
-              {['never', 'former', 'current'].map(v => (
-                <button key={v} type="button"
-                  onClick={() => onChange({ smoking: form.smoking === v ? '' : v })}
-                  className={`flex-1 py-2 rounded-xl text-xs border capitalize transition-colors ${
-                    form.smoking === v ? 'bg-brand-700 text-white border-brand-700'
-                      : 'border-slate-200 text-slate-600 hover:border-brand-300'
-                  }`}>
-                  {v}
-                </button>
-              ))}
-            </div>
+      {/* Child background */}
+      <div className="space-y-3 border-t border-slate-100 pt-4">
+        {([
+          ['birth', 'Birth', ['term', 'preterm', 'low birth weight']],
+          ['immunisation', 'Immunisation', ['up to date', 'incomplete', 'unknown']],
+          ['feeding', 'Feeding', ['breast milk only', 'mixed', 'formula', 'family food']],
+        ] as const).map(([field, label, options]) => (
+          <div key={field} role="group" aria-label={label}>
+            <p className="mb-1.5 text-sm font-medium text-slate-700">{label}</p>
+            <Chips<string>
+              options={options}
+              value={form[field] || undefined}
+              onChange={v => onChange({ [field]: v ?? '' })}
+            />
           </div>
-          <div>
-            <p className="text-xs text-slate-500 mb-1.5">Alcohol</p>
-            <div className="flex gap-1">
-              {['none', 'occasional', 'regular'].map(v => (
-                <button key={v} type="button"
-                  onClick={() => onChange({ alcohol: form.alcohol === v ? '' : v })}
-                  className={`flex-1 py-2 rounded-xl text-xs border capitalize transition-colors ${
-                    form.alcohol === v ? 'bg-brand-700 text-white border-brand-700'
-                      : 'border-slate-200 text-slate-600 hover:border-brand-300'
-                  }`}>
-                  {v}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-3">
-          <p className="text-xs text-slate-500 mb-1.5">Occupation</p>
-          <input type="text" value={form.occupation}
-            onChange={e => onChange({ occupation: e.target.value })}
-            placeholder="e.g. Farmer, teacher, student"
-            className="input-field" />
-        </div>
+        ))}
       </div>
     </div>
   )
