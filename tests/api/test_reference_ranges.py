@@ -5,7 +5,7 @@ def test_ranges_for_a_child(client):
     rows = {row["test"]: row for row in response.json()["tests"]}
     assert rows["hb"]["range"] == {"low": 10.5, "high": 14}
     assert rows["hb"]["source"] == "Nelson Essentials of Pediatrics p.565"
-    assert rows["platelets"]["range"] is None
+    assert rows["crp"]["range"] is None
 
 
 def test_without_an_age_nothing_has_a_range(client):

@@ -31,6 +31,12 @@ export default function Step3Vitals({ form, onChange }: Props) {
     )
   }
 
+  // the range is in Celsius
+  const celsius =
+    form.temperatureUnit === 'F' && form.temperature
+      ? String(((Number(form.temperature) - 32) * 5) / 9)
+      : form.temperature
+
   function handleVital(field: keyof IntakeFormData, value: string) {
     const patch: Partial<IntakeFormData> = { [field]: value }
     if (field === 'weight' || field === 'height') {
@@ -73,6 +79,7 @@ export default function Step3Vitals({ form, onChange }: Props) {
             ))}
           </div>
         </div>
+        {hint('temperature', celsius)}
       </div>
 
       {/* Blood pressure */}
@@ -120,6 +127,7 @@ export default function Step3Vitals({ form, onChange }: Props) {
         unit="%"
         value={form.spo2}
         onChange={v => handleVital('spo2', v)}
+        hint={hint('spo2', form.spo2)}
       />
 
       {/* Row: Weight + Height */}

@@ -40,6 +40,8 @@ test('the hint follows the unit and never says normal', () => {
   assert.equal(hintFor({ ...hb, range: { low_to: 60 } }, '60', 'g/dL'), 'below the range')
   assert.equal(rangeText(hb), 'Range for age: 10.5–14 g/dL')
   assert.equal(rangeText({ ...hb, range: null }), 'No sourced range')
+  assert.equal(rangeText({ ...hb, range: { low: 150000 } }), 'Low for age: under 150000 g/dL')
+  assert.equal(rangeText({ ...hb, range: { high: 5 } }), 'High for age: over 5 g/dL')
 })
 
 test('a value from a photo stays unconfirmed until the doctor says so, and never replaces a typed one', () => {

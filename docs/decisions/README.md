@@ -30,3 +30,4 @@ Each file records **one** decision: what we chose, why, and what we rejected. De
 | [0020](0020-confidence-from-samples-and-cards.md) | Confidence from sample agreement and card claims; targeted questions | proposed |
 | [0021](0021-structured-intake-and-findings.md) | Intake and examination are sent as structured data; no text round trip | proposed |
 | [0022](0022-reference-ranges-in-code.md) | Lab and vital reference ranges are a cited data file applied by code | proposed |
+| [0023](0023-prototype-for-presentation.md) | A presentation prototype first; an AI stand-in does the pediatric review | accepted |

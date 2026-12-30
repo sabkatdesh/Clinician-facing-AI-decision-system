@@ -78,3 +78,21 @@ describe('all normal', () => {
     assert.deepEqual(undoNormal(changed, marked), { 'rs.crackles': { status: 'present' } })
   })
 })
+
+describe('all normal leaves what was not looked at (AI review)', () => {
+  test('never fills an asked question, an instrument sign or wasting', () => {
+    for (const id of ['danger', 'skin_ent', 'nutrition']) {
+      const { values } = markNormal({}, section(id), 12)
+      for (const code of ['danger.cannot_drink', 'danger.vomits_all', 'danger.convulsions', 'ent.ear_discharge',
+        'ent.red_eardrum', 'ent.red_throat', 'ent.tonsil_exudate', 'nutrition.wasting', 'nutrition.oedema']) {
+        assert.equal(values[code], undefined, code)
+      }
+    }
+  })
+
+  test('young infant signs are asked only under 2 months', () => {
+    const codes = (age: number) => visibleItems(section('danger'), age).map((i) => i.code)
+    assert.ok(codes(1).includes('danger.apnoea'))
+    assert.ok(!codes(2).includes('danger.apnoea'))
+  })
+})

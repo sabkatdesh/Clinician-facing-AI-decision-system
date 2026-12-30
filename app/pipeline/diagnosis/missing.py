@@ -22,6 +22,8 @@ _LIMIT = re.compile(
     r"|\d\s*(/min\b|per minute|g/dl|gm/dl|mmol|mg/dl|°\s?[CF]|%|mm\b|cm\b)"
 )
 _OTHER_FLUID = re.compile(r"(?i)\b(CSF|urine|urinary|stool|pleural|synovial|ascitic)\b")
+# names a known test but means another one, or a sign to look for
+_NOT_THAT_TEST = re.compile(r"(?i)glucose-6|\bG6PD\b|\bdirect|\bconjugated|electrophoresis|\bsigns of\b|rachitic")
 _TESTS = {  # code in app/clinical/ranges.yaml -> how a claim names it
     "hb": r"(?i:h(a)?emoglobin\b)|\bHb\b",
     "hct": r"(?i)h(a)?ematocrit",
@@ -53,7 +55,7 @@ def has_limit(claim: str) -> bool:
 
 def lab_code(field: str, claim: str) -> str | None:
     """The one known blood test the claim is about, else None and the result is typed as text."""
-    if field not in _LAB_FIELDS or _OTHER_FLUID.search(claim):
+    if field not in _LAB_FIELDS or _OTHER_FLUID.search(claim) or _NOT_THAT_TEST.search(claim):
         return None
     found = [code for code, pattern in _TESTS.items() if re.search(pattern, claim)]
     return found[0] if len(found) == 1 else None

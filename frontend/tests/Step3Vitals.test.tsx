@@ -14,6 +14,14 @@ vi.mock('@/api/reference', () => ({
         test: 'respiratory_rate', name: 'Respiratory rate', units: ['/min'], factors: { '/min': 1 }, qualitative: null,
         vital: true, range: { high_from: 50 }, source: 'Synthetic p.1',
       },
+      {
+        test: 'spo2', name: 'Oxygen saturation', units: ['%'], factors: { '%': 1 }, qualitative: null,
+        vital: true, range: { low: 95 }, source: 'Synthetic p.2',
+      },
+      {
+        test: 'temperature', name: 'Temperature', units: ['C'], factors: { C: 1 }, qualitative: null,
+        vital: true, range: { high_from: 37.5 }, source: 'Synthetic p.3',
+      },
     ]),
   },
 }))
@@ -31,4 +39,18 @@ test('a vital is hinted against the range for the age typed', async () => {
   assert.deepEqual(vi.mocked(referenceApi.ranges).mock.calls[0]![0], {
     age_months: 5, age_days: undefined, sex: undefined,
   })
+})
+
+test('saturation and a Fahrenheit temperature are hinted too', async () => {
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Step3Vitals
+        form={{ ...EMPTY_FORM, ageMonths: '5', spo2: '92', temperature: '101', temperatureUnit: 'F' }}
+        onChange={() => {}}
+      />
+    </QueryClientProvider>,
+  )
+
+  assert.ok(await screen.findByText(/below the range/))
+  assert.ok(screen.getByText(/above the range/))
 })

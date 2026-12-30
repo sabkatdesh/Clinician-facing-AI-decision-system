@@ -9,6 +9,12 @@ This folder holds the agreed product plan (Dec 2026). **Read the English files f
 | [bn/](bn/) | Bangla originals of the two docs above (exported from Claude Docs), plus [`bn/v1-roadmap.bn.md`](bn/v1-roadmap.bn.md), a Bangla summary of the milestone roadmap. |
 | [../milestones/README.md](../milestones/README.md) | **The V1 roadmap:** milestones M00–M08, up to diagnosis confirmation. |
 
+## Current stage (2026-12-30): presentation prototype
+
+What is built now is for presenting to pediatricians and hospitals, with synthetic cases only. An AI stand-in does the
+pediatric review meanwhile ([ADR 0023](../decisions/0023-prototype-for-presentation.md)). The plan's human review,
+evaluation gates and launch gates still apply before any clinical use.
+
 ## Related folders in `docs/`
 
 - [`../original-plan/`](../original-plan/): the three founding PDFs written before this plan: `Clinical_RAG_Architecture.pdf`, `Sabkat_Desh_Clinical_AI_Overview.pdf`, `Sabkat_Desh_Clinical_AI_System_Design.pdf`. They are kept for reference; where they differ from this plan, this plan wins.

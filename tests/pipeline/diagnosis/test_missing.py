@@ -3,6 +3,7 @@
 import pytest
 
 from app.pipeline.diagnosis.answers import check
+from app.pipeline.diagnosis.findings import build_findings
 from app.pipeline.diagnosis.missing import MAX_ITEMS, has_limit, lab_code, observable, select
 
 
@@ -135,4 +136,34 @@ def test_phrasing():
     assert [(x["item_id"], x["lab"], x["has_limit"]) for x in out] == [
         ("fooitis:c2", "hb", False),
         ("fooitis:c3", None, True),  # one lab field per test
+    ]
+
+
+@pytest.mark.parametrize(
+    ("field", "claim"),
+    [
+        ("investigations", "Do glucose-6-phosphate dehydrogenase screening"),
+        ("investigations", "Direct bilirubin above 1.5 mg/dL suggests cholestasis"),
+        ("investigations", "Direct-reacting hyperbilirubinemia needs a search for the cause"),
+        ("required_exams", "Check for signs of low calcium: tetany, seizure or stridor"),
+        ("investigations", "Haemoglobin electrophoresis shows the pattern"),
+    ],
+)
+def test_another_test_opens_no_lab_field(field, claim):
+    assert lab_code(field, claim) is None
+
+
+def test_a_normal_result_is_not_a_positive_finding():
+    answers = [
+        {"claim": "CSF shows raised protein", "status": "value", "value": "Normal"},
+        {"claim": "Chest film is normal in early disease", "status": "value", "value": "normal"},
+        {"claim": "Neck stiffness on examination", "status": "value", "value": "mild"},
+    ]
+    exam = [{"code": "nutrition.muac", "system": "Nutrition", "label": "MUAC", "status": "present", "value": "14 cm"}]
+    items = build_findings({}, exam, "", "", answers)["items"]
+    assert [(i["origin"], i["status"]) for i in items] == [
+        ("exam", "value"),
+        ("answer", "absent"),
+        ("answer", "value"),  # the claim itself speaks of normal
+        ("answer", "value"),
     ]

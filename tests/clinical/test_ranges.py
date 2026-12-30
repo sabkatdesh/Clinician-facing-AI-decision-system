@@ -21,7 +21,6 @@ def flag(test, value, months, unit=None, days=0, sex="F"):
         ("hb", 10.9, 84, "low"),
         ("hb", 11.0, 155, "in_range"),
         # the table has no row for 4 to 5 months or for 13 years
-        ("hb", 8.0, 4, "no_range"),
         ("hb", 8.0, 156, "no_range"),
         # the 3 month row
         ("hb", 9.4, 3, "low"),
@@ -37,10 +36,26 @@ def flag(test, value, months, unit=None, days=0, sex="F"):
         ("heart_rate", 140, 71, "in_range"),
         ("heart_rate", 141, 71, "high"),
         ("heart_rate", 180, 72, "no_range"),
-        # systolic: the table says "> 60", so 60 itself is low
-        ("bp_systolic", 60, 6, "low"),
-        ("bp_systolic", 61, 6, "in_range"),
-        ("bp_systolic", 75, 48, "low"),
+        # systolic: the triage table (WHO p.18)
+        ("bp_systolic", 79, 6, "low"),
+        ("bp_systolic", 80, 6, "in_range"),
+        ("bp_systolic", 94, 48, "low"),
+        # added after the AI review (ADR 0023)
+        ("platelets", 149999, 96, "low"),
+        ("platelets", 150000, 96, "in_range"),
+        ("sodium", 134, 24, "low"),
+        ("potassium", 5.6, 24, "high"),
+        ("calcium", 6.9, 0, "low"),
+        ("calcium", 8.3, 24, "low"),
+        ("glucose", 2.1, 1, "low"),
+        ("glucose", 2.4, 24, "low"),
+        ("hb", 9.2, 2, "low"),
+        ("hb", 9.3, 5, "in_range"),
+        ("spo2", 94, 24, "low"),
+        ("spo2", 95, 24, "in_range"),
+        ("temperature", 37.5, 24, "high"),
+        ("temperature", 35.4, 1, "low"),
+        ("temperature", 37.4, 24, "in_range"),
     ],
 )
 def test_bands(test, value, months, expected):
@@ -100,7 +115,7 @@ def test_qualitative():
 def test_no_range():
     """No source, no flag: these wait for the pediatrician."""
     child = ranges.for_child(0, 24, "M")
-    for test in ("platelets", "neutrophils", "sodium", "potassium", "glucose", "creatinine", "bilirubin", "crp"):
+    for test in ("neutrophils", "creatinine", "bilirubin", "crp", "esr"):
         result = ranges.assess(test, ranges.catalog()[test]["possible"][0] + 1, None, child)
         assert (result["flag"], result["range"], result["source"]) == ("no_range", None, None), test
     assert ranges.assess("hb", 8, None, None)["flag"] == "no_range"
@@ -118,6 +133,6 @@ def test_reference_for_a_child():
     listed = {row["test"]: row for row in ranges.reference(ranges.for_child(0, 14, "F"))}
     assert listed["hb"]["range"] == {"low": 10.5, "high": 14}
     assert listed["respiratory_rate"]["range"] == {"high_from": 40}
-    assert listed["platelets"]["range"] is None
+    assert listed["crp"]["range"] is None
     assert listed["hb"]["units"] == ["g/dL", "g/L"]
     assert all(row["range"] is None for row in ranges.reference(None))

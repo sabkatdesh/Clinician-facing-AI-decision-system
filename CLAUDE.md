@@ -7,6 +7,13 @@ A decision-support tool for doctors. It goes from intake to systemic exam recomm
 
 The owner (Sabkat Desh) works solo with a pediatrician advisor. He writes in Bangla or Banglish. Reply in Bangla, keep technical terms in English, and keep replies short and conversational. All repo docs are in English.
 
+## Current stage: presentation prototype (ADR 0023)
+
+The system is being built to be **shown** to pediatricians and hospitals, not used on patients. Synthetic cases only.
+Where work would wait for the pediatrician, use the `pediatrician` sub-agent and carry on. Its opinion is never a
+sign-off: keep "provisional" and "not doctor-reviewed" labels, and never claim clinical validation. After acceptance a
+real pediatrician is hired and reviews everything.
+
 ## Read first (in this order)
 
 1. `docs/README.md`: map of all docs.

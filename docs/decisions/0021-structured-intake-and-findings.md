@@ -15,6 +15,8 @@ The browser turned taps into text and parsed it back, so an untouched item reach
 - The exam items are data in one file (`frontend/src/lib/examCatalog.ts`), for the pediatrician to change.
 - Old inputs (`exam_text`, a start without `intake`) are still accepted.
 
+- One code is read: `nutrition.muac` is a measurement, so it enters as a value, not a sign.
+
 ## Alternatives considered
 - Keep the text and parse it better: the parser would keep guessing what the form already knew.
 - Let the model read the intake text: costs a call and can change a number.

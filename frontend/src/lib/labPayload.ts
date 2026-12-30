@@ -86,6 +86,8 @@ export function rangeText(row: RangeRow): string {
   if (!r) return 'No sourced range'
   const unit = row.units[0] ?? ''
   if (r.low !== undefined && r.high !== undefined) return `Range for age: ${r.low}–${r.high} ${unit}`
+  if (r.low !== undefined) return `Low for age: under ${r.low} ${unit}`
+  if (r.high !== undefined) return `High for age: over ${r.high} ${unit}`
   if (r.low_to !== undefined) return `Low for age: ${r.low_to} ${unit} or under`
   if (r.high_from !== undefined) return `High for age: from ${r.high_from} ${unit}`
   return 'No sourced range'

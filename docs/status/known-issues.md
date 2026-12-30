@@ -71,7 +71,8 @@ IDs: `S` = stability, `R` = RAG / knowledge, `P` = product and safety, `E` = eng
 | P9 | Fixed in M06b: a result is asked only as "if already done". Was: The missing-data step (3b) asks for tests *during* diagnosis verification. Ordering tests belongs to the Stage 2 investigation plan. | M06 |
 | P10 | Patient data goes to cloud LLMs without de-identification (PDPO 2025 residency not addressed). | after M08 |
 
-| P13 | Reference ranges are incomplete: platelets, ESR, CRP, glucose, electrolytes, renal and liver tests and neutrophil % have no child range, there is no SpO2 limit, Hb/Hct/WBC have age gaps, and every band is provisional (ADR 0022). The values are kept and shown as "No sourced range". | No flag where the doctor may expect one. | pediatrician |
+| P13 | Reference ranges are still incomplete: CRP, ESR, creatinine, neutrophil % and total bilirubin have no flag, and nothing covers 13 years and over for blood counts. Bands added after the AI review rest on pages that state no age (platelets, sodium, potassium, calcium), and the glucose limit does not know about severe malnutrition. Every band is provisional. | No flag, or a flag at the wrong limit. | pediatrician |
+| P15 | Left open from the AI review (`docs/research/pediatric-ai-review-2026-12-30.md`): a compound claim can open one lab field and drop the rest; advice and facts can take question slots; only the top two conditions are asked; no tourniquet test, urine output or history of the present illness field; no lower respiratory limit under 5 years; Kernig is not marked unreliable in infants. | A doctor may miss what was not asked. | pediatrician, M04b |
 | P14 | Lab-photo reading is for development only while P10 is open: a real report carries the child's name. Accuracy was measured on printed synthetic pages (23 of 23 values), not on phone photos of real report layouts. | Switching it on for real patients would send names to the model. | after M08 |
 
 ## Security

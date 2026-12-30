@@ -49,7 +49,7 @@ export function markNormal(
   ageMonths: number | null,
 ): { values: ExamValues; marked: string[] } {
   const marked = visibleItems(section, ageMonths)
-    .filter((i) => !i.more && !i.measureOnly && !values[i.code]?.status)
+    .filter((i) => !i.more && !i.byHand && !i.measureOnly && !values[i.code]?.status)
     .map((i) => i.code)
   const next = { ...values }
   for (const code of marked) next[code] = { status: 'absent' }

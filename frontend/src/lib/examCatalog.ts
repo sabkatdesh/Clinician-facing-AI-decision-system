@@ -1,5 +1,5 @@
 // The pediatric / IMCI examination items. The pediatrician's changes belong here, not in the screens.
-// Draft list: not yet reviewed by a pediatrician.
+// Draft list: AI-reviewed only (ADR 0023), not reviewed by a pediatrician.
 //
 // Every item is worded as a sign, so "absent" always means "examined, not there".
 import type { ExamSystem } from '../api/pipeline'
@@ -10,6 +10,8 @@ export interface ExamItem {
   label: string
   /** Under "More": shown on request and never filled by "All normal". */
   more?: boolean
+  /** Asked, or needs an instrument or a measurement: shown with the rest, never filled by "All normal". */
+  byHand?: boolean
   /** Choices that describe a present sign. */
   options?: string[]
   /** A number that goes with the sign. */
@@ -52,11 +54,16 @@ export const SECTIONS: ExamSection[] = [
     id: 'danger',
     title: 'Danger signs (IMCI)',
     items: [
-      danger('cannot_drink', 'Unable to drink or breastfeed'),
-      danger('vomits_all', 'Vomits everything'),
-      danger('convulsions', 'Convulsions'),
+      danger('cannot_drink', 'Unable to drink or breastfeed', { byHand: true }),
+      danger('vomits_all', 'Vomits everything', { byHand: true }),
+      danger('convulsions', 'Convulsions', { byHand: true }),
       danger('lethargic', 'Lethargic or unconscious'),
       danger('avpu', 'AVPU below Alert', { options: ['responds to voice', 'responds to pain', 'unresponsive'] }),
+      danger('convulsing_now', 'Convulsing now'),
+      danger('cyanosis', 'Central cyanosis'),
+      danger('not_feeding', 'Not feeding well', { byHand: true, maxAgeMonths: 2 }),
+      danger('less_movement', 'Moves only when stimulated, or not at all', { maxAgeMonths: 2 }),
+      danger('apnoea', 'Apnoea', { byHand: true, maxAgeMonths: 2 }),
     ],
   },
   {
@@ -113,7 +120,7 @@ export const SECTIONS: ExamSection[] = [
       git('splenomegaly', 'Enlarged spleen', { measure: { unit: 'cm', suffix: 'below costal margin' } }),
       git('ascites', 'Ascites'),
       git('bowel_sounds', 'Abnormal bowel sounds', { more: true, options: ['increased', 'decreased', 'absent'] }),
-      git('umbilicus', 'Red or discharging umbilicus', { more: true }),
+      git('umbilicus', 'Red or discharging umbilicus', { maxAgeMonths: 2 }),
     ],
   },
   {
@@ -122,9 +129,11 @@ export const SECTIONS: ExamSection[] = [
     items: [
       circ('sunken_eyes', 'Sunken eyes'),
       circ('skin_pinch', 'Slow skin pinch', { options: ['slow', 'very slow (over 2 s)'] }),
-      circ('cap_refill', 'Capillary refill over 3 s'),
+      circ('cap_refill', 'Capillary refill over 2 s', { options: ['2 to 3 s', 'over 3 s'] }),
       circ('cold_hands', 'Cold hands and feet'),
       circ('weak_pulse', 'Weak, fast pulse'),
+      circ('restless', 'Restless or irritable'),
+      circ('drinks_eagerly', 'Drinks eagerly, thirsty', { byHand: true }),
     ],
   },
   {
@@ -133,9 +142,15 @@ export const SECTIONS: ExamSection[] = [
     items: [
       skin('rash', 'Rash', { options: ['maculopapular', 'vesicular', 'petechial', 'urticarial'] }),
       skin('bleeding', 'Petechiae or bleeding'),
-      ent('ear_discharge', 'Ear discharge or red eardrum'),
-      ent('red_throat', 'Red throat'),
-      ent('tonsil_exudate', 'Tonsillar exudate or membrane'),
+      skin('pallor', 'Palmar pallor', { options: ['some', 'severe'] }),
+      skin('jaundice', 'Jaundice', { options: ['eyes or skin', 'palms and soles'] }),
+      skin('pustules', 'Skin pustules', { maxAgeMonths: 2 }),
+      ent('ear_discharge', 'Ear discharge', { byHand: true }),
+      ent('red_eardrum', 'Red eardrum', { byHand: true }),
+      ent('mastoid', 'Tender swelling behind the ear'),
+      ent('red_throat', 'Red throat', { byHand: true }),
+      ent('tonsil_exudate', 'Tonsillar exudate or membrane', { byHand: true }),
+      ent('mouth_ulcers', 'Mouth ulcers or thrush', { byHand: true }),
       eyes('discharge', 'Red or discharging eyes'),
       eyes('cloudy_cornea', 'Cloudy cornea'),
     ],
@@ -164,7 +179,8 @@ export const SECTIONS: ExamSection[] = [
     id: 'nutrition',
     title: 'Nutrition',
     items: [
-      nutrition('wasting', 'Visible severe wasting'),
+      nutrition('wasting', 'Visible severe wasting', { byHand: true }),
+      nutrition('oedema', 'Oedema of both feet', { byHand: true }),
       nutrition('muac', 'Mid-upper arm circumference', { measure: { unit: 'cm' }, measureOnly: true }),
     ],
   },

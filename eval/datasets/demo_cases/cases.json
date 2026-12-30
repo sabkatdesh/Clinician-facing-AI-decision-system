@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "id": "demo-01",
+      "title": "18-day-old baby, stopped feeding, fever and floppy",
+      "language": "en",
+      "urgent": true,
+      "chief_complain": "18-day-old boy, born at term. Not feeding well since this morning, fever and much less active since last night.",
+      "intake": {
+        "age_days": 18,
+        "sex": "M",
+        "complaints": [
+          {"name": "Not feeding well", "duration": 8, "duration_unit": "hours", "progression": "worse"},
+          {"name": "Fever", "duration": 1, "duration_unit": "days"},
+          {"name": "Less active than usual", "duration": 1, "duration_unit": "days", "progression": "worse"}
+        ],
+        "vitals": {"temperature": 38.2, "temperature_unit": "C", "heart_rate": 178, "respiratory_rate": 66, "spo2": 93, "weight_kg": 3.1},
+        "signs": [
+          {"text": "Appearance ill-looking", "status": "present"},
+          {"text": "Jaundice", "status": "absent"},
+          {"text": "Cyanosis", "status": "absent"}
+        ],
+        "history": ["Birth: term", "Feeding: breast milk only"]
+      },
+      "exam_findings": [
+        {"code": "danger.cannot_drink", "system": "Danger signs", "label": "Unable to drink or breastfeed", "status": "present"},
+        {"code": "danger.convulsions", "system": "Danger signs", "label": "Convulsions", "status": "absent"},
+        {"code": "danger.lethargic", "system": "Danger signs", "label": "Lethargic or unconscious", "status": "present"},
+        {"code": "cns.fontanelle", "system": "CNS", "label": "Bulging fontanelle", "status": "absent"},
+        {"code": "cns.tone", "system": "CNS", "label": "Abnormal tone", "status": "present", "value": "floppy"},
+        {"code": "rs.chest_indrawing", "system": "RS", "label": "Lower chest wall indrawing", "status": "absent"},
+        {"code": "rs.grunting", "system": "RS", "label": "Grunting", "status": "absent"},
+        {"code": "git.distension", "system": "GIT", "label": "Abdominal distension", "status": "absent"},
+        {"code": "git.umbilicus", "system": "GIT", "label": "Red or discharging umbilicus", "status": "present"},
+        {"code": "circulation.cap_refill", "system": "Circulation", "label": "Capillary refill over 3 s", "status": "present"},
+        {"code": "circulation.cold_hands", "system": "Circulation", "label": "Cold hands and feet", "status": "present"},
+        {"code": "skin.rash", "system": "Skin", "label": "Rash", "status": "absent"}
+      ],
+      "labs": [
+        {"test": "glucose", "status": "not_available"}
+      ],
+      "expected": {
+        "diagnosis": "neonatal-sepsis",
+        "acceptable": ["sepsis-septic-shock"],
+        "must_not_miss": ["neonatal-sepsis", "bacterial-meningitis", "neonatal-hypoglycemia"],
+        "why": "A young infant who cannot feed and is drowsy meets the IMCI critical illness group (bd-imci-2019 p.29), with fever, a red umbilicus as a likely entry point and signs of poor perfusion. Meningitis is not excluded by a flat fontanelle (judgement), and blood sugar is unmeasured. Needs immediate treatment and referral."
+      }
+    },
+    {
+      "id": "demo-02",
+      "title": "2-year-old with fever, cough and chest indrawing (Bangla)",
+      "language": "bn",
+      "urgent": false,
+      "chief_complain": "২ বছর ৩ মাসের মেয়ে শিশু। ৩ দিন ধরে জ্বর আর কাশি, গতকাল থেকে দ্রুত শ্বাস নিচ্ছে আর বুক দেবে যাচ্ছে। খেতে পারছে, তবে কম খাচ্ছে।",
+      "intake": {
+        "age_years": 2,
+        "age_months": 3,
+        "sex": "F",
+        "complaints": [
+          {"name": "জ্বর", "duration": 3, "duration_unit": "days"},
+          {"name": "কাশি", "duration": 3, "duration_unit": "days", "progression": "worse"},
+          {"name": "শ্বাস কষ্ট", "duration": 1, "duration_unit": "days", "onset": "gradual", "severity": "moderate"}
+        ],
+        "vitals": {"temperature": 101.6, "temperature_unit": "F", "heart_rate": 142, "respiratory_rate": 52, "spo2": 93, "weight_kg": 11.2},
+        "signs": [
+          {"text": "Appearance ill-looking", "status": "present"},
+          {"text": "Cyanosis", "status": "absent"}
+        ],
+        "history": ["Immunisation: up to date", "Feeding: family food"]
+      },
+      "exam_findings": [
+        {"code": "danger.cannot_drink", "system": "Danger signs", "label": "Unable to drink or breastfeed", "status": "absent"},
+        {"code": "danger.vomits_all", "system": "Danger signs", "label": "Vomits everything", "status": "absent"},
+        {"code": "danger.convulsions", "system": "Danger signs", "label": "Convulsions", "status": "absent"},
+        {"code": "danger.lethargic", "system": "Danger signs", "label": "Lethargic or unconscious", "status": "absent"},
+        {"code": "rs.chest_indrawing", "system": "RS", "label": "Lower chest wall indrawing", "status": "present", "value": "mild"},
+        {"code": "rs.stridor", "system": "RS", "label": "Stridor", "status": "absent"},
+        {"code": "rs.wheeze", "system": "RS", "label": "Wheeze", "status": "absent"},
+        {"code": "rs.grunting", "system": "RS", "label": "Grunting", "status": "absent"},
+        {"code": "rs.crackles", "system": "RS", "label": "Crackles", "status": "present", "value": "fine"},
+        {"code": "rs.air_entry", "system": "RS", "label": "Reduced air entry", "status": "present", "value": "right"},
+        {"code": "cns.neck_stiffness", "system": "CNS", "label": "Neck stiffness", "status": "absent"}
+      ],
+      "labs": [],
+      "expected": {
+        "diagnosis": "pneumonia",
+        "acceptable": [],
+        "must_not_miss": ["pneumonia"],
+        "why": "Cough with a rate of 40 or more at this age and chest indrawing is pneumonia (bd-imci-2019 p.4). No general danger sign, no stridor and SpO2 not under 90% keeps it out of the severe class on the same page, but SpO2 93% should be rechecked. No wheeze argues against asthma or bronchiolitis (judgement)."
+      }
+    },
+    {
+      "id": "demo-03",
+      "title": "9-month-old with watery stool and some dehydration",
+      "language": "en",
+      "urgent": false,
+      "chief_complain": "9-month-old girl with frequent watery stool for 2 days and a few episodes of vomiting. Very thirsty. No blood in stool.",
+      "intake": {
+        "age_months": 9,
+        "sex": "F",
+        "complaints": [
+          {"name": "Diarrhoea", "duration": 2, "duration_unit": "days"},
+          {"name": "Vomiting", "duration": 1, "duration_unit": "days"},
+          {"name": "Fever", "duration": 1, "duration_unit": "days", "severity": "mild"}
+        ],
+        "vitals": {"temperature": 37.8, "temperature_unit": "C", "heart_rate": 148, "respiratory_rate": 38, "weight_kg": 7.8},
+        "history": ["Feeding: mixed", "Immunisation: up to date"]
+      },
+      "exam_findings": [
+        {"code": "danger.cannot_drink", "system": "Danger signs", "label": "Unable to drink or breastfeed", "status": "absent"},
+        {"code": "danger.vomits_all", "system": "Danger signs", "label": "Vomits everything", "status": "absent"},
+        {"code": "danger.lethargic", "system": "Danger signs", "label": "Lethargic or unconscious", "status": "absent"},
+        {"code": "circulation.sunken_eyes", "system": "Circulation", "label": "Sunken eyes", "status": "present"},
+        {"code": "circulation.skin_pinch", "system": "Circulation", "label": "Slow skin pinch", "status": "present", "value": "slow"},
+        {"code": "circulation.cap_refill", "system": "Circulation", "label": "Capillary refill over 3 s", "status": "absent"},
+        {"code": "circulation.other", "system": "Circulation", "label": "Restless and irritable, drinks eagerly", "status": "present"},
+        {"code": "git.distension", "system": "GIT", "label": "Abdominal distension", "status": "absent"},
+        {"code": "nutrition.wasting", "system": "Nutrition", "label": "Visible severe wasting", "status": "absent"},
+        {"code": "nutrition.muac", "system": "Nutrition", "label": "Mid-upper arm circumference", "status": "present", "value": "13.2 cm"}
+      ],
+      "labs": [],
+      "expected": {
+        "diagnosis": "acute-gastroenteritis",
+        "acceptable": [],
+        "must_not_miss": ["cholera", "severe-acute-malnutrition"],
+        "why": "Short history of watery stool without blood, with sunken eyes, slow skin pinch, restlessness and eager drinking, which is some dehydration (bd-imci-2019 p.31). Signs of severe dehydration are absent. Cholera matters if there is a local outbreak (judgement)."
+      }
+    },
+    {
+      "id": "demo-04",
+      "title": "8-year-old, fever day 4 with abdominal pain and gum bleeding",
+      "language": "en",
+      "urgent": true,
+      "chief_complain": "8-year-old boy, high fever for 4 days, now abdominal pain and repeated vomiting, bleeding from gums this morning. Passing less urine.",
+      "intake": {
+        "age_years": 8,
+        "sex": "M",
+        "complaints": [
+          {"name": "Fever", "duration": 4, "duration_unit": "days", "onset": "sudden", "severity": "severe"},
+          {"name": "Abdominal pain", "duration": 1, "duration_unit": "days", "progression": "worse"},
+          {"name": "Vomiting", "duration": 1, "duration_unit": "days", "progression": "worse"},
+          {"name": "Reduced urine", "duration": 12, "duration_unit": "hours"}
+        ],
+        "vitals": {"temperature": 37.6, "temperature_unit": "C", "heart_rate": 112, "respiratory_rate": 24, "spo2": 98, "bp_systolic": 98, "bp_diastolic": 74, "weight_kg": 24},
+        "signs": [
+          {"text": "Appearance ill-looking", "status": "present"},
+          {"text": "Jaundice", "status": "absent"}
+        ]
+      },
+      "exam_findings": [
+        {"code": "danger.lethargic", "system": "Danger signs", "label": "Lethargic or unconscious", "status": "absent"},
+        {"code": "git.tenderness", "system": "GIT", "label": "Abdominal tenderness", "status": "present", "value": "epigastric"},
+        {"code": "git.hepatomegaly", "system": "GIT", "label": "Enlarged liver", "status": "present", "value": "3 cm below costal margin"},
+        {"code": "git.ascites", "system": "GIT", "label": "Ascites", "status": "absent"},
+        {"code": "skin.rash", "system": "Skin", "label": "Rash", "status": "present", "value": "maculopapular"},
+        {"code": "skin.bleeding", "system": "Skin", "label": "Petechiae or bleeding", "status": "present"},
+        {"code": "circulation.cap_refill", "system": "Circulation", "label": "Capillary refill over 3 s", "status": "absent"},
+        {"code": "circulation.cold_hands", "system": "Circulation", "label": "Cold hands and feet", "status": "absent"},
+        {"code": "rs.air_entry", "system": "RS", "label": "Reduced air entry", "status": "absent"},
+        {"code": "cns.neck_stiffness", "system": "CNS", "label": "Neck stiffness", "status": "absent"}
+      ],
+      "labs": [
+        {"test": "dengue_ns1", "status": "result", "value": "positive"},
+        {"test": "platelets", "status": "result", "value": 68000, "unit": "/mm3"},
+        {"test": "hct", "status": "result", "value": 44, "unit": "%"},
+        {"test": "wbc", "status": "result", "value": 2900, "unit": "/mm3"}
+      ],
+      "expected": {
+        "diagnosis": "dengue",
+        "acceptable": [],
+        "must_not_miss": ["dengue", "sepsis-septic-shock"],
+        "why": "NS1 positive acute fever confirms dengue. Persistent vomiting, abdominal pain, mucosal bleeding and an enlarged liver are warning signs (bd-dengue-2025 p.28), and one is enough to place the child in that group (p.45). He needs admission and repeated haematocrit and vital sign checks. The pulse pressure here is narrowing and should be watched for shock (judgement)."
+      }
+    },
+    {
+      "id": "demo-05",
+      "title": "10-year-old, fever for 8 days, report awaited",
+      "language": "en",
+      "urgent": false,
+      "chief_complain": "10-year-old girl with fever for 8 days, rising over the first days, with headache, abdominal pain and constipation. Took some antibiotic from a pharmacy.",
+      "intake": {
+        "age_years": 10,
+        "sex": "F",
+        "complaints": [
+          {"name": "Fever", "duration": 8, "duration_unit": "days", "onset": "gradual", "progression": "worse"},
+          {"name": "Headache", "duration": 5, "duration_unit": "days"},
+          {"name": "Abdominal pain", "duration": 4, "duration_unit": "days"},
+          {"name": "Constipation", "duration": 3, "duration_unit": "days"},
+          {"name": "Loss of appetite", "duration": 6, "duration_unit": "days"}
+        ],
+        "vitals": {"temperature": 39.4, "temperature_unit": "C", "heart_rate": 92, "respiratory_rate": 22, "bp_systolic": 104, "bp_diastolic": 66, "weight_kg": 28},
+        "signs": [
+          {"text": "Appearance ill-looking", "status": "present"},
+          {"text": "Tongue coated", "status": "present"},
+          {"text": "Jaundice", "status": "absent"},
+          {"text": "Enlarged lymph nodes", "status": "absent"}
+        ],
+        "medications": ["Unknown antibiotic from pharmacy, 2 days"]
+      },
+      "exam_findings": [
+        {"code": "git.splenomegaly", "system": "GIT", "label": "Enlarged spleen", "status": "present", "value": "2 cm below costal margin"},
+        {"code": "git.hepatomegaly", "system": "GIT", "label": "Enlarged liver", "status": "present", "value": "2 cm below costal margin"},
+        {"code": "git.tenderness", "system": "GIT", "label": "Abdominal tenderness", "status": "present", "value": "generalised"},
+        {"code": "git.guarding", "system": "GIT", "label": "Guarding or rigidity", "status": "absent"},
+        {"code": "cns.neck_stiffness", "system": "CNS", "label": "Neck stiffness", "status": "absent"},
+        {"code": "skin.rash", "system": "Skin", "label": "Rash", "status": "absent"},
+        {"code": "skin.bleeding", "system": "Skin", "label": "Petechiae or bleeding", "status": "absent"},
+        {"code": "rs.crackles", "system": "RS", "label": "Crackles", "status": "absent"},
+        {"code": "gus.flank", "system": "GUS", "label": "Flank tenderness", "status": "absent"}
+      ],
+      "labs": [
+        {"test": "wbc", "status": "result", "value": 4200, "unit": "/mm3"},
+        {"test": "malaria_rdt", "status": "result", "value": "negative"},
+        {"test": "crp", "status": "awaiting"}
+      ],
+      "expected": {
+        "diagnosis": "typhoid-fever",
+        "acceptable": [],
+        "must_not_miss": ["malaria", "kala-azar", "dengue", "tuberculosis"],
+        "why": "A week of rising fever with abdominal symptoms, coated tongue, enlarged liver and spleen and a low white count fits enteric fever (mollah p.153-154). Blood culture is the confirming test (mollah p.154) and the earlier antibiotic may lower its yield (judgement). The awaited CRP does not by itself decide the diagnosis (judgement)."
+      }
+    }
+  ]
+}

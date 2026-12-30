@@ -26,7 +26,7 @@ def test_result_at_exam_and_as_an_answer(flow):  # noqa: F811
     ]
     after = graph.resume_after_missing_data("t2", answers)
 
-    assert _lab_rows(after)[1] == ("Platelet count 90000 /mm3", "value")
+    assert _lab_rows(after)[1] == ("Platelet count 90000 /mm3 (below the range for age)", "value")
     texts = [i["text"] for i in after["values"]["findings"]["items"]]
     assert not any("green spots" in t or "blue rash" in t for t in texts if t.startswith("Platelet"))
     assert [i["origin"] for i in after["values"]["findings"]["items"]].count("answer") == 0
